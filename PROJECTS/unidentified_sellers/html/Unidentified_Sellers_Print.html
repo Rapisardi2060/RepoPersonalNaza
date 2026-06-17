@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Unidentified Sellers - México Q3 2025</title>
+    <style>
+        @page {
+            size: 1920px 1080px;
+            margin: 0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            color: #1A1A1A;
+        }
+
+        .slide {
+            width: 1920px;
+            height: 1080px;
+            page-break-after: always;
+            padding: 80px 100px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .slide:last-child {
+            page-break-after: avoid;
+        }
+
+        /* Fondos */
+        .bg-black { background: #1A1A1A; color: #FFFFFF; }
+        .bg-white { background: #FFFFFF; color: #1A1A1A; }
+        .bg-gray { background: #F5F5F5; color: #1A1A1A; }
+        .bg-yellow { background: #FFE600; color: #1A1A1A; }
+
+        /* Colores de texto */
+        .text-yellow { color: #FFE600; }
+        .text-white { color: #FFFFFF; }
+        .text-black { color: #1A1A1A; }
+        .text-gray { color: #666666; }
+        .text-gray-light { color: #CCCCCC; }
+
+        /* Tipografía */
+        h1 {
+            font-size: 80px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 40px;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 16px;
+        }
+
+        h4 {
+            font-size: 32px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        p, li {
+            font-size: 28px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .subtitle {
+            font-size: 36px;
+            font-weight: 300;
+            line-height: 1.4;
+        }
+
+        .small {
+            font-size: 22px;
+        }
+
+        /* Layouts */
+        .center {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            flex: 1;
+        }
+
+        /* Componentes */
+        .divider {
+            height: 6px;
+            background: #FFE600;
+            width: 300px;
+            margin: 30px 0;
+        }
+
+        .box {
+            background: #F5F5F5;
+            border: 3px solid #DDDDDD;
+            border-radius: 12px;
+            padding: 40px;
+            margin: 20px 0;
+        }
+
+        .box-dark {
+            background: rgba(255, 255, 255, 0.05);
+            border: 3px solid #FFE600;
+            border-radius: 12px;
+            padding: 40px;
+            margin: 20px 0;
+        }
+
+        .box-header {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1A1A1A;
+        }
+
+        .box-dark .box-header {
+            color: #FFE600;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 20px 0;
+        }
+
+        ul li {
+            margin-bottom: 16px;
+            padding-left: 50px;
+            position: relative;
+        }
+
+        ul li:before {
+            content: "→";
+            color: #FFE600;
+            font-weight: bold;
+            font-size: 32px;
+            position: absolute;
+            left: 0;
+        }
+
+        .checklist li:before {
+            content: "✓";
+            color: #FFE600;
+            font-weight: bold;
+            font-size: 36px;
+        }
+
+        .warning {
+            background: rgba(255, 230, 0, 0.15);
+            border-left: 6px solid #FFE600;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .warning:before {
+            content: "⚠ ";
+            color: #FFE600;
+            font-size: 40px;
+            margin-right: 16px;
+        }
+
+        /* Tablas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 40px 0;
+        }
+
+        th {
+            background: #FFE600;
+            color: #1A1A1A;
+            padding: 24px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 28px;
+        }
+
+        td {
+            border: 2px solid #DDDDDD;
+            padding: 24px;
+            font-size: 24px;
+            vertical-align: top;
+        }
+
+        /* Números grandes */
+        .big-number {
+            font-size: 120px;
+            font-weight: 700;
+            color: #FFE600;
+            line-height: 1;
+        }
+
+        /* Estilos especiales */
+        .yellow-bar {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100px;
+            height: 100%;
+            background: #FFE600;
+        }
+
+        .flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 50px 0;
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+        }
+
+        .flow-item {
+            text-align: center;
+            flex: 1;
+            font-size: 24px;
+        }
+
+        .flow-arrow {
+            color: #FFE600;
+            font-size: 48px;
+            margin: 0 20px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- SLIDE 1: PORTADA -->
+<div class="slide bg-black center">
+    <h1 class="text-yellow">UNIDENTIFIED SELLERS</h1>
+    <div class="divider" style="margin: 40px auto;"></div>
+    <p class="text-gray-light" style="font-size: 42px; margin-bottom: 80px;">México · Q3 2025</p>
+    <p class="subtitle text-white" style="max-width: 1200px;">Crédito desde el Día 1<br>Para vendedores que aún no conocemos</p>
+    <div style="position: absolute; bottom: 60px; color: #999999; font-size: 24px;">
+        Credits for Sellers · Open Data
+    </div>
+</div>
+
+<!-- SLIDE 2: ¿CÓMO FUNCIONAMOS HOY? -->
+<div class="slide bg-white">
+    <div class="yellow-bar"></div>
+    <div style="padding-left: 140px;">
+        <h2 class="text-black">¿CÓMO FUNCIONAMOS HOY?</h2>
+        <p class="text-gray" style="font-size: 32px; margin-bottom: 50px;">El modelo actual requiere actividad previa</p>
+
+        <div class="box">
+            <div class="box-header">FLUJO PROACTIVO</div>
+            <ul class="text-black">
+                <li>Usuario se registra en MP/ML</li>
+                <li>Esperamos +30 días de actividad</li>
+                <li>Si cumple reglas → Scoreo</li>
+                <li>Si nos gusta → Oferta encendida</li>
+            </ul>
+        </div>
+
+        <div class="box">
+            <div class="box-header">FLUJO REACTIVO</div>
+            <ul class="text-black">
+                <li>Usuario comparte info externa (SAT, Extractos, RdC)</li>
+                <li>Scoreo con data externa</li>
+                <li>Si nos gusta → Oferta encendida</li>
+            </ul>
+        </div>
+
+        <div class="warning">
+            <strong>LIMITACIÓN CLAVE:</strong> Necesitamos al menos <strong>1 día de actividad</strong> para analizar
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 3: LA OPORTUNIDAD -->
+<div class="slide bg-black">
+    <h2 class="text-yellow">LA OPORTUNIDAD</h2>
+    <p class="text-white subtitle">¿Por qué Unidentified Sellers?</p>
+    <div class="divider"></div>
+
+    <div class="two-col" style="margin-top: 50px;">
+        <div class="box-dark">
+            <div class="box-header">EL PROBLEMA</div>
+            <ul class="text-white">
+                <li>Perdemos usuarios en el funnel de registro</li>
+                <li>No hay incentivo inmediato</li>
+                <li>La oferta llega tarde (30+ días)</li>
+            </ul>
+        </div>
+
+        <div class="box-dark">
+            <div class="box-header">LA OPORTUNIDAD</div>
+            <ul class="text-white">
+                <li>Scorear con actividad casi NULA</li>
+                <li>Encender oferta durante registro</li>
+                <li>Usuario termina día 1 con crédito</li>
+            </ul>
+        </div>
+    </div>
+
+    <div style="margin-top: 60px;">
+        <h4 class="text-yellow">RESULTADO ESPERADO</h4>
+        <ul class="checklist text-white">
+            <li>Mayor conversión en registro</li>
+            <li>Activación inmediata del crédito</li>
+            <li>Ventaja competitiva vs bancos</li>
+        </ul>
+    </div>
+</div>
+
+<!-- SLIDE 4: DOS CAMINOS -->
+<div class="slide bg-white">
+    <h2 class="text-black">DOS CAMINOS, UN OBJETIVO</h2>
+    <p class="text-gray" style="font-size: 32px; margin-bottom: 60px;">Unidentified Sellers se bifurca en dos casos de uso</p>
+
+    <div class="two-col">
+        <div style="border: 4px solid #FFE600; border-radius: 16px; padding: 50px;">
+            <div class="big-number">1</div>
+            <h3 class="text-black" style="margin-top: 30px;">POST-REGISTRO</h3>
+            <p class="text-gray small" style="margin-bottom: 30px;">Flujo transparente</p>
+            <ul class="text-black" style="font-size: 24px;">
+                <li>Usuario sigue onboarding normal</li>
+                <li>Scoreamos en background</li>
+                <li>Encendemos sin solicitud</li>
+            </ul>
+            <p class="text-yellow" style="margin-top: 40px; font-weight: 600; font-size: 28px;">
+                ➔ Día 1 con crédito
+            </p>
+        </div>
+
+        <div style="border: 4px solid #FFE600; border-radius: 16px; padding: 50px;">
+            <div class="big-number">2</div>
+            <h3 class="text-black" style="margin-top: 30px;">PRE-REGISTRO</h3>
+            <p class="text-gray small" style="margin-bottom: 30px;">Landing proactiva</p>
+            <ul class="text-black" style="font-size: 24px;">
+                <li>Usuario busca crédito</li>
+                <li>Scoreamos ANTES del registro</li>
+                <li>Si aprueba → Onboarding</li>
+            </ul>
+            <p class="text-yellow" style="margin-top: 40px; font-weight: 600; font-size: 28px;">
+                ➔ Pre-aprobación inmediata
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 5: AGENDA POST-REGISTRO -->
+<div class="slide bg-black">
+    <h2><span class="text-yellow">❯</span> <span class="text-white">AGENDA</span></h2>
+    <div style="flex: 1; display: flex; align-items: center; margin-top: 100px;">
+        <div>
+            <div class="big-number" style="font-size: 180px;">01</div>
+            <h1 class="text-white" style="font-size: 96px; margin-top: 40px;">POST-REGISTRO</h1>
+            <p class="text-gray-light subtitle" style="font-size: 42px;">Overview del flujo</p>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 6: POST-REGISTRO OVERVIEW -->
+<div class="slide bg-white">
+    <h2><span class="text-black">POST-REGISTRO</span> <span class="text-gray">│</span> <span class="text-yellow">OVERVIEW</span></h2>
+    <p class="text-gray" style="font-size: 32px; margin-bottom: 60px;">Scoreamos al usuario sin que lo note</p>
+
+    <div class="flow" style="background: #F5F5F5;">
+        <div class="flow-item text-black"><strong>REGISTRO</strong></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item text-black"><strong>OPT-IN<br>BUREAU</strong></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item text-black"><strong>ONBOARDING</strong></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item text-black"><strong>SCOREO</strong></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item text-black"><strong>ENCENDIDO</strong></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item text-black"><strong>HOME</strong></div>
+    </div>
+
+    <div style="border-top: 6px solid #FFE600; padding-top: 50px; margin-top: 50px;">
+        <h4 class="text-black">COMPONENTES CLAVE</h4>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px;">
+            <div>
+                <p class="text-black"><strong class="text-yellow">✓</strong> <strong>Opt-in de Bureau</strong></p>
+                <p class="text-gray small">Ya existe en el flujo</p>
+            </div>
+            <div>
+                <p class="text-black"><strong class="text-yellow">✓</strong> <strong>Bifurcación PF/PJ</strong></p>
+                <p class="text-gray small">Según ingrese RFC o CURP</p>
+            </div>
+            <div>
+                <p class="text-black"><strong class="text-yellow">✓</strong> <strong>Scoreo silencioso</strong></p>
+                <p class="text-gray small">Mientras hace KYC</p>
+            </div>
+            <div>
+                <p class="text-black"><strong class="text-yellow">✓</strong> <strong>Encendido automático</strong></p>
+                <p class="text-gray small">Al llegar a Home</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Continuar con más slides aquí siguiendo el mismo patrón... -->
+
+<!-- SLIDE FINAL: CIERRE -->
+<div class="slide bg-yellow center">
+    <div style="max-width: 1400px;">
+        <h1 class="text-black">UNIDENTIFIED SELLERS</h1>
+        <div style="height: 6px; background: #1A1A1A; width: 400px; margin: 50px auto 80px;"></div>
+
+        <div style="text-align: left; margin-bottom: 80px;">
+            <h3 class="text-black" style="font-size: 42px; margin-bottom: 30px;">El objetivo:</h3>
+            <p class="text-black" style="font-size: 32px; line-height: 1.6; margin-bottom: 60px;">
+                Convertir el registro en una <strong>experiencia de crédito instantáneo</strong>
+            </p>
+
+            <h3 class="text-black" style="font-size: 42px; margin-bottom: 30px;">La promesa:</h3>
+            <p class="text-black" style="font-size: 32px; line-height: 1.6; margin-bottom: 60px;">
+                Cualquier vendedor puede tener una oferta <strong>el día 1</strong>, sin esperar 30 días
+            </p>
+
+            <h3 class="text-black" style="font-size: 42px; margin-bottom: 30px;">El diferencial:</h3>
+            <p class="text-black" style="font-size: 32px; line-height: 1.6;">
+                Somos el <strong>único player</strong> en LATAM que puede hacer esto a escala
+            </p>
+        </div>
+
+        <div style="background: #1A1A1A; color: #FFFFFF; padding: 60px; border-radius: 16px;">
+            <h2 style="font-size: 64px; margin-bottom: 30px;">¿Preguntas?</h2>
+            <p style="font-size: 28px; color: #CCCCCC;">Credits for Sellers · Open Data · México 2025</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

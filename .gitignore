@@ -1,0 +1,27 @@
+# Secretos
+*secrets*
+*token*
+*.env
+.env.*
+
+# Cache y temporales
+TEMP/
+scratch/
+**/cache/
+**/__pycache__/
+*.pyc
+*.log
+
+# SDKs pesados
+TOOLS/
+node_modules/
+
+# Datos de sesión
+sessions/
+history.jsonl
+shell-snapshots/
+paste-cache/
+stats-cache.json
+
+# Repos embebidos
+REPOS GIT/

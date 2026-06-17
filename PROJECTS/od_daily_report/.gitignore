@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+*.egg-info/
+
+# Google Cloud credentials
+*.json
+!package.json
+
+# Environment variables
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+
+# Keep only latest report for GitHub Pages
+od_report_*.html
+od_report_*.png
+!latest_report.html
+
+# IDE
+.vscode/
+.idea/
+
+# Google Cloud SDK
+google-cloud-sdk/

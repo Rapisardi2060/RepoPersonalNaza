@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redistribución de Scopes</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #0D0D0D;
+  --surface:  #1A1A1A;
+  --surface2: #242424;
+  --border:   #2E2E2E;
+  --yellow:   #FFE600;
+  --amber:    #FF9500;
+  --white:    #FFFFFF;
+  --muted:    rgba(255,255,255,0.35);
+  --panel-w:  360px;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  overflow: hidden; height: 100vh; color: var(--white);
+}
+
+/* ── HEADER ──────────────────────────────────────────── */
+#header {
+  background: #000;
+  height: 50px;
+  display: flex; align-items: center; gap: 14px;
+  padding: 0 20px;
+  position: relative; z-index: 10;
+  border-bottom: 2px solid var(--yellow);
+}
+.header-logo {
+  background: var(--yellow);
+  color: #000; font-weight: 900; font-size: 13px;
+  letter-spacing: -0.3px;
+  padding: 4px 10px; border-radius: 4px;
+}
+#header .title { color: var(--white); font-size: 14px; font-weight: 700; }
+#header .sep   { color: var(--muted); }
+
+.owner-chip {
+  display: flex; align-items: center; gap: 5px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px; padding: 3px 10px;
+  font-size: 11px; font-weight: 600;
+}
+.owner-chip .dot { width: 7px; height: 7px; border-radius: 50%; }
+.chip-tomi  .dot { background: var(--yellow); }
+.chip-martu .dot { background: var(--amber); }
+.chip-tomi  { color: var(--yellow); border-color: rgba(255,230,0,0.2); }
+.chip-martu { color: var(--amber);  border-color: rgba(255,149,0,0.2); }
+
+#header .hint {
+  margin-left: auto; color: var(--muted);
+  font-size: 11px; font-style: italic;
+}
+
+/* ── CANVAS ──────────────────────────────────────────── */
+#canvas {
+  width: 100%;
+  height: calc(100vh - 50px);
+  display: block; cursor: default;
+  transition: filter 0.25s;
+}
+#canvas.dimmed { filter: brightness(0.4); }
+
+/* ── OVERLAY ─────────────────────────────────────────── */
+#overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0);
+  z-index: 40; display: none;
+  transition: background 0.25s;
+}
+#overlay.open { display: block; background: rgba(0,0,0,0.55); }
+
+/* ── SIDE PANEL ──────────────────────────────────────── */
+#panel {
+  position: fixed; top: 0; right: 0;
+  width: var(--panel-w); height: 100vh;
+  background: #111; border-left: 1px solid var(--border);
+  z-index: 50; display: flex; flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.28s cubic-bezier(.4,0,.2,1);
+  box-shadow: -8px 0 32px rgba(0,0,0,0.6);
+}
+#panel.open { transform: translateX(0); }
+
+/* Panel top accent bar */
+#panel-accent { height: 3px; width: 100%; transition: background 0.2s; }
+
+/* Panel header */
+#panel-header {
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+}
+#panel-owner-badge {
+  font-size: 10px; font-weight: 800; letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border-radius: 4px; padding: 3px 8px;
+  white-space: nowrap; flex-shrink: 0;
+}
+#panel-close {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--surface2); border: 1px solid var(--border);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 14px; transition: all 0.15s;
+  flex-shrink: 0; margin-left: auto;
+}
+#panel-close:hover { background: var(--border); color: var(--white); }
+
+/* Panel body */
+#panel-body { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+
+.field-label {
+  font-size: 10px; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px;
+}
+
+/* Name input */
+#name-input {
+  width: 100%; background: var(--surface2);
+  border: 1.5px solid var(--border); border-radius: 8px;
+  padding: 9px 12px; font-size: 13px; font-weight: 600;
+  color: var(--white); font-family: inherit; outline: none;
+  transition: border-color 0.15s;
+}
+#name-input:focus { border-color: var(--yellow); }
+
+/* Status pills */
+#status-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.status-pill {
+  background: var(--surface2); border: 1.5px solid var(--border);
+  border-radius: 20px; padding: 5px 12px;
+  font-size: 11.5px; font-weight: 600; color: var(--muted);
+  cursor: pointer; transition: all 0.15s;
+}
+.status-pill:hover { border-color: #555; color: var(--white); }
+.status-pill.active[data-status="activo"]      { background:#1A3A1A; border-color:#00C853; color:#00C853; }
+.status-pill.active[data-status="en-progreso"] { background:#1A2A3A; border-color:#FFE600; color:#FFE600; }
+.status-pill.active[data-status="bloqueado"]   { background:#3A1A1A; border-color:#FF4444; color:#FF4444; }
+.status-pill.active[data-status="pendiente"]   { background:#3A2A0A; border-color:#FF9500; color:#FF9500; }
+
+/* Textarea */
+#desc-textarea {
+  width: 100%; min-height: 130px; resize: vertical;
+  background: var(--surface2); border: 1.5px solid var(--border);
+  border-radius: 8px; padding: 10px 12px;
+  font-size: 13px; color: var(--white); font-family: inherit;
+  line-height: 1.55; outline: none; transition: border-color 0.15s;
+}
+#desc-textarea:focus { border-color: var(--yellow); }
+#desc-textarea::placeholder { color: #444; }
+
+/* Owner/extra fields */
+.extra-input {
+  width: 100%; background: var(--surface2);
+  border: 1.5px solid var(--border); border-radius: 8px;
+  padding: 9px 12px; font-size: 13px; color: var(--white);
+  font-family: inherit; outline: none; transition: border-color 0.15s;
+}
+.extra-input:focus { border-color: var(--yellow); }
+.extra-input::placeholder { color: #444; }
+
+/* Save button */
+#save-btn {
+  background: var(--yellow); color: #000;
+  border: none; border-radius: 8px; padding: 11px 0; width: 100%;
+  font-size: 13px; font-weight: 800; cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+#save-btn:hover { background: #FFD000; }
+#save-btn:active { transform: scale(0.98); }
+#save-btn.saved { background: #00C853; color: #fff; }
+
+/* Meta */
+#panel-meta { font-size: 11px; color: #444; line-height: 1.7; }
+#panel-meta span { color: #666; }
+
+/* Toast */
+#toast {
+  position: fixed; bottom: 24px; right: 24px;
+  background: var(--yellow); color: #000;
+  border-radius: 8px; padding: 10px 18px;
+  font-size: 13px; font-weight: 800; z-index: 100;
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 0.2s, transform 0.2s; pointer-events: none;
+}
+#toast.show { opacity: 1; transform: translateY(0); }
+
+/* Scrollbar */
+#panel-body::-webkit-scrollbar { width: 4px; }
+#panel-body::-webkit-scrollbar-track { background: transparent; }
+#panel-body::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div id="header">
+  <div class="header-logo">ML</div>
+  <div class="title">Redistribución de Scopes</div>
+  <span class="sep">·</span>
+  <div class="owner-chip chip-tomi"><span class="dot"></span>Tomi · 11</div>
+  <div class="owner-chip chip-martu"><span class="dot"></span>Martu · 8</div>
+  <div class="hint">Click en cualquier caja para editar</div>
+</div>
+
+<!-- CANVAS -->
+<svg id="canvas" xmlns="http://www.w3.org/2000/svg"></svg>
+
+<!-- OVERLAY -->
+<div id="overlay"></div>
+
+<!-- PANEL -->
+<div id="panel">
+  <div id="panel-accent"></div>
+  <div id="panel-header">
+    <div id="panel-owner-badge"></div>
+    <button id="panel-close">✕</button>
+  </div>
+  <div id="panel-body">
+
+    <div>
+      <div class="field-label">Nombre de la iniciativa</div>
+      <input id="name-input" type="text" placeholder="Nombre…" />
+    </div>
+
+    <div>
+      <div class="field-label">Responsable</div>
+      <input id="owner-input" type="text" class="extra-input" placeholder="Nombre del owner…" />
+    </div>
+
+    <div>
+      <div class="field-label">Estado</div>
+      <div id="status-pills">
+        <button class="status-pill" data-status="activo">✅ Activo</button>
+        <button class="status-pill" data-status="en-progreso">🔄 En progreso</button>
+        <button class="status-pill" data-status="bloqueado">❌ Bloqueado</button>
+        <button class="status-pill" data-status="pendiente">⏳ Pendiente</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="field-label">Descripción / Notas</div>
+      <textarea id="desc-textarea" placeholder="Contexto, objetivos, links, próximos pasos…"></textarea>
+    </div>
+
+    <div>
+      <div class="field-label">Métricas / KPIs</div>
+      <input id="kpi-input" type="text" class="extra-input" placeholder="ej: TPV, NMV, CVR…" />
+    </div>
+
+    <button id="save-btn">💾 Guardar cambios</button>
+    <div id="panel-meta"></div>
+  </div>
+</div>
+
+<div id="toast">✓ Guardado</div>
+
+<script>
+// ── DATA ────────────────────────────────────────────────────────────────────
+const DEFAULT_DATA = {
+  Tomi:  { color:'#FFE600', textColor:'#000', items:["OCR","RdC","Porotaje","Linea Seller - Cambio de Marca","MLB","MLM","Proveedores","Open Data 2027","Convivencia Fuentes","Dia a Dia Cross (Forecast)","MLA"] },
+  Martu: { color:'#FF9500', textColor:'#000', items:["Unidentified Users","SRT Tarjeta","Marketing","MLC","Continous Improvement","Move up Market","Maxwell","B2B - Marketplace"] },
+};
+
+// ── STATE ────────────────────────────────────────────────────────────────────
+let STATE = {};
+let _updated_at = null;
+
+const store = {
+  async get() {
+    try {
+      const res = await window.GRID.state.get();
+      _updated_at = res.updated_at;
+      return res.state || {};
+    } catch { return {}; }
+  },
+  async set(data) {
+    try {
+      const res = await window.GRID.state.set({ ...STATE, ...data }, _updated_at);
+      _updated_at = res.updated_at;
+    } catch {}
+  }
+};
+
+store.get().then(s => { STATE = s || {}; drawAll(); });
+
+// ── SVG HELPERS ──────────────────────────────────────────────────────────────
+const svg = document.getElementById('canvas');
+const NS  = 'http://www.w3.org/2000/svg';
+
+function el(tag, attrs) {
+  const e = document.createElementNS(NS, tag);
+  Object.entries(attrs||{}).forEach(([k,v]) => e.setAttribute(k,v));
+  return e;
+}
+function rrect(x,y,w,h,r=8) {
+  return `M${x+r},${y} h${w-2*r} a${r},${r} 0 0 1 ${r},${r} v${h-2*r} a${r},${r} 0 0 1 -${r},${r} h-${w-2*r} a${r},${r} 0 0 1 -${r},-${r} v-${h-2*r} a${r},${r} 0 0 1 ${r},-${r} z`;
+}
+function curve(x1,y1,x2,y2,color,w=1.5,op=0.4) {
+  // vertical S-curve: control points share midY
+  const my = y1 + (y2 - y1) * 0.5;
+  const p = el('path',{d:`M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`,fill:'none',stroke:color,'stroke-width':w,opacity:op,'stroke-linecap':'round'});
+  svg.appendChild(p); return p;
+}
+function svgText(content,x,y,size,fill,anchor,bold,maxCh) {
+  const label = maxCh&&content.length>maxCh ? content.slice(0,maxCh-1)+'…' : content;
+  const t = el('text',{x,y,'font-size':size,fill,'font-weight':bold?'700':'500','text-anchor':anchor||'middle','dominant-baseline':'central','font-family':"'Segoe UI',system-ui,sans-serif"});
+  t.textContent = label; svg.appendChild(t); return t;
+}
+
+// ── LAYOUT (top → bottom, org-chart style) ───────────────────────────────────
+const VW=900, VH=560;
+const CARD_W=150, CARD_H=30, GAP_Y=36;
+
+// Root at top-center
+const ROOT  = { x:VW/2, y:46, w:160, h:50 };
+// Two owner nodes below root, side by side
+const NODES = { Tomi:{x:220, y:148, w:96, h:44}, Martu:{x:680, y:148, w:96, h:44} };
+// Cards start below owner nodes
+const CARDS_START_Y = 212;
+// Single column per owner, centered on owner node
+const CARD_COL_GAP  = 10;
+const COLS = 2;
+
+function getItems(ownerName) {
+  return STATE[`items_${ownerName}`] || DEFAULT_DATA[ownerName].items;
+}
+function getOwnerLabel(ownerName) {
+  return STATE[`ownerlabel_${ownerName}`] || ownerName;
+}
+function getRootLabel() {
+  return STATE['rootlabel'] || 'OD Sellers Scope';
+}
+
+function getPositions(ownerName) {
+  const items  = getItems(ownerName);
+  const nodeX  = NODES[ownerName].x;
+  const totalW = COLS * CARD_W + (COLS - 1) * CARD_COL_GAP;
+  const startX = nodeX - totalW / 2;
+  return items.map((_, i) => ({
+    x: startX + (i % COLS) * (CARD_W + CARD_COL_GAP),
+    y: CARDS_START_Y + Math.floor(i / COLS) * GAP_Y
+  }));
+}
+
+const STATUS_COLORS = {
+  activo:'#00C853', 'en-progreso':'#FFE600', bloqueado:'#FF4444', pendiente:'#FF9500'
+};
+
+// ── DRAW ─────────────────────────────────────────────────────────────────────
+let dotEls = {}; // initName → circle el
+let labelEls = {}; // initName → text el
+
+function drawAll() {
+  svg.innerHTML = '';
+  svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`);
+  svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+  dotEls = {}; labelEls = {};
+
+  // BG
+  svg.appendChild(el('rect',{x:0,y:0,width:VW,height:VH,fill:'#0D0D0D'}));
+
+  // Subtle bg lines
+  for (let i=1;i<5;i++)
+    svg.appendChild(el('line',{x1:i*(VW/5),y1:0,x2:i*(VW/5),y2:VH,stroke:'#181818','stroke-width':1}));
+
+  // Vertical divider between columns
+  svg.appendChild(el('line',{x1:VW/2,y1:100,x2:VW/2,y2:VH-20,stroke:'#222','stroke-width':1,'stroke-dasharray':'4,8'}));
+
+  // Root bottom → owner tops (vertical S-curves)
+  const rootBot = ROOT.y + ROOT.h/2;
+  curve(ROOT.x, rootBot, NODES.Tomi.x,  NODES.Tomi.y - NODES.Tomi.h/2,   '#FFE600', 2, 0.35);
+  curve(ROOT.x, rootBot, NODES.Martu.x, NODES.Martu.y - NODES.Martu.h/2, '#FF9500', 2, 0.35);
+
+  // Cards per owner
+  ['Tomi','Martu'].forEach(ownerName => {
+    const color     = DEFAULT_DATA[ownerName].color;
+    const textColor = DEFAULT_DATA[ownerName].textColor;
+    const items     = getItems(ownerName);
+    const node      = NODES[ownerName];
+    const positions = getPositions(ownerName);
+
+    // Curves owner → cards (owner bottom → card top-center)
+    const ownerBot = node.y + node.h/2;
+    positions.forEach(({x,y}) => curve(node.x, ownerBot, x + CARD_W/2, y, color, 1.2, 0.22));
+
+    // Cards
+    positions.forEach(({x,y},i) => {
+      const initName = items[i];
+      const entry    = STATE[initName] || {};
+      const g = el('g');
+      g.style.cursor = 'pointer';
+
+      g.appendChild(el('path',{d:rrect(x+2,y+2,CARD_W,CARD_H,7),fill:'rgba(255,255,255,0.03)'}));
+      const bg = el('path',{d:rrect(x,y,CARD_W,CARD_H,7),fill:'#1A1A1A',stroke:'#2E2E2E','stroke-width':1});
+      g.appendChild(bg);
+      // Left accent bar
+      g.appendChild(el('rect',{x,y,width:4,height:CARD_H,rx:3,fill:color}));
+      // Number
+      const numT = el('text',{x:x+14,y:y+CARD_H/2+0.5,'font-size':9.5,fill:color,'font-weight':'700','text-anchor':'middle','dominant-baseline':'central','font-family':"'Segoe UI',system-ui,sans-serif"});
+      numT.textContent = String(i+1).padStart(2,'0');
+      g.appendChild(numT);
+      // Label — use state name if renamed
+      const displayName = entry.name || initName;
+      const maxCh = Math.floor((CARD_W-34)/6.8);
+      const lbl = el('text',{x:x+24,y:y+CARD_H/2+0.5,'font-size':11,fill:'#FFFFFF','font-weight':'500','text-anchor':'start','dominant-baseline':'central','font-family':"'Segoe UI',system-ui,sans-serif"});
+      lbl.textContent = displayName.length>maxCh ? displayName.slice(0,maxCh-1)+'…' : displayName;
+      g.appendChild(lbl);
+      labelEls[initName] = lbl;
+
+      // Status dot
+      const dot = el('circle',{cx:x+CARD_W-10,cy:y+CARD_H/2,r:4,fill:entry.status ? STATUS_COLORS[entry.status] : 'transparent'});
+      g.appendChild(dot);
+      dotEls[initName] = dot;
+
+      g.addEventListener('mouseenter',()=>{ bg.setAttribute('fill','#242424'); bg.setAttribute('stroke','#3E3E3E'); });
+      g.addEventListener('mouseleave',()=>{ bg.setAttribute('fill','#1A1A1A'); bg.setAttribute('stroke','#2E2E2E'); });
+      g.addEventListener('click', () => openPanel(initName, ownerName, color));
+      svg.appendChild(g);
+    });
+
+    // Owner node
+    const {x,y,w:nw,h:nh} = node;
+    const og = el('g'); og.style.cursor='pointer';
+    og.appendChild(el('path',{d:rrect(x-nw/2+3,y-nh/2+3,nw,nh,13),fill:'rgba(0,0,0,0.5)'}));
+    const ownerBg = el('path',{d:rrect(x-nw/2,y-nh/2,nw,nh,13),fill:color,stroke:'transparent'});
+    og.appendChild(ownerBg);
+    const ot = el('text',{x,y:y-6,'font-size':15,fill:'#000','font-weight':'800','text-anchor':'middle','dominant-baseline':'central','font-family':"'Segoe UI',system-ui,sans-serif"});
+    ot.textContent = getOwnerLabel(ownerName);
+    og.appendChild(ot);
+    og.appendChild(el('rect',{x:x-22,y:y+6,width:44,height:13,rx:6,fill:'rgba(0,0,0,0.2)'}));
+    const ct = el('text',{x,y:y+12.5,'font-size':9.5,fill:'rgba(0,0,0,0.75)','font-weight':'700','text-anchor':'middle','dominant-baseline':'central','font-family':"'Segoe UI',system-ui,sans-serif"});
+    ct.textContent = `${items.length} items`;
+    og.appendChild(ct);
+    og.addEventListener('click', () => openOwnerPanel(ownerName, color));
+    og.addEventListener('mouseenter',()=>ownerBg.setAttribute('fill', ownerName==='Tomi'?'#FFD000':'#E08000'));
+    og.addEventListener('mouseleave',()=>ownerBg.setAttribute('fill', color));
+    svg.appendChild(og);
+  });
+
+  // Root node (top center)
+  const {x:rx,y:ry,w:rw,h:rh} = ROOT;
+  const rg = el('g'); rg.style.cursor='pointer';
+  rg.appendChild(el('path',{d:rrect(rx-rw/2+3,ry-rh/2+3,rw,rh,14),fill:'rgba(0,0,0,0.6)'}));
+  const rootBg = el('path',{d:rrect(rx-rw/2,ry-rh/2,rw,rh,14),fill:'#FFE600'});
+  rg.appendChild(rootBg);
+  rg.appendChild(el('rect',{x:rx-rw/2,y:ry-rh/2,width:rw,height:3,rx:2,fill:'#000',opacity:0.12}));
+  const label = getRootLabel();
+  const rt = el('text',{x:rx,y:ry,'font-size':13,fill:'#000','font-weight':'900','text-anchor':'middle','dominant-baseline':'central','font-family':"'Segoe UI',system-ui,sans-serif"});
+  rt.textContent = label;
+  rg.appendChild(rt);
+  rg.addEventListener('click', () => openRootPanel());
+  rg.addEventListener('mouseenter',()=>rootBg.setAttribute('fill','#FFD000'));
+  rg.addEventListener('mouseleave',()=>rootBg.setAttribute('fill','#FFE600'));
+  svg.appendChild(rg);
+}
+
+// ── PANEL ────────────────────────────────────────────────────────────────────
+let currentKey = null;
+let currentMode = 'init'; // 'init' | 'owner' | 'root'
+
+function setPanelAccent(color) {
+  document.getElementById('panel-accent').style.background = color;
+  document.getElementById('save-btn').style.background = color;
+  document.getElementById('save-btn').style.color = '#000';
+}
+
+function openPanel(initName, ownerName, color) {
+  currentKey  = initName;
+  currentMode = 'init';
+  const entry = STATE[initName] || {};
+
+  document.getElementById('name-input').value         = entry.name || initName;
+  document.getElementById('owner-input').value        = entry.assignedOwner || ownerName;
+  document.getElementById('desc-textarea').value      = entry.description || '';
+  document.getElementById('kpi-input').value          = entry.kpis || '';
+
+  const badge = document.getElementById('panel-owner-badge');
+  badge.textContent = ownerName;
+  badge.style.background = color;
+  badge.style.color = '#000';
+
+  document.querySelectorAll('.status-pill').forEach(p =>
+    p.classList.toggle('active', p.dataset.status === (entry.status||'')));
+
+  updateMeta(entry);
+  setPanelAccent(color);
+  showPanel();
+}
+
+function openOwnerPanel(ownerName, color) {
+  currentKey  = ownerName;
+  currentMode = 'owner';
+  document.getElementById('name-input').value    = getOwnerLabel(ownerName);
+  document.getElementById('owner-input').value   = '';
+  document.getElementById('desc-textarea').value = STATE[`desc_${ownerName}`] || '';
+  document.getElementById('kpi-input').value     = '';
+
+  const badge = document.getElementById('panel-owner-badge');
+  badge.textContent = 'Owner Node';
+  badge.style.background = color; badge.style.color = '#000';
+
+  document.querySelectorAll('.status-pill').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-meta').textContent = '';
+  setPanelAccent(color);
+  showPanel();
+}
+
+function openRootPanel() {
+  currentKey  = 'root';
+  currentMode = 'root';
+  document.getElementById('name-input').value    = getRootLabel().replace('\n',' ');
+  document.getElementById('owner-input').value   = '';
+  document.getElementById('desc-textarea').value = STATE['desc_root'] || '';
+  document.getElementById('kpi-input').value     = '';
+
+  const badge = document.getElementById('panel-owner-badge');
+  badge.textContent = 'Nodo raíz';
+  badge.style.background = '#FFE600'; badge.style.color = '#000';
+
+  document.querySelectorAll('.status-pill').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-meta').textContent = '';
+  setPanelAccent('#FFE600');
+  showPanel();
+}
+
+function showPanel() {
+  document.getElementById('panel').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('canvas').classList.add('dimmed');
+  const btn = document.getElementById('save-btn');
+  btn.textContent = '💾 Guardar cambios';
+  btn.classList.remove('saved');
+}
+
+function closePanel() {
+  document.getElementById('panel').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+  document.getElementById('canvas').classList.remove('dimmed');
+  currentKey = null;
+}
+
+async function saveEntry() {
+  if (!currentKey) return;
+  const now = new Date().toISOString();
+  let user = '—';
+  try { user = window.GRID?.viewer?.username || '—'; } catch {}
+
+  if (currentMode === 'init') {
+    const prev = STATE[currentKey] || {};
+    STATE[currentKey] = {
+      ...prev,
+      name:          document.getElementById('name-input').value.trim() || currentKey,
+      assignedOwner: document.getElementById('owner-input').value.trim(),
+      status:        document.querySelector('.status-pill.active')?.dataset?.status || null,
+      description:   document.getElementById('desc-textarea').value.trim(),
+      kpis:          document.getElementById('kpi-input').value.trim(),
+      savedAt: now, savedBy: user,
+    };
+    updateMeta(STATE[currentKey]);
+
+  } else if (currentMode === 'owner') {
+    const newLabel = document.getElementById('name-input').value.trim();
+    STATE[`ownerlabel_${currentKey}`] = newLabel || currentKey;
+    STATE[`desc_${currentKey}`] = document.getElementById('desc-textarea').value.trim();
+
+  } else if (currentMode === 'root') {
+    STATE['rootlabel'] = document.getElementById('name-input').value.trim().replace(' ','\n') || 'Redistribución\nde Scopes';
+    STATE['desc_root'] = document.getElementById('desc-textarea').value.trim();
+  }
+
+  await store.set(STATE);
+  drawAll();
+
+  const btn = document.getElementById('save-btn');
+  btn.textContent = '✓ Guardado'; btn.classList.add('saved');
+  setTimeout(()=>{btn.textContent='💾 Guardar cambios';btn.classList.remove('saved');},2000);
+
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'),2200);
+}
+
+function updateMeta(entry) {
+  const meta = document.getElementById('panel-meta');
+  if (entry?.savedAt) {
+    const d = new Date(entry.savedAt);
+    meta.innerHTML = `Última edición: <span>${d.toLocaleString('es-AR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</span>${entry.savedBy&&entry.savedBy!=='—'?` · <span>${entry.savedBy}</span>`:''}`;
+  } else {
+    meta.textContent = 'Sin ediciones previas';
+  }
+}
+
+// ── EVENTS ───────────────────────────────────────────────────────────────────
+document.getElementById('panel-close').addEventListener('click', closePanel);
+document.getElementById('overlay').addEventListener('click', closePanel);
+document.getElementById('save-btn').addEventListener('click', saveEntry);
+document.querySelectorAll('.status-pill').forEach(p => {
+  p.addEventListener('click', ()=>{
+    const was = p.classList.contains('active');
+    document.querySelectorAll('.status-pill').forEach(pp=>pp.classList.remove('active'));
+    if(!was) p.classList.add('active');
+  });
+});
+document.getElementById('desc-textarea').addEventListener('keydown', e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter') saveEntry();
+});
+
+window.addEventListener('resize', drawAll);
+window.addEventListener('grid-state-ready', async ()=>{
+  STATE = (await store.get()) || {};
+  drawAll();
+});
+
+// Init
+drawAll();
+</script>
+</body>
+</html>

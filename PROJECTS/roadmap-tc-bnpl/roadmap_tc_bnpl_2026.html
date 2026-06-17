@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roadmap TC &amp; BNPL 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: #0c0e1a;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      overflow-y: auto;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .slide {
+      width: 100%;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      color: #e2e8f0;
+      background:
+        radial-gradient(ellipse 900px 500px at -5%  -10%, rgba(37,99,235,0.08)  0%, transparent 65%),
+        radial-gradient(ellipse 700px 400px at 105% 110%, rgba(124,58,237,0.07) 0%, transparent 65%),
+        #0c0e1a;
+    }
+
+    /* ─── NAVBAR ─── */
+    .navbar {
+      background: #FFE600; height: 40px; flex-shrink: 0;
+      display: flex; align-items: center; padding: 0 28px; gap: 12px;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .navbar img { height: 22px; display: block; }
+    .nav-sep  { width: 1px; height: 16px; background: rgba(0,0,0,0.15); }
+    .nav-lbl  { font-size: 11px; font-weight: 600; color: rgba(0,0,0,0.45); letter-spacing: 0.5px; }
+
+    /* ─── HEADER ─── */
+    .header {
+      flex-shrink: 0; padding: 9px 28px 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex; align-items: baseline; gap: 14px;
+    }
+    .header h1   { font-size: 15px; font-weight: 700; color: #f1f5f9; letter-spacing: -0.4px; }
+    .header .sub { font-size: 11px; color: #94a3b8; font-weight: 400; }
+    .header .sub::before { content: '— '; }
+
+    /* ─── MAIN ─── */
+    .main {
+      flex: 1;
+      padding: 12px 28px 10px;
+      display: flex; flex-direction: column; gap: 0;
+    }
+
+    /* ─── REGION ─── */
+    .region { display: flex; flex-direction: column; }
+
+    .r-hdr {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 10px;
+      padding: 7px 14px 7px 12px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 8px;
+      border-left: 4px solid rgba(255,255,255,0.15);
+    }
+    .r-flag { font-size: 24px; line-height: 1; }
+    .r-name {
+      font-size: 17px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 2px; color: #f1f5f9;
+    }
+    .r-line { flex: 1; height: 1px; background: rgba(255,255,255,0.08); }
+
+    /* Mexico accent */
+    .region-mx .r-hdr { border-left-color: #16a34a; background: rgba(22,163,74,0.08); }
+    /* Brazil accent */
+    .region-br .r-hdr { border-left-color: #eab308; background: rgba(234,179,8,0.08); }
+
+    .r-body { display: flex; align-items: stretch; }
+
+    /* ─── COLUMNS ─── */
+    .col-tc   { width: 51%; padding-right: 16px; display: flex; flex-direction: column; }
+    .col-vsep { width: 1px; flex-shrink: 0; background: rgba(255,255,255,0.05); margin: 0; }
+    .col-bnpl { flex: 1; padding-left: 16px; display: flex; flex-direction: column; }
+    /* Brazil: TC full-width */
+    .col-tc-full { width: 100%; display: flex; flex-direction: column; }
+
+    /* ─── SECTION TITLE ─── */
+    .s-title {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1.2px; margin-bottom: 8px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .s-title::before {
+      content: ''; display: inline-block;
+      width: 2px; height: 12px; border-radius: 2px;
+    }
+    .tc-t         { color: #5b9cf6; }
+    .tc-t::before { background: linear-gradient(180deg, #3b82f6, #1d4ed8); }
+    .bnpl-t         { color: #a78bfa; }
+    .bnpl-t::before { background: linear-gradient(180deg, #8b5cf6, #6d28d9); }
+
+    /* ─── GANTT ─── */
+    .g-hdr { display: flex; align-items: center; margin-bottom: 6px; }
+    .lw    { width: 122px; flex-shrink: 0; }
+    .lw-br { width: 160px; flex-shrink: 0; }
+
+    .months, .months-br {
+      flex: 1; display: grid;
+    }
+    .months    { grid-template-columns: repeat(9, 1fr); }
+    .months-br { grid-template-columns: repeat(9, 1fr); }
+
+    .m {
+      font-size: 10px; font-weight: 600; color: #6b7280;
+      text-align: center; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+
+    .g-rows { display: flex; flex-direction: column; gap: 8px; }
+
+    .g-row { display: flex; align-items: center; }
+    .g-lbl { width: 122px; flex-shrink: 0; padding-right: 8px; }
+    .g-lbl-br { width: 160px; flex-shrink: 0; padding-right: 8px; }
+    .nm { font-size: 13px; font-weight: 600; color: #e2e8f0; line-height: 1.2; }
+    .nt { font-size: 11px;  font-weight: 400; color: #94a3b8;  line-height: 1.3; margin-top: 2px; }
+
+    .g-bars {
+      flex: 1; height: 48px;
+      display: grid; grid-template-columns: repeat(9, 1fr);
+      gap: 2px; align-items: center;
+      position: relative;
+    }
+    .g-bars::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent, transparent calc(100%/9 - 1px),
+        rgba(255,255,255,0.025) calc(100%/9 - 1px), rgba(255,255,255,0.025) calc(100%/9)
+      );
+      pointer-events: none;
+    }
+    .region-br .g-bars::before { display: none; }
+    .region-br .g-bars {
+      background: rgba(255,255,255,0.03);
+      border-radius: 4px;
+    }
+
+    /* Brazil BNPL empty state */
+    .br-empty {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; padding: 14px 0;
+      border: 1px dashed rgba(139,92,246,0.25);
+      border-radius: 10px; margin-top: 4px;
+    }
+    .br-empty-icon { font-size: 16px; color: #a78bfa; opacity: 0.5; }
+    .br-empty-lbl  { font-size: 11px; font-weight: 500; color: #94a3b8; letter-spacing: 0.3px; }
+    .br-empty-sub  { font-size: 10px; color: #6b7280; }
+
+    .bar {
+      height: 26px; border-radius: 5px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.3px;
+      color: rgba(255,255,255,0.92);
+      white-space: nowrap; overflow: hidden; padding: 0 6px;
+      position: relative; z-index: 1;
+    }
+
+    /* TC solid bars */
+    .b-bl  { background: linear-gradient(90deg,#1e40af,#3b82f6); box-shadow: 0 0 10px rgba(59,130,246,0.3); }
+    .b-bl2 { background: linear-gradient(90deg,#1e3a8a,#1d4ed8); box-shadow: 0 0 8px  rgba(29,78,216,0.25); }
+    .b-or  { background: linear-gradient(90deg,#b45309,#f97316); box-shadow: 0 0 10px rgba(249,115,22,0.3); }
+    .b-or2 { background: linear-gradient(90deg,#7c2d12,#c2410c); box-shadow: 0 0 8px  rgba(194,65,12,0.25); }
+    .b-gr  { background: linear-gradient(90deg,#166534,#22c55e); box-shadow: 0 0 10px rgba(34,197,94,0.3); }
+    .b-gr2 { background: linear-gradient(90deg,#14532d,#16a34a); box-shadow: 0 0 8px  rgba(22,163,74,0.25); }
+
+    /* Brazil planned (dashed) */
+    .b-pbl { background: rgba(37,99,235,0.25); border: 1.5px dashed rgba(59,130,246,0.9); color: #bfdbfe; }
+    .b-pgr { background: rgba(22,163,74,0.25); border: 1.5px dashed rgba(34,197,94,0.9);  color: #bbf7d0; }
+
+    /* ─── LEGEND ─── */
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 14px;
+      margin-top: 8px; padding-top: 7px;
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+    .le  { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #94a3b8; }
+    .ld  { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+    .ldd { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; background: transparent; }
+
+    /* ─── BNPL PHASE CARDS ─── */
+    .bnpl-wrap {
+      flex: 1; display: flex; flex-direction: column; gap: 7px;
+    }
+
+    /* On Going strip */
+    .og-strip {
+      display: flex; align-items: center; gap: 12px;
+      padding: 7px 14px;
+      background: rgba(71,85,105,0.1);
+      border: 1px solid rgba(71,85,105,0.2);
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+    .og-pill {
+      font-size: 8.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.8px; color: #94a3b8;
+      padding: 2px 9px;
+      border: 1px solid rgba(71,85,105,0.4);
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .og-text { font-size: 12px; color: #94a3b8; font-weight: 400; }
+
+    /* 3-column month cards */
+    .phase-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .phase-card {
+      display: flex; flex-direction: column;
+      border-radius: 8px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.04);
+      background: rgba(255,255,255,0.015);
+    }
+
+    .phase-hdr {
+      padding: 7px 12px;
+      font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1.2px;
+    }
+    /* BNPL month headers */
+    .hdr-ind  { background: rgba(109,40,217,0.22);  color: #c4b5fd; border-bottom: 1px solid rgba(124,58,237,0.2); }
+    .hdr-teal { background: rgba(15,118,110,0.22);  color: #5eead4; border-bottom: 1px solid rgba(13,148,136,0.2); }
+    .hdr-amb  { background: rgba(146,64,14,0.22);   color: #fde68a; border-bottom: 1px solid rgba(202,138,4,0.2); }
+    /* TC phase headers */
+    .hdr-blue    { background: rgba(30,64,175,0.22);  color: #93c5fd; border-bottom: 1px solid rgba(59,130,246,0.2); }
+    .hdr-green   { background: rgba(22,101,52,0.22);  color: #86efac; border-bottom: 1px solid rgba(34,197,94,0.2); }
+    .hdr-orange  { background: rgba(154,52,18,0.22);  color: #fdba74; border-bottom: 1px solid rgba(249,115,22,0.2); }
+    .hdr-ong-tc  { background: rgba(71,85,105,0.12);  color: #94a3b8; border-bottom: 1px solid rgba(71,85,105,0.2); letter-spacing: 0.8px; }
+    .card-blue .pi.checked .pi-check   { background: rgba(59,130,246,0.18); border-color: rgba(59,130,246,0.6); color: #93c5fd; }
+    .card-green .pi.checked .pi-check  { background: rgba(34,197,94,0.18);  border-color: rgba(34,197,94,0.6);  color: #86efac; }
+    .card-orange .pi.checked .pi-check { background: rgba(249,115,22,0.18); border-color: rgba(249,115,22,0.6); color: #fdba74; }
+    .card-ind .pi.checked .pi-check    { background: rgba(124,58,237,0.18); border-color: rgba(124,58,237,0.6); color: #c4b5fd; }
+    .card-teal .pi.checked .pi-check   { background: rgba(13,148,136,0.18); border-color: rgba(13,148,136,0.6); color: #5eead4; }
+    .card-amb .pi.checked .pi-check    { background: rgba(202,138,4,0.18);  border-color: rgba(202,138,4,0.6);  color: #fde68a; }
+    .card-ong-tc { border: 1px dashed rgba(71,85,105,0.3) !important; background: rgba(71,85,105,0.04) !important; }
+
+    .phase-body {
+      flex: 1; padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+
+    /* ─── EXPANDABLE BULLET ─── */
+    .pi-wrap {
+      display: flex; flex-direction: column;
+    }
+
+    .pi {
+      font-size: 12px; color: #cbd5e1; line-height: 1.4;
+      position: relative;
+      cursor: default;
+      display: flex; align-items: flex-start; gap: 6px;
+      border-radius: 4px;
+      padding: 3px 28px 3px 6px;
+      transition: background 0.15s;
+    }
+    .pi:hover { background: rgba(255,255,255,0.04); }
+    .pi.open  { background: rgba(255,255,255,0.05); }
+    .pi.checked .pi-text { text-decoration: line-through; color: #475569; }
+
+    /* check box */
+    .pi-check {
+      flex-shrink: 0; margin-top: 2px;
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      border: 1.5px solid rgba(255,255,255,0.28);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; user-select: none;
+      font-size: 9px; font-weight: 800;
+      color: rgba(255,255,255,0.15);
+      transition: all 0.15s;
+    }
+    .pi-check:hover {
+      border-color: rgba(255,255,255,0.5);
+      color: rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.05);
+    }
+    .pi.checked .pi-check {
+      background: rgba(34,197,94,0.18);
+      border-color: rgba(34,197,94,0.6);
+      color: #4ade80;
+    }
+
+    /* check border color per card */
+    .card-ind .pi-check   { border-color: rgba(124,58,237,0.35); }
+    .card-teal .pi-check  { border-color: rgba(13,148,136,0.35); }
+    .card-amb .pi-check   { border-color: rgba(202,138,4,0.35); }
+    .card-blue .pi-check  { border-color: rgba(59,130,246,0.35); }
+    .card-green .pi-check { border-color: rgba(34,197,94,0.35); }
+    .card-orange .pi-check{ border-color: rgba(249,115,22,0.35); }
+    .card-ong-tc .pi-check{ border-color: rgba(71,85,105,0.3); }
+
+    /* editable text */
+    .pi-text {
+      flex: 1; outline: none; border-radius: 3px;
+      padding: 1px 3px; cursor: text; min-height: 18px;
+      word-break: break-word;
+      transition: background 0.1s;
+    }
+    .pi-text:focus { background: rgba(255,255,255,0.06); }
+
+    /* chevron */
+    .pi-chevron {
+      position: absolute; right: 4px; top: 4px;
+      font-size: 10px; color: #475569;
+      transition: transform 0.2s, color 0.15s;
+      cursor: pointer; padding: 2px 5px;
+      border-radius: 3px;
+    }
+    .pi-chevron:hover { color: #94a3b8; background: rgba(255,255,255,0.06); }
+    .pi.open .pi-chevron { transform: rotate(90deg); color: #94a3b8; }
+
+    /* ─── DETAILS PANEL ─── */
+    .pi-detail {
+      display: none;
+      margin: 2px 0 4px 20px;
+    }
+    .pi-detail.open { display: block; }
+
+    .pi-detail-label {
+      font-size: 10px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.8px; color: #475569;
+      margin-bottom: 4px;
+    }
+
+    .pi-detail-input {
+      width: 100%;
+      min-height: 48px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .pi-detail-input::placeholder { color: #374151; }
+    .pi-detail-input:focus {
+      border-color: rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.07);
+      color: #cbd5e1;
+    }
+
+    /* ─── REGION SEPARATOR ─── */
+    .r-sep {
+      margin: 10px 0; height: 1px;
+      background: linear-gradient(90deg,
+        transparent 0%, rgba(255,255,255,0.07) 15%,
+        rgba(255,255,255,0.07) 85%, transparent 100%);
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      flex-shrink: 0; height: 28px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 28px;
+    }
+    .fl { font-size: 9px;   color: #1e293b; }
+    .fr { font-size: 9.5px; color: #6b7280; font-weight: 600; letter-spacing: 0.4px; }
+
+    /* ─── GRID INDICATOR ─── */
+    #grid-indicator {
+      position: fixed; bottom: 10px; right: 14px;
+      font-size: 9px; color: #374151; font-family: monospace;
+      letter-spacing: 0.3px; pointer-events: none;
+    }
+    #grid-indicator.connected { color: #16a34a; }
+  </style>
+</head>
+<body>
+<div class="slide">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <img src="data:image/png;base64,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" alt="MercadoPago">
+    <div class="nav-sep"></div>
+    <span class="nav-lbl">Credit Risk</span>
+  </nav>
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>Roadmap de Iniciativas 2026 | Tarjeta de Cr&eacute;dito &amp; BNPL</h1>
+    <span class="sub">Mercado Abierto &middot; Ciclo Abr&ndash;Dic</span>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- ═══════════════════════════ MÉXICO ═══════════════════════════ -->
+    <div class="region region-mx">
+      <div class="r-hdr">
+        <span class="r-flag">🇲🇽</span>
+        <span class="r-name">M&eacute;xico</span>
+        <div class="r-line"></div>
+      </div>
+
+      <div class="r-body">
+
+        <!-- ── TC MEXICO (phase cards) ── -->
+        <div class="col-tc">
+          <div class="s-title tc-t">Tarjeta de Cr&eacute;dito &nbsp;<span style="font-weight:400; color:#374151; letter-spacing:0.3px">Abr – Dic</span></div>
+
+          <div class="bnpl-wrap">
+            <div class="phase-grid" style="grid-template-columns:repeat(4,1fr)">
+
+              <div class="phase-card card-ong-tc">
+                <div class="phase-hdr hdr-ong-tc">&#8734; On Going</div>
+                <div class="phase-body">
+                  <div class="pi-wrap">
+                    <div class="pi" data-id="mx-tc-ong-1" style="color:#374151">
+                      <span class="pi-check" onclick="toggleCheck(this,event)">✓</span>— Por definir —<span class="pi-chevron" onclick="toggleBullet(this.closest('.pi'),event)">›</span>
+                    </div>
+                    <div class="pi-detail"><div class="pi-detail-label">Detalles</div><textarea class="pi-detail-input" data-id="mx-tc-ong-1" placeholder="Agregar detalles..." oninput="saveDetail(this)"></textarea></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="phase-card card-blue">
+                <div class="phase-hdr hdr-blue">ABR – MAY</div>
+                <div class="phase-body">
+                  <div class="pi-wrap">
+                    <div class="pi" data-id="mx-tc-am-1"><span class="pi-check" onclick="toggleCheck(this,event)">✓</span>Z Bancarizado &rarr; Test Z&middot;20K (TC bancaria en BC)<span class="pi-chevron" onclick="toggleBullet(this.closest('.pi'),event)">›</span></div>
+                    <div class="pi-detail"><div class="pi-detail-label">Detalles</div><textarea class="pi-detail-input" data-id="mx-tc-am-1" placeholder="Agregar detalles..." oninput="saveDetail(this)"></textarea></div>
+                  </div>
+                  <div class="pi-wrap">
+                    <div class="pi" data-id="mx-tc-am-2"><span class="pi-check" onclick="toggleCheck(this,event)">✓</span>Z No Bancarizado &rarr; Test Z&middot;20K (Dep. IT)<span class="pi-chevron" onclick="toggleBullet(this.closest('.pi'),event)">›</span></div>
+                    <div class="pi-detail"><div class="pi-detail-label">Detalles</div><textarea class="pi-detail-input" data-id="mx-tc-am-2" placeholder="Agregar detalles..." oninput="saveDetail(this)"></textarea></div>
+                  </div>
+                  <div class="pi-wrap">
+                    <div class="pi" data-id="mx-tc-am-3"><span class="pi-check" onclick="toggleCheck(this,event)">✓</span>Old Buyers &rarr; Test Z&middot;20K (sin compras 12m)<span class="pi-chevron" onclick="toggleBullet(this.closest('.pi'),event)">›</span></div>
+                    <div class="pi-detail"><div class="pi-detail-label">Detalles</div><textarea class="pi-detail-input" data-id="mx-tc-am-3" placeholder="Agregar detalles..." oninput="saveDetail(this)"></textarea></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="phase-card card-green">
+                <div class="phase-hdr hdr-green">JUN – AGO</div>
+                <div class="phase-body">
+                  <div class="pi-wrap">
+                    <div class="pi" data-id="mx-tc-ja-1"><span class="pi-check" onclick="toggleCheck(this,event)">✓</span>Not Engaged &rarr; Test v1&middot;10K (Jun, scored CHA)<span class="pi-chevron" onclick="toggleBullet(this.closest('.pi'),event)">›</span></div>
+                    <div class="pi-detail"><div class="pi-detail-label">Detalles</div><textarea class="pi-detail-input" data-id="mx-tc-ja-1" placeholder="Agregar detalles..." oninput="saveDetail(this)"></textarea></div>
+                  </div>
+                  <div class="pi-wrap">
+                    <div class="pi" data-id="mx-tc-ja-2"><span class="pi-check" onclick="toggleCheck(this,event)">✓</span>TC Express &rarr; Test Jul&ndash;Ago (deep link MA, Dep. IT)<span class="pi-chevron" onclick="toggleBullet(this.closest('.pi'),event)">›</span></div>
+                    <div class="pi-detail"><div class="pi-detail-label">Detalles</div><textarea class="pi-detail-input" data-id="mx-tc-ja-2" placeholder="Agregar detalles..." oninput="saveDetail(this)"></textarea></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="phase-card card-orange">
+                <div class="phase-hdr hdr-orange">OCT – DIC</div>
+                <div class="phase-body">
+                  <div class="pi-wrap">
+                    <div class="pi" data-id="mx-tc-od-1"><span class="pi-check" onclick="toggleCheck(this,event)">✓</span>Z Bancarizado &rarr; Full&middot;20K<span class="pi-chevron" onclick="toggleBullet(this.closest('.pi'),event)">›</span></div>
+                    <div class="pi-detail"><div class="pi-detail-label">Detalles</div><textarea class="pi-detail-input" data-id="mx-tc-od-1" placeholder="Agregar detalles..." oninput="saveDetail(this)"></textarea></div>
+                  </div>
+                  <div class="pi-wrap">
+                    <div class="pi" data-id="mx-tc-od-2"><span class="pi-check" onclick="toggleCheck(this,event)">✓</span>Z No Bancarizado &rarr; Micro&middot;15K (Dep. IT)<span class="pi-chevron" onclick="toggleBullet(this.closest('.pi'),event)">›</span></div>
+                    <div class="pi-detail"><div class="pi-detail-label">Detalles</div><textarea class="pi-detail-input" data-id="mx-tc-od-2" placeholder="Agregar detalles..." oninput="saveDetail(this)"></textarea></div>
+                  </div>
+                  <div class="pi-wrap">
+                    <div class="pi" data-id="mx-tc-od-3"><span class="pi-check" onclick="toggleCheck(this,event)">✓</span>Old Buyers &rarr; Full&middot;15K<span class="pi-chevron" onclick="toggleBullet(this.closest('.pi'),event)">›</span></div>
+                    <div class="pi-detail"><div class="pi-detail-label">Detalles</div><textarea class="pi-detail-input" data-id="mx-tc-od-3" placeholder="Agregar detalles..." oninput="saveDetail(this)"></textarea></div>
+                  </div>
+                  <div class="pi-wrap">
+                    <div class="pi" data-id="mx-tc-od-4"><span class="pi-check" onclick="toggleCheck(this,event)">✓</span>Not Engaged &rarr; Test v2&middot;20K (Oct)<span class="pi-chevron" onclick="toggleBullet(this.closest('.pi'),event)">›</span></div>
+                    <div class="pi-detail"><div class="pi-detail-label">Detalles</div><textarea class="pi-detail-input" data-id="mx-tc-od-4" placeholder="Agregar detalles..." oninput="saveDetail(this)"></textarea></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="legend">
+            <div class="le"><div class="ld" style="background:#3b82f6"></div>Abr–May: tests iniciales</div>
+            <div class="le"><div class="ld" style="background:#22c55e"></div>Jun–Ago: mid-year</div>
+            <div class="le"><div class="ld" style="background:#f97316"></div>Oct–Dic: scale-up &amp; full</div>
+          </div>
+        </div><!-- /col-tc -->
+
+        <div class="col-vsep"></div>
+
+        <!-- ── BNPL MEXICO ── -->
+        <div class="col-bnpl">
+          <div class="s-title bnpl-t">BNPL &nbsp;<span style="font-weight:400; color:#374151; letter-spacing:0.3px">Abr – Jun</span></div>
+
+          <div class="bnpl-wrap">
+            <div class="phase-grid" style="grid-template-columns:repeat(4,1fr)">
+
+              <div class="phase-card card-ong-tc">
+                <div class="phase-hdr hdr-ong-tc">&#8734; On Going</div>
+                <div class="phase-body">
+                  <div class="pi-wrap">
+                    <div class="pi" data-id="mx-bnpl-ong-1"><span class="pi-check" onclick="toggleCheck(this,event)">✓</span>Aumento CAP m&iacute;nimo &rarr; atendimiento marketplace &amp; stress test perfiles<span class="pi-chevron" onclick="toggleBullet(this.closest('.pi'),event)">›</span></div>
+                    <div class="pi-detail"><div class="pi-detail-label">Detalles</div><textarea class="pi-detail-input" data-id="mx-bnpl-ong-1" placeholder="Agregar detalles..." oninput="saveDetail(this)"></textarea></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="phase-card card-ind">
+                <div class="phase-hdr hdr-ind">Abril</div>
+                <div class="phase-body">
+                  <div class="pi-wrap">
+                    <div class="pi" data-id="mx-bnpl-abr-1"><span class="pi-check" onclick="toggleCheck(this,event)">✓</span>Usuarios Z &rarr; aprobaci&oacute;n forzada 2 cuadrantes<span class="pi-chevron" onclick="toggleBullet(this.closest('.pi'),event)">›</span></div>
+                    <div class="pi-detail"><div class="pi-detail-label">Detalles</div><textarea class="pi-detail-input" data-id="mx-bnpl-abr-1" placeholder="Agregar detalles..." oninput="saveDetail(this)"></textarea></div>
+                  </div>
+                  <div class="pi-wrap">
+                    <div class="pi" data-id="mx-bnpl-abr-2"><span class="pi-check" onclick="toggleCheck(this,event)">✓</span>Nuevo modelo Gran Data + redise&ntilde;o pol&iacute;tica<span class="pi-chevron" onclick="toggleBullet(this.closest('.pi'),event)">›</span></div>
+                    <div class="pi-detail"><div class="pi-detail-label">Detalles</div><textarea class="pi-detail-input" data-id="mx-bnpl-abr-2" placeholder="Agregar detalles..." oninput="saveDetail(this)"></textarea></div>
+                  </div>
+                  <div class="pi-wrap">
+                    <div class="pi" data-id="mx-bnpl-abr-3"><span class="pi-check" onclick="toggleCheck(this,event)">✓</span>RCI &uarr; y plazo &darr; en todos los cuadrantes<span class="pi-chevron" onclick="toggleBullet(this.closest('.pi'),event)">›</span></div>
+                    <div class="pi-detail"><div class="pi-detail-label">Detalles</div><textarea class="pi-detail-input" data-id="mx-bnpl-abr-3" placeholder="Agregar detalles..." oninput="saveDetail(this)"></textarea></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="phase-card card-teal">
+                <div class="phase-hdr hdr-teal">Mayo</div>
+                <div class="phase-body">
+                  <div class="pi-wrap">
+                    <div class="pi" data-id="mx-bnpl-may-1"><span class="pi-check" onclick="toggleCheck(this,event)">✓</span>Grupo control always-on (rechazo 10%)<span class="pi-chevron" onclick="toggleBullet(this.closest('.pi'),event)">›</span></div>
+                    <div class="pi-detail"><div class="pi-detail-label">Detalles</div><textarea class="pi-detail-input" data-id="mx-bnpl-may-1" placeholder="Agregar detalles..." oninput="saveDetail(this)"></textarea></div>
+                  </div>
+                  <div class="pi-wrap">
+                    <div class="pi" data-id="mx-bnpl-may-2"><span class="pi-check" onclick="toggleCheck(this,event)">✓</span>Reducci&oacute;n TNA T0: 199 &rarr; 169 &middot; Positive Selection<span class="pi-chevron" onclick="toggleBullet(this.closest('.pi'),event)">›</span></div>
+                    <div class="pi-detail"><div class="pi-detail-label">Detalles</div><textarea class="pi-detail-input" data-id="mx-bnpl-may-2" placeholder="Agregar detalles..." oninput="saveDetail(this)"></textarea></div>
+                  </div>
+                  <div class="pi-wrap">
+                    <div class="pi" data-id="mx-bnpl-may-3"><span class="pi-check" onclick="toggleCheck(this,event)">✓</span>Testeo elasticidad m&uacute;ltiple por cuadrante<span class="pi-chevron" onclick="toggleBullet(this.closest('.pi'),event)">›</span></div>
+                    <div class="pi-detail"><div class="pi-detail-label">Detalles</div><textarea class="pi-detail-input" data-id="mx-bnpl-may-3" placeholder="Agregar detalles..." oninput="saveDetail(this)"></textarea></div>
+                  </div>
+                  <div class="pi-wrap">
+                    <div class="pi" data-id="mx-bnpl-may-4"><span class="pi-check" onclick="toggleCheck(this,event)">✓</span>Testeo Credolab<span class="pi-chevron" onclick="toggleBullet(this.closest('.pi'),event)">›</span></div>
+                    <div class="pi-detail"><div class="pi-detail-label">Detalles</div><textarea class="pi-detail-input" data-id="mx-bnpl-may-4" placeholder="Agregar detalles..." oninput="saveDetail(this)"></textarea></div>
+                  </div>
+                  <div class="pi-wrap">
+                    <div class="pi" data-id="mx-bnpl-may-5"><span class="pi-check" onclick="toggleCheck(this,event)">✓</span>Redise&ntilde;o pol&iacute;tica FDM BNPL + Test<span class="pi-chevron" onclick="toggleBullet(this.closest('.pi'),event)">›</span></div>
+                    <div class="pi-detail"><div class="pi-detail-label">Detalles</div><textarea class="pi-detail-input" data-id="mx-bnpl-may-5" placeholder="Agregar detalles..." oninput="saveDetail(this)"></textarea></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="phase-card card-amb">
+                <div class="phase-hdr hdr-amb">Junio</div>
+                <div class="phase-body">
+                  <div class="pi-wrap">
+                    <div class="pi" data-id="mx-bnpl-jun-1"><span class="pi-check" onclick="toggleCheck(this,event)">✓</span>Iteraci&oacute;n pol&iacute;ticas Abril &rarr; revisi&oacute;n cuadrantes encendibles<span class="pi-chevron" onclick="toggleBullet(this.closest('.pi'),event)">›</span></div>
+                    <div class="pi-detail"><div class="pi-detail-label">Detalles</div><textarea class="pi-detail-input" data-id="mx-bnpl-jun-1" placeholder="Agregar detalles..." oninput="saveDetail(this)"></textarea></div>
+                  </div>
+                </div>
+              </div>
+
+            </div><!-- /phase-grid 4col -->
+
+          </div><!-- /bnpl-wrap -->
+
+          <div class="legend">
+            <div class="le"><div class="ld" style="background:#7C3AED"></div>Abril</div>
+            <div class="le"><div class="ld" style="background:#0D9488"></div>Mayo</div>
+            <div class="le"><div class="ld" style="background:#CA8A04"></div>Junio</div>
+          </div>
+        </div><!-- /col-bnpl -->
+
+      </div><!-- /r-body -->
+    </div><!-- /region mexico -->
+
+    <div class="r-sep"></div>
+
+    <!-- ═══════════════════════════ BRASIL ═══════════════════════════ -->
+    <div class="region region-br">
+      <div class="r-hdr">
+        <span class="r-flag">🇧🇷</span>
+        <span class="r-name">Brasil</span>
+        <div class="r-line"></div>
+      </div>
+
+      <div class="r-body">
+        <div class="col-tc">
+          <div class="s-title tc-t">Tarjeta de Cr&eacute;dito</div>
+          <div class="g-hdr">
+            <div class="lw"></div>
+            <div class="months">
+              <div class="m">ABR</div><div class="m">MAY</div><div class="m">JUN</div>
+              <div class="m">JUL</div><div class="m">AGO</div><div class="m">SEP</div>
+              <div class="m">OCT</div><div class="m">NOV</div><div class="m">DIC</div>
+            </div>
+          </div>
+          <div class="g-rows">
+
+            <div class="g-row">
+              <div class="g-lbl">
+                <div class="nm">Test MTC sin OPF</div>
+                <div class="nt">Usuarios Character</div>
+              </div>
+              <div class="g-bars" style="grid-template-columns:repeat(9,1fr)">
+                <div class="bar b-pbl" style="grid-column:1/2">Abril</div>
+              </div>
+            </div>
+
+            <div class="g-row">
+              <div class="g-lbl">
+                <div class="nm">Adecuaci&oacute;n Pre Score</div>
+                <div class="nt">Pol&iacute;ticas Mercado Abierto</div>
+              </div>
+              <div class="g-bars" style="grid-template-columns:repeat(9,1fr)">
+                <div class="bar b-pgr" style="grid-column:1/2">Abril</div>
+              </div>
+            </div>
+
+          </div>
+          <div class="legend">
+            <div class="le"><div class="ldd" style="border:1.5px dashed rgba(59,130,246,0.7); background:rgba(37,99,235,0.1)"></div>MTC sin OPF &middot; Usuarios Character</div>
+            <div class="le"><div class="ldd" style="border:1.5px dashed rgba(34,197,94,0.7); background:rgba(22,163,74,0.1)"></div>Adecuaci&oacute;n pol&iacute;ticas Pre Score &middot; Mercado Abierto</div>
+            <div class="le" style="font-style:italic">Fechas tentativas pendientes de cierre</div>
+          </div>
+        </div>
+
+        <div class="col-vsep"></div>
+
+        <div class="col-bnpl">
+          <div class="s-title bnpl-t">BNPL</div>
+          <div class="br-empty">
+            <div class="br-empty-icon">◌</div>
+            <div class="br-empty-lbl">Sin iniciativas planificadas · Ciclo Abr–Dic 2026</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div><!-- /region brasil -->
+
+  </div><!-- /main -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span class="fl">Generado con html-builder &middot; 2026-04-13</span>
+    <span class="fr">Track Riesgo Cr&eacute;dito &middot; Q2 2026</span>
+  </div>
+
+</div><!-- /slide -->
+
+<span id="grid-indicator">● GR</span>
+
+<script>
+  // ── GRID state helpers ──
+  const STATE_KEY = 'roadmap-tc-bnpl-details';
+
+  function getState() {
+    try {
+      const raw = window.GRID?.state?.get?.(STATE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch(e) { return {}; }
+  }
+
+  function setState(data) {
+    try {
+      window.GRID?.state?.set?.(STATE_KEY, JSON.stringify(data));
+    } catch(e) {}
+  }
+
+  // ── Wrap raw text nodes inside .pi in editable spans ──
+  function wrapTextNodes() {
+    document.querySelectorAll('.pi[data-id]').forEach(piEl => {
+      Array.from(piEl.childNodes).forEach(node => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const span = document.createElement('span');
+          span.className = 'pi-text';
+          span.contentEditable = 'true';
+          span.spellcheck = false;
+          span.textContent = node.textContent;
+          span.addEventListener('input', () => scheduleTextSave(span));
+          span.addEventListener('click', e => e.stopPropagation());
+          span.addEventListener('keydown', e => e.stopPropagation());
+          piEl.replaceChild(span, node);
+        }
+      });
+    });
+  }
+
+  // ── Toggle check mark ──
+  function toggleCheck(checkEl, e) {
+    e.stopPropagation();
+    const piEl = checkEl.closest('.pi');
+    const isChecked = piEl.classList.toggle('checked');
+    const id = piEl.dataset.id;
+    const s = getState();
+    s['checked_' + id] = isChecked;
+    setState(s);
+  }
+
+  // ── Toggle detail panel ──
+  function toggleBullet(piEl, e) {
+    e && e.stopPropagation();
+    const wrap = piEl.closest('.pi-wrap');
+    const detail = wrap.querySelector('.pi-detail');
+    const isOpen = piEl.classList.contains('open');
+    piEl.classList.toggle('open', !isOpen);
+    detail.classList.toggle('open', !isOpen);
+    const id = piEl.dataset.id;
+    const s = getState();
+    s['open_' + id] = !isOpen;
+    setState(s);
+  }
+
+  // ── Save bullet text (debounced) ──
+  const _saveTimers = {};
+  function scheduleTextSave(textEl) {
+    const piEl = textEl.closest('.pi');
+    const id = piEl.dataset.id;
+    clearTimeout(_saveTimers[id]);
+    _saveTimers[id] = setTimeout(() => {
+      const s = getState();
+      s['text_' + id] = textEl.innerText;
+      setState(s);
+    }, 500);
+  }
+
+  // ── Save detail textarea ──
+  function saveDetail(textarea) {
+    const id = textarea.dataset.id;
+    const s = getState();
+    s['detail_' + id] = textarea.value;
+    setState(s);
+  }
+
+  // ── Restore state on load ──
+  function restoreState() {
+    const s = getState();
+    document.querySelectorAll('.pi[data-id]').forEach(piEl => {
+      const id = piEl.dataset.id;
+      const wrap = piEl.closest('.pi-wrap');
+      const detail = wrap.querySelector('.pi-detail');
+      const input = wrap.querySelector('.pi-detail-input');
+      const textEl = piEl.querySelector('.pi-text');
+
+      if (s['open_' + id]) {
+        piEl.classList.add('open');
+        detail.classList.add('open');
+      }
+      if (s['checked_' + id]) {
+        piEl.classList.add('checked');
+      }
+      if (s['detail_' + id] !== undefined) {
+        input.value = s['detail_' + id];
+      }
+      if (s['text_' + id] !== undefined && textEl) {
+        textEl.innerText = s['text_' + id];
+      }
+    });
+  }
+
+  // ── GRID connection indicator ──
+  function updateIndicator() {
+    const el = document.getElementById('grid-indicator');
+    if (window.GRID?.state) {
+      el.classList.add('connected');
+      el.textContent = '● GR';
+    } else {
+      el.textContent = '○ GR';
+    }
+  }
+
+  // ── Init ──
+  document.addEventListener('DOMContentLoaded', () => {
+    wrapTextNodes();
+    restoreState();
+    updateIndicator();
+  });
+
+  // retry connection after short delay (GRID may load asynchronously)
+  setTimeout(() => { updateIndicator(); restoreState(); }, 800);
+</script>
+</body>
+</html>

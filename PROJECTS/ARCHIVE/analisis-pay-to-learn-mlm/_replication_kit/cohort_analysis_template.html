@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MLM — Profit & Retención · Rating Z</title>
+  <script src="https://cdn.plot.ly/plotly-2.26.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background:#f5f5f5; color:#111; font-family:'Segoe UI',Arial,sans-serif; padding:20px 28px 60px; }
+    .page-header { text-align:center; padding:26px 20px 22px; border-bottom:3px solid #FFE600; margin-bottom:24px; background:#fff; border-radius:8px; }
+    .page-header h1 { color:#111; font-size:21px; letter-spacing:3px; text-transform:uppercase; }
+    .page-header p  { color:#888; font-size:11px; margin-top:5px; letter-spacing:1px; }
+    .section-header { display:flex; align-items:center; gap:14px; margin:36px 0 20px; }
+    .section-header h2 { font-size:13px; text-transform:uppercase; letter-spacing:2px; white-space:nowrap; }
+    .section-line { flex:1; height:1px; background:#ddd; }
+    .nav-bar { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:28px; justify-content:center; }
+    .nav-btn { display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border-radius:20px; font-size:11px; font-weight:600; text-decoration:none; border:1.5px solid transparent; letter-spacing:0.5px; }
+    .nav-btn:hover { opacity:.75; }
+    .dot { width:7px; height:7px; border-radius:50%; display:inline-block; flex-shrink:0; }
+    .chart-card { background:#fff; border:1px solid #e0e0e0; border-radius:11px; padding:22px; margin-bottom:30px; box-shadow:0 1px 6px rgba(0,0,0,0.06); }
+    .card-header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:10px; }
+    .card-meta { flex:1; min-width:180px; }
+    .card-badge { display:inline-block; font-size:10px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; padding:3px 10px; border-radius:4px; margin-bottom:7px; }
+    .card-title { font-size:16px; font-weight:700; color:#111; margin-bottom:2px; }
+    .card-sub   { font-size:11px; color:#888; }
+    .kpis { display:flex; gap:18px; flex-wrap:wrap; align-items:center; }
+    .kpi  { text-align:center; min-width:70px; }
+    .kpi-val { font-size:19px; font-weight:800; line-height:1; }
+    .kpi-lbl { font-size:10px; color:#888; margin-top:3px; text-transform:uppercase; letter-spacing:.4px; }
+    .chart-box { height:440px; }
+    .insight-bar { margin-top:12px; padding:10px 14px; background:#f7f7f7; border-left:3px solid #e0e0e0; border-radius:0 4px 4px 0; font-size:11px; color:#666; line-height:1.8; }
+    .insight-bar b { color:#111; }
+    .dl-btn {
+      display:inline-flex; align-items:center; gap:5px;
+      padding:7px 14px; border-radius:6px; font-size:11px; font-weight:700;
+      cursor:pointer; border:1.5px solid #ccc; background:#fff; color:#555;
+      text-transform:uppercase; letter-spacing:0.5px;
+      transition:all 0.15s; white-space:nowrap; align-self:flex-start;
+    }
+    .dl-btn:hover { background:#f0f0f0; border-color:#999; color:#222; }
+    .dl-btn:disabled { opacity:0.5; cursor:wait; }
+  </style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>MLM · Profit & Retención — Rating Z</h1>
+  <p>Mercado Pago México · Cohortes 2024–2025 · Segmento Alto Riesgo</p>
+</div>
+
+<div class="nav-bar">
+  <span style="color:#999;font-size:10px;align-self:center;text-transform:uppercase;letter-spacing:1px">PROFIT MOB 0-12 →</span>
+  <a class="nav-btn" href="#t1" style="background:#fff8e0;border-color:#f9a825;color:#795548;"><span class="dot" style="background:#f9a825"></span>Total</a>
+  <a class="nav-btn" href="#t2" style="background:#e3f2fd;border-color:#1565c0;color:#1565c0;"><span class="dot" style="background:#1565c0"></span>Aprobados</a>
+  <a class="nav-btn" href="#t3" style="background:#fff3ee;border-color:#bf360c;color:#bf360c;"><span class="dot" style="background:#bf360c"></span>Rechazados</a>
+  <a class="nav-btn" href="#t4" style="background:#ffebee;border-color:#b71c1c;color:#b71c1c;"><span class="dot" style="background:#b71c1c"></span>Rechazo Z</a>
+  <a class="nav-btn" href="#t5" style="background:#e0f7fa;border-color:#00838f;color:#006064;"><span class="dot" style="background:#00838f"></span>Aprob. Z</a>
+  <span style="color:#ccc;align-self:center">|</span>
+  <span style="color:#999;font-size:10px;align-self:center;text-transform:uppercase;letter-spacing:1px">RETENCIÓN →</span>
+  <a class="nav-btn" href="#r4" style="background:#ffebee;border-color:#b71c1c;color:#b71c1c;"><span class="dot" style="background:#b71c1c"></span>Ret. Rechazo Z</a>
+  <a class="nav-btn" href="#r5" style="background:#e0f7fa;border-color:#00838f;color:#006064;"><span class="dot" style="background:#00838f"></span>Ret. Aprob. Z</a>
+  <span style="color:#ccc;align-self:center">|</span>
+  <span style="color:#999;font-size:10px;align-self:center;text-transform:uppercase;letter-spacing:1px">MOB 0-25 →</span>
+  <a class="nav-btn" href="#r2" style="background:#e0f7fa;border-color:#00838f;color:#006064;"><span class="dot" style="background:#00838f"></span>Aprob. Z Full</a>
+  <a class="nav-btn" href="#r3" style="background:#ffebee;border-color:#b71c1c;color:#b71c1c;"><span class="dot" style="background:#b71c1c"></span>Rechazo Z Full</a>
+</div>
+
+<!-- ═════════════════ PROFIT MOB 0-12 ═════════════════ -->
+<div class="section-header"><div class="section-line"></div><h2 style="color:#555">Profit Acumulado por Usuario · MOB 0–12</h2><div class="section-line"></div></div>
+
+<div class="chart-card" id="t1">
+  <div class="card-header">
+    <div class="card-meta">
+      <div class="card-badge" style="background:#fff8e0;color:#7B6000;border:1px solid #f9a825">Tabla 1 · Total</div>
+      <div class="card-title">Profit Acumulado — Total</div>
+      <div class="card-sub">Todos los usuarios · 24 cohortes + promedio</div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-val" style="color:#e6a800">MOB 7</div><div class="kpi-lbl">Break-even avg</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#00897b">+$3</div><div class="kpi-lbl">LTV @ MOB 12</div></div>
+    </div>
+    <button class="dl-btn" onclick="downloadPDF(event,'chart-t1','Profit Acumulado — Total','Todos los usuarios · 24 cohortes + promedio · MLM Rating Z')">⬇ PDF</button>
+  </div>
+  <div class="chart-box" id="chart-t1"></div>
+  <div class="insight-bar">Promedio cruza break-even en <b>MOB 7</b> y alcanza <b>$3 al mes 12</b>. Cohortes 2025 logran positivo en MOB 3–5. 202511 y 202512 aún negativas al MOB 12.</div>
+</div>
+
+<div class="chart-card" id="t2">
+  <div class="card-header">
+    <div class="card-meta">
+      <div class="card-badge" style="background:#e3f2fd;color:#1565c0;border:1px solid #1976d2">Tabla 2 · Aprobados</div>
+      <div class="card-title">Profit Acumulado — Aprobados (Todos)</div>
+      <div class="card-sub">Segmento aprobado completo · sin distinción de rating</div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-val" style="color:#0277bd">MOB 4</div><div class="kpi-lbl">Break-even avg</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#00897b">+$10</div><div class="kpi-lbl">LTV @ MOB 12</div></div>
+    </div>
+    <button class="dl-btn" onclick="downloadPDF(event,'chart-t2','Profit Acumulado — Aprobados (Todos)','Segmento aprobado completo · sin distinción de rating · MLM Rating Z')">⬇ PDF</button>
+  </div>
+  <div class="chart-box" id="chart-t2"></div>
+  <div class="insight-bar">Break-even promedio en <b>MOB 4</b>. LTV de <b>$10 al MOB 12</b>. Cohortes 2025 positivas en MOB 1–2. Solo 202401, 202511 y 202512 sin recuperar al MOB 12.</div>
+</div>
+
+<div class="chart-card" id="t3">
+  <div class="card-header">
+    <div class="card-meta">
+      <div class="card-badge" style="background:#fff3ee;color:#BF360C;border:1px solid #e64a19">Tabla 3 · Rechazados</div>
+      <div class="card-title">Profit Acumulado — Rechazados (Todos)</div>
+      <div class="card-sub">Segmento rechazado completo · sin distinción de rating</div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-val" style="color:#d84315">MOB 10</div><div class="kpi-lbl">Break-even avg</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#e6a800">$0</div><div class="kpi-lbl">LTV @ MOB 12</div></div>
+    </div>
+    <button class="dl-btn" onclick="downloadPDF(event,'chart-t3','Profit Acumulado — Rechazados (Todos)','Segmento rechazado completo · sin distinción de rating · MLM Rating Z')">⬇ PDF</button>
+  </div>
+  <div class="chart-box" id="chart-t3"></div>
+  <div class="insight-bar">Promedio tarda <b>MOB 10</b> en llegar a $0. Alta dispersión: 202401 y 202403 atípicamente positivas. Mayoría de 2025 se estabiliza entre $-1 y $0.</div>
+</div>
+
+<div class="chart-card" id="t4">
+  <div class="card-header">
+    <div class="card-meta">
+      <div class="card-badge" style="background:#ffebee;color:#b71c1c;border:1px solid #e53935">Tabla 4 · Rechazados Z</div>
+      <div class="card-title">Profit Acumulado — Rechazados Z</div>
+      <div class="card-sub">Solo usuarios Rating Z rechazados · MOB 0–12</div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-val" style="color:#c62828">Nunca</div><div class="kpi-lbl">Break-even avg</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#c62828">−$2.1</div><div class="kpi-lbl">LTV @ MOB 12</div></div>
+    </div>
+    <button class="dl-btn" onclick="downloadPDF(event,'chart-t4','Profit Acumulado — Rechazados Z','Solo usuarios Rating Z rechazados · MOB 0–12 · MLM')">⬇ PDF</button>
+  </div>
+  <div class="chart-box" id="chart-t4"></div>
+  <div class="insight-bar">El promedio <b>nunca alcanza break-even</b>. LTV promedio de <b>−$2.1 al mes 12</b>. Solo 202504 y 202505 logran terreno levemente positivo en MOBs tardíos. Ver curva completa a MOB 25 abajo →</div>
+</div>
+
+<div class="chart-card" id="t5">
+  <div class="card-header">
+    <div class="card-meta">
+      <div class="card-badge" style="background:#e0f7fa;color:#006064;border:1px solid #00838f">Tabla 5 · Aprobados Z</div>
+      <div class="card-title">Profit Acumulado — Aprobados Z</div>
+      <div class="card-sub">Solo usuarios Rating Z aprobados · MOB 0–12 · estrategia pay-to-learn</div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-val" style="color:#00838f">MOB 6</div><div class="kpi-lbl">Break-even avg</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#00897b">+$8.1</div><div class="kpi-lbl">LTV @ MOB 12</div></div>
+    </div>
+    <button class="dl-btn" onclick="downloadPDF(event,'chart-t5','Profit Acumulado — Aprobados Z','Solo usuarios Rating Z aprobados · MOB 0–12 · Estrategia pay-to-learn · MLM')">⬇ PDF</button>
+  </div>
+  <div class="chart-box" id="chart-t5"></div>
+  <div class="insight-bar">Break-even en <b>MOB 6</b>, LTV de <b>$8.1 al MOB 12</b>. Cohortes 2025 alcanzan positivo en MOB 3–5. Ver curva completa a MOB 25 abajo →</div>
+</div>
+
+<!-- ═════════════════ RETENCIÓN ═════════════════ -->
+<div class="section-header"><div class="section-line"></div><h2 style="color:#555">Retención — % Usuarios Activos por MOB</h2><div class="section-line"></div></div>
+
+<!-- R4 Retención Rechazados Z -->
+<div class="chart-card" id="r4">
+  <div class="card-header">
+    <div class="card-meta">
+      <div class="card-badge" style="background:#ffebee;color:#b71c1c;border:1px solid #e53935">Retención · Rechazados Z</div>
+      <div class="card-title">Retención — Rechazados Z</div>
+      <div class="card-sub">% usuarios activos por MOB · cohortes 202401–202512</div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-val" style="color:#c62828">~30%</div><div class="kpi-lbl">Ret. MOB 0 avg</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#c62828">~21%</div><div class="kpi-lbl">Ret. MOB 12 avg</div></div>
+    </div>
+    <button class="dl-btn" onclick="downloadPDF(event,'chart-r4','Retención — Rechazados Z','% usuarios activos por MOB · cohortes 202401–202512 · MLM Rating Z')">⬇ PDF</button>
+  </div>
+  <div class="chart-box" id="chart-r4"></div>
+  <div class="insight-bar">Retención cae de <b>~30% en MOB 0</b> a <b>~21% en MOB 12</b> (~9 pp). Relativamente estable. Cohortes 2025 muestran mayor retención inicial (hasta 43%). Líneas cortas = cohortes que aún no alcanzaron ese MOB.</div>
+</div>
+
+<!-- R5 Retención Aprobados Z -->
+<div class="chart-card" id="r5">
+  <div class="card-header">
+    <div class="card-meta">
+      <div class="card-badge" style="background:#e0f7fa;color:#006064;border:1px solid #00838f">Retención · Aprobados Z</div>
+      <div class="card-title">Retención — Aprobados Z</div>
+      <div class="card-sub">% usuarios activos por MOB · cohortes 202401–202511</div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-val" style="color:#00838f">~62%</div><div class="kpi-lbl">Ret. MOB 0 avg</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#00897b">~41%</div><div class="kpi-lbl">Ret. MOB 12 avg</div></div>
+    </div>
+    <button class="dl-btn" onclick="downloadPDF(event,'chart-r5','Retención — Aprobados Z','% usuarios activos por MOB · cohortes 202401–202511 · MLM Rating Z')">⬇ PDF</button>
+  </div>
+  <div class="chart-box" id="chart-r5"></div>
+  <div class="insight-bar">Retención cae de <b>~62% en MOB 0</b> a <b>~41% en MOB 12</b> (~21 pp). El nivel es <b>2x superior</b> al de Rechazados Z (~30%). Los usuarios aprobados Z mantienen un engagement significativamente más alto a lo largo de toda la vida del crédito.</div>
+</div>
+
+<!-- ═════════════════ PROFIT MOB 0-25 ═════════════════ -->
+<div class="section-header"><div class="section-line"></div><h2 style="color:#555">Profit Acumulado · MOB 0–25 · Curva Completa</h2><div class="section-line"></div></div>
+
+<!-- R2 Profit Z Aprobado Extendido -->
+<div class="chart-card" id="r2">
+  <div class="card-header">
+    <div class="card-meta">
+      <div class="card-badge" style="background:#e0f7fa;color:#006064;border:1px solid #00838f">Profit · Aprobados Z · MOB 0–25</div>
+      <div class="card-title">Profit Acumulado — Aprobados Z · Ciclo Completo</div>
+      <div class="card-sub">Curva extendida · convergencia y LTV final por cohorte</div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-val" style="color:#00838f">MOB 6</div><div class="kpi-lbl">Break-even avg</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#00897b">+$15.6</div><div class="kpi-lbl">LTV @ MOB 25</div></div>
+    </div>
+    <button class="dl-btn" onclick="downloadPDF(event,'chart-r2','Profit Acumulado — Aprobados Z · Ciclo Completo','Curva extendida MOB 0–25 · convergencia y LTV final por cohorte · MLM Rating Z')">⬇ PDF</button>
+  </div>
+  <div class="chart-box" id="chart-r2"></div>
+  <div class="insight-bar">LTV promedio de <b>+$15.6 al MOB 25</b>. Cohortes se estabilizan entre MOB 15–18. Las cohortes 2024H2 (202407–202412) concentran los LTVs más altos (<b>$21–$32</b>), impulsadas por mayor volumen de crédito. Cohortes 2025H2 aún en convergencia.</div>
+</div>
+
+<!-- R3 Profit Z Rechazado Extendido -->
+<div class="chart-card" id="r3">
+  <div class="card-header">
+    <div class="card-meta">
+      <div class="card-badge" style="background:#ffebee;color:#b71c1c;border:1px solid #e53935">Profit · Rechazados Z · MOB 0–25</div>
+      <div class="card-title">Profit Acumulado — Rechazados Z · Ciclo Completo</div>
+      <div class="card-sub">Curva extendida · persiste negativo en la mayoría de cohortes</div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-val" style="color:#c62828">Nunca</div><div class="kpi-lbl">Break-even avg</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#c62828">−$1.0</div><div class="kpi-lbl">LTV @ MOB 25</div></div>
+    </div>
+    <button class="dl-btn" onclick="downloadPDF(event,'chart-r3','Profit Acumulado — Rechazados Z · Ciclo Completo','Curva extendida MOB 0–25 · persiste negativo en la mayoría de cohortes · MLM Rating Z')">⬇ PDF</button>
+  </div>
+  <div class="chart-box" id="chart-r3"></div>
+  <div class="insight-bar">Average mejora de <b>−$2.4 (MOB 3)</b> a <b>−$1.0 (MOB 25)</b> pero permanece negativo. Solo <b>202403, 202406 y 202407</b> alcanzan terreno levemente positivo (+$0.6 a +$1.3) en MOBs tardíos. La amplia mayoría de cohortes se estabiliza entre −$0.8 y −$4.</div>
+</div>
+
+<!-- ══════════════ SCRIPT ══════════════ -->
+<script>
+// ─── Color utilities ─────────────────────────────────────────────────────────
+function hexToRgb(h) {
+  return [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+}
+function lerp(c1, c2, t, a) {
+  const [r1,g1,b1] = hexToRgb(c1), [r2,g2,b2] = hexToRgb(c2);
+  return `rgba(${Math.round(r1+t*(r2-r1))},${Math.round(g1+t*(g2-g1))},${Math.round(b1+t*(b2-b1))},${a})`;
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// ── DATA: REEMPLAZAR CON NUEVOS VALORES PARA CADA ANÁLISIS ───────────────────
+// Formato: cohort '202401' → array de 13 valores (MOB 0–12), null si no hay dato
+// Ver data_schema.json para referencia completa de estructura.
+// ══════════════════════════════════════════════════════════════════════════════
+
+const MOBS     = [0,1,2,3,4,5,6,7,8,9,10,11,12];
+const MOBS_EXT = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];
+const COHORTS  = ['202401','202402','202403','202404','202405','202406',
+                  '202407','202408','202409','202410','202411','202412',
+                  '202501','202502','202503','202504','202505','202506',
+                  '202507','202508','202509','202510','202511','202512'];
+
+// ─── Profit MOB 0-12 ─────────────────────────────────────────────────────────
+const T1 = {
+  '202401': [3,2,1,1,1,2,2,2,1,0,1,2,2],
+  '202402': [0,-2,-3,-3,-3,-2,-2,-3,-4,-3,-2,-1,-1],
+  '202403': [1,2,3,4,6,7,8,9,11,13,14,16,18],
+  '202404': [-1,-2,-4,-4,-4,-4,-5,-4,-4,-3,-3,-3,-2],
+  '202405': [-1,-2,-3,-3,-4,-4,-3,-3,-2,-2,-2,-1,0],
+  '202406': [-1,-1,-1,-1,-1,1,2,2,2,3,4,6,8],
+  '202407': [-1,-2,-3,-3,-2,-2,-1,-1,-1,0,1,3,5],
+  '202408': [-2,-3,-4,-4,-3,-3,-3,-3,-3,-1,0,2,3],
+  '202409': [-1,-2,-3,-3,-3,-3,-3,-3,-1,0,2,3,4],
+  '202410': [-2,-3,-3,-3,-4,-4,-4,-3,-2,0,0,1,2],
+  '202411': [-2,-2,-3,-3,-3,-3,-3,-2,0,1,1,2,3],
+  '202412': [-2,-3,-4,-4,-4,-3,-3,-2,-1,-1,0,1,3],
+  '202501': [-2,-3,-4,-5,-4,-4,-2,-2,-1,-1,0,2,4],
+  '202502': [-2,-3,-3,-3,-2,-1,0,0,1,1,3,5,5],
+  '202503': [-2,-2,-2,-2,-1,0,0,1,1,3,4,4,4],
+  '202504': [-1,-1,-1,0,0,0,1,1,2,4,4,4,4],
+  '202505': [-1,-1,0,0,0,0,1,2,3,3,3,3,3],
+  '202506': [-1,-1,0,0,0,1,2,3,3,3,3,3,3],
+  '202507': [-1,0,0,0,0,1,2,2,2,2,2,2,2],
+  '202508': [-2,-2,-1,-1,0,1,1,1,1,1,1,1,1],
+  '202509': [-2,-2,-1,0,1,1,1,1,1,1,1,1,1],
+  '202510': [-3,-2,-1,0,0,0,0,0,0,0,0,0,0],
+  '202511': [-4,-3,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2],
+  '202512': [-3,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2],
+  'Average': [-1,-2,-2,-2,-1,-1,-1,0,0,1,1,2,3]
+};
+const T2 = {
+  '202401': [0,-2,-3,-3,-3,-2,-2,-1,-3,-4,-3,-2,-2],
+  '202402': [0,-2,-5,-5,-4,-3,-3,-4,-4,-3,-1,-1,0],
+  '202403': [0,-2,-2,-2,-1,0,0,0,1,3,4,5,6],
+  '202404': [0,-2,-4,-3,-3,-3,-3,-2,-1,0,1,2,4],
+  '202405': [0,-2,-3,-3,-3,-3,-1,0,1,1,3,4,7],
+  '202406': [0,-1,-1,-1,0,3,5,6,7,8,10,13,15],
+  '202407': [-1,-2,-4,-4,-3,-1,0,1,2,3,6,8,11],
+  '202408': [-2,-4,-5,-5,-3,-3,-2,-1,0,3,5,8,11],
+  '202409': [-1,-3,-4,-3,-3,-2,-1,0,2,5,8,11,13],
+  '202410': [-2,-4,-4,-4,-4,-3,-2,0,2,4,6,8,11],
+  '202411': [-2,-3,-3,-4,-3,-2,0,1,4,6,8,10,13],
+  '202412': [-2,-3,-4,-4,-4,-2,-1,1,2,4,5,7,11],
+  '202501': [-3,-4,-5,-5,-4,-3,-1,1,2,4,7,10,14],
+  '202502': [-3,-3,-3,-1,1,4,6,8,11,14,19,24,24],
+  '202503': [-2,-2,-1,1,3,6,8,10,14,19,23,23,23],
+  '202504': [-2,-1,0,3,5,7,9,12,17,21,21,21,21],
+  '202505': [-1,-1,2,3,5,7,9,13,17,17,17,17,17],
+  '202506': [-2,0,2,3,5,8,12,16,16,16,16,16,16],
+  '202507': [-1,1,2,3,6,9,13,13,13,13,13,13,13],
+  '202508': [-2,-2,0,1,4,7,7,7,7,7,7,7,7],
+  '202509': [-2,-2,0,2,5,5,5,5,5,5,5,5,5],
+  '202510': [-3,-2,0,2,2,2,2,2,2,2,2,2,2],
+  '202511': [-4,-2,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],
+  '202512': [-3,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2],
+  'Average': [-2,-2,-2,-1,0,1,2,4,5,6,7,9,10]
+};
+const T3 = {
+  '202401': [5,5,5,5,5,5,5,5,4,4,5,5,5],
+  '202402': [0,0,0,0,0,0,-1,-1,-1,-1,-1,-1,-1],
+  '202403': [2,3,5,6,8,9,9,10,12,14,15,16,18],
+  '202404': [-1,-1,-2,-2,-2,-3,-3,-3,-3,-3,-4,-4,-4],
+  '202405': [-1,-1,-1,-2,-2,-2,-3,-3,-3,-3,-3,-3,-3],
+  '202406': [-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0],
+  '202407': [-1,-1,-1,-1,-2,-1,-2,-2,-2,-2,-1,-1,0],
+  '202408': [-1,-1,-2,-2,-2,-2,-3,-3,-3,-3,-3,-2,-2],
+  '202409': [-1,-1,-2,-2,-2,-2,-3,-3,-3,-3,-2,-2,-2],
+  '202410': [-1,-1,-2,-2,-3,-3,-3,-3,-3,-2,-2,-2,-2],
+  '202411': [-1,-1,-2,-2,-3,-3,-3,-3,-2,-2,-2,-2,-2],
+  '202412': [-1,-2,-2,-3,-3,-3,-3,-2,-2,-3,-3,-3,-2],
+  '202501': [-1,-2,-2,-3,-2,-3,-2,-2,-2,-2,-2,-2,-1],
+  '202502': [-1,-2,-2,-2,-2,-1,-1,-1,-1,-1,-1,0,0],
+  '202503': [-1,-2,-2,-2,-1,-1,-1,-1,-1,0,0,0,0],
+  '202504': [-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0],
+  '202505': [-1,-1,0,0,-1,-1,0,0,1,1,1,1,1],
+  '202506': [-1,-1,0,-1,-1,-1,0,0,0,0,0,0,0],
+  '202507': [-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0],
+  '202508': [-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],
+  '202509': [-1,-2,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],
+  '202510': [-2,-2,-2,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],
+  '202511': [-3,-3,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2],
+  '202512': [-2,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],
+  'Average': [-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0]
+};
+const T4 = {
+  '202401': [-0.4,-1.0,-1.8,-2.4,-3.0,-3.3,-3.5,-3.8,-4.2,-4.5,-4.4,-4.4,-4.5],
+  '202402': [-0.9,-1.4,-2.0,-2.7,-3.2,-3.4,-3.8,-4.3,-4.8,-4.9,-5.0,-5.3,-5.5],
+  '202403': [-0.8,-1.5,-1.8,-2.2,-2.3,-2.5,-2.8,-3.1,-3.2,-3.2,-3.4,-3.5,-3.6],
+  '202404': [-1.1,-1.7,-2.1,-2.2,-2.5,-2.8,-3.1,-3.2,-3.1,-3.3,-3.5,-3.6,-3.6],
+  '202405': [-0.9,-1.4,-1.5,-1.9,-2.3,-2.6,-2.8,-2.8,-3.0,-3.2,-3.4,-3.4,-3.1],
+  '202406': [-0.9,-1.1,-1.4,-1.7,-2.0,-2.1,-2.0,-2.2,-2.4,-2.5,-2.5,-2.1,-1.9],
+  '202407': [-1.2,-1.8,-2.1,-2.5,-2.7,-2.5,-2.7,-2.9,-2.9,-2.9,-2.5,-2.2,-1.4],
+  '202408': [-1.5,-2.1,-2.5,-2.8,-2.9,-3.2,-3.7,-3.9,-4.0,-3.8,-3.6,-2.9,-2.7],
+  '202409': [-1.1,-1.7,-2.1,-2.2,-2.7,-3.1,-3.3,-3.5,-3.3,-3.1,-2.5,-2.5,-2.5],
+  '202410': [-1.2,-1.8,-2.0,-2.4,-2.8,-3.0,-3.1,-2.9,-2.8,-2.3,-2.3,-2.2,-2.2],
+  '202411': [-1.4,-1.7,-2.1,-2.5,-2.7,-2.9,-2.6,-2.4,-1.9,-2.0,-2.0,-1.9,-1.7],
+  '202412': [-1.6,-2.2,-2.6,-2.9,-3.1,-3.0,-3.0,-2.4,-2.3,-2.5,-2.6,-2.4,-2.1],
+  '202501': [-1.4,-2.1,-2.4,-2.7,-2.6,-2.5,-2.0,-2.0,-2.2,-2.3,-2.1,-1.6,-1.2],
+  '202502': [-1.4,-2.1,-2.4,-2.2,-2.1,-1.6,-1.4,-1.4,-1.4,-1.3,-0.7,-0.3,-0.3],
+  '202503': [-1.5,-2.1,-2.0,-1.9,-1.4,-1.2,-1.2,-1.2,-1.1,-0.7,-0.2,-0.2,-0.2],
+  '202504': [-1.9,-2.1,-2.0,-1.4,-1.2,-1.0,-0.8,-0.5,0.0,0.3,0.3,0.3,0.3],
+  '202505': [-1.8,-2.1,-1.6,-1.3,-1.2,-0.9,-0.6,0.2,0.9,0.9,0.9,0.9,0.9],
+  '202506': [-2.0,-1.8,-1.6,-1.6,-1.4,-1.1,-0.4,0.1,0.1,0.1,0.1,0.1,0.1],
+  '202507': [-1.9,-2.1,-2.0,-1.8,-1.6,-1.0,-0.4,-0.4,-0.4,-0.4,-0.4,-0.4,-0.4],
+  '202508': [-3.1,-3.3,-3.2,-3.0,-2.4,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8],
+  '202509': [-3.9,-4.1,-3.9,-3.2,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7],
+  '202510': [-3.3,-3.5,-3.0,-2.6,-2.6,-2.6,-2.6,-2.6,-2.6,-2.6,-2.6,-2.6,-2.6],
+  '202511': [-4.1,-3.9,-3.4,-3.4,-3.4,-3.4,-3.4,-3.4,-3.4,-3.4,-3.4,-3.4,-3.4],
+  '202512': [-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9],
+  'Average': [-1.8,-2.2,-2.3,-2.4,-2.4,-2.4,-2.4,-2.4,-2.4,-2.3,-2.3,-2.2,-2.1]
+};
+const T5 = {
+  '202401': [-0.3,-2.1,-3.3,-3.8,-3.7,-3.5,-3.3,-3.0,-4.2,-4.9,-4.7,-4.5,-4.5],
+  '202402': [-0.4,-2.6,-4.5,-4.9,-4.9,-4.4,-4.3,-4.8,-5.2,-4.5,-4.0,-3.9,-3.4],
+  '202403': [-0.4,-2.5,-3.7,-4.1,-3.6,-3.3,-3.6,-3.5,-2.9,-2.3,-2.0,-1.3,-0.4],
+  '202404': [0.0,-1.9,-3.3,-3.1,-2.9,-2.8,-2.9,-2.2,-1.5,-0.8,-0.1,0.8,1.8],
+  '202405': [-0.6,-2.9,-4.0,-4.2,-4.1,-3.8,-3.1,-2.1,-1.5,-0.9,0.1,1.0,2.6],
+  '202406': [-1.0,-2.8,-4.1,-4.2,-3.9,-3.0,-2.1,-1.4,-0.8,0.5,1.6,3.5,5.4],
+  '202407': [-1.7,-4.5,-6.5,-6.6,-6.0,-4.6,-4.0,-3.2,-1.8,-0.9,1.6,3.9,6.5],
+  '202408': [-3.2,-7.1,-9.1,-8.5,-6.8,-6.2,-5.6,-4.0,-2.3,0.7,3.4,7.3,10.6],
+  '202409': [-2.6,-5.9,-7.6,-6.4,-5.8,-5.2,-3.7,-2.2,0.7,3.6,7.5,10.8,13.6],
+  '202410': [-3.5,-6.3,-6.2,-6.0,-5.7,-4.4,-3.2,-0.6,1.7,5.2,7.6,10.2,13.5],
+  '202411': [-4.7,-5.0,-5.8,-5.6,-4.0,-2.7,-0.1,2.6,6.5,9.8,13.1,16.4,20.9],
+  '202412': [-3.9,-6.0,-7.1,-6.4,-5.5,-3.4,-1.6,1.6,4.0,5.9,8.6,11.9,16.8],
+  '202501': [-5.3,-7.8,-8.2,-7.6,-5.4,-3.6,-0.6,1.9,4.4,7.4,11.1,16.2,21.7],
+  '202502': [-2.8,-3.4,-3.1,-1.7,-0.2,2.0,4.1,6.0,7.9,10.3,14.0,17.9,17.9],
+  '202503': [-2.3,-2.7,-1.7,-0.6,1.1,2.7,4.3,6.1,8.4,11.6,14.9,14.9,14.9],
+  '202504': [-2.3,-2.3,-1.7,-0.4,0.8,2.0,3.3,5.0,7.5,10.2,10.2,10.2,10.2],
+  '202505': [-2.1,-1.8,-0.3,1.2,2.7,4.7,6.9,9.8,12.7,12.7,12.7,12.7,12.7],
+  '202506': [-2.1,-1.2,0.2,1.6,3.5,5.7,8.7,11.9,11.9,11.9,11.9,11.9,11.9],
+  '202507': [-2.2,-1.4,-0.4,1.4,3.4,6.4,9.5,9.5,9.5,9.5,9.5,9.5,9.5],
+  '202508': [-3.4,-2.8,-1.2,0.9,3.5,6.4,6.4,6.4,6.4,6.4,6.4,6.4,6.4],
+  '202509': [-4.0,-3.1,-1.0,1.8,4.8,4.8,4.8,4.8,4.8,4.8,4.8,4.8,4.8],
+  '202510': [-4.0,-2.9,-0.1,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7],
+  '202511': [-4.6,-2.1,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8],
+  '202512': [-4.3,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7],
+  'Average': [-2.6,-3.5,-3.5,-2.8,-1.7,-0.6,0.5,1.6,2.8,4.0,5.4,6.7,8.1]
+};
+
+// ─── Profit MOB 0-25 Extendido ────────────────────────────────────────────────
+const T4_EXT = {
+  '202401': [-0.4,-1.0,-1.8,-2.4,-3.0,-3.3,-3.5,-3.8,-4.2,-4.5,-4.4,-4.4,-4.5,-4.6,-4.6,-4.7,-4.3,-4.2,-3.5,-3.2,-2.7,-2.3,-1.9,-0.9,-0.4,-0.4],
+  '202402': [-0.9,-1.4,-2.0,-2.7,-3.2,-3.4,-3.8,-4.3,-4.8,-4.9,-5.0,-5.3,-5.5,-5.6,-5.8,-5.4,-5.1,-4.4,-4.0,-4.2,-3.9,-4.2,-3.4,-2.7,-2.7,-2.7],
+  '202403': [-0.8,-1.5,-1.8,-2.2,-2.3,-2.5,-2.8,-3.1,-3.2,-3.2,-3.4,-3.5,-3.6,-3.7,-3.3,-2.9,-2.2,-1.9,-1.6,-1.3,-0.8,-0.1,0.6,0.6,0.6,0.6],
+  '202404': [-1.1,-1.7,-2.1,-2.2,-2.5,-2.8,-3.1,-3.2,-3.1,-3.3,-3.5,-3.6,-3.6,-3.3,-3.0,-2.4,-2.0,-1.9,-2.1,-2.0,-1.3,-0.8,-0.8,-0.8,-0.8,-0.8],
+  '202405': [-0.9,-1.4,-1.5,-1.9,-2.3,-2.6,-2.8,-2.8,-3.0,-3.2,-3.4,-3.4,-3.1,-3.0,-2.5,-2.3,-2.2,-2.0,-1.6,-0.8,-0.2,-0.2,-0.2,-0.2,-0.2,-0.2],
+  '202406': [-0.9,-1.1,-1.4,-1.7,-2.0,-2.1,-2.0,-2.2,-2.4,-2.5,-2.5,-2.1,-1.9,-1.3,-0.9,-0.8,-0.5,-0.1,0.7,1.3,1.3,1.3,1.3,1.3,1.3,1.3],
+  '202407': [-1.2,-1.8,-2.1,-2.5,-2.7,-2.5,-2.7,-2.9,-2.9,-2.9,-2.5,-2.2,-1.4,-1.2,-1.1,-0.9,-0.6,0.2,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],
+  '202408': [-1.5,-2.1,-2.5,-2.8,-2.9,-3.2,-3.7,-3.9,-4.0,-3.8,-3.6,-2.9,-2.7,-2.7,-2.7,-2.4,-1.8,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5,-1.5],
+  '202409': [-1.1,-1.7,-2.1,-2.2,-2.7,-3.1,-3.3,-3.5,-3.3,-3.1,-2.5,-2.5,-2.5,-2.5,-2.4,-1.8,-1.3,-1.3,-1.3,-1.3,-1.3,-1.3,-1.3,-1.3,-1.3,-1.3],
+  '202410': [-1.2,-1.8,-2.0,-2.4,-2.8,-3.0,-3.1,-2.9,-2.8,-2.3,-2.3,-2.2,-2.2,-2.2,-1.6,-1.1,-1.1,-1.1,-1.1,-1.1,-1.1,-1.1,-1.1,-1.1,-1.1,-1.1],
+  '202411': [-1.4,-1.7,-2.1,-2.5,-2.7,-2.9,-2.6,-2.4,-1.9,-2.0,-2.0,-1.9,-1.7,-1.1,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6],
+  '202412': [-1.6,-2.2,-2.6,-2.9,-3.1,-3.0,-3.0,-2.4,-2.3,-2.5,-2.6,-2.4,-2.1,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8],
+  '202501': [-1.4,-2.1,-2.4,-2.7,-2.6,-2.5,-2.0,-2.0,-2.2,-2.3,-2.1,-1.6,-1.2,-1.2,-1.2,-1.2,-1.2,-1.2,-1.2,-1.2,-1.2,-1.2,-1.2,-1.2,-1.2,-1.2],
+  '202502': [-1.4,-2.1,-2.4,-2.2,-2.1,-1.6,-1.4,-1.4,-1.4,-1.3,-0.7,-0.3,-0.3,-0.3,-0.3,-0.3,-0.3,-0.3,-0.3,-0.3,-0.3,-0.3,-0.3,-0.3,-0.3,-0.3],
+  '202503': [-1.5,-2.1,-2.0,-1.9,-1.4,-1.2,-1.2,-1.2,-1.1,-0.7,-0.2,-0.2,-0.2,-0.2,-0.2,-0.2,-0.2,-0.2,-0.2,-0.2,-0.2,-0.2,-0.2,-0.2,-0.2,-0.2],
+  '202504': [-1.9,-2.1,-2.0,-1.4,-1.2,-1.0,-0.8,-0.5,0.0,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3],
+  '202505': [-1.8,-2.1,-1.6,-1.3,-1.2,-0.9,-0.6,0.2,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9],
+  '202506': [-2.0,-1.8,-1.6,-1.6,-1.4,-1.1,-0.4,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1],
+  '202507': [-1.9,-2.1,-2.0,-1.8,-1.6,-1.0,-0.4,-0.4,-0.4,-0.4,-0.4,-0.4,-0.4,-0.4,-0.4,-0.4,-0.4,-0.4,-0.4,-0.4,-0.4,-0.4,-0.4,-0.4,-0.4,-0.4],
+  '202508': [-3.1,-3.3,-3.2,-3.0,-2.4,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8,-1.8],
+  '202509': [-3.9,-4.1,-3.9,-3.2,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7],
+  '202510': [-3.3,-3.5,-3.0,-2.6,-2.6,-2.6,-2.6,-2.6,-2.6,-2.6,-2.6,-2.6,-2.6,-2.6,-2.6,-2.6,-2.6,-2.6,-2.6,-2.6,-2.6,-2.6,-2.6,-2.6,-2.6,-2.6],
+  '202511': [-4.1,-3.9,-3.4,-3.4,-3.4,-3.4,-3.4,-3.4,-3.4,-3.4,-3.4,-3.4,-3.4,-3.4,-3.4,-3.4,-3.4,-3.4,-3.4,-3.4,-3.4,-3.4,-3.4,-3.4,-3.4,-3.4],
+  '202512': [-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9,-3.9],
+  'Average': [-1.8,-2.2,-2.3,-2.4,-2.4,-2.4,-2.4,-2.4,-2.4,-2.3,-2.3,-2.2,-2.1,-2.0,-1.9,-1.8,-1.6,-1.5,-1.4,-1.3,-1.2,-1.1,-1.0,-1.0,-1.0,-1.0]
+};
+const T5_EXT = {
+  '202401': [-0.3,-2.1,-3.3,-3.8,-3.7,-3.5,-3.3,-3.0,-4.2,-4.9,-4.7,-4.5,-4.5,-4.0,-4.0,-3.7,-2.6,-1.3,0.0,1.5,2.3,3.2,4.2,5.9,7.5,7.5],
+  '202402': [-0.4,-2.6,-4.5,-4.9,-4.9,-4.4,-4.3,-4.8,-5.2,-4.5,-4.0,-3.9,-3.4,-2.8,-2.1,-1.0,0.2,1.7,3.5,4.5,5.5,6.9,8.9,10.9,10.9,10.9],
+  '202403': [-0.4,-2.5,-3.7,-4.1,-3.6,-3.3,-3.6,-3.5,-2.9,-2.3,-2.0,-1.3,-0.4,0.1,1.5,2.9,4.9,6.6,7.9,9.9,11.5,14.1,16.6,16.6,16.6,16.6],
+  '202404': [0.0,-1.9,-3.3,-3.1,-2.9,-2.8,-2.9,-2.2,-1.5,-0.8,-0.1,0.8,1.8,3.5,5.0,6.8,8.4,9.9,11.7,13.5,16.0,18.4,18.4,18.4,18.4,18.4],
+  '202405': [-0.6,-2.9,-4.0,-4.2,-4.1,-3.8,-3.1,-2.1,-1.5,-0.9,0.1,1.0,2.6,4.1,5.8,7.4,8.7,10.4,12.4,15.0,17.4,17.4,17.4,17.4,17.4,17.4],
+  '202406': [-1.0,-2.8,-4.1,-4.2,-3.9,-3.0,-2.1,-1.4,-0.8,0.5,1.6,3.5,5.4,8.0,10.2,12.0,14.1,16.4,19.9,23.2,23.2,23.2,23.2,23.2,23.2,23.2],
+  '202407': [-1.7,-4.5,-6.5,-6.6,-6.0,-4.6,-4.0,-3.2,-1.8,-0.9,1.6,3.9,6.5,8.3,10.0,12.6,15.6,20.0,24.0,24.0,24.0,24.0,24.0,24.0,24.0,24.0],
+  '202408': [-3.2,-7.1,-9.1,-8.5,-6.8,-6.2,-5.6,-4.0,-2.3,0.7,3.4,7.3,10.6,13.0,16.6,20.1,26.0,31.4,31.4,31.4,31.4,31.4,31.4,31.4,31.4,31.4],
+  '202409': [-2.6,-5.9,-7.6,-6.4,-5.8,-5.2,-3.7,-2.2,0.7,3.6,7.5,10.8,13.6,16.8,21.1,27.0,32.5,32.5,32.5,32.5,32.5,32.5,32.5,32.5,32.5,32.5],
+  '202410': [-3.5,-6.3,-6.2,-6.0,-5.7,-4.4,-3.2,-0.6,1.7,5.2,7.6,10.2,13.5,17.1,22.3,27.6,27.6,27.6,27.6,27.6,27.6,27.6,27.6,27.6,27.6,27.6],
+  '202411': [-4.7,-5.0,-5.8,-5.6,-4.0,-2.7,-0.1,2.6,6.5,9.8,13.1,16.4,20.9,26.9,32.8,32.8,32.8,32.8,32.8,32.8,32.8,32.8,32.8,32.8,32.8,32.8],
+  '202412': [-3.9,-6.0,-7.1,-6.4,-5.5,-3.4,-1.6,1.6,4.0,5.9,8.6,11.9,16.8,21.3,21.3,21.3,21.3,21.3,21.3,21.3,21.3,21.3,21.3,21.3,21.3,21.3],
+  '202501': [-5.3,-7.8,-8.2,-7.6,-5.4,-3.6,-0.6,1.9,4.4,7.4,11.1,16.2,21.7,21.7,21.7,21.7,21.7,21.7,21.7,21.7,21.7,21.7,21.7,21.7,21.7,21.7],
+  '202502': [-2.8,-3.4,-3.1,-1.7,-0.2,2.0,4.1,6.0,7.9,10.3,14.0,17.9,17.9,17.9,17.9,17.9,17.9,17.9,17.9,17.9,17.9,17.9,17.9,17.9,17.9,17.9],
+  '202503': [-2.3,-2.7,-1.7,-0.6,1.1,2.7,4.3,6.1,8.4,11.6,14.9,14.9,14.9,14.9,14.9,14.9,14.9,14.9,14.9,14.9,14.9,14.9,14.9,14.9,14.9,14.9],
+  '202504': [-2.3,-2.3,-1.7,-0.4,0.8,2.0,3.3,5.0,7.5,10.2,10.2,10.2,10.2,10.2,10.2,10.2,10.2,10.2,10.2,10.2,10.2,10.2,10.2,10.2,10.2,10.2],
+  '202505': [-2.1,-1.8,-0.3,1.2,2.7,4.7,6.9,9.8,12.7,12.7,12.7,12.7,12.7,12.7,12.7,12.7,12.7,12.7,12.7,12.7,12.7,12.7,12.7,12.7,12.7,12.7],
+  '202506': [-2.1,-1.2,0.2,1.6,3.5,5.7,8.7,11.9,11.9,11.9,11.9,11.9,11.9,11.9,11.9,11.9,11.9,11.9,11.9,11.9,11.9,11.9,11.9,11.9,11.9,11.9],
+  '202507': [-2.2,-1.4,-0.4,1.4,3.4,6.4,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5,9.5],
+  '202508': [-3.4,-2.8,-1.2,0.9,3.5,6.4,6.4,6.4,6.4,6.4,6.4,6.4,6.4,6.4,6.4,6.4,6.4,6.4,6.4,6.4,6.4,6.4,6.4,6.4,6.4,6.4],
+  '202509': [-4.0,-3.1,-1.0,1.8,4.8,4.8,4.8,4.8,4.8,4.8,4.8,4.8,4.8,4.8,4.8,4.8,4.8,4.8,4.8,4.8,4.8,4.8,4.8,4.8,4.8,4.8],
+  '202510': [-4.0,-2.9,-0.1,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7],
+  '202511': [-4.6,-2.1,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8],
+  '202512': [-4.3,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7,-2.7],
+  'Average': [-2.6,-3.5,-3.5,-2.8,-1.7,-0.6,0.5,1.6,2.8,4.0,5.4,6.7,8.1,9.3,10.5,11.5,12.5,13.3,14.0,14.5,14.9,15.2,15.4,15.5,15.6,15.6]
+};
+
+// ─── Retención datasets ───────────────────────────────────────────────────────
+const R4 = {
+  '202401': [23,24,23,23,22,21,22,22,22,22,22,23,23],
+  '202402': [21,22,21,21,20,21,21,20,20,21,21,21,19],
+  '202403': [20,18,19,18,19,19,19,19,19,20,20,18,18],
+  '202404': [18,19,18,19,19,19,19,19,20,20,18,18,18],
+  '202405': [18,17,19,19,19,19,19,20,20,18,18,18,19],
+  '202406': [19,20,20,20,19,20,20,20,18,18,18,19,19],
+  '202407': [25,25,24,23,23,24,23,21,21,21,22,22,21],
+  '202408': [26,25,24,24,24,23,21,21,21,22,22,21,21],
+  '202409': [26,25,24,25,24,22,22,21,22,22,21,21,21],
+  '202410': [27,27,26,25,23,23,22,23,23,21,22,21,21],
+  '202411': [28,28,26,23,23,22,23,23,22,22,22,22,22],
+  '202412': [30,28,24,23,23,24,23,22,22,22,22,22,23],
+  '202501': [31,28,26,25,25,25,23,24,24,23,23,24,24],
+  '202502': [29,29,25,25,24,23,23,23,23,23,24,24,22],
+  '202503': [31,29,26,25,24,24,23,23,23,24,24,22,null],
+  '202504': [31,29,27,24,24,24,24,24,25,24,23,null,null],
+  '202505': [34,32,29,28,27,27,27,27,27,25,null,null,null],
+  '202506': [35,33,30,29,28,28,28,27,26,null,null,null,null],
+  '202507': [36,34,32,29,29,29,29,27,null,null,null,null,null],
+  '202508': [38,37,34,32,33,32,29,null,null,null,null,null,null],
+  '202509': [41,40,36,36,34,31,null,null,null,null,null,null,null],
+  '202510': [39,38,36,34,31,null,null,null,null,null,null,null,null],
+  '202511': [41,42,38,34,null,null,null,null,null,null,null,null,null],
+  '202512': [43,42,35,null,null,null,null,null,null,null,null,null,null]
+};
+const R5 = {
+  '202401': [60,54,49,45,43,41,41,41,40,39,39,40,39],
+  '202402': [64,58,51,47,44,44,43,41,41,41,41,40,37],
+  '202403': [59,53,48,44,44,42,41,40,40,41,40,37,37],
+  '202404': [64,58,51,49,47,45,44,44,44,42,39,39,39],
+  '202405': [65,59,55,51,48,46,46,46,44,41,41,40,42],
+  '202406': [58,56,50,47,45,44,44,43,39,39,38,40,39],
+  '202407': [65,62,56,53,51,50,49,44,44,43,45,44,42],
+  '202408': [66,63,57,55,53,52,47,46,45,47,47,44,43],
+  '202409': [66,63,58,56,54,48,48,47,49,48,45,44,44],
+  '202410': [66,62,58,55,49,48,47,49,48,44,44,43,43],
+  '202411': [64,61,57,49,48,46,49,48,44,44,43,43,43],
+  '202412': [65,59,50,49,46,49,48,44,43,43,42,43,43],
+  '202501': [63,60,56,50,52,50,46,45,44,44,43,44,44],
+  '202502': [64,63,58,56,55,49,49,48,47,47,48,47,45],
+  '202503': [63,60,59,56,50,49,49,48,49,49,48,46,null],
+  '202504': [59,58,55,49,47,47,46,46,47,46,44,null,null],
+  '202505': [61,59,56,51,49,48,49,49,49,46,null,null,null],
+  '202506': [61,60,56,51,50,49,50,49,46,null,null,null,null],
+  '202507': [61,60,57,50,49,50,49,46,null,null,null,null,null],
+  '202508': [57,57,54,50,51,50,48,null,null,null,null,null,null],
+  '202509': [58,59,54,54,52,49,null,null,null,null,null,null,null],
+  '202510': [61,62,61,55,51,null,null,null,null,null,null,null,null],
+  '202511': [61,62,56,52,null,null,null,null,null,null,null,null,null]
+  // 202512 no disponible
+};
+
+// ══════════════════════════════════════════════════════════════════════════════
+// ── FIN BLOQUE DE DATOS ───────────────────────────────────────────────────────
+// ══════════════════════════════════════════════════════════════════════════════
+
+// ─── Build profit traces ──────────────────────────────────────────────────────
+function buildProfitTraces(dataset, mobs, c1, c2, avgColor, avgLabel) {
+  const n = COHORTS.length;
+  const tr = [];
+  tr.push({
+    x:[-0.5, mobs[mobs.length-1]+0.5], y:[0,0],
+    mode:'lines', name:'Break-even',
+    line:{color:'#E08000',width:1.8,dash:'dot'},
+    showlegend:true, hoverinfo:'none'
+  });
+  COHORTS.forEach((c,i) => {
+    if (!dataset[c]) return;
+    tr.push({
+      x:mobs, y:dataset[c],
+      mode:'lines', name:c,
+      line:{color:lerp(c1,c2,i/(n-1),0.65),width:1.3},
+      showlegend:false,
+      hovertemplate:`<b>${c}</b>  M%{x}: $%{y:.1f}<extra></extra>`
+    });
+  });
+  tr.push({
+    x:mobs, y:dataset['Average'],
+    mode:'lines+markers', name:avgLabel,
+    line:{color:avgColor,width:3.5},
+    marker:{size:8,color:avgColor,line:{color:'#fff',width:1.5}},
+    hovertemplate:`<b>${avgLabel}</b>  M%{x}: <b>$%{y:.1f}</b><extra></extra>`
+  });
+  return tr;
+}
+
+// ─── Build retention traces ───────────────────────────────────────────────────
+function buildRetentionTraces(dataset, c1, c2, avgColor, avgLabel) {
+  const n = COHORTS.length;
+  const tr = [];
+  COHORTS.forEach((c,i) => {
+    if (!dataset[c]) return;
+    const xv=[], yv=[];
+    MOBS.forEach((m,idx) => {
+      const v = dataset[c][idx];
+      if (v !== null && v !== undefined) { xv.push(m); yv.push(v); }
+    });
+    tr.push({
+      x:xv, y:yv,
+      mode:'lines', name:c,
+      line:{color:lerp(c1,c2,i/(n-1),0.65),width:1.3},
+      showlegend:false, connectgaps:false,
+      hovertemplate:`<b>${c}</b>  M%{x}: %{y:.0f}%<extra></extra>`
+    });
+  });
+  // Average
+  const avgX=[], avgY=[];
+  MOBS.forEach((m,idx) => {
+    const vals = COHORTS
+      .map(c => dataset[c] && dataset[c][idx] !== null && dataset[c][idx] !== undefined ? dataset[c][idx] : null)
+      .filter(v => v !== null);
+    if (vals.length > 0) { avgX.push(m); avgY.push(vals.reduce((a,b)=>a+b,0)/vals.length); }
+  });
+  tr.push({
+    x:avgX, y:avgY,
+    mode:'lines+markers', name:avgLabel,
+    line:{color:avgColor,width:3.5},
+    marker:{size:8,color:avgColor,line:{color:'#fff',width:1.5}},
+    hovertemplate:`<b>${avgLabel}</b>  M%{x}: <b>%{y:.1f}%</b><extra></extra>`
+  });
+  return tr;
+}
+
+// ─── Layouts ──────────────────────────────────────────────────────────────────
+function profitLayout(mobs) {
+  const last = mobs[mobs.length-1];
+  return {
+    paper_bgcolor:'#ffffff', plot_bgcolor:'#fafafa',
+    font:{color:'#333',family:'Segoe UI,Arial',size:12},
+    xaxis:{
+      title:{text:'MOB',font:{size:12,color:'#666'},standoff:10},
+      tickvals: mobs.filter((_,i) => i % (last > 12 ? 2 : 1) === 0),
+      ticktext: mobs.filter((_,i) => i % (last > 12 ? 2 : 1) === 0).map(m => `M${m}`),
+      range:[-0.5, last+0.5],
+      gridcolor:'#e8e8e8', tickfont:{color:'#888',size:11},
+      linecolor:'#ddd', zeroline:false
+    },
+    yaxis:{
+      title:{text:'Profit acumulado (USD)',font:{size:12,color:'#666'},standoff:8},
+      gridcolor:'#e8e8e8', tickfont:{color:'#888',size:11},
+      linecolor:'#ddd', zeroline:false, tickformat:'$,.1f', autorange:true
+    },
+    legend:{bgcolor:'rgba(255,255,255,0.95)',bordercolor:'#ddd',borderwidth:1,font:{color:'#333',size:12},x:0.01,y:0.99,xanchor:'left',yanchor:'top'},
+    hovermode:'closest',
+    margin:{t:12,b:55,l:75,r:20}
+  };
+}
+
+function retentionLayout(ymax) {
+  return {
+    paper_bgcolor:'#ffffff', plot_bgcolor:'#fafafa',
+    font:{color:'#333',family:'Segoe UI,Arial',size:12},
+    xaxis:{
+      title:{text:'MOB',font:{size:12,color:'#666'},standoff:10},
+      tickvals:MOBS, ticktext:MOBS.map(m=>`M${m}`),
+      range:[-0.5,12.5],
+      gridcolor:'#e8e8e8', tickfont:{color:'#888',size:11},
+      linecolor:'#ddd', zeroline:false
+    },
+    yaxis:{
+      title:{text:'% Retención',font:{size:12,color:'#666'},standoff:8},
+      range:[0, ymax],
+      gridcolor:'#e8e8e8', tickfont:{color:'#888',size:11},
+      linecolor:'#ddd', zeroline:false, ticksuffix:'%'
+    },
+    legend:{bgcolor:'rgba(255,255,255,0.95)',bordercolor:'#ddd',borderwidth:1,font:{color:'#333',size:12},x:0.01,y:0.01,xanchor:'left',yanchor:'bottom'},
+    hovermode:'closest',
+    margin:{t:12,b:55,l:75,r:20}
+  };
+}
+
+const CFG = {
+  responsive:true, displayModeBar:true,
+  modeBarButtonsToRemove:['lasso2d','select2d','autoScale2d'],
+  displaylogo:false,
+  toImageButtonOptions:{format:'png',scale:2,width:1400,height:560}
+};
+
+// ─── PDF Download ─────────────────────────────────────────────────────────────
+async function downloadPDF(event, chartId, title, subtitle) {
+  const btn = event.currentTarget;
+  const origText = btn.textContent;
+  btn.textContent = 'Generando...';
+  btn.disabled = true;
+  try {
+    const gd = document.getElementById(chartId);
+    const imgData = await Plotly.toImage(gd, {format:'png', width:1400, height:520, scale:2});
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({orientation:'landscape', unit:'mm', format:'a4'});
+    const pW = pdf.internal.pageSize.getWidth();
+    const pH = pdf.internal.pageSize.getHeight();
+
+    // Yellow accent line
+    pdf.setDrawColor(255, 230, 0);
+    pdf.setLineWidth(1.2);
+    pdf.line(10, 7, pW-10, 7);
+
+    // Page header
+    pdf.setFontSize(8);
+    pdf.setTextColor(160);
+    pdf.setFont(undefined, 'normal');
+    pdf.text('MLM · Profit & Retención — Rating Z · Mercado Pago México · Cohortes 2024–2025', pW/2, 5, {align:'center'});
+
+    // Chart title
+    pdf.setFontSize(15);
+    pdf.setTextColor(30);
+    pdf.setFont(undefined, 'bold');
+    pdf.text(title, pW/2, 17, {align:'center'});
+
+    // Subtitle
+    pdf.setFontSize(10);
+    pdf.setTextColor(120);
+    pdf.setFont(undefined, 'normal');
+    pdf.text(subtitle, pW/2, 24, {align:'center'});
+
+    // Chart image
+    const imgW = pW - 16;
+    const imgH = imgW * (520/1400);
+    pdf.addImage(imgData, 'PNG', 8, 29, imgW, imgH);
+
+    // Footer
+    const today = new Date().toLocaleDateString('es-MX', {day:'2-digit', month:'short', year:'numeric'});
+    pdf.setFontSize(8);
+    pdf.setTextColor(160);
+    pdf.text(`Generado el ${today}`, pW - 10, pH - 4, {align:'right'});
+
+    const filename = title.replace(/[^\w\s]/gi,'').replace(/\s+/g,'_').toLowerCase() + '.pdf';
+    pdf.save(filename);
+  } catch(e) {
+    console.error(e);
+    alert('Error al generar PDF: ' + e.message);
+  } finally {
+    btn.textContent = origText;
+    btn.disabled = false;
+  }
+}
+
+// ─── Render ───────────────────────────────────────────────────────────────────
+Plotly.newPlot('chart-t1', buildProfitTraces(T1,MOBS,'#7B6000','#FFD54F','#E6A800','Promedio Total'),        profitLayout(MOBS), CFG);
+Plotly.newPlot('chart-t2', buildProfitTraces(T2,MOBS,'#0D47A1','#4FC3F7','#1565C0','Promedio Aprobados'),    profitLayout(MOBS), CFG);
+Plotly.newPlot('chart-t3', buildProfitTraces(T3,MOBS,'#BF360C','#FFAB76','#D84315','Promedio Rechazados'),   profitLayout(MOBS), CFG);
+Plotly.newPlot('chart-t4', buildProfitTraces(T4,MOBS,'#7f0000','#e53935','#C62828','Promedio Rechazo Z'),    profitLayout(MOBS), CFG);
+Plotly.newPlot('chart-t5', buildProfitTraces(T5,MOBS,'#003f5c','#00838f','#006064','Promedio Aprob. Z'),     profitLayout(MOBS), CFG);
+
+Plotly.newPlot('chart-r4', buildRetentionTraces(R4,'#7f0000','#e53935','#C62828','Promedio Rechazo Z'), retentionLayout(55),  CFG);
+Plotly.newPlot('chart-r5', buildRetentionTraces(R5,'#003f5c','#00838f','#006064','Promedio Aprob. Z'),  retentionLayout(80),  CFG);
+
+Plotly.newPlot('chart-r2', buildProfitTraces(T5_EXT,MOBS_EXT,'#003f5c','#00838f','#006064','Promedio Aprob. Z'), profitLayout(MOBS_EXT), CFG);
+Plotly.newPlot('chart-r3', buildProfitTraces(T4_EXT,MOBS_EXT,'#7f0000','#e53935','#C62828','Promedio Rechazo Z'), profitLayout(MOBS_EXT), CFG);
+</script>
+</body>
+</html>

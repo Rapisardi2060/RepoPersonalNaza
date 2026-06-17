@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BNPL OD — Usuarios Z · Adopción D30 por Placement | MLB + MLM</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--yellow:#ffe600;--dark:#282834;--bg:#f4f5f9;--border:#d0d4e6;--text:#282834;--text2:#646587;--g1:#f4f5f9;--g2:#e7e9f3;--ml:#6366f1;--mp:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--text);font-size:13px;line-height:1.5}
+.navbar{background:var(--yellow);padding:10px 28px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100}
+.navbar-logo{font-size:17px;font-weight:800;color:var(--dark);letter-spacing:-.5px;white-space:nowrap}
+.nav-div{width:1px;height:20px;background:rgba(40,40,52,.2)}
+.navbar-title{font-size:12px;font-weight:600;color:var(--dark);flex:1}
+.tog-grp{display:flex;background:rgba(40,40,52,.1);border-radius:6px;padding:2px;gap:2px}
+.tog-btn{padding:5px 14px;border-radius:4px;border:none;font-size:11px;font-weight:700;cursor:pointer;background:transparent;color:rgba(40,40,52,.55);transition:all .15s;white-space:nowrap}
+.tog-btn.active{background:var(--dark);color:#fff}
+.filter-bar{background:#fff;border-bottom:2px solid var(--border);padding:8px 28px;display:flex;align-items:center;gap:12px}
+.filter-label{font-size:11px;font-weight:600;color:var(--text2)}
+.tog-grp-sm{display:flex;background:var(--g2);border-radius:5px;padding:2px;gap:2px}
+.tog-btn-sm{padding:4px 14px;border-radius:3px;border:none;font-size:11px;font-weight:600;cursor:pointer;background:transparent;color:var(--text2);transition:all .15s;white-space:nowrap}
+.tog-btn-sm.active{background:var(--dark);color:#fff}
+.hero{background:#fff;border-bottom:1px solid var(--border);padding:14px 28px 12px}
+.hero h1{font-size:18px;font-weight:800;letter-spacing:-.5px}
+.subtitle{margin-top:3px;font-size:11.5px;color:var(--text2)}
+.meta{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.badge-blue{background:#e9f1ff;color:#434ce4}
+.badge-red{background:#fee2e2;color:#dc2626}
+.main{max-width:860px;margin:0 auto;padding:16px 28px}
+.card{background:#fff;border-radius:10px;border:2px solid var(--border);overflow:hidden}
+.card-hdr{padding:12px 18px;border-bottom:1px solid var(--g2);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.card-title{font-size:13px;font-weight:700}
+.card-sub{font-size:10.5px;color:var(--text2);margin-top:2px}
+.leg{display:flex;gap:18px;align-items:center}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600}
+.leg-line{width:20px;height:3px;border-radius:2px}
+.card-warn{margin:8px 18px 0;background:#fef3cd;border:1px solid #f59e0b;border-radius:5px;padding:5px 10px;font-size:11px;color:#92400e}
+.card-warn-red{margin:8px 18px 0;background:#fee2e2;border:1px solid #fca5a5;border-radius:5px;padding:5px 10px;font-size:11px;color:#991b1b}
+.card-body{padding:14px 18px 18px}
+canvas.chart{width:100%;height:290px;display:block}
+.card-empty{padding:40px 20px;text-align:center;color:var(--text2);font-size:12px}
+.ttbl{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:16px}
+.ttbl th{background:var(--g1);padding:6px 10px;text-align:center;font-weight:600;color:var(--text2);border-bottom:1px solid var(--border)}
+.ttbl th:first-child{text-align:left}
+.ttbl td{padding:6px 10px;text-align:center;border-bottom:1px solid var(--g2)}
+.ttbl td:first-child{text-align:left;font-weight:600}
+.ttbl tr:last-child td{border-bottom:none}
+.ml-val{color:var(--ml);font-weight:700}
+.mp-val{color:var(--mp);font-weight:700}
+.partial{color:#9ca3af;font-size:10px}
+.nd{color:#d1d5db;font-size:11px}
+.footnote{max-width:860px;margin:12px auto 24px;padding:0 28px}
+.fn-box{background:#fff;border-radius:8px;padding:14px 18px;border:1px solid var(--border);font-size:11px;color:var(--text2);line-height:1.7}
+.fn-box strong{color:var(--text)}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <span class="navbar-logo">MercadoPago</span>
+  <div class="nav-div"></div>
+  <span class="navbar-title">BNPL OD — Usuarios Z · Adopción ≤D30 por Placement · ML vs MP</span>
+  <div class="tog-grp">
+    <button id="btn-MLB" class="tog-btn active" onclick="setSite('MLB')">Brasil (MLB)</button>
+    <button id="btn-MLM" class="tog-btn" onclick="setSite('MLM')">México (MLM)</button>
+  </div>
+</nav>
+
+<div class="filter-bar">
+  <span class="filter-label">FLOW_RESOLUTION:</span>
+  <div class="tog-grp-sm">
+    <button id="btn-todos" class="tog-btn-sm active" onclick="setFlow('todos')">Todos (incl. off_line_retry)</button>
+    <button id="btn-sin" class="tog-btn-sm" onclick="setFlow('sin_offline')">Sin off_line_retry</button>
+    <button id="btn-solo" class="tog-btn-sm" onclick="setFlow('solo_offline')">Solo off_line_retry</button>
+  </div>
+</div>
+
+<div class="hero">
+  <h1 id="hero-title">Usuarios Z — Adopción ≤D30 · Brasil (MLB)</h1>
+  <div class="subtitle" id="hero-sub">Sin off_line_retry · Segmento A · Sin rating CHA activo al encendido · Cohorts Dic-2025 → Abr-2026</div>
+  <div class="meta">
+    <span class="badge badge-blue" id="badge-site">SIT_SITE_ID = MLB</span>
+    <span class="badge badge-red">Rating CHA = NULL</span>
+    <span class="badge" style="background:#e0e7ff;color:#4338ca">ML = vip · pdp · mobile-ml</span>
+    <span class="badge" style="background:#fef3c7;color:#92400e">MP = onboarding · mobile-mp · rud · resto</span>
+    <span class="badge" id="badge-flow" style="background:#f0fdf4;color:#166534">≠ off_line_retry</span>
+  </div>
+</div>
+
+<div class="main">
+  <div class="card">
+    <div class="card-hdr">
+      <div>
+        <div class="card-title" id="card-title">% Adopción ≤D30 por cohort — Brasil (MLB) · Sin off_line_retry</div>
+        <div class="card-sub">Usuarios Z con primer encendido OD — Marketplace vs Mercado Pago</div>
+      </div>
+      <div class="leg">
+        <span class="leg-item"><span class="leg-line" style="background:var(--ml)"></span>Marketplace (ML)</span>
+        <span class="leg-item"><span class="leg-line" style="background:var(--mp)"></span>Mercado Pago (MP)</span>
+      </div>
+    </div>
+    <div id="warn-partial" class="card-warn" style="display:none">⚠ Abr-26 parcial — encendidos del 19-30/abr sin ventana completa de 30 días (observación hasta 2026-05-20).</div>
+    <div id="warn-data" style="display:none"></div>
+    <div class="card-body" id="card-body">
+      <canvas id="main-chart" class="chart"></canvas>
+      <table class="ttbl" id="main-table">
+        <thead>
+          <tr>
+            <th>Cohort</th>
+            <th style="color:var(--ml)">ML — N</th>
+            <th style="color:var(--ml)">ML — D30</th>
+            <th style="color:var(--mp)">MP — N</th>
+            <th style="color:var(--mp)">MP — D30</th>
+            <th>Δ ML−MP</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="footnote">
+  <div class="fn-box">
+    <strong>Placement ML:</strong> <code>SOURCE_CLIENT IN ('vip','pdp','mobile-ml','mercadolibre','marketplace','landing')</code> — evaluación durante navegación en Mercado Libre.<br>
+    <strong>Placement MP:</strong> resto — onboarding MP app, mobile-mp, rud (credit_line_on_hold), push de marketing, px, etc.<br>
+    <strong>off_line_retry:</strong> aprobaciones procesadas de forma asíncrona (27% del universo OD total). Los usuarios Z con off_line_retry son muy escasos — N bajo en todos los cohorts.<br>
+    <strong>Universo Z:</strong> sin <code>INTERNAL_RATING_TAG</code> activo no-Z en <code>BT_VU_MODEL_RATING</code> al momento del primer encendido OD.<br>
+    <strong>Fuente:</strong> <code>meli-bi-data.WHOWNER</code> · Jobs <code>bqjob_r5f5ca469</code> · <code>bqjob_r162fbd39</code> · 2026-05-20
+  </div>
+</div>
+
+<script>
+const DATA = {
+  MLB: {
+    todos: {
+      months:  ['Dic-25','Ene-26','Feb-26','Mar-26','Abr-26'],
+      partial: [false,false,false,false,true],
+      ML: { n:[3806,3732,3431,3850,3880], d30:[27.64,26.61,28.27,31.64,35.34] },
+      MP: { n:[99845,130093,108016,132671,107380], d30:[7.86,7.59,8.84,8.19,8.5] }
+    },
+    sin_offline: {
+      months:  ['Dic-25','Ene-26','Feb-26','Mar-26','Abr-26'],
+      partial: [false,false,false,false,true],
+      ML: { n:[3774,3709,3407,3834,3875], d30:[27.87,26.77,28.47,31.72,35.51] },
+      MP: { n:[99658,129968,107833,131972,107263], d30:[7.87,7.6,8.84,8.12,8.55] }
+    },
+    solo_offline: {
+      months:  ['Dic-25','Ene-26','Feb-26','Mar-26','Abr-26'],
+      partial: [false,false,false,false,true],
+      ML: { n:[32,24,29,21,13], d30:[0,0,0,9.52,0] },
+      MP: { n:[197,135,200,712,155], d30:[2.54,2.22,10,22.61,2.58] },
+      warn: '⚠ N muy bajo — ML: 13–32 usuarios/mes (~0% adopción). MP: 135–712, Mar-26 anómalo (N=712, 22.6%). Interpretar con cautela.'
+    }
+  },
+  MLM: {
+    todos: {
+      months:  ['Dic-25','Ene-26','Feb-26','Mar-26','Abr-26'],
+      partial: [false,false,false,false,true],
+      ML: { n:[748,737,702,690,777], d30:[37.43,39.21,46.01,49.28,53.28] },
+      MP: { n:[63658,66630,59962,67977,93862], d30:[15.63,15.95,18.52,18.6,19.14] }
+    },
+    sin_offline: {
+      months:  ['Dic-25','Ene-26','Feb-26','Mar-26','Abr-26'],
+      partial: [false,false,false,false,true],
+      ML: { n:[750,737,702,690,778], d30:[37.33,39.21,46.01,49.28,53.21] },
+      MP: { n:[63660,66632,59965,67953,93823], d30:[15.63,15.95,18.52,18.59,19.25] }
+    },
+    solo_offline: {
+      months:  ['Dic-25','Ene-26','Feb-26','Mar-26','Abr-26'],
+      partial: [false,false,false,false,true],
+      ML: { n:[null,null,null,null,null], d30:[null,null,null,null,null] },
+      MP: { n:[null,null,null,27,51],     d30:[null,null,null,40.74,25.49] },
+      warn: '⚠ MLM solo off_line_retry: ML sin datos en ningún cohort. MP solo disponible en Mar-26 (N=27) y Abr-26 (N=51).'
+    }
+  }
+};
+
+function fmtN(n){ if(n==null)return '--'; return n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(0)+'K':String(n); }
+
+function drawChart(canvas, d) {
+  const dpr = window.devicePixelRatio || 1;
+  const W = canvas.offsetWidth || 780, H = 290;
+  canvas.width = W*dpr; canvas.height = H*dpr;
+  canvas.style.width = W+'px'; canvas.style.height = H+'px';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  const P = {t:30, r:20, b:38, l:48};
+  const CW = W-P.l-P.r, CH = H-P.t-P.b;
+  const N = d.months.length;
+
+  // Escala Y — solo valores no nulos
+  const allVals = [...d.ML.d30, ...d.MP.d30].filter(v => v !== null);
+  if (!allVals.length) return;
+  const mn = Math.min(...allVals), mx = Math.max(...allVals);
+  const range = mx - mn || 1;
+  const yMin = Math.max(0, mn - range * 0.15);
+  const yMax = mx + range * 0.15;
+  const scY = v => P.t + CH * (1 - (v - yMin) / (yMax - yMin));
+  const scX = i => P.l + CW * i / (N-1);
+
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+
+  // Grid horizontal
+  for (let i = 0; i <= 5; i++) {
+    const val = yMin + (yMax - yMin) * i / 5;
+    const y = P.t + CH * (1 - i/5);
+    ctx.strokeStyle = i===0 ? '#d1d5db' : '#f0f0f5'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(P.l, y); ctx.lineTo(P.l+CW, y); ctx.stroke();
+    ctx.fillStyle = '#9ca3af'; ctx.font = '9px Inter,system-ui'; ctx.textAlign = 'right';
+    ctx.fillText(val.toFixed(1)+'%', P.l-6, y+3.5);
+  }
+
+  // Grid vertical + etiquetas mes
+  d.months.forEach((m, i) => {
+    const x = scX(i);
+    ctx.strokeStyle = '#f0f0f5'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, P.t); ctx.lineTo(x, P.t+CH); ctx.stroke();
+    ctx.fillStyle = '#6b7280';
+    ctx.font = d.partial[i] ? 'italic 10px Inter,system-ui' : '10px Inter,system-ui';
+    ctx.textAlign = 'center';
+    ctx.fillText(m + (d.partial[i]?' ⚠':''), x, P.t+CH+18);
+  });
+
+  function drawSeries(vals, color, labelAbove) {
+    // Conectar segmentos no-nulos
+    ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.setLineDash([]);
+    let started = false;
+    vals.forEach((v, i) => {
+      if (v === null) { started = false; return; }
+      const x = scX(i), y = scY(v);
+      if (!started) { ctx.beginPath(); ctx.moveTo(x, y); started = true; }
+      else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+
+    // Puntos + valor
+    vals.forEach((v, i) => {
+      if (v === null) return;
+      const x = scX(i), y = scY(v);
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI*2); ctx.stroke();
+      ctx.fillStyle = color; ctx.font = 'bold 10px Inter,system-ui'; ctx.textAlign = 'center';
+      ctx.fillText(v.toFixed(1)+'%', x, y + (labelAbove ? -12 : 17));
+    });
+  }
+
+  drawSeries(d.ML.d30, '#6366f1', true);
+  drawSeries(d.MP.d30, '#f59e0b', false);
+}
+
+function buildTable(d) {
+  document.getElementById('table-body').innerHTML = d.months.map((m, i) => {
+    const mlN = d.ML.n[i], mpN = d.MP.n[i];
+    const mlD = d.ML.d30[i], mpD = d.MP.d30[i];
+    const pt = d.partial[i] ? '<span class="partial"> ⚠</span>' : '';
+    let delta = '--';
+    if (mlD !== null && mpD !== null) {
+      const diff = (mlD - mpD).toFixed(1);
+      const col = diff > 0 ? '#16a34a' : '#dc2626';
+      delta = `<span style="font-weight:700;color:${col}">+${diff}pp</span>`;
+    }
+    return `<tr>
+      <td><strong>${m}</strong>${pt}</td>
+      <td style="color:#9ca3af">${fmtN(mlN)}</td>
+      <td class="${mlD!==null?'ml-val':'nd'}">${mlD!==null ? mlD.toFixed(1)+'%' : '—'}</td>
+      <td style="color:#9ca3af">${fmtN(mpN)}</td>
+      <td class="${mpD!==null?'mp-val':'nd'}">${mpD!==null ? mpD.toFixed(1)+'%' : '—'}</td>
+      <td>${delta}</td>
+    </tr>`;
+  }).join('');
+}
+
+let curSite = 'MLB', curFlow = 'todos';
+
+function render() {
+  const d = DATA[curSite][curFlow];
+  const siteName = curSite==='MLB' ? 'Brasil (MLB)' : 'México (MLM)';
+  const flowMeta = {
+    todos:        { name:'Todos los flow_resolution (incl. off_line_retry)', short:'Incl. off_line_retry', bg:'#f0f9ff', color:'#0369a1', btnId:'btn-todos' },
+    sin_offline:  { name:'Sin off_line_retry',  short:'Sin off_line_retry',  bg:'#f0fdf4', color:'#166534', btnId:'btn-sin'  },
+    solo_offline: { name:'Solo off_line_retry', short:'Solo off_line_retry', bg:'#fef2f2', color:'#991b1b', btnId:'btn-solo' }
+  };
+  const fm = flowMeta[curFlow];
+
+  document.getElementById('hero-title').textContent = `Usuarios Z — Adopción ≤D30 · ${siteName}`;
+  document.getElementById('hero-sub').textContent = `${fm.name} · Segmento A · Sin rating CHA activo al encendido · Cohorts Dic-2025 → Abr-2026`;
+  document.getElementById('badge-site').textContent = 'SIT_SITE_ID = '+curSite;
+  document.getElementById('badge-flow').textContent = fm.short;
+  document.getElementById('badge-flow').style.background = fm.bg;
+  document.getElementById('badge-flow').style.color = fm.color;
+  document.getElementById('card-title').textContent = `% Adopción ≤D30 por cohort — ${siteName} · ${fm.short}`;
+
+  document.querySelectorAll('.tog-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('btn-'+curSite).classList.add('active');
+  document.querySelectorAll('.tog-btn-sm').forEach(b=>b.classList.remove('active'));
+  document.getElementById(fm.btnId).classList.add('active');
+
+  document.getElementById('warn-partial').style.display = d.partial.some(Boolean) ? 'block' : 'none';
+  const warnEl = document.getElementById('warn-data');
+  if (d.warn) { warnEl.className='card-warn'; warnEl.textContent=d.warn; warnEl.style.display='block'; }
+  else { warnEl.style.display='none'; }
+
+  buildTable(d);
+  requestAnimationFrame(() => drawChart(document.getElementById('main-chart'), d));
+}
+
+function setSite(s) { curSite = s; render(); }
+function setFlow(f) { curFlow = f; render(); }
+
+render();
+let rt;
+window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 150); });
+</script>
+</body>
+</html>

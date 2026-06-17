@@ -1,0 +1,84 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(*)",
+      "PowerShell(*)",
+      "Read(*)",
+      "Edit(*)",
+      "Write(*)",
+      "Glob(*)",
+      "Grep(*)",
+      "WebFetch(*)",
+      "WebSearch(*)",
+      "TodoWrite(*)",
+      "mcp__datty__*",
+      "mcp__ava__consultar_ava",
+      "mcp__ava__show_user_knowledge",
+      "mcp__ava__show_user_stats",
+      "mcp__ava__listar_conversaciones",
+      "mcp__ava__crear_thread_desde_contexto",
+      "mcp__ava__dar_feedback_ava",
+      "mcp__ava__delete_knowledge_entry",
+      "mcp__ava__update_knowledge_entry",
+      "mcp__ava__delete_thread"
+    ],
+    "defaultMode": "acceptEdits"
+  },
+  "model": "opus[1m]",
+  "hooks": {
+    "PreCompact": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'UNCOMMITTED=$(cd \"C:/Users/nrapisardi/CLAUDE TOOLS\" && git status --short 2>/dev/null | wc -l | tr -d \" \"); MEMORY_AGE=$(cd \"C:/Users/nrapisardi/CLAUDE TOOLS/memory\" && find . -name \"*.md\" -newer MEMORY.md 2>/dev/null | wc -l | tr -d \" \"); echo \"\"; echo \"━━━ PRE-COMPACT CHECK ━━━\"; if [ \"$UNCOMMITTED\" -gt 0 ]; then echo \"⚠️  Hay $UNCOMMITTED archivo(s) sin commitear en CLAUDE TOOLS\"; else echo \"✅ Git: sin cambios pendientes\"; fi; echo \"💡 Tip: corré /pre-compact para un análisis completo antes de compactar\"; echo \"━━━━━━━━━━━━━━━━━━━━━━━━\"'",
+            "statusMessage": "Verificando estado pre-compact..."
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "matcher": "manual",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"C:/Users/nrapisardi/CLAUDE TOOLS\" && git add PROJECTS/ memory/ .gitignore README.md *.html *.md 2>/dev/null; git -c gpg.program=\"\" diff --cached --quiet || git -c gpg.program=\"\" commit --no-gpg-sign -m \"auto-commit: proyectos + memoria [$(date +%Y-%m-%d)]\" 2>/dev/null || true",
+            "statusMessage": "Guardando cambios en git..."
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'input=$(cat); prompt=$(echo \"$input\" | grep -o \"\\\"prompt\\\":\\\"[^\\\"]*\\\"\" | sed \"s/\\\"prompt\\\":\\\"//;s/\\\"$//\"); if echo \"$prompt\" | grep -qi \"od.sellers\\|open.data.sellers\"; then cd \"C:/Users/nrapisardi/repos/od-sellers-hub\" && git pull 2>&1 | tail -3; fi'",
+            "statusMessage": "Actualizando od-sellers-hub...",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'input=$(cat); if echo \"$input\" | grep -q \"bq.*query\"; then echo \"[$(date +\"%Y-%m-%d %H:%M\")] $input\" >> ~/bq-history.log; fi'"
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "grid-sharing@meli-claude-marketplace": true
+  },
+  "autoMemoryDirectory": "C:/Users/nrapisardi/CLAUDE TOOLS/memory/",
+  "skipDangerousModePermissionPrompt": true,
+  "effortLevel": "xhigh"
+}

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plata | Ambassadors & CAC · Jun 2026</title>
+<style>
+:root{
+  --fg:#fff;--fg2:rgba(255,255,255,.72);--fg3:rgba(255,255,255,.5);--fg4:rgba(255,255,255,.32);
+  --bg:#1F1F1F;--bgbody:#111;--card:rgba(255,255,255,.05);--card2:rgba(255,255,255,.03);
+  --gold:#FFD700;--goldm:rgba(255,215,0,.5);--goldx:rgba(255,215,0,.3);
+  --sep:rgba(255,215,0,.18);--sepw:rgba(255,255,255,.08);
+  --divg:linear-gradient(to bottom,transparent,rgba(255,215,0,.38),transparent);
+}
+body.light{
+  --fg:#181818;--fg2:rgba(0,0,0,.7);--fg3:rgba(0,0,0,.52);--fg4:rgba(0,0,0,.34);
+  --bg:#F0F0F0;--bgbody:#E0E0E0;--card:rgba(0,0,0,.05);--card2:rgba(0,0,0,.03);
+  --gold:#9A5E00;--goldm:rgba(130,70,0,.6);--goldx:rgba(120,65,0,.35);
+  --sep:rgba(140,85,0,.2);--sepw:rgba(0,0,0,.08);
+  --divg:linear-gradient(to bottom,transparent,rgba(0,0,0,.18),transparent);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter','Helvetica Neue',Arial,sans-serif;background:var(--bgbody);width:100vw;height:100vh;overflow:hidden;color:var(--fg);user-select:none;}
+#deck{position:relative;width:100vw;height:100vh;overflow:hidden;cursor:pointer;}
+.slide{position:absolute;inset:0;padding:36px 52px;display:none;flex-direction:column;background:var(--bg);overflow:hidden;}
+.slide.active{display:flex;}
+
+/* COVER */
+.wave{position:absolute;right:-100px;bottom:-100px;width:580px;height:480px;background:linear-gradient(135deg,#FFD700,#FFB800,#FF9500);border-radius:58% 42% 48% 52%/42% 58% 42% 58%;opacity:.9;z-index:0;pointer-events:none;}
+.wave2{position:absolute;right:-50px;bottom:-50px;width:420px;height:340px;background:rgba(255,215,0,.12);border-radius:42% 58% 58% 42%/58% 42% 58% 42%;z-index:0;pointer-events:none;}
+
+/* NAV */
+#toggleMode{position:fixed;top:18px;right:64px;z-index:400;background:rgba(255,215,0,.1);border:1px solid var(--goldx);color:var(--gold);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;}
+body.light #toggleMode{background:rgba(0,0,0,.07);border-color:rgba(0,0,0,.16);color:#555;}
+#navDots{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:300;}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,215,0,.28);cursor:pointer;transition:all .2s;}
+.dot.active{background:var(--gold);transform:scale(1.4);}
+body.light .dot{background:rgba(0,0,0,.16);} body.light .dot.active{background:var(--gold);}
+#navBtns{position:fixed;bottom:24px;right:56px;display:flex;gap:10px;z-index:300;}
+#navBtns button{background:rgba(255,215,0,.08);border:1px solid var(--goldx);color:var(--gold);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;}
+body.light #navBtns button{background:rgba(0,0,0,.06);color:var(--gold);border-color:rgba(0,0,0,.14);}
+#slideNum{position:fixed;bottom:30px;left:52px;font-size:12px;color:var(--fg4);letter-spacing:2px;z-index:300;}
+
+/* LAYOUT */
+.two-col{display:flex;flex-direction:row;gap:28px;flex:1;min-height:0;}
+.col-l{width:46%;flex-shrink:0;display:flex;flex-direction:column;min-height:0;}
+.col-r{flex:1;display:flex;flex-direction:column;min-height:0;}
+.divider{width:1px;flex-shrink:0;background:var(--divg);align-self:stretch;}
+
+/* HEADER */
+.sh-num{font-size:11px;letter-spacing:3px;color:var(--goldm);text-transform:uppercase;margin-bottom:3px;}
+.sh-title{font-size:28px;font-weight:900;color:var(--fg);line-height:1.2;margin-bottom:14px;}
+
+/* STAT BLOCK — todas doradas, sin arcoíris */
+.stat-block{background:var(--card);border-radius:12px;border-top:4px solid rgba(255,255,255,.15);padding:20px 22px;display:flex;flex-direction:column;justify-content:center;}
+.stat-num{font-weight:900;color:var(--gold);line-height:1;letter-spacing:-3px;font-family:'Helvetica Neue',Arial,sans-serif;}
+.stat-label{font-size:16px;font-weight:800;color:var(--fg);text-transform:uppercase;letter-spacing:.5px;margin-top:8px;}
+.stat-ctx{font-size:14px;color:var(--fg3);line-height:1.45;margin-top:5px;}
+.stat-ctx strong{color:var(--fg2);}
+
+/* FUNCIÓN ITEMS — llenan el espacio disponible */
+.fn-list{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0;}
+.fn-item{flex:1;background:var(--card);border-radius:10px;padding:14px 18px;border-left:3px solid rgba(255,255,255,.2);display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:0;}
+.fn-title{font-size:19px;font-weight:800;color:var(--fg);line-height:1.2;}
+.fn-desc{font-size:15px;color:var(--fg3);line-height:1.4;}
+.fn-desc strong{color:var(--fg2);}
+
+/* CAC ROWS — llenan el espacio */
+.cac-list{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0;}
+.cac-row{flex:1;background:var(--card);border-radius:12px;padding:18px 22px;border-top:4px solid rgba(255,255,255,.15);display:flex;align-items:center;gap:20px;min-height:0;}
+.cac-num{font-size:72px;font-weight:900;color:var(--gold);line-height:1;letter-spacing:-3px;font-family:'Helvetica Neue',Arial,sans-serif;min-width:160px;}
+.cac-info{flex:1;}
+.cac-escenario{font-size:18px;font-weight:800;color:var(--fg);margin-bottom:4px;}
+.cac-detail{font-size:14px;color:var(--fg3);line-height:1.4;}
+.cac-detail strong{color:var(--fg2);}
+
+/* SEPARADOR DORADO TENUE en tablas */
+.sep-line{height:1px;background:var(--sepw);}
+
+/* LIGHT MODE */
+body.light .stat-block{background:rgba(0,0,0,.05);}
+body.light .fn-item{background:rgba(0,0,0,.05);}
+body.light .cac-row{background:rgba(0,0,0,.05);}
+body.light .wave{opacity:.72;} body.light .wave2{opacity:.36;}
+</style>
+</head>
+<body>
+<button id="toggleMode" onclick="document.body.classList.toggle('light');this.textContent=document.body.classList.contains('light')?'☀️':'🌙'">🌙</button>
+<div id="deck">
+
+<!-- ══ S1: COVER ══ -->
+<div class="slide active" id="slide1">
+  <div class="wave"></div><div class="wave2"></div>
+  <div style="position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;flex:1">
+    <div style="font-size:11px;font-weight:700;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:18px">
+      Deep Dive · Apéndice CI · Junio 2026 · <span style="color:var(--fg4)">Datos inferidos desde fuentes públicas</span>
+    </div>
+    <h1 style="font-weight:900;letter-spacing:-2px;line-height:1.05;color:var(--fg)">
+      <span style="display:block;font-size:68px;white-space:nowrap">Plata | Canal Ambassadors</span>
+      <span style="display:block;font-size:68px;white-space:nowrap">& Modelo de Costos</span>
+    </h1>
+    
+  </div>
+  <div style="position:relative;z-index:2">
+    <div style="display:flex;align-items:center;gap:10px">
+      <img src="data:image/png;base64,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" width="40" height="40" style="border-radius:8px;object-fit:contain" alt="mp">
+      <span style="font-size:15px;font-weight:700;color:var(--fg2)">mercado pago</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S2: CANAL EMBAJADORES ══ -->
+<div class="slide" id="slide2">
+  <div class="sh-num">01 — CANAL EMBAJADORES</div>
+  <div class="sh-title">Red física propia | +90 ciudades · +1K ambassadors · 92% de activación</div>
+  <div class="two-col">
+
+    <!-- LEFT: 4 stats que llenan el espacio -->
+    <div class="col-l" style="gap:10px">
+      <div style="display:flex;gap:10px;flex:1">
+        <div class="stat-block" style="flex:1">
+          <div class="stat-num" style="font-size:72px">+90</div>
+          <div class="stat-label">Ciudades</div>
+          <div class="stat-ctx">Cobertura nacional. 2 perfiles: estándar y "Special" (vehículo propio).</div>
+        </div>
+        <div class="stat-block" style="flex:1">
+          <div class="stat-num" style="font-size:72px">+1K</div>
+          <div class="stat-label">Ambassadors activos</div>
+          <div class="stat-ctx">Red de campo propia. Primer contacto humano de Plata con el usuario.</div>
+        </div>
+      </div>
+      <div class="stat-block" style="flex:1">
+        <div class="stat-num" style="font-size:88px">92%</div>
+        <div class="stat-label">Tasa de activación</div>
+        <div class="stat-ctx">vs <strong>~57%</strong> promedio industria fintech MX.</div>
+      </div>
+      <div class="stat-block" style="flex:1">
+        <div class="stat-num" style="font-size:52px;letter-spacing:-2px">MXN 30</div>
+        <div class="stat-label">Comisión actual por tarjeta</div>
+        <div class="stat-ctx"><strong>−75% vs lanzamiento</strong> (era MXN 120 en 2023). Señal de optimización de costos a escala.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- RIGHT: 4 funciones que llenan el espacio -->
+    <div class="col-r">
+      <div style="font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--goldm);margin-bottom:10px">¿Qué hace un ambassador?</div>
+      <div class="fn-list">
+        <div class="fn-item">
+          <div class="fn-title">📦 Entrega física de tarjeta</div>
+          <div class="fn-desc">Primer contacto humano de Plata con el usuario. Entrega en domicilio o punto acordado.</div>
+        </div>
+        <div class="fn-item">
+          <div class="fn-title">📲 Activa la tarjeta in-situ</div>
+          <div class="fn-desc">Explica la app en el momento de entrega — <strong>esto explica el 92% de activación</strong> vs 57% del canal digital.</div>
+        </div>
+        <div class="fn-item">
+          <div class="fn-title">🔁 Captura referidos en campo</div>
+          <div class="fn-desc">El cliente da el teléfono de un conocido en el momento de entrega. Lead sin que el usuario use la app.</div>
+        </div>
+        <div class="fn-item">
+          <div class="fn-title">❄️ Prospección en frío</div>
+          <div class="fn-desc">El rol incluye "atraer nuevos clientes en campo" — <strong>no solo entrega: también origina leads</strong> presencialmente.</div>
+        </div>
+        <div class="fn-item" style="border-left-color:var(--goldm);background:rgba(255,215,0,.04)">
+          <div class="fn-title">🏆 Programa Ambassador (top-referrers)</div>
+          <div class="fn-desc">Los ambassadors con mayor performance acceden a un programa separado con <strong>T&C propios, límites de crédito elevados y cashback extra.</strong> Incentivo de escalada para los mejores.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S3: MODELO DE COSTOS / CAC ══ -->
+<div class="slide" id="slide3">
+  <div class="sh-num">02 — MODELO DE COSTOS</div>
+  <div class="sh-title">Ambassador — Estructura de Costos</div>
+  <div class="two-col">
+
+    <!-- LEFT: estructura de remuneración como hero + CAC secundario -->
+    <div class="col-l" style="gap:10px">
+      <div style="font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--goldm)">Estructura de remuneración · Ambassador/mes</div>
+
+      <!-- Hero: costo fijo total -->
+      <div class="stat-block" style="flex:0 0 auto">
+        <div class="stat-num" style="font-size:72px">MXN 12,520</div>
+        <div class="stat-label">Costo fijo / mes (sin comisiones)</div>
+        <div class="stat-ctx">Base para el cálculo del CAC por canal.</div>
+      </div>
+
+      <!-- Breakdown de componentes -->
+      <div style="flex:1;display:flex;flex-direction:column;gap:0;background:var(--card);border-radius:12px;overflow:hidden;border-top:4px solid var(--gold)">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 18px;border-bottom:1px solid var(--sepw)">
+          <div style="font-size:17px;font-weight:700;color:var(--fg)">Salario base</div>
+          <div style="font-size:26px;font-weight:900;color:var(--gold);letter-spacing:-1px;font-family:'Helvetica Neue',Arial,sans-serif;">MXN 9,000</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 18px;border-bottom:1px solid var(--sepw)">
+          <div style="font-size:17px;font-weight:700;color:var(--fg)">Apoyo de transporte</div>
+          <div style="font-size:26px;font-weight:900;color:var(--gold);letter-spacing:-1px;font-family:'Helvetica Neue',Arial,sans-serif;">MXN 1,000</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 18px;border-bottom:1px solid var(--sepw)">
+          <div>
+            <div style="font-size:17px;font-weight:700;color:var(--fg)">IMSS + prestaciones de ley</div>
+            <div style="font-size:12px;color:var(--fg4)">~28% sobre salario · estimado estándar MX</div>
+          </div>
+          <div style="font-size:26px;font-weight:900;color:var(--fg3);letter-spacing:-1px;font-family:'Helvetica Neue',Arial,sans-serif;">~MXN 2,520</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 18px;border-bottom:1px solid var(--sepw)">
+          <div>
+            <div style="font-size:17px;font-weight:700;color:var(--fg)">Bono garantizado (mes 1)</div>
+            <div style="font-size:12px;color:var(--fg4)">Solo primer mes · no recurrente</div>
+          </div>
+          <div style="font-size:26px;font-weight:900;color:var(--fg3);letter-spacing:-1px;font-family:'Helvetica Neue',Arial,sans-serif;">MXN 8,000</div>
+        </div>
+        <div style="padding:13px 18px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+            <div style="flex:1">
+              <div style="font-size:17px;font-weight:700;color:var(--fg)">Comisiones por tarjeta entregada</div>
+              <div style="font-size:13px;color:var(--fg3);margin-top:3px"><strong style="color:var(--fg2)">Sin tope</strong></div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:26px;font-weight:900;color:var(--gold);letter-spacing:-1px;font-family:'Helvetica Neue',Arial,sans-serif;">MXN 30</div>
+              <div style="font-size:11px;color:var(--fg4)">/tarjeta · sin tope</div>
+            </div>
+          </div>
+          <!-- Barra de optimización operativa -->
+          <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--sepw)">
+            <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--goldm);margin-bottom:8px">Optimización operativa</div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="text-align:center">
+                <div style="font-size:28px;font-weight:900;color:var(--fg4);letter-spacing:-1px;font-family:'Helvetica Neue',Arial,sans-serif;">120</div>
+                <div style="font-size:11px;color:var(--fg4)">2023</div>
+              </div>
+              <div style="flex:1;height:3px;background:linear-gradient(90deg,var(--fg4),var(--gold));border-radius:99px"></div>
+              <div style="text-align:center">
+                <div style="font-size:28px;font-weight:900;color:var(--gold);letter-spacing:-1px;font-family:'Helvetica Neue',Arial,sans-serif;">30</div>
+                <div style="font-size:11px;color:var(--goldm)">2026</div>
+              </div>
+              <div style="background:rgba(255,215,0,.1);border:1px solid var(--goldx);border-radius:6px;padding:4px 10px">
+                <div style="font-size:18px;font-weight:900;color:var(--gold)">−75%</div>
+                <div style="font-size:10px;color:var(--fg4)">en 3 años</div>
+              </div>
+            </div>
+            <div style="font-size:12px;color:var(--fg3);margin-top:8px;line-height:1.4">
+              Plata comprimió el costo variable del canal mientras escalaba. Patrón típico: penetración agresiva → optimización del margen.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding:8px 14px;background:var(--card2);border-radius:8px;font-size:11px;color:var(--fg4);border:1px solid var(--sepw);">
+        ⚠️ Reconstrucción desde datos públicos (ofertas laborales, reseñas Indeed, T&C). Cifras son estimaciones.
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- RIGHT: CAC hero central + rango + comparación referidos -->
+    <div class="col-r" style="gap:12px">
+
+      <!-- 1. Beneficios del modelo de activación presencial -->
+      <div class="stat-block" style="flex:2;padding:24px 24px">
+        <div style="font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--goldm);margin-bottom:14px">Beneficios del modelo de activación presencial</div>
+        <div style="display:flex;flex-direction:column;gap:8px;flex:1;justify-content:space-evenly">
+          <div style="display:flex;align-items:flex-start;gap:12px">
+            <div style="font-size:26px;font-weight:900;color:var(--gold);min-width:32px;line-height:1">01</div>
+            <div>
+              <div style="font-size:19px;font-weight:800;color:var(--fg)">Valida domicilio declarado</div>
+              <div style="font-size:15px;color:var(--fg3)">Entrega física confirma la dirección real del usuario.</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:12px">
+            <div style="font-size:26px;font-weight:900;color:var(--gold);min-width:32px;line-height:1">02</div>
+            <div>
+              <div style="font-size:19px;font-weight:800;color:var(--fg)">Reduce fraude a cero</div>
+              <div style="font-size:15px;color:var(--fg3)">El contacto presencial elimina la fricción y el riesgo de identidades falsas.</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:12px">
+            <div style="font-size:26px;font-weight:900;color:var(--gold);min-width:32px;line-height:1">03</div>
+            <div>
+              <div style="font-size:19px;font-weight:800;color:var(--fg)">Facilita engagement acelerado</div>
+              <div style="font-size:15px;color:var(--fg3)">El ambassador activa la app y enseña a usarla in-situ — first use garantizado.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. CAC hero -->
+      <div style="font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--goldm)">CAC estimado por escenario</div>
+      <div class="stat-block" style="flex:0 0 auto;justify-content:center;align-items:center;text-align:center;padding:10px 16px">
+        <div style="font-size:13px;color:var(--fg4);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px">Escenario base · más probable</div>
+        <div style="font-size:62px;font-weight:900;color:var(--gold);line-height:1;letter-spacing:-3px;font-family:'Helvetica Neue',Arial,sans-serif;">146</div>
+        <div style="font-size:15px;font-weight:700;color:var(--fg);margin-top:4px">MXN · 120 entregas/mes</div>
+        <div style="margin:10px 0 6px;position:relative;width:85%">
+          <div style="height:4px;background:var(--sepw);border-radius:99px;position:relative">
+            <div style="position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,rgba(255,215,0,.25),var(--gold),rgba(255,215,0,.25));border-radius:99px"></div>
+            <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;background:var(--gold);border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 8px rgba(255,215,0,.5)"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:8px">
+            <div style="text-align:left">
+              <div style="font-size:20px;font-weight:900;color:var(--fg3);font-family:'Helvetica Neue',Arial,sans-serif;">101</div>
+              <div style="font-size:11px;color:var(--fg4);text-transform:uppercase;letter-spacing:1px">Optimista</div>
+              <div style="font-size:11px;color:var(--fg4)">200 entregas/mes</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:20px;font-weight:900;color:var(--fg4);font-family:'Helvetica Neue',Arial,sans-serif;">203</div>
+              <div style="font-size:11px;color:var(--fg4);text-transform:uppercase;letter-spacing:1px">Pesimista</div>
+              <div style="font-size:11px;color:var(--fg4)">80 entregas/mes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Comparación vs referidos -->
+      <div class="stat-block" style="flex:0 0 auto;padding:10px 16px">
+        <div style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--goldm);margin-bottom:10px">vs. Referidos "Trae a un Amigo"</div>
+        <div style="display:flex;align-items:center;gap:14px">
+          <div style="text-align:center">
+            <div style="font-size:40px;font-weight:900;color:var(--fg3);line-height:1;letter-spacing:-2px;font-family:'Helvetica Neue',Arial,sans-serif;">~225</div>
+            <div style="font-size:13px;color:var(--fg4);margin-top:3px">MXN referidos</div>
+          </div>
+          <div style="font-size:20px;color:var(--fg4)">vs</div>
+          <div style="text-align:center">
+            <div style="font-size:40px;font-weight:900;color:var(--gold);line-height:1;letter-spacing:-2px;font-family:'Helvetica Neue',Arial,sans-serif;">~146</div>
+            <div style="font-size:13px;color:var(--goldm);margin-top:3px">MXN ambassadors</div>
+          </div>
+          <div style="flex:1;font-size:13px;color:var(--fg3);line-height:1.4;">
+            Ambassadors son más baratos <strong style="color:var(--fg2)">y</strong> alcanzan segmentos subbancarizados sin red digital.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</div>
+<div id="navDots"></div>
+<div id="navBtns"><button onclick="prev()">&#8249;</button><button onclick="next()">&#8250;</button></div>
+<div id="slideNum"></div>
+<script>
+const slides=document.querySelectorAll('.slide'),dotsEl=document.getElementById('navDots'),numEl=document.getElementById('slideNum');
+let cur=0;
+slides.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>go(i);dotsEl.appendChild(d);});
+function ui(){dotsEl.querySelectorAll('.dot').forEach((d,i)=>d.className='dot'+(i===cur?' active':''));numEl.textContent=String(cur+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');}
+function go(n){slides[cur].classList.remove('active');cur=((n%slides.length)+slides.length)%slides.length;slides[cur].classList.add('active');ui();}
+function next(){go(cur+1);}function prev(){go(cur-1);}
+document.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' '].includes(e.key)){e.preventDefault();next();}if(['ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();prev();}});
+document.getElementById('deck').addEventListener('click',e=>{if(!e.target.closest('#navBtns,#navDots,#toggleMode'))next();});
+ui();
+</script>
+</body>
+</html
+<div id="navDots"></div>
+<div id="navBtns"><button onclick="prev()">&#8249;</button><button onclick="next()">&#8250;</button></div>
+<div id="slideNum"></div>
+<script>
+const slides=document.querySelectorAll('.slide'),dotsEl=document.getElementById('navDots'),numEl=document.getElementById('slideNum');
+let cur=0;
+slides.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>go(i);dotsEl.appendChild(d);});
+function ui(){dotsEl.querySelectorAll('.dot').forEach((d,i)=>d.className='dot'+(i===cur?' active':''));numEl.textContent=String(cur+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');}
+function go(n){slides[cur].classList.remove('active');cur=((n%slides.length)+slides.length)%slides.length;slides[cur].classList.add('active');ui();}
+function next(){go(cur+1);}function prev(){go(cur-1);}
+document.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' '].includes(e.key)){e.preventDefault();next();}if(['ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();prev();}});
+document.getElementById('deck').addEventListener('click',e=>{if(!e.target.closest('#navBtns,#navDots,#toggleMode'))next();});
+ui();
+</script>
+</body>
+</html>

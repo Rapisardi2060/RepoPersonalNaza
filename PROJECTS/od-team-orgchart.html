@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Data Team — Scopes</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #F1F5F9;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  padding: 32px 16px 64px;
+  min-height: 100vh;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.page-header .eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #94A3B8;
+  margin-bottom: 6px;
+}
+.page-header h1 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.02em;
+}
+
+.chart-scroll { overflow-x: auto; }
+
+.chart {
+  position: relative;
+  width: 1060px;
+  height: 640px;
+  margin: 0 auto;
+}
+
+svg.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* ─── Cards ─── */
+.card {
+  position: absolute;
+  background: #fff;
+  border-radius: 14px;
+  padding: 13px 15px 13px;
+  box-shadow:
+    0 1px 3px rgba(0,0,0,0.07),
+    0 0 0 1px rgba(0,0,0,0.07);
+  width: 178px;
+  transform: translateX(-50%);
+}
+.card:hover {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.11), 0 0 0 1px rgba(0,0,0,0.07);
+  transform: translateX(-50%) translateY(-2px);
+  transition: all .15s ease;
+}
+
+.card-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #0F172A;
+  margin-bottom: 9px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.chip {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  line-height: 1.7;
+}
+
+/* ─── Card variants ─── */
+#card-naza {
+  width: 200px;
+  border-top: 3px solid #7C3AED;
+}
+.chip-naza  { background: #F5F3FF; color: #6D28D9; }
+
+/* Individuals L1 */
+.card-ind-l1  { border-top: 3px solid #2563EB; }
+.chip-ind-l1  { background: #EFF6FF; color: #1D4ED8; }
+
+/* Individuals L2 */
+.card-ind-l2  { border-top: 3px solid #60A5FA; }
+.chip-ind-l2  { background: #DBEAFE; color: #1E40AF; }
+
+/* Sellers L1 */
+.card-sel-l1  { border-top: 3px solid #D97706; }
+.chip-sel-l1  { background: #FEF3C7; color: #92400E; }
+
+/* Sellers L2 */
+.card-sel-l2  { border-top: 3px solid #FCD34D; }
+.chip-sel-l2  { background: #FEF9C3; color: #854D0E; }
+
+/* ─── Group badges ─── */
+.badge {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 5px 16px;
+  border-radius: 999px;
+}
+.badge-ind { background: #DBEAFE; color: #1D4ED8; }
+.badge-sel { background: #FEF3C7; color: #D97706; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="eyebrow">Credit Analytics · Open Data</div>
+  <h1>Equipo &amp; Scopes</h1>
+</div>
+
+<div class="chart-scroll">
+<div class="chart">
+  <svg class="lines" id="svg-lines"></svg>
+
+  <!-- ─── NAZA ─── -->
+  <div class="card" id="card-naza" style="left:530px; top:20px;">
+    <div class="card-name">Naza Rapisardi</div>
+    <div class="chips">
+      <span class="chip chip-naza">Open Data Cross</span>
+    </div>
+  </div>
+
+  <!-- ─── GROUP BADGES ─── -->
+  <div class="badge badge-ind" id="badge-ind" style="left:245px; top:140px;">Open Data Individuals</div>
+  <div class="badge badge-sel" id="badge-sel" style="left:800px; top:140px;">Open Data Sellers</div>
+
+  <!-- ─── INDIVIDUALS ─── -->
+
+  <!-- Juana Galperin · direct report -->
+  <div class="card card-ind-l1" id="card-juana" style="left:112px; top:200px;">
+    <div class="card-name">Juana Galperin</div>
+    <div class="chips">
+      <span class="chip chip-ind-l1">Flujo Decisión Online</span>
+      <span class="chip chip-ind-l1">Porotaje</span>
+      <span class="chip chip-ind-l1">BAU Business &amp; X-Sell</span>
+    </div>
+  </div>
+
+  <!-- Sol Salgado · direct report, manages Nico -->
+  <div class="card card-ind-l1" id="card-sol" style="left:358px; top:200px;">
+    <div class="card-name">Sol Salgado</div>
+    <div class="chips">
+      <span class="chip chip-ind-l1">Unidentified Users</span>
+      <span class="chip chip-ind-l1">Flujo de Mejora</span>
+      <span class="chip chip-ind-l1">Long Term Projects</span>
+    </div>
+  </div>
+
+  <!-- Nicolás del Campo · reports to Sol -->
+  <div class="card card-ind-l2" id="card-nico" style="left:358px; top:420px;">
+    <div class="card-name">Nicolás del Campo</div>
+    <div class="chips">
+      <span class="chip chip-ind-l2">FDM &amp; Unidentified Users</span>
+      <span class="chip chip-ind-l2">Fuentes de Info Externa</span>
+    </div>
+  </div>
+
+  <!-- ─── SELLERS ─── -->
+
+  <!-- Tomás Plugel · direct report -->
+  <div class="card card-sel-l1" id="card-tomas" style="left:650px; top:248px;">
+    <div class="card-name">Tomás Plugel</div>
+    <div class="chips">
+      <span class="chip chip-sel-l1">Porotaje</span>
+      <span class="chip chip-sel-l1">Fuentes Externas</span>
+      <span class="chip chip-sel-l1">Migración Linea Sellers &amp; Marca</span>
+
+    </div>
+  </div>
+
+  <!-- Ignacio García Guevara · direct report, manages Martu -->
+  <div class="card card-sel-l1" id="card-igna" style="left:920px; top:200px;">
+    <div class="card-name">Ignacio García Guevara</div>
+    <div class="chips">
+      <span class="chip chip-sel-l1">Head OD Sellers</span>
+    </div>
+  </div>
+
+  <!-- Martina Cappelloni · reports to Ignacio -->
+  <div class="card card-sel-l2" id="card-martu" style="left:920px; top:420px;">
+    <div class="card-name">Martina Cappelloni</div>
+    <div class="chips">
+      <span class="chip chip-sel-l2">Cont. Improvement</span>
+      <span class="chip chip-sel-l2">B2B &amp; Move Up Market</span>
+      <span class="chip chip-sel-l2">Unidentified Users</span>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+const svgEl  = document.getElementById('svg-lines');
+const chart  = document.querySelector('.chart');
+
+function rect(id) {
+  const el = document.getElementById(id);
+  const er = el.getBoundingClientRect();
+  const cr = chart.getBoundingClientRect();
+  return {
+    top:  er.top  - cr.top,
+    bot:  er.bottom - cr.top,
+    cx:   er.left - cr.left + er.width / 2
+  };
+}
+
+function mkPath(d, stroke, sw, dash) {
+  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  p.setAttribute('d', d);
+  p.setAttribute('fill', 'none');
+  p.setAttribute('stroke', stroke);
+  p.setAttribute('stroke-width', sw || 1.5);
+  p.setAttribute('stroke-linecap', 'round');
+  p.setAttribute('stroke-linejoin', 'round');
+  if (dash) p.setAttribute('stroke-dasharray', dash);
+  svgEl.appendChild(p);
+}
+
+function vline(x, y1, y2, col, sw) {
+  mkPath(`M${x},${y1} L${x},${y2}`, col, sw);
+}
+function hline(x1, y, x2, col, sw) {
+  mkPath(`M${x1},${y} L${x2},${y}`, col, sw);
+}
+function bezier(x1, y1, x2, y2, col, sw) {
+  const my = (y1 + y2) / 2;
+  mkPath(`M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`, col, sw);
+}
+
+window.addEventListener('load', () => {
+  const naza  = rect('card-naza');
+  const juana = rect('card-juana');
+  const sol   = rect('card-sol');
+  const nico  = rect('card-nico');
+  const tomas = rect('card-tomas');
+  const igna  = rect('card-igna');
+  const martu = rect('card-martu');
+  const bInd  = rect('badge-ind');
+  const bSel  = rect('badge-sel');
+
+  const GRAY  = '#CBD5E1';
+  const PURPLE= '#7C3AED';
+  const BLUE  = '#2563EB';
+  const BLUE2 = '#60A5FA';
+  const AMBER = '#D97706';
+  const AMBER2= '#FCD34D';
+
+  // ── Main vertical: Naza → pivot ──
+  const pivY = Math.round((naza.bot + bInd.top) / 2);
+  vline(naza.cx, naza.bot, pivY, GRAY, 1.5);
+
+  // ── Horizontal connector at pivY (ind ↔ sel) ──
+  hline(bInd.cx, pivY, bSel.cx, GRAY, 1.5);
+
+  // ── Down to group badges ──
+  vline(bInd.cx, pivY, bInd.top, GRAY, 1.5);
+  vline(bSel.cx, pivY, bSel.top, GRAY, 1.5);
+
+  // ── Individuals sub-tree ──
+  const indSubY = Math.round((bInd.bot + juana.top) / 2);
+  vline(bInd.cx, bInd.bot, indSubY, BLUE, 1.5);
+  hline(juana.cx, indSubY, sol.cx,  BLUE, 1.5);
+  vline(juana.cx, indSubY, juana.top, BLUE, 1.5);
+  vline(sol.cx,   indSubY, sol.top,   BLUE, 1.5);
+
+  // ── Sellers sub-tree (T recto, igna más arriba) ──
+  const selSubY = Math.round((bSel.bot + igna.top) / 2);
+  vline(bSel.cx,  bSel.bot, selSubY,    AMBER, 1.5);
+  hline(tomas.cx, selSubY,  igna.cx,    AMBER, 1.5);
+  vline(igna.cx,  selSubY,  igna.top,   AMBER, 1.5);
+  vline(tomas.cx, selSubY,  tomas.top,  AMBER, 1.5);
+
+  // ── Sol → Nico (vertical recta) ──
+  vline(sol.cx,  sol.bot,  nico.top,  BLUE2,  1.5);
+
+  // ── Ignacio → Martu (vertical recta) ──
+  vline(igna.cx, igna.bot, martu.top, AMBER2, 1.5);
+});
+</script>
+</body>
+</html>

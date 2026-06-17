@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notepad Pro — Gestión de Pendientes</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ─── Tokens ─────────────────────────────────────────────── */
+:root {
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --brand-yellow: #ffe600;
+  --brand-blue: #434ce4;
+  --r-4:4px;--r-6:6px;--r-8:8px;--r-12:12px;--r-16:16px;--r-20:20px;--r-full:9999px;
+  --shadow-low: 0 2px 4px rgba(40,40,52,.12);
+  --shadow-high: 0 8px 20px rgba(40,40,52,.18);
+  --transition: 180ms ease;
+}
+
+[data-theme="light"] {
+  --bg-page:       #f4f5f9;
+  --bg-card:       #ffffff;
+  --bg-input:      #ffffff;
+  --bg-sidebar:    #ffffff;
+  --bg-hover:      #f4f5f9;
+  --bg-active:     #e7e9f3;
+  --text-1:        #282834;
+  --text-2:        #646587;
+  --text-3:        #9c9ebf;
+  --border:        #d0d4e6;
+  --border-focus:  #434ce4;
+  --accent:        #434ce4;
+  --accent-quiet:  #e9f1ff;
+  --pos-loud:      #1f8923;--pos-quiet:#defade;
+  --cau-loud:      #d74009;--cau-quiet:#ffedc7;
+  --neg-loud:      #9e0015;--neg-quiet:#ffe5e9;
+  --neu-loud:      #646587;--neu-quiet:#e7e9f3;
+  --drag-ghost:    rgba(67,76,228,.08);
+  --scrollbar:     #d0d4e6;
+}
+
+[data-theme="dark"] {
+  --bg-page:       #111318;
+  --bg-card:       #1c1f27;
+  --bg-input:      #252830;
+  --bg-sidebar:    #161920;
+  --bg-hover:      #252830;
+  --bg-active:     #2e3140;
+  --text-1:        #f0f1f5;
+  --text-2:        #9a9dbf;
+  --text-3:        #5e607a;
+  --border:        #2e3140;
+  --border-focus:  #5c70fa;
+  --accent:        #5c70fa;
+  --accent-quiet:  rgba(92,112,250,.15);
+  --pos-loud:      #50d853;--pos-quiet:rgba(80,216,83,.15);
+  --cau-loud:      #ff9d47;--cau-quiet:rgba(255,157,71,.15);
+  --neg-loud:      #fb5067;--neg-quiet:rgba(251,80,103,.15);
+  --neu-loud:      #9a9dbf;--neu-quiet:rgba(154,157,191,.12);
+  --drag-ghost:    rgba(92,112,250,.12);
+  --scrollbar:     #2e3140;
+}
+
+/* ─── Reset ──────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{height:100%}
+body{
+  font-family:var(--font);font-size:14px;line-height:1.4;
+  background:var(--bg-page);color:var(--text-1);
+  height:100%;display:flex;flex-direction:column;
+  transition:background var(--transition),color var(--transition);
+}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--scrollbar);border-radius:var(--r-full)}
+button{font-family:var(--font);cursor:pointer;border:none;background:none}
+input,textarea,select{font-family:var(--font);outline:none;border:none}
+
+/* ─── Navbar ─────────────────────────────────────────────── */
+.navbar{
+  background:var(--brand-yellow);
+  height:52px;display:flex;align-items:center;
+  padding:0 24px;gap:16px;flex-shrink:0;
+  position:sticky;top:0;z-index:100;
+}
+.navbar-logo{height:26px;display:block}
+.navbar-title{
+  font-size:15px;font-weight:700;color:#1a1a2e;
+  border-left:2px solid rgba(0,0,0,.2);padding-left:16px;
+}
+.navbar-spacer{flex:1}
+.nav-pending-badge{
+  background:#1a1a2e;color:#ffe600;
+  border-radius:var(--r-full);padding:3px 10px;
+  font-size:12px;font-weight:700;letter-spacing:.4px;
+}
+.theme-btn{
+  width:34px;height:34px;border-radius:var(--r-8);
+  display:grid;place-items:center;font-size:17px;
+  background:rgba(0,0,0,.1);transition:background var(--transition);
+}
+.theme-btn:hover{background:rgba(0,0,0,.2)}
+.grid-indicator{
+  font-size:10px;font-weight:700;letter-spacing:.5px;
+  color:rgba(0,0,0,.55);padding:3px 8px;
+  border-radius:var(--r-full);background:rgba(0,0,0,.1);
+  transition:opacity var(--transition);cursor:default;
+}
+
+/* ─── Layout ─────────────────────────────────────────────── */
+.app{
+  display:grid;
+  grid-template-columns:240px 1fr;
+  flex:1;min-height:0;
+}
+.sidebar{
+  background:var(--bg-sidebar);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  overflow-y:auto;
+  transition:background var(--transition);
+}
+.main{
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+
+/* ─── Sidebar ────────────────────────────────────────────── */
+.sidebar-section{padding:16px;border-bottom:1px solid var(--border)}
+.sidebar-label{
+  font-size:10px;font-weight:700;letter-spacing:.8px;
+  text-transform:uppercase;color:var(--text-3);margin-bottom:10px;
+}
+.cat-list{display:flex;flex-direction:column;gap:2px}
+.cat-item{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 10px;border-radius:var(--r-8);cursor:pointer;
+  transition:background var(--transition);
+  user-select:none;
+}
+.cat-item:hover{background:var(--bg-hover)}
+.cat-item.active{background:var(--accent-quiet);}
+.cat-item.active .cat-name{color:var(--accent);font-weight:600}
+.cat-emoji{font-size:15px;width:20px;text-align:center}
+.cat-name{flex:1;font-size:13px;color:var(--text-1)}
+.cat-count{
+  font-size:11px;font-weight:600;color:var(--text-3);
+  background:var(--bg-hover);border-radius:var(--r-full);
+  padding:1px 7px;
+}
+.cat-item.active .cat-count{background:var(--accent);color:#fff}
+.add-cat-btn{
+  display:flex;align-items:center;gap:6px;
+  padding:7px 10px;border-radius:var(--r-8);
+  font-size:12px;color:var(--text-3);width:100%;
+  transition:background var(--transition),color var(--transition);
+  margin-top:4px;
+}
+.add-cat-btn:hover{background:var(--bg-hover);color:var(--accent)}
+
+/* ─── Keyboard shortcuts panel ───────────────────────────── */
+.shortcuts-panel{
+  padding:16px;margin-top:auto;border-top:1px solid var(--border);
+}
+.shortcut-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:3px 0;font-size:11px;
+}
+.shortcut-key{
+  background:var(--bg-hover);border:1px solid var(--border);
+  border-radius:var(--r-4);padding:1px 6px;font-size:10px;
+  font-weight:600;color:var(--text-2);font-family:monospace;
+}
+
+/* ─── Main content ───────────────────────────────────────── */
+.toolbar{
+  padding:14px 20px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;flex-shrink:0;
+  background:var(--bg-card);
+  transition:background var(--transition);
+}
+.search-wrap{
+  flex:1;display:flex;align-items:center;gap:8px;
+  background:var(--bg-input);border:1.5px solid var(--border);
+  border-radius:var(--r-12);padding:0 12px;
+  transition:border-color var(--transition),background var(--transition);
+}
+.search-wrap:focus-within{border-color:var(--border-focus)}
+.search-icon{color:var(--text-3);font-size:14px;flex-shrink:0}
+.search-input{
+  background:none;color:var(--text-1);font-size:13px;
+  padding:8px 0;flex:1;min-width:0;
+}
+.search-input::placeholder{color:var(--text-3)}
+.filter-select{
+  background:var(--bg-input);border:1.5px solid var(--border);
+  border-radius:var(--r-8);padding:7px 10px;font-size:12px;
+  color:var(--text-1);cursor:pointer;
+  transition:border-color var(--transition);
+}
+.filter-select:focus{border-color:var(--border-focus)}
+.sort-select{
+  background:var(--bg-input);border:1.5px solid var(--border);
+  border-radius:var(--r-8);padding:7px 10px;font-size:12px;
+  color:var(--text-1);cursor:pointer;
+  transition:border-color var(--transition);
+}
+.clear-done-btn{
+  background:var(--neg-quiet);color:var(--neg-loud);
+  border-radius:var(--r-8);padding:7px 14px;font-size:12px;font-weight:600;
+  transition:opacity var(--transition);white-space:nowrap;
+}
+.clear-done-btn:hover{opacity:.8}
+
+/* ─── Add item form ──────────────────────────────────────── */
+.add-form{
+  padding:14px 20px;border-bottom:1px solid var(--border);
+  display:flex;flex-direction:column;gap:6px;flex-shrink:0;
+  background:var(--bg-card);
+  transition:background var(--transition);
+}
+.add-form-row{display:flex;gap:8px;align-items:flex-start;}
+.add-description{
+  width:100%;background:var(--bg-input);border:1.5px solid var(--border);
+  border-radius:var(--r-8);padding:8px 14px;font-size:12px;
+  color:var(--text-1);resize:none;min-height:50px;
+  line-height:1.5;
+  transition:border-color var(--transition),background var(--transition);
+}
+.add-description:focus{border-color:var(--border-focus)}
+.add-description::placeholder{color:var(--text-3)}
+.add-input{
+  flex:1;background:var(--bg-input);border:1.5px solid var(--border);
+  border-radius:var(--r-12);padding:9px 14px;font-size:13px;
+  color:var(--text-1);transition:border-color var(--transition),background var(--transition);
+}
+.add-input:focus{border-color:var(--border-focus)}
+.add-input::placeholder{color:var(--text-3)}
+.add-meta{display:flex;gap:6px;align-items:center}
+.meta-select{
+  background:var(--bg-input);border:1.5px solid var(--border);
+  border-radius:var(--r-8);padding:8px 10px;font-size:12px;
+  color:var(--text-1);cursor:pointer;
+  transition:border-color var(--transition);
+}
+.meta-select:focus{border-color:var(--border-focus)}
+.date-input{
+  background:var(--bg-input);border:1.5px solid var(--border);
+  border-radius:var(--r-8);padding:7px 10px;font-size:12px;
+  color:var(--text-1);
+  transition:border-color var(--transition);
+}
+.date-input:focus{border-color:var(--border-focus)}
+.date-input::-webkit-calendar-picker-indicator{
+  filter:invert(.5);cursor:pointer;
+}
+.add-btn{
+  background:var(--accent);color:#fff;
+  border-radius:var(--r-12);padding:9px 18px;
+  font-size:13px;font-weight:600;
+  transition:opacity var(--transition),transform var(--transition);
+  white-space:nowrap;
+}
+.add-btn:hover{opacity:.88;transform:translateY(-1px)}
+.add-btn:active{transform:translateY(0)}
+
+/* ─── Items area ─────────────────────────────────────────── */
+.items-area{
+  flex:1;overflow-y:auto;padding:16px 20px;
+}
+.empty-state{
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:60px 20px;gap:12px;
+  color:var(--text-3);
+}
+.empty-icon{font-size:48px;opacity:.6}
+.empty-text{font-size:14px;font-weight:500}
+
+/* ─── Task item ──────────────────────────────────────────── */
+.task-item{
+  display:flex;align-items:flex-start;gap:10px;
+  background:var(--bg-card);border:1.5px solid var(--border);
+  border-radius:var(--r-12);padding:12px 14px;
+  margin-bottom:8px;cursor:grab;
+  transition:background var(--transition),border-color var(--transition),
+             box-shadow var(--transition),opacity var(--transition),transform var(--transition);
+  position:relative;
+  animation:slideIn .2s ease;
+}
+@keyframes slideIn{
+  from{opacity:0;transform:translateY(-8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.task-item:hover{box-shadow:var(--shadow-low);border-color:var(--text-3)}
+.task-item.dragging{
+  opacity:.5;cursor:grabbing;
+  box-shadow:var(--shadow-high);
+}
+.task-item.drag-over{
+  border-color:var(--accent);
+  background:var(--drag-ghost);
+}
+.task-item.completed{opacity:.55}
+.task-item.completed .task-text{
+  text-decoration:line-through;color:var(--text-3);
+}
+.task-item.removing{
+  animation:slideOut .2s ease forwards;
+}
+@keyframes slideOut{
+  from{opacity:1;transform:translateX(0)}
+  to{opacity:0;transform:translateX(20px);max-height:0;margin-bottom:0;padding:0}
+}
+
+.task-checkbox{
+  width:18px;height:18px;border-radius:var(--r-4);
+  border:2px solid var(--border);background:var(--bg-input);
+  flex-shrink:0;cursor:pointer;display:grid;place-items:center;
+  font-size:11px;transition:all var(--transition);margin-top:2px;
+}
+.task-checkbox:hover{border-color:var(--accent)}
+.task-checkbox.checked{
+  background:var(--pos-loud);border-color:var(--pos-loud);color:#fff;
+}
+
+.task-body{flex:1;min-width:0}
+.task-text{
+  font-size:13px;font-weight:500;color:var(--text-1);
+  word-break:break-word;line-height:1.45;
+  transition:color var(--transition);
+}
+.task-text-edit{
+  width:100%;background:var(--bg-input);border:1.5px solid var(--border-focus);
+  border-radius:var(--r-6);padding:4px 8px;font-size:13px;font-weight:500;
+  color:var(--text-1);resize:none;line-height:1.45;
+}
+.task-meta{
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px;
+  margin-top:6px;
+}
+.badge{
+  border-radius:var(--r-full);padding:2px 8px;
+  font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:3px;
+}
+.badge-cat{background:var(--accent-quiet);color:var(--accent)}
+.badge-high{background:var(--neg-quiet);color:var(--neg-loud)}
+.badge-medium{background:var(--cau-quiet);color:var(--cau-loud)}
+.badge-low{background:var(--pos-quiet);color:var(--pos-loud)}
+.badge-date{background:var(--neu-quiet);color:var(--neu-loud)}
+.badge-date.overdue{background:var(--neg-quiet);color:var(--neg-loud)}
+.badge-person{background:rgba(139,92,246,.12);color:#7c3aed;}
+[data-theme="dark"] .badge-person{background:rgba(139,92,246,.18);color:#a78bfa;}
+.task-corner-tags{
+  position:absolute;top:0;right:0;
+  display:flex;align-items:stretch;
+  border-radius:0 var(--r-12) 0 0;
+  overflow:hidden;
+}
+.task-team-tag, .task-person-tag{
+  font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+  padding:3px 10px;display:flex;align-items:center;
+}
+.task-team-tag.team-sellers{background:rgba(234,88,12,.18);color:#c2410c;}
+[data-theme="dark"] .task-team-tag.team-sellers{background:rgba(251,146,60,.18);color:#fb923c;}
+.task-team-tag.team-individuals{background:rgba(139,92,246,.18);color:#7c3aed;}
+[data-theme="dark"] .task-team-tag.team-individuals{background:rgba(167,139,250,.18);color:#a78bfa;}
+.task-team-tag.team-cross{background:rgba(6,182,212,.18);color:#0891b2;}
+[data-theme="dark"] .task-team-tag.team-cross{background:rgba(34,211,238,.18);color:#22d3ee;}
+.task-person-tag{background:rgba(15,118,110,.15);color:#0f766e;border-left:1px solid rgba(0,0,0,.06);}
+[data-theme="dark"] .task-person-tag{background:rgba(20,184,166,.15);color:#2dd4bf;}
+.person-input{width:150px;flex:none;}
+.timestamp{font-size:11px;color:var(--text-3)}
+
+.task-actions{
+  display:flex;gap:2px;align-items:flex-start;
+  opacity:0;transition:opacity var(--transition);
+  flex-shrink:0;
+}
+.task-item:hover .task-actions{opacity:1}
+.task-action-btn{
+  width:28px;height:28px;border-radius:var(--r-6);
+  display:grid;place-items:center;font-size:13px;
+  transition:background var(--transition);color:var(--text-3);
+}
+.task-action-btn:hover{background:var(--bg-hover);color:var(--text-1)}
+.task-delete-btn:hover{background:var(--neg-quiet);color:var(--neg-loud)}
+.drag-handle{
+  color:var(--text-3);font-size:13px;cursor:grab;
+  opacity:0;padding-top:2px;flex-shrink:0;
+  transition:opacity var(--transition);
+}
+.task-item:hover .drag-handle{opacity:1}
+
+/* ─── Task description (expandable on select) ───────────── */
+.task-description{
+  display:none;margin-top:8px;
+  padding-top:8px;border-top:1px dashed var(--border);
+}
+.task-item.selected .task-description{display:block}
+.task-item.selected{border-color:var(--accent)}
+.task-desc-area{
+  width:100%;background:transparent;border:none;
+  padding:2px 0;font-size:12px;color:var(--text-2);
+  resize:none;min-height:48px;line-height:1.6;
+  font-family:var(--font);
+}
+.task-desc-area:focus{outline:none;color:var(--text-1)}
+.task-desc-area::placeholder{color:var(--text-3);font-style:italic}
+
+/* ─── Notes section ──────────────────────────────────────── */
+.notes-panel{
+  border-top:1px solid var(--border);
+  flex-shrink:0;background:var(--bg-card);
+  transition:background var(--transition);
+}
+.notes-toggle{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 20px;cursor:pointer;
+  font-size:12px;font-weight:600;color:var(--text-2);
+  transition:color var(--transition);
+  user-select:none;
+}
+.notes-toggle:hover{color:var(--text-1)}
+.notes-toggle-icon{
+  font-size:10px;transition:transform var(--transition);
+}
+.notes-toggle-icon.open{transform:rotate(90deg)}
+.notes-body{
+  padding:0 20px 14px;
+  display:none;
+}
+.notes-body.open{display:block}
+.notes-textarea{
+  width:100%;background:var(--bg-input);border:1.5px solid var(--border);
+  border-radius:var(--r-12);padding:12px 14px;font-size:13px;
+  color:var(--text-1);resize:vertical;min-height:90px;max-height:240px;
+  line-height:1.6;
+  transition:border-color var(--transition),background var(--transition);
+}
+.notes-textarea:focus{border-color:var(--border-focus)}
+.notes-textarea::placeholder{color:var(--text-3)}
+
+/* ─── Footer ─────────────────────────────────────────────── */
+.footer{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 24px;font-size:11px;color:var(--text-3);
+  border-top:1px solid var(--border);flex-shrink:0;
+  background:var(--bg-card);
+  transition:background var(--transition);
+}
+.footer-logo{height:16px;opacity:.4}
+[data-theme="dark"] .footer-logo{filter:invert(1);opacity:.3}
+.export-btns{display:flex;gap:8px}
+.export-btn{
+  background:var(--bg-hover);border:1px solid var(--border);
+  border-radius:var(--r-6);padding:4px 10px;font-size:11px;font-weight:600;
+  color:var(--text-2);
+  transition:background var(--transition),color var(--transition);
+}
+.export-btn:hover{background:var(--accent-quiet);color:var(--accent);border-color:var(--accent)}
+
+/* ─── Modal (new category) ───────────────────────────────── */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.5);
+  z-index:200;display:grid;place-items:center;
+  opacity:0;pointer-events:none;transition:opacity var(--transition);
+}
+.modal-backdrop.open{opacity:1;pointer-events:all}
+.modal{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--r-20);padding:28px;min-width:320px;
+  box-shadow:var(--shadow-high);
+  transform:scale(.95);transition:transform var(--transition);
+}
+.modal-backdrop.open .modal{transform:scale(1)}
+.modal-title{font-size:16px;font-weight:700;margin-bottom:20px}
+.modal-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.modal-label{font-size:12px;font-weight:600;color:var(--text-2)}
+.modal-input{
+  background:var(--bg-input);border:1.5px solid var(--border);
+  border-radius:var(--r-8);padding:9px 12px;font-size:13px;
+  color:var(--text-1);
+  transition:border-color var(--transition);
+}
+.modal-input:focus{border-color:var(--border-focus)}
+.emoji-grid{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;
+}
+.emoji-btn{
+  width:36px;height:36px;border-radius:var(--r-8);
+  font-size:18px;display:grid;place-items:center;
+  border:2px solid transparent;
+  transition:background var(--transition),border-color var(--transition);
+  cursor:pointer;
+}
+.emoji-btn:hover{background:var(--bg-hover)}
+.emoji-btn.selected{border-color:var(--accent);background:var(--accent-quiet)}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:20px}
+.modal-cancel{
+  background:var(--bg-hover);color:var(--text-2);
+  border-radius:var(--r-8);padding:8px 16px;font-size:13px;font-weight:600;
+  transition:background var(--transition);
+}
+.modal-cancel:hover{background:var(--bg-active)}
+.modal-save{
+  background:var(--accent);color:#fff;
+  border-radius:var(--r-8);padding:8px 16px;font-size:13px;font-weight:600;
+  transition:opacity var(--transition);
+}
+.modal-save:hover{opacity:.88}
+
+/* ─── Toast ──────────────────────────────────────────────── */
+.toast{
+  position:fixed;bottom:20px;right:20px;z-index:300;
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--r-12);padding:12px 18px;
+  font-size:13px;font-weight:500;
+  box-shadow:var(--shadow-high);
+  transform:translateY(20px);opacity:0;
+  transition:transform .25s ease,opacity .25s ease;
+  pointer-events:none;
+}
+.toast.show{transform:translateY(0);opacity:1}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <img class="navbar-logo" src="data:image/png;base64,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" alt="MercadoPago">
+  <span class="navbar-title">Notepad Pro</span>
+  <span class="navbar-spacer"></span>
+  <span class="nav-pending-badge" id="pendingBadge">0 pendientes</span>
+  <span class="grid-indicator" id="gridIndicator" title="Estado GRID sync">○ GR</span>
+  <button class="theme-btn" id="themeBtn" title="Toggle tema">🌙</button>
+</nav>
+
+<!-- Main layout -->
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Categorías</div>
+      <div class="cat-list" id="catList"></div>
+      <button class="add-cat-btn" id="addCatBtn">
+        <span>＋</span> Nueva categoría
+      </button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Personas / Equipos</div>
+      <div class="cat-list" id="personList"></div>
+    </div>
+    <div class="shortcuts-panel">
+      <div class="sidebar-label">Atajos</div>
+      <div class="shortcut-row">
+        <span style="color:var(--text-2)">Nueva tarea</span>
+        <kbd class="shortcut-key">Ctrl+N</kbd>
+      </div>
+      <div class="shortcut-row">
+        <span style="color:var(--text-2)">Buscar</span>
+        <kbd class="shortcut-key">Ctrl+F</kbd>
+      </div>
+      <div class="shortcut-row">
+        <span style="color:var(--text-2)">Limpiar búsqueda</span>
+        <kbd class="shortcut-key">Esc</kbd>
+      </div>
+      <div class="shortcut-row">
+        <span style="color:var(--text-2)">Editar ítem</span>
+        <kbd class="shortcut-key">Dbl click</kbd>
+      </div>
+      <div class="shortcut-row">
+        <span style="color:var(--text-2)">Notas</span>
+        <kbd class="shortcut-key">Ctrl+M</kbd>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" id="searchInput" type="text" placeholder="Buscar tareas…">
+      </div>
+      <select class="filter-select" id="filterPriority">
+        <option value="">Todas las prioridades</option>
+        <option value="alta">🔴 Alta</option>
+        <option value="media">🟡 Media</option>
+        <option value="baja">🟢 Baja</option>
+      </select>
+      <select class="filter-select" id="filterTeam">
+        <option value="">Todos los equipos</option>
+        <option value="sellers">🏪 Sellers</option>
+        <option value="individuals">👤 Individuals</option>
+        <option value="cross">🌐 Cross</option>
+      </select>
+      <select class="filter-select" id="filterPerson">
+        <option value="">Todas las personas</option>
+      </select>
+      <select class="sort-select" id="sortBy">
+        <option value="created">📅 Más recientes</option>
+        <option value="priority">🎯 Prioridad</option>
+        <option value="alpha">🔤 A–Z</option>
+        <option value="deadline">⏰ Deadline</option>
+        <option value="person">👤 Persona A–Z</option>
+        <option value="team">🏷 Equipo A–Z</option>
+        <option value="team_person">🏷👤 Equipo › Persona</option>
+      </select>
+      <button class="clear-done-btn" id="clearDoneBtn">🗑 Limpiar completados</button>
+    </div>
+
+    <!-- Add form -->
+    <div class="add-form">
+      <div class="add-form-row">
+        <input class="add-input" id="addInput" type="text" placeholder="Título de la tarea… (Enter para agregar)">
+        <div class="add-meta">
+          <select class="meta-select" id="addCategory"></select>
+          <select class="meta-select" id="addPriority">
+            <option value="media">🟡 Media</option>
+            <option value="alta">🔴 Alta</option>
+            <option value="baja">🟢 Baja</option>
+          </select>
+          <input class="date-input person-input" id="addPerson" type="text" placeholder="👤 Persona…" list="personSuggestions" autocomplete="off">
+          <datalist id="personSuggestions"></datalist>
+          <select class="meta-select" id="addTeam">
+            <option value="sellers">🏪 Sellers</option>
+            <option value="individuals">👤 Individuals</option>
+            <option value="cross">🌐 Cross</option>
+          </select>
+        </div>
+        <button class="add-btn" id="addBtn">+ Agregar</button>
+      </div>
+      <textarea class="add-description" id="addDescription" placeholder="Descripción (opcional)…" rows="2"></textarea>
+    </div>
+
+    <!-- Items area -->
+    <div class="items-area" id="itemsArea">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">📝</div>
+        <div class="empty-text">Nada acá todavía</div>
+        <div style="font-size:12px;color:var(--text-3)">Presioná Ctrl+N o escribí arriba para empezar</div>
+      </div>
+    </div>
+
+    <!-- Notes panel -->
+    <div class="notes-panel">
+      <div class="notes-toggle" id="notesToggle">
+        <span class="notes-toggle-icon" id="notesToggleIcon">▶</span>
+        <span>📌 Notas libres</span>
+      </div>
+      <div class="notes-body" id="notesBody">
+        <textarea class="notes-textarea" id="notesTextarea" placeholder="Espacio libre para ideas, contexto o notas rápidas…"></textarea>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="export-btns">
+    <button class="export-btn" id="exportTxtBtn">⬇ Exportar .txt</button>
+    <button class="export-btn" id="copyBtn">📋 Copiar todo</button>
+  </div>
+  <img class="footer-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAI4AAAAlCAMAAACj+CEXAAAAolBMVEVMaXEIAIAFAIgKAIAJAYAOAIMGAIAJAIAJAIAJAIAJAYEKAYAJAH8KAYAJAIAJAX8KAIAJAIEJAIAJAH8JAH8FTbUHMKEJAYAJAIAFYMELD4oHKZwKAID///8AvP8NE4319PoWIpUNCYYyP6MAtvxsecAmMJwBqvTW1OuutNyCjMmRmtDJyeUDgdgDeNIEbMrl5PICmulTY7ZBUa0Did0CkeJpwjfHAAAAHHRSTlMAOwn40RAi7+AvdJNQr2jCRhmCn1r8/rml/fDtxpUefAAAAAlwSFlzAAALEwAACxMBAJqcGAAABg9JREFUeJzVWGl3qkgQbfZ9F1xyCQJKXBKTaPL//9qc6mb16XuZzOScmftBsKG7rrWXjP3XEVnhzLdt2/ZnrqTLPydIdv0/nC7FgbJ6SJenl4+Pl9Nr+rCC6bg/RMkDtN881mNjlb48PU6w+Vw+KJ70E3TM39GxPCX9fLyJp+XKnN3aI81CmTEtnFntQhS63S2TJZek6cOS5M4koWk5DKOOjj7z3ejq4GihLDeP9/GyUn/RkGUCMFxfARDodIgHAIK5liiAxSSVlgyfMRbS6zBsxphNW2xOR5/TKpKJnlwjnRrp/TVNl6fx2klxpj4UGRjBlJnG5QHwGdM4DctS+iW9u3WZ3+/S5G7PfHSyg2xip1NRXrbbc11lp0FlT4U60akDBL4DQIl9lQQ6wNzSbcDQ6B5BoquAGloeYLIYcDSZPmUD8MIZEdFiwJQ01yCWHeb187Yo0hcuevPxmpX7nGN9bArh3E8vadGcV2SSDioMmbEFYDOmAwkzoJDKF8CMifN1ADpjmmmakRvHEWM2kITEjjGJ6JgAOYE/Uo9Xr/M8f942VZmmWVXiQt9b7LZNhQpFfdjl+XE10o+BgNxAnKfA0wHD8zxPBeJISJyJS+vafhKQfRMbcMQBoD10213pwKaTvn4+HvZvzZlut2VVP3frPb2teoMOBY4BzxocydHBH/riMjg+VCCJuUJJvbBavhqgtK9Vu04YF11fSFVls99tq21+jTq+S0cHVElAb+l02tF1nQVAIsmhoMO1YwJRS0Pv1RgcJvLOZLljxRd35dhswnaVdo9O5zuypsktHVKYLlxIU7g5fCBxAVKyRQZShQ/HgMcP1aupxOay39dla6Z13bxd8TnHd+kkgOpalIaslg5JU90wIGE8DVHu8SmyEsk1gQXRM3wpVoBQhOuVQdbbut4ODM/FxJR5/ry6SyfqckjMOjpSm2wMnSoU6Jsp93nHiBjZULhbG66Ha3tMcajaoO9QRffoMM3h8nxuHuHDIit7FO08/RoO2XPWrzLZMbpcTVCKqt52IXQL++o4eM7xUrRavQ3ZksapiQeNZbXupllWnyc0y+pyvKyP9mDzdEqL4nyf0XMh7LnblsiWn9nNYvpvAbwuvS+L8pjnu2vH5XgrL+v1oalSXjEefpbOe1ezy7Isq3PdjBw5z9/qNwqwcqheq6G4/ACM175GZtv8rTg8X+rzyL33FOrretkXUl4TBCJ74S1EgxnZief43EkkZz5PWs6zRTBPfuds15hnA519nu/yfN0c6mbQz56S0CHtXnodOriZiGIzYiwUzYYh8YxGCDTGtDaKF1+nE/fWenwt952hSpFtjhTk++JwLF66XrXoqxZVZIMiNmCU2NS5SdmWVk1aXfDarsyJUhfGf4aFQT2vWdX6clPz6F43dDkXWcfm8RV9Vl4Ac5lZBiBZvD+QFSi06vBiBY2qgMWYC96JfBEBBu95TC/rHSloeyjP62cKqmO+boYX3hWqQQJtq+IAMWUU2bIB8LooqkPYNRJBVwG+ghDof/vjJq0gsvC6eiMN7aqmyPqO8KlA0m80APrRM+q8IqctEKwtzQ7gJrxN5fdftxYVk49RY/pRbC9konK3bg75W3XqfYvYGNotOlStlIDS/T+nQw3iyF6P78u0XOd77PMdymL05L0Yd7REh6pVDMQxkMh8hZlQiOQccLu+Jphs+yPIG7PJIJEWZbEsq2r5PnTumyWv1RM6HuNlPFxw7+ANzIKrhOLLlUTNliD6oC9DMoBqMmY9EY/NeOWjvA5YSjWmZ5B1aKgIfZO8iDquYE4ZySUVGQtPmf6KL4AGEBTLq3l4wOYlo25lWq0o1/DcZ7FunKKMKJoZ3uVF/DnPB38PMs1FwHisGvCZFlxCP+72dDQnUBOKfMszTdUT9UJKgoW04P4i+3NV9b5Tc6U2oWfL08hhnj6WGecyNEhjOjfOCWc0sGs0tHyDxfggMS0TijLLsqwURLgV7F/1fZsODaE2dXv9RPNt6HZr7ClM52ZSFc3pNeT2COXKtN+D5sZzsxvuASNw/HtKD+nPlBsn0F8X+PX/jv8j/gK9SgGqRn5lnwAAAABJRU5ErkJggg==" alt="MP">
+  <span>Generado con html-builder · 2026-04-11</span>
+</footer>
+
+<!-- Modal: nueva/editar categoría -->
+<div class="modal-backdrop" id="catModal">
+  <div class="modal">
+    <div class="modal-title" id="modalTitle">Nueva categoría</div>
+    <div class="modal-field">
+      <label class="modal-label">Nombre</label>
+      <input class="modal-input" id="modalCatName" type="text" placeholder="ej: Reuniones, Ideas, Urgente…">
+    </div>
+    <div class="modal-field">
+      <label class="modal-label">Emoji / Ícono</label>
+      <div class="emoji-grid" id="emojiGrid"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-cancel" id="modalCancel">Cancelar</button>
+      <button class="modal-save" id="modalSave">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── State ──────────────────────────────────────────────────
+
+const EMOJIS = ['📋','💡','🚀','🔥','⚡','📌','✅','🧠','🎯','📅','💼','🛠','🔍','📊','🗂','🏷','⭐','🔔','💬','🌐','🔒','🎨','📝','🏃','🤝','📞','🌱','⚙'];
+
+const PRIORITY_ORDER = { alta:0, media:1, baja:2 };
+
+let tasks = [];
+let categories = [];
+let activeCat = 'all';
+let dragSrc = null;
+let editingCatId = null;
+let selectedEmoji = '📋';
+let selectedTaskId = null;
+
+// ─── GRID Persistence ────────────────────────────────────────
+let _syncTimer = null;
+
+function buildGRIDPayload() {
+  return {
+    tasks,
+    categories,
+    notes: document.getElementById('notesTextarea').value,
+    theme: document.documentElement.getAttribute('data-theme'),
+    updated_at: Date.now()
+  };
+}
+
+function syncToGRID() {
+  clearTimeout(_syncTimer);
+  _syncTimer = setTimeout(() => {
+    if (!window.GRID?.state?.set) return;
+    window.GRID.state.set(buildGRIDPayload())
+      .then(() => updateGRIDIndicator(true))
+      .catch(() => updateGRIDIndicator(false));
+  }, 400);
+}
+
+function updateGRIDIndicator(connected) {
+  const el = document.getElementById('gridIndicator');
+  if (!el) return;
+  if (connected) { el.textContent = '● GR'; el.style.opacity = '1'; }
+  else           { el.textContent = '○ GR'; el.style.opacity = '.5'; }
+}
+
+// ─── Init ────────────────────────────────────────────────────
+async function init() {
+  let state = null;
+  if (window.GRID?.state?.get) {
+    try { state = await window.GRID.state.get(); } catch(e) {}
+  }
+
+  const savedTheme = state?.theme || 'dark';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  updateThemeBtn(savedTheme);
+
+  if (state) {
+    tasks      = state.tasks || [];
+    categories = state.categories?.length ? state.categories : defaultCats();
+    document.getElementById('notesTextarea').value = state.notes || '';
+    updateGRIDIndicator(true);
+  } else {
+    tasks      = [];
+    categories = defaultCats();
+    updateGRIDIndicator(false);
+  }
+
+  buildEmojiGrid();
+  renderCats();
+  renderAddCatSelect();
+  renderTasks();
+  renderPersonsSidebar();
+  updatePersonFilter();
+  bindEvents();
+}
+
+function defaultCats() {
+  return [
+    { id: 'urgente',    name: 'Urgente',     emoji: '🔥' },
+    { id: 'ideas',      name: 'Ideas',       emoji: '💡' },
+    { id: 'reuniones',  name: 'Reuniones',   emoji: '🤝' },
+    { id: 'en-prog',    name: 'En progreso', emoji: '🚀' },
+    { id: 'backlog',    name: 'Backlog',     emoji: '📋' },
+  ];
+}
+
+// ─── Persist ─────────────────────────────────────────────────
+function saveTasks() { syncToGRID(); }
+function saveCats()  { syncToGRID(); }
+function saveNotes() { syncToGRID(); }
+
+// ─── Categories ──────────────────────────────────────────────
+function renderCats() {
+  const list = document.getElementById('catList');
+  list.innerHTML = '';
+
+  const allCount = tasks.filter(t => !t.done).length;
+  list.appendChild(makeCatItem({ id:'all', name:'Todas', emoji:'🗂' }, allCount, activeCat === 'all'));
+
+  categories.forEach(cat => {
+    const count = tasks.filter(t => t.catId === cat.id && !t.done).length;
+    list.appendChild(makeCatItem(cat, count, activeCat === cat.id));
+  });
+}
+
+function makeCatItem(cat, count, isActive) {
+  const el = document.createElement('div');
+  el.className = 'cat-item' + (isActive ? ' active' : '');
+  el.innerHTML = `<span class="cat-emoji">${esc(cat.emoji)}</span><span class="cat-name">${esc(cat.name)}</span><span class="cat-count">${count}</span>`;
+  el.addEventListener('click', () => {
+    activeCat = cat.id;
+    renderCats();
+    renderTasks();
+  });
+  if (cat.id !== 'all') {
+    el.addEventListener('dblclick', e => {
+      e.stopPropagation();
+      openCatModal(cat);
+    });
+  }
+  return el;
+}
+
+function renderAddCatSelect() {
+  const sel = document.getElementById('addCategory');
+  sel.innerHTML = categories.map(c => `<option value="${esc(c.id)}">${esc(c.emoji)} ${esc(c.name)}</option>`).join('');
+}
+
+function renderPersonsSidebar() {
+  const list = document.getElementById('personList');
+  const curFP = document.getElementById('filterPerson').value;
+  list.innerHTML = '';
+
+  const persons = [...new Set(tasks.filter(t => t.person).map(t => t.person))].sort((a,b) => a.localeCompare(b));
+
+  if (persons.length === 0) {
+    const empty = document.createElement('div');
+    empty.style.cssText = 'font-size:11px;color:var(--text-3);padding:6px 10px;';
+    empty.textContent = 'Sin personas asignadas aún';
+    list.appendChild(empty);
+    return;
+  }
+
+  // "Todas" entry
+  const allEl = document.createElement('div');
+  allEl.className = 'cat-item' + (curFP === '' ? ' active' : '');
+  allEl.innerHTML = `<span class="cat-emoji">👥</span><span class="cat-name">Todas</span><span class="cat-count">${tasks.filter(t=>t.person&&!t.done).length}</span>`;
+  allEl.addEventListener('click', () => {
+    document.getElementById('filterPerson').value = '';
+    renderPersonsSidebar();
+    renderTasks();
+  });
+  list.appendChild(allEl);
+
+  persons.forEach(p => {
+    const count = tasks.filter(t => t.person === p && !t.done).length;
+    const el = document.createElement('div');
+    el.className = 'cat-item' + (curFP === p ? ' active' : '');
+    el.innerHTML = `<span class="cat-emoji">👤</span><span class="cat-name">${esc(p)}</span><span class="cat-count">${count}</span>`;
+    el.addEventListener('click', () => {
+      document.getElementById('filterPerson').value = p;
+      renderPersonsSidebar();
+      renderTasks();
+    });
+    list.appendChild(el);
+  });
+}
+
+function updatePersonFilter() {
+  const sel = document.getElementById('filterPerson');
+  const cur = sel.value;
+  const persons = [...new Set(tasks.filter(t => t.person).map(t => t.person))].sort((a,b) => a.localeCompare(b));
+  sel.innerHTML = '<option value="">Todas las personas</option>' +
+    persons.map(p => `<option value="${esc(p)}"${p===cur?' selected':''}>${esc(p)}</option>`).join('');
+  // update datalist for add form
+  const dl = document.getElementById('personSuggestions');
+  dl.innerHTML = persons.map(p => `<option value="${esc(p)}">`).join('');
+}
+
+// ─── Tasks ───────────────────────────────────────────────────
+function getFilteredSorted() {
+  const q    = document.getElementById('searchInput').value.toLowerCase().trim();
+  const pri  = document.getElementById('filterPriority').value;
+  const ft   = document.getElementById('filterTeam').value;
+  const fp   = document.getElementById('filterPerson').value;
+  const sort = document.getElementById('sortBy').value;
+
+  let list = tasks.filter(t => {
+    if (activeCat !== 'all' && t.catId !== activeCat) return false;
+    if (pri && t.priority !== pri) return false;
+    if (ft && t.team !== ft) return false;
+    if (fp && t.person !== fp) return false;
+    if (q && !t.text.toLowerCase().includes(q) && !(t.person||'').toLowerCase().includes(q) && !(t.description||'').toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  list = [...list].sort((a,b) => {
+    if (sort === 'priority') {
+      const d = PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority];
+      if (d !== 0) return d;
+      return b.created - a.created;
+    }
+    if (sort === 'alpha') return a.text.localeCompare(b.text);
+    if (sort === 'deadline') {
+      if (!a.deadline && !b.deadline) return b.created - a.created;
+      if (!a.deadline) return 1;
+      if (!b.deadline) return -1;
+      return a.deadline.localeCompare(b.deadline);
+    }
+    if (sort === 'person') {
+      const pa = (a.person || '').toLowerCase();
+      const pb = (b.person || '').toLowerCase();
+      if (!pa && pb) return 1;
+      if (pa && !pb) return -1;
+      if (pa !== pb) return pa.localeCompare(pb);
+      return b.created - a.created;
+    }
+    if (sort === 'team') {
+      const ta = (a.team || '').toLowerCase();
+      const tb = (b.team || '').toLowerCase();
+      if (!ta && tb) return 1;
+      if (ta && !tb) return -1;
+      if (ta !== tb) return ta.localeCompare(tb);
+      return b.created - a.created;
+    }
+    if (sort === 'team_person') {
+      const ta = (a.team || '').toLowerCase();
+      const tb = (b.team || '').toLowerCase();
+      if (ta !== tb) {
+        if (!ta && tb) return 1;
+        if (ta && !tb) return -1;
+        return ta.localeCompare(tb);
+      }
+      const pa = (a.person || '').toLowerCase();
+      const pb = (b.person || '').toLowerCase();
+      if (!pa && pb) return 1;
+      if (pa && !pb) return -1;
+      if (pa !== pb) return pa.localeCompare(pb);
+      return b.created - a.created;
+    }
+    return b.created - a.created;
+  });
+
+  return list;
+}
+
+function renderTasks() {
+  const area  = document.getElementById('itemsArea');
+  const empty = document.getElementById('emptyState');
+  const list  = getFilteredSorted();
+  const pending = tasks.filter(t => !t.done).length;
+
+  // update badge
+  const badge = document.getElementById('pendingBadge');
+  badge.textContent = pending === 1 ? '1 pendiente' : `${pending} pendientes`;
+
+  // remove old task elements (keep emptyState)
+  Array.from(area.querySelectorAll('.task-item')).forEach(el => el.remove());
+
+  if (list.length === 0) {
+    empty.style.display = '';
+    renderCats();
+    renderPersonsSidebar();
+    updatePersonFilter();
+    return;
+  }
+  empty.style.display = 'none';
+
+  list.forEach(t => {
+    area.appendChild(makeTaskEl(t));
+  });
+
+  renderCats();
+  renderPersonsSidebar();
+  updatePersonFilter();
+}
+
+function makeTaskEl(task) {
+  const el = document.createElement('div');
+  el.className = 'task-item' + (task.done ? ' completed' : '');
+  el.dataset.id = task.id;
+  el.draggable = true;
+
+  const cat = categories.find(c => c.id === task.catId);
+  const catLabel = cat ? `<span class="badge badge-cat">${esc(cat.emoji)} ${esc(cat.name)}</span>` : '';
+  const priClass = task.priority === 'alta' ? 'badge-high' : task.priority === 'baja' ? 'badge-low' : 'badge-medium';
+  const priLabel = task.priority === 'alta' ? '🔴 Alta' : task.priority === 'baja' ? '🟢 Baja' : '🟡 Media';
+  const ts = fmtDate(task.created);
+
+  let deadlineBadge = '';
+  if (task.deadline) {
+    const today = new Date().toISOString().slice(0,10);
+    const isOver = task.deadline < today && !task.done;
+    deadlineBadge = `<span class="badge badge-date${isOver ? ' overdue' : ''}">⏰ ${fmtDeadline(task.deadline)}${isOver ? ' ⚠' : ''}</span>`;
+  }
+  const teamInner  = task.team   ? `<div class="task-team-tag team-${esc(task.team)}">${esc(task.team)}</div>` : '';
+  const personInner = task.person ? `<div class="task-person-tag">👤 ${esc(task.person)}</div>` : '';
+  const cornerTags = (teamInner || personInner) ? `<div class="task-corner-tags">${teamInner}${personInner}</div>` : '';
+
+  if (selectedTaskId === task.id) el.classList.add('selected');
+
+  el.innerHTML = `
+    <span class="drag-handle">⠿</span>
+    <div class="task-checkbox${task.done ? ' checked' : ''}" data-action="toggle">
+      ${task.done ? '✓' : ''}
+    </div>
+    <div class="task-body">
+      <div class="task-text">${esc(task.text)}</div>
+      <div class="task-meta">
+        ${catLabel}
+        <span class="badge ${priClass}">${priLabel}</span>
+        ${deadlineBadge}
+        <span class="timestamp">${ts}</span>
+      </div>
+      <div class="task-description">
+        <textarea class="task-desc-area" placeholder="Descripción… escribí para agregar"></textarea>
+      </div>
+    </div>
+    <div class="task-actions">
+      <button class="task-action-btn" data-action="edit" title="Editar (doble click)">✏️</button>
+      <button class="task-action-btn task-delete-btn" data-action="delete" title="Eliminar">🗑</button>
+    </div>
+    ${cornerTags}
+  `;
+
+  // description textarea — set value via JS to avoid HTML encoding issues
+  const descArea = el.querySelector('.task-desc-area');
+  descArea.value = task.description || '';
+  descArea.addEventListener('input', () => {
+    task.description = descArea.value;
+    saveTasks();
+  });
+  descArea.addEventListener('click', e => e.stopPropagation());
+
+  // checkbox
+  el.querySelector('[data-action="toggle"]').addEventListener('click', () => toggleTask(task.id));
+  // edit button
+  el.querySelector('[data-action="edit"]').addEventListener('click', e => { e.stopPropagation(); startEdit(task.id, el); });
+  // delete button
+  el.querySelector('[data-action="delete"]').addEventListener('click', e => { e.stopPropagation(); deleteTask(task.id, el); });
+  // double click on text → edit title
+  el.querySelector('.task-text').addEventListener('dblclick', () => startEdit(task.id, el));
+  // single click on body → toggle description panel
+  el.querySelector('.task-body').addEventListener('click', e => {
+    e.stopPropagation();
+    toggleSelection(task.id, el);
+  });
+  // drag
+  el.addEventListener('dragstart', onDragStart);
+  el.addEventListener('dragover',  onDragOver);
+  el.addEventListener('dragleave', onDragLeave);
+  el.addEventListener('drop',      onDrop);
+  el.addEventListener('dragend',   onDragEnd);
+
+  return el;
+}
+
+// ─── Inline edit ─────────────────────────────────────────────
+function startEdit(id, el) {
+  const task = tasks.find(t => t.id === id);
+  if (!task) return;
+  const textEl = el.querySelector('.task-text');
+  const orig = task.text;
+  const ta = document.createElement('textarea');
+  ta.className = 'task-text-edit';
+  ta.value = orig;
+  ta.rows = Math.max(1, Math.ceil(orig.length / 60));
+  textEl.replaceWith(ta);
+  ta.focus();
+  ta.select();
+
+  function commit() {
+    const val = ta.value.trim();
+    if (val && val !== orig) {
+      task.text = val;
+      saveTasks();
+      showToast('Tarea actualizada ✓');
+    }
+    renderTasks();
+  }
+  ta.addEventListener('blur', commit);
+  ta.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ta.blur(); }
+    if (e.key === 'Escape') { ta.value = orig; ta.blur(); }
+  });
+}
+
+// ─── CRUD ────────────────────────────────────────────────────
+function addTask() {
+  const input = document.getElementById('addInput');
+  const text  = input.value.trim();
+  if (!text) { input.focus(); return; }
+
+  const catId       = document.getElementById('addCategory').value;
+  const priority    = document.getElementById('addPriority').value;
+  const person      = document.getElementById('addPerson').value.trim();
+  const team        = document.getElementById('addTeam').value;
+  const description = document.getElementById('addDescription').value.trim();
+
+  const task = {
+    id: Date.now().toString(),
+    text,
+    description,
+    catId,
+    priority,
+    deadline: null,
+    person: person || null,
+    team,
+    done: false,
+    created: Date.now(),
+  };
+
+  tasks.unshift(task);
+  saveTasks();
+  input.value = '';
+  document.getElementById('addPerson').value = '';
+  document.getElementById('addDescription').value = '';
+  renderTasks();
+  showToast('Tarea agregada ✓');
+}
+
+function toggleTask(id) {
+  const t = tasks.find(t => t.id === id);
+  if (!t) return;
+  t.done = !t.done;
+  saveTasks();
+  renderTasks();
+}
+
+function deleteTask(id, el) {
+  el.classList.add('removing');
+  el.addEventListener('animationend', () => {
+    tasks = tasks.filter(t => t.id !== id);
+    saveTasks();
+    renderTasks();
+  }, { once: true });
+  setTimeout(() => {
+    tasks = tasks.filter(t => t.id !== id);
+    saveTasks();
+    renderTasks();
+  }, 300);
+}
+
+// ─── Selection ───────────────────────────────────────────────
+function toggleSelection(id, el) {
+  if (selectedTaskId === id) {
+    selectedTaskId = null;
+    el.classList.remove('selected');
+  } else {
+    if (selectedTaskId) {
+      const prev = document.querySelector(`.task-item[data-id="${selectedTaskId}"]`);
+      if (prev) prev.classList.remove('selected');
+    }
+    selectedTaskId = id;
+    el.classList.add('selected');
+    // focus description textarea so user can type immediately
+    const ta = el.querySelector('.task-desc-area');
+    if (ta) setTimeout(() => ta.focus(), 0);
+  }
+}
+
+// ─── Drag & Drop ─────────────────────────────────────────────
+function onDragStart(e) {
+  dragSrc = this;
+  this.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/plain', this.dataset.id);
+}
+function onDragOver(e) {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+  if (this !== dragSrc) this.classList.add('drag-over');
+}
+function onDragLeave() { this.classList.remove('drag-over'); }
+function onDrop(e) {
+  e.preventDefault();
+  this.classList.remove('drag-over');
+  if (this === dragSrc) return;
+  const srcId  = dragSrc.dataset.id;
+  const dstId  = this.dataset.id;
+  const srcIdx = tasks.findIndex(t => t.id === srcId);
+  const dstIdx = tasks.findIndex(t => t.id === dstId);
+  if (srcIdx < 0 || dstIdx < 0) return;
+  const [moved] = tasks.splice(srcIdx, 1);
+  tasks.splice(dstIdx, 0, moved);
+  saveTasks();
+  renderTasks();
+}
+function onDragEnd() {
+  document.querySelectorAll('.task-item').forEach(el => {
+    el.classList.remove('dragging','drag-over');
+  });
+  dragSrc = null;
+}
+
+// ─── Category modal ───────────────────────────────────────────
+function buildEmojiGrid() {
+  const grid = document.getElementById('emojiGrid');
+  grid.innerHTML = '';
+  EMOJIS.forEach(em => {
+    const btn = document.createElement('button');
+    btn.className = 'emoji-btn' + (em === selectedEmoji ? ' selected' : '');
+    btn.textContent = em;
+    btn.addEventListener('click', () => {
+      selectedEmoji = em;
+      grid.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    });
+    grid.appendChild(btn);
+  });
+}
+
+function openCatModal(existingCat = null) {
+  editingCatId = existingCat ? existingCat.id : null;
+  document.getElementById('modalTitle').textContent = existingCat ? 'Editar categoría' : 'Nueva categoría';
+  document.getElementById('modalCatName').value = existingCat ? existingCat.name : '';
+  selectedEmoji = existingCat ? existingCat.emoji : '📋';
+  buildEmojiGrid();
+  document.getElementById('catModal').classList.add('open');
+  document.getElementById('modalCatName').focus();
+}
+
+function closeCatModal() {
+  document.getElementById('catModal').classList.remove('open');
+  editingCatId = null;
+}
+
+function saveCatModal() {
+  const name = document.getElementById('modalCatName').value.trim();
+  if (!name) return;
+  if (editingCatId) {
+    const cat = categories.find(c => c.id === editingCatId);
+    if (cat) { cat.name = name; cat.emoji = selectedEmoji; }
+  } else {
+    categories.push({ id: 'cat_' + Date.now(), name, emoji: selectedEmoji });
+  }
+  saveCats();
+  renderCats();
+  renderAddCatSelect();
+  closeCatModal();
+  showToast(editingCatId ? 'Categoría actualizada ✓' : 'Categoría creada ✓');
+}
+
+// ─── Export ───────────────────────────────────────────────────
+function buildExportText() {
+  let out = `NOTEPAD PRO — ${new Date().toLocaleDateString('es-AR', {dateStyle:'long'})}\n`;
+  out += '='.repeat(50) + '\n\n';
+
+  const byCat = {};
+  tasks.forEach(t => {
+    const cat = categories.find(c => c.id === t.catId);
+    const catName = cat ? `${cat.emoji} ${cat.name}` : 'Sin categoría';
+    if (!byCat[catName]) byCat[catName] = [];
+    byCat[catName].push(t);
+  });
+
+  Object.entries(byCat).forEach(([catName, items]) => {
+    out += `── ${catName} ──\n`;
+    items.forEach(t => {
+      const status = t.done ? '[✓]' : '[ ]';
+      const pri    = t.priority === 'alta' ? '[ALTA]' : t.priority === 'baja' ? '[BAJA]' : '[MED]';
+      const dl     = t.deadline ? ` | deadline: ${t.deadline}` : '';
+      const per    = t.person ? ` | 👤 ${t.person}` : '';
+      const tm     = t.team ? ` | equipo: ${t.team}` : '';
+      out += `  ${status} ${pri} ${t.text}${dl}${per}${tm}\n`;
+      if (t.description) out += `      ${t.description}\n`;
+    });
+    out += '\n';
+  });
+
+  const notes = document.getElementById('notesTextarea').value.trim();
+  if (notes) {
+    out += '── NOTAS LIBRES ──\n' + notes + '\n';
+  }
+  return out;
+}
+
+function exportTxt() {
+  const text = buildExportText();
+  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  const a    = document.createElement('a');
+  a.href     = URL.createObjectURL(blob);
+  a.download = `notepad-${new Date().toISOString().slice(0,10)}.txt`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('Archivo exportado ✓');
+}
+
+function copyAll() {
+  navigator.clipboard.writeText(buildExportText()).then(() => showToast('Copiado al portapapeles ✓'));
+}
+
+// ─── Toast ────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ─── Utils ───────────────────────────────────────────────────
+function esc(s) {
+  return String(s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function fmtDate(ts) {
+  const d = new Date(ts);
+  const pad = n => String(n).padStart(2,'0');
+  return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+function fmtDeadline(str) {
+  const [y,m,d] = str.split('-');
+  return `${d}/${m}/${y}`;
+}
+
+// ─── Theme ───────────────────────────────────────────────────
+function updateThemeBtn(theme) {
+  document.getElementById('themeBtn').textContent = theme === 'dark' ? '☀️' : '🌙';
+}
+
+// ─── Events ──────────────────────────────────────────────────
+function bindEvents() {
+  // add task
+  document.getElementById('addBtn').addEventListener('click', addTask);
+  document.getElementById('addInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') addTask();
+  });
+
+  // filters
+  ['searchInput','filterPriority','filterTeam','filterPerson','sortBy'].forEach(id => {
+    document.getElementById(id).addEventListener('input', renderTasks);
+    document.getElementById(id).addEventListener('change', renderTasks);
+  });
+
+  // clear done
+  document.getElementById('clearDoneBtn').addEventListener('click', () => {
+    const count = tasks.filter(t => t.done).length;
+    if (count === 0) { showToast('No hay completados para limpiar'); return; }
+    tasks = tasks.filter(t => !t.done);
+    saveTasks();
+    renderTasks();
+    showToast(`${count} ${count === 1 ? 'ítem eliminado' : 'ítems eliminados'} ✓`);
+  });
+
+  // notes
+  document.getElementById('notesToggle').addEventListener('click', () => {
+    const body = document.getElementById('notesBody');
+    const icon = document.getElementById('notesToggleIcon');
+    body.classList.toggle('open');
+    icon.classList.toggle('open');
+  });
+  document.getElementById('notesTextarea').addEventListener('input', saveNotes);
+
+  // export
+  document.getElementById('exportTxtBtn').addEventListener('click', exportTxt);
+  document.getElementById('copyBtn').addEventListener('click', copyAll);
+
+  // theme toggle
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const cur  = document.documentElement.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    updateThemeBtn(next);
+    syncToGRID();
+  });
+
+  // category modal
+  document.getElementById('addCatBtn').addEventListener('click', () => openCatModal());
+  document.getElementById('modalCancel').addEventListener('click', closeCatModal);
+  document.getElementById('modalSave').addEventListener('click', saveCatModal);
+  document.getElementById('catModal').addEventListener('click', e => {
+    if (e.target === document.getElementById('catModal')) closeCatModal();
+  });
+  document.getElementById('modalCatName').addEventListener('keydown', e => {
+    if (e.key === 'Enter') saveCatModal();
+    if (e.key === 'Escape') closeCatModal();
+  });
+
+  // deselect task when clicking outside any task
+  document.getElementById('itemsArea').addEventListener('click', e => {
+    if (!e.target.closest('.task-item') && selectedTaskId) {
+      const prev = document.querySelector(`.task-item[data-id="${selectedTaskId}"]`);
+      if (prev) prev.classList.remove('selected');
+      selectedTaskId = null;
+    }
+  });
+
+  // flush pending save before window closes
+  window.addEventListener('beforeunload', () => {
+    if (_syncTimer !== null && window.GRID?.state?.set) {
+      clearTimeout(_syncTimer);
+      _syncTimer = null;
+      window.GRID.state.set(buildGRIDPayload());
+    }
+  });
+
+  // keyboard shortcuts
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey && e.key === 'n') {
+      e.preventDefault();
+      document.getElementById('addInput').focus();
+      document.getElementById('addInput').select();
+    }
+    if (e.ctrlKey && e.key === 'f') {
+      e.preventDefault();
+      document.getElementById('searchInput').focus();
+    }
+    if (e.key === 'Escape') {
+      document.getElementById('searchInput').value = '';
+      renderTasks();
+    }
+    if (e.ctrlKey && e.key === 'm') {
+      e.preventDefault();
+      const body = document.getElementById('notesBody');
+      const icon = document.getElementById('notesToggleIcon');
+      body.classList.toggle('open');
+      icon.classList.toggle('open');
+      if (body.classList.contains('open')) document.getElementById('notesTextarea').focus();
+    }
+  });
+}
+
+// ─── Go ──────────────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>

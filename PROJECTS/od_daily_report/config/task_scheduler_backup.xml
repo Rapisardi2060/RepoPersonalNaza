@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-16"?>
+<!--
+  BACKUP OFICIAL de la tarea Windows Task Scheduler.
+  Tarea: "OD Daily Report"
+
+  Para importar/recrear:
+    schtasks /Create /TN "OD Daily Report" /XML "este_archivo.xml" /F
+  O correr: RECREAR_TAREA.bat
+
+  Última actualización: 2026-04-06
+  CAMBIO: Llama powershell.exe directamente (elimina dependencia de od_report_runner.bat)
+-->
+<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Date>2026-03-26T15:47:10</Date>
+    <Author>ML\nrapisardi</Author>
+    <Description>Reporte diario Open Data Sellers (MLB/MLM/MLC) - 13:00 SP. TAREA UNICA - no crear duplicados con otros nombres.</Description>
+    <URI>\OD Daily Report</URI>
+  </RegistrationInfo>
+  <Principals>
+    <Principal id="Author">
+      <UserId>S-1-5-21-1200416472-2340921401-2633168811-224818</UserId>
+      <LogonType>InteractiveToken</LogonType>
+    </Principal>
+  </Principals>
+  <Settings>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <StartWhenAvailable>true</StartWhenAvailable>
+    <ExecutionTimeLimit>PT2H</ExecutionTimeLimit>
+    <IdleSettings>
+      <Duration>PT10M</Duration>
+      <WaitTimeout>PT1H</WaitTimeout>
+      <StopOnIdleEnd>true</StopOnIdleEnd>
+      <RestartOnIdle>false</RestartOnIdle>
+    </IdleSettings>
+  </Settings>
+  <Triggers>
+    <CalendarTrigger>
+      <StartBoundary>2026-03-26T13:00:00</StartBoundary>
+      <ScheduleByDay>
+        <DaysInterval>1</DaysInterval>
+      </ScheduleByDay>
+    </CalendarTrigger>
+  </Triggers>
+  <Actions Context="Author">
+    <Exec>
+      <Command>powershell.exe</Command>
+      <Arguments>-NonInteractive -ExecutionPolicy Bypass -File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\run_scheduled.ps1"</Arguments>
+    </Exec>
+  </Actions>
+</Task>

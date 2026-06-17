@@ -1,0 +1,1759 @@
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+Starting Open Data Sellers Reporting generation at 2026-03-01 23:37:59.165838
+Processing Brasil (MLB)...
+Processing México (MLM)...
+Processing Chile (MLC)...
+[INFO] FX rates: {'BRL': 5.14111, 'MXN': 17.287197, 'CLP': 866.783}
+[INFO] Plan cargado (mes 2026-03): {'MLB': {'cf': '191.5', 'de': '252.9', 'total_od': '444.4'}, 'MLM': {'cf': '66.2', 'de': '110.6', 'total_od': '176.8'}, 'MLC': {'cf': '731.2', 'de': '1444.5', 'total_od': '2175.6'}}
+[INFO] Chart.js embebido inline (205,749 bytes)
+[WARN] Failed to upload HTML to GCS: 404 POST https://storage.googleapis.com/upload/storage/v1/b/od-daily-reports/o?uploadType=multipart: {
+  "error": {
+    "code": 404,
+    "message": "The specified bucket does not exist.",
+    "errors": [
+      {
+        "message": "The specified bucket does not exist.",
+        "domain": "global",
+        "reason": "notFound"
+      }
+    ]
+  }
+}
+: ('Request failed with status code', 404, 'Expected one of', <HTTPStatus.OK: 200>)
+[INFO] HTML saved locally: od_report_20260301_233912.html
+[INFO] Latest report saved: latest_report.html (for localhost access)
+[WARN] No email credentials configured. Would send to: nazareno.rapisardi@mercadolibre.com
+[INFO] Set SENDGRID_API_KEY or GMAIL_APP_PASSWORD environment variable
+[OK] Slack notification sent successfully
+Would update Google Sheets: 18uNKmTXJe30ptBz0Xl-iC6KTvf8sIZMyHPwrPUY_-vQ
+[OK] Report generation completed successfully
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+Starting Open Data Sellers Reporting generation at 2026-03-02 13:52:11.604389
+Processing Brasil (MLB)...
+[INFO] Business insights for MLB: 13 rows
+Processing México (MLM)...
+[INFO] Business insights for MLM: 13 rows
+Processing Chile (MLC)...
+[INFO] Business insights for MLC: 12 rows
+[INFO] FX rates: {'BRL': 5.14111, 'MXN': 17.287197, 'CLP': 866.783}
+[INFO] Plan cargado (mes 2026-03): {'MLB': {'cf': '191.5', 'de': '252.9', 'total_od': '444.4'}, 'MLM': {'cf': '66.2', 'de': '110.6', 'total_od': '176.8'}, 'MLC': {'cf': '731.2', 'de': '1444.5', 'total_od': '2175.6'}}
+[INFO] Chart.js embebido inline (205,749 bytes)
+[WARN] Failed to upload HTML to GCS: 404 POST https://storage.googleapis.com/upload/storage/v1/b/od-daily-reports/o?uploadType=multipart: {
+  "error": {
+    "code": 404,
+    "message": "The specified bucket does not exist.",
+    "errors": [
+      {
+        "message": "The specified bucket does not exist.",
+        "domain": "global",
+        "reason": "notFound"
+      }
+    ]
+  }
+}
+: ('Request failed with status code', 404, 'Expected one of', <HTTPStatus.OK: 200>)
+[INFO] HTML saved locally: od_report_20260302_135652.html
+[INFO] Latest report saved: latest_report.html (for localhost access)
+[WARN] No email credentials configured. Would send to: nazareno.rapisardi@mercadolibre.com
+[INFO] Set SENDGRID_API_KEY or GMAIL_APP_PASSWORD environment variable
+[OK] Slack notification sent successfully
+Would update Google Sheets: 18uNKmTXJe30ptBz0Xl-iC6KTvf8sIZMyHPwrPUY_-vQ
+[OK] Report generation completed successfully
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+Starting Open Data Sellers Reporting generation at 2026-03-03 17:52:53.387645
+Processing Brasil (MLB)...
+[INFO] Business insights for MLB: 13 rows
+Processing México (MLM)...
+[INFO] Business insights for MLM: 13 rows
+Processing Chile (MLC)...
+[INFO] Business insights for MLC: 12 rows
+[INFO] FX rates: {'BRL': 5.179572, 'MXN': 17.322493, 'CLP': 874.633828}
+[INFO] Plan cargado (mes 2026-03): {'MLB': {'cf': '192.9', 'de': '254.8', 'total_od': '447.7'}, 'MLM': {'cf': '66.4', 'de': '110.8', 'total_od': '177.2'}, 'MLC': {'cf': '737.8', 'de': '1457.6', 'total_od': '2195.3'}}
+[INFO] Chart.js embebido inline (205,749 bytes)
+[WARN] Failed to upload HTML to GCS: 404 POST https://storage.googleapis.com/upload/storage/v1/b/od-daily-reports/o?uploadType=multipart: {
+  "error": {
+    "code": 404,
+    "message": "The specified bucket does not exist.",
+    "errors": [
+      {
+        "message": "The specified bucket does not exist.",
+        "domain": "global",
+        "reason": "notFound"
+      }
+    ]
+  }
+}
+: ('Request failed with status code', 404, 'Expected one of', <HTTPStatus.OK: 200>)
+[INFO] HTML saved locally: od_report_20260303_175618.html
+[INFO] Latest report saved: latest_report.html (for localhost access)
+[WARN] No email credentials configured. Would send to: nazareno.rapisardi@mercadolibre.com
+[INFO] Set SENDGRID_API_KEY or GMAIL_APP_PASSWORD environment variable
+[OK] Slack notification sent successfully
+Would update Google Sheets: 18uNKmTXJe30ptBz0Xl-iC6KTvf8sIZMyHPwrPUY_-vQ
+[OK] Report generation completed successfully
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+Starting Open Data Sellers Reporting generation at 2026-03-03 18:08:49.558695
+Processing Brasil (MLB)...
+[INFO] Business insights for MLB: 22 rows
+Processing México (MLM)...
+[INFO] Business insights for MLM: 22 rows
+Processing Chile (MLC)...
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 198, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\socket.py", line 977, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 753, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 205, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: <urllib3.connection.HTTPSConnection object at 0x0000023BE50B7D90>: Failed to resolve 'oauth2.googleapis.com' ([Errno 11001] getaddrinfo failed)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\requests\adapters.py", line 667, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 871, in urlopen
+    return self.urlopen(
+           ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<13 lines>...
+        **response_kw,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 871, in urlopen
+    return self.urlopen(
+           ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<13 lines>...
+        **response_kw,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 871, in urlopen
+    return self.urlopen(
+           ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<13 lines>...
+        **response_kw,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\retry.py", line 519, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='oauth2.googleapis.com', port=443): Max retries exceeded with url: /token (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x0000023BE50B7D90>: Failed to resolve 'oauth2.googleapis.com' ([Errno 11001] getaddrinfo failed)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\auth\transport\requests.py", line 187, in __call__
+    response = self.session.request(
+        method, url, data=body, headers=headers, timeout=timeout, **kwargs
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\requests\sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\requests\adapters.py", line 700, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='oauth2.googleapis.com', port=443): Max retries exceeded with url: /token (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x0000023BE50B7D90>: Failed to resolve 'oauth2.googleapis.com' ([Errno 11001] getaddrinfo failed)"))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 147, in retry_target
+    result = target()
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\_http\__init__.py", line 482, in api_request
+    response = self._make_request(
+        method=method,
+    ...<6 lines>...
+        extra_api_info=extra_api_info,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\_http\__init__.py", line 341, in _make_request
+    return self._do_request(
+           ~~~~~~~~~~~~~~~~^
+        method, url, headers, data, target_object, timeout=timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\_http\__init__.py", line 379, in _do_request
+    return self.http.request(
+           ~~~~~~~~~~~~~~~~~^
+        url=url, method=method, headers=headers, data=data, timeout=timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\auth\transport\requests.py", line 535, in request
+    self.credentials.before_request(auth_request, method, url, request_headers)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\auth\credentials.py", line 239, in before_request
+    self._blocking_refresh(request)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\auth\credentials.py", line 202, in _blocking_refresh
+    self.refresh(request)
+    ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\oauth2\credentials.py", line 409, in refresh
+    ) = reauth.refresh_grant(
+        ~~~~~~~~~~~~~~~~~~~~^
+        request,
+        ^^^^^^^^
+    ...<6 lines>...
+        enable_reauth_refresh=self._enable_reauth_refresh,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\oauth2\reauth.py", line 333, in refresh_grant
+    response_status_ok, response_data, retryable_error = _client._token_endpoint_request_no_throw(
+                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        request, token_uri, body, headers=metrics_header
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\oauth2\_client.py", line 192, in _token_endpoint_request_no_throw
+    response = request(
+        method="POST", url=token_uri, headers=headers_to_use, body=body, **kwargs
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\auth\transport\requests.py", line 194, in __call__
+    raise new_exc from caught_exc
+google.auth.exceptions.TransportError: HTTPSConnectionPool(host='oauth2.googleapis.com', port=443): Max retries exceeded with url: /token (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x0000023BE50B7D90>: Failed to resolve 'oauth2.googleapis.com' ([Errno 11001] getaddrinfo failed)"))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 147, in retry_target
+    result = target()
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\_job_helpers.py", line 151, in do_query
+    query_job._begin(retry=retry, timeout=timeout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\query.py", line 1465, in _begin
+    super(QueryJob, self)._begin(client=client, retry=retry, timeout=timeout)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\base.py", line 825, in _begin
+    api_response = client._call_api(
+        retry,
+    ...<6 lines>...
+        timeout=timeout,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\client.py", line 861, in _call_api
+    return call()
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+        target,
+    ...<3 lines>...
+        on_error=on_error,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+        exc,
+    ...<6 lines>...
+        timeout,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_base.py", line 229, in _retry_error_helper
+    raise final_exc from source_exc
+google.api_core.exceptions.RetryError: Timeout of 600.0s exceeded, last exception: HTTPSConnectionPool(host='oauth2.googleapis.com', port=443): Max retries exceeded with url: /token (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x0000023BE50B7D90>: Failed to resolve 'oauth2.googleapis.com' ([Errno 11001] getaddrinfo failed)"))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 1695, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 1670, in main
+    df_users, df_amount = get_data_for_site(site_id)
+                          ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 272, in get_data_for_site
+    df_users = client.query(query_users).to_dataframe()
+               ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\client.py", line 3590, in query
+    return _job_helpers.query_jobs_insert(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<8 lines>...
+        job_retry,
+        ^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\_job_helpers.py", line 205, in query_jobs_insert
+    future = do_query()
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+        target,
+    ...<3 lines>...
+        on_error=on_error,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+        exc,
+    ...<6 lines>...
+        timeout,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_base.py", line 229, in _retry_error_helper
+    raise final_exc from source_exc
+google.api_core.exceptions.RetryError: Timeout of 600.0s exceeded, last exception: Timeout of 600.0s exceeded, last exception: HTTPSConnectionPool(host='oauth2.googleapis.com', port=443): Max retries exceeded with url: /token (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x0000023BE50B7D90>: Failed to resolve 'oauth2.googleapis.com' ([Errno 11001] getaddrinfo failed)"))
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+Starting Open Data Sellers Reporting generation at 2026-03-04 10:19:12.406703
+Processing Brasil (MLB)...
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 1695, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 1670, in main
+    df_users, df_amount = get_data_for_site(site_id)
+                          ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 276, in get_data_for_site
+    df_amount = client.query(query_amount).to_dataframe()
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\query.py", line 2170, in to_dataframe
+    query_result = wait_for_query(self, progress_bar_type, max_results=max_results)
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\_tqdm_helpers.py", line 107, in wait_for_query
+    return query_job.result(max_results=max_results)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\query.py", line 1773, in result
+    while not is_job_done():
+              ~~~~~~~~~~~^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+        target,
+    ...<3 lines>...
+        on_error=on_error,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+        exc,
+    ...<6 lines>...
+        timeout,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_base.py", line 214, in _retry_error_helper
+    raise final_exc from source_exc
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 147, in retry_target
+    result = target()
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\query.py", line 1722, in is_job_done
+    raise job_failed_exception
+google.api_core.exceptions.Forbidden: 403 Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: max_queued_jobs, message: Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas
+
+Location: US
+Job ID: 5484d60d-e938-4f1e-a35d-ad46052b57b8
+
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+Starting Open Data Sellers Reporting generation at 2026-03-04 10:30:55.856923
+Processing Brasil (MLB)...
+[WARN] Business insights query failed for MLB: 403 Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: max_queued_jobs, message: Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas
+
+Location: US
+Job ID: 9220df25-9699-4d03-b655-a7622e69ec8d
+
+Processing México (MLM)...
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 1695, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 1670, in main
+    df_users, df_amount = get_data_for_site(site_id)
+                          ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 272, in get_data_for_site
+    df_users = client.query(query_users).to_dataframe()
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\query.py", line 2170, in to_dataframe
+    query_result = wait_for_query(self, progress_bar_type, max_results=max_results)
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\_tqdm_helpers.py", line 107, in wait_for_query
+    return query_job.result(max_results=max_results)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\query.py", line 1773, in result
+    while not is_job_done():
+              ~~~~~~~~~~~^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+        target,
+    ...<3 lines>...
+        on_error=on_error,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+        exc,
+    ...<6 lines>...
+        timeout,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_base.py", line 214, in _retry_error_helper
+    raise final_exc from source_exc
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 147, in retry_target
+    result = target()
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\query.py", line 1722, in is_job_done
+    raise job_failed_exception
+google.api_core.exceptions.Forbidden: 403 Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: max_queued_jobs, message: Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas
+
+Location: US
+Job ID: e98d46d4-f50f-4474-86bd-58eabcd1be1e
+
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+Starting Open Data Sellers Reporting generation at 2026-03-04 10:46:15.808385
+Processing Brasil (MLB)...
+[INFO] Business insights for MLB: 22 rows
+Processing México (MLM)...
+[INFO] Business insights for MLM: 22 rows
+Processing Chile (MLC)...
+[INFO] Business insights for MLC: 18 rows
+[INFO] FX rates: {'BRL': 5.252706, 'MXN': 17.654123, 'CLP': 881.297449}
+[INFO] Plan cargado (mes 2026-03): {'MLB': {'cf': '195.6', 'de': '258.4', 'total_od': '454.1'}, 'MLM': {'cf': '67.6', 'de': '113.0', 'total_od': '180.6'}, 'MLC': {'cf': '743.4', 'de': '1468.7', 'total_od': '2212.1'}}
+[INFO] Chart.js embebido inline (205,749 bytes)
+[WARN] Failed to upload HTML to GCS: 404 POST https://storage.googleapis.com/upload/storage/v1/b/od-daily-reports/o?uploadType=multipart: {
+  "error": {
+    "code": 404,
+    "message": "The specified bucket does not exist.",
+    "errors": [
+      {
+        "message": "The specified bucket does not exist.",
+        "domain": "global",
+        "reason": "notFound"
+      }
+    ]
+  }
+}
+: ('Request failed with status code', 404, 'Expected one of', <HTTPStatus.OK: 200>)
+[INFO] HTML saved locally: od_report_20260304_105012.html
+[INFO] Latest report saved: latest_report.html (for localhost access)
+[WARN] No email credentials configured. Would send to: nazareno.rapisardi@mercadolibre.com
+[INFO] Set SENDGRID_API_KEY or GMAIL_APP_PASSWORD environment variable
+[OK] Slack notification sent successfully
+Would update Google Sheets: 18uNKmTXJe30ptBz0Xl-iC6KTvf8sIZMyHPwrPUY_-vQ
+[OK] Report generation completed successfully
+^CC:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+Starting Open Data Sellers Reporting generation at 2026-03-06 16:26:24.418619
+Processing Brasil (MLB)...
+[INFO] Business insights for MLB: 37 rows
+Processing México (MLM)...
+[INFO] Business insights for MLM: 36 rows
+Processing Chile (MLC)...
+[INFO] Business insights for MLC: 29 rows
+[INFO] FX rates: {'BRL': 5.253868, 'MXN': 17.695657, 'CLP': 895.853954}
+[INFO] Plan cargado (mes 2026-03): {'MLB': {'cf': '195.7', 'de': '258.5', 'total_od': '454.2'}, 'MLM': {'cf': '67.8', 'de': '113.2', 'total_od': '181.0'}, 'MLC': {'cf': '755.7', 'de': '1492.9', 'total_od': '2248.6'}}
+[INFO] Running business analyst agent for Brasil...
+[INFO] Analyst agent OK for Brasil
+[INFO] Running business analyst agent for México...
+[INFO] Analyst agent OK for México
+[INFO] Running business analyst agent for Chile...
+[INFO] Analyst agent OK for Chile
+[INFO] Chart.js embebido inline (205,749 bytes)
+[INFO] HTML saved locally: od_report_20260306_164133.html
+[INFO] Latest report saved: latest_report.html
+[WARN] Failed to upload HTML to GCS: 403 POST https://storage.googleapis.com/upload/storage/v1/b/odsellers/o?uploadType=multipart: {
+  "error": {
+    "code": 403,
+    "message": "nazareno.rapisardi@mercadolibre.com does not have storage.objects.delete access to the Google Cloud Storage object.",
+    "errors": [
+      {
+        "message": "nazareno.rapisardi@mercadolibre.com does not have storage.objects.delete access to the Google Cloud Storage object.",
+        "domain": "global",
+        "reason": "forbidden"
+      }
+    ]
+  }
+}
+: ('Request failed with status code', 403, 'Expected one of', <HTTPStatus.OK: 200>)
+[WARN] No email credentials configured. Would send to: nazareno.rapisardi@mercadolibre.com
+[INFO] Set SENDGRID_API_KEY or GMAIL_APP_PASSWORD environment variable
+[OK] Slack notification sent successfully
+Would update Google Sheets: 18uNKmTXJe30ptBz0Xl-iC6KTvf8sIZMyHPwrPUY_-vQ
+[OK] Report generation completed successfully
+Starting Open Data Sellers Reporting generation at 2026-03-09 15:01:11.780939
+[INFO] FX rates: {'BRL': 5.254028, 'MXN': 17.89958, 'CLP': 910.649752}
+[INFO] Plan cargado (mes 2026-03): {'MLB': {'cf': '195.7', 'de': '258.5', 'total_od': '454.2'}, 'MLM': {'cf': '68.6', 'de': '114.5', 'total_od': '183.1'}, 'MLC': {'cf': '768.2', 'de': '1517.6', 'total_od': '2285.7'}}
+Processing Brasil (MLB)...
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 2172, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 2134, in main
+    df_users, df_amount = get_data_for_site(site_id)
+                          ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 277, in get_data_for_site
+    df_users = client.query(query_users).to_dataframe()
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\query.py", line 2170, in to_dataframe
+    query_result = wait_for_query(self, progress_bar_type, max_results=max_results)
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\_tqdm_helpers.py", line 107, in wait_for_query
+    return query_job.result(max_results=max_results)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\query.py", line 1773, in result
+    while not is_job_done():
+              ~~~~~~~~~~~^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+        target,
+    ...<3 lines>...
+        on_error=on_error,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+        exc,
+    ...<6 lines>...
+        timeout,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_base.py", line 214, in _retry_error_helper
+    raise final_exc from source_exc
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 147, in retry_target
+    result = target()
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\query.py", line 1722, in is_job_done
+    raise job_failed_exception
+google.api_core.exceptions.Forbidden: 403 Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: max_queued_jobs, message: Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas
+
+Location: US
+Job ID: 1fc36677-08a3-4035-abf4-b2bc1c78abf6
+
+^C^CC:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+Starting Open Data Sellers Reporting generation at 2026-03-17 13:00:15.643656
+[INFO] FX rates: {'BRL': 5.262036, 'MXN': 17.737568, 'CLP': 917.65528}
+[INFO] Plan cargado (mes 2026-03): {'MLB': {'cf': '196.0', 'de': '258.9', 'total_od': '454.9'}, 'MLM': {'cf': '68.0', 'de': '113.5', 'total_od': '181.5'}, 'MLC': {'cf': '774.1', 'de': '1529.2', 'total_od': '2303.3'}}
+Processing Brasil (MLB)...
+[WARN] Business insights query failed for MLB: 400 Unrecognized name: bureau_range at [21:9]; reason: invalidQuery, location: query, message: Unrecognized name: bureau_range at [21:9]
+
+Location: US
+Job ID: 10591c7f-2800-4423-b1a1-70728ea0af18
+
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\indexes\base.py", line 3812, in get_loc
+    return self._engine.get_loc(casted_key)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "pandas/_libs/index.pyx", line 167, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 196, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7088, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7096, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: 'od_forecast'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 2418, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 2380, in main
+    insights = generate_insights(df_users, df_amount, site_info['name'], site_info['currency'], df_insights_biz)
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 1152, in generate_insights
+    if current_month['od_forecast'] and prev_month is not None:
+       ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\series.py", line 1130, in __getitem__
+    return self._get_value(key)
+           ~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\series.py", line 1246, in _get_value
+    loc = self.index.get_loc(label)
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\indexes\base.py", line 3819, in get_loc
+    raise KeyError(key) from err
+KeyError: 'od_forecast'
+Copying file://latest_report.html [Content-Type=text/html]...
+/ [0 files][    0.0 B/297.1 KiB]                                                / [1 files][297.1 KiB/297.1 KiB]                                                -
+Operation completed over 1 objects/297.1 KiB.                                    
+^C^C^C^CC:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+^CStarting Open Data Sellers Reporting generation at 2026-03-23 17:31:58.469183
+[INFO] FX rates: {'BRL': 5.291296, 'MXN': 17.921366, 'CLP': 913.148991}
+[INFO] Plan cargado (mes 2026-03): {'MLB': {'cf': '197.1', 'de': '260.3', 'total_od': '457.4'}, 'MLM': {'cf': '68.7', 'de': '114.7', 'total_od': '183.3'}, 'MLC': {'cf': '770.3', 'de': '1521.7', 'total_od': '2292.0'}}
+Processing Brasil (MLB)...
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 198, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\socket.py", line 977, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 753, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 205, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: <urllib3.connection.HTTPSConnection object at 0x0000025C2D5E0550>: Failed to resolve 'oauth2.googleapis.com' ([Errno 11001] getaddrinfo failed)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\requests\adapters.py", line 667, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 871, in urlopen
+    return self.urlopen(
+           ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<13 lines>...
+        **response_kw,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 871, in urlopen
+    return self.urlopen(
+           ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<13 lines>...
+        **response_kw,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 871, in urlopen
+    return self.urlopen(
+           ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<13 lines>...
+        **response_kw,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\retry.py", line 519, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='oauth2.googleapis.com', port=443): Max retries exceeded with url: /token (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x0000025C2D5E0550>: Failed to resolve 'oauth2.googleapis.com' ([Errno 11001] getaddrinfo failed)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\auth\transport\requests.py", line 188, in __call__
+    response = self.session.request(
+        method, url, data=body, headers=headers, timeout=timeout, **kwargs
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\requests\sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\requests\adapters.py", line 700, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='oauth2.googleapis.com', port=443): Max retries exceeded with url: /token (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x0000025C2D5E0550>: Failed to resolve 'oauth2.googleapis.com' ([Errno 11001] getaddrinfo failed)"))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 147, in retry_target
+    result = target()
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\_http\__init__.py", line 482, in api_request
+    response = self._make_request(
+        method=method,
+    ...<6 lines>...
+        extra_api_info=extra_api_info,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\_http\__init__.py", line 341, in _make_request
+    return self._do_request(
+           ~~~~~~~~~~~~~~~~^
+        method, url, headers, data, target_object, timeout=timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\_http\__init__.py", line 379, in _do_request
+    return self.http.request(
+           ~~~~~~~~~~~~~~~~~^
+        url=url, method=method, headers=headers, data=data, timeout=timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\auth\transport\requests.py", line 538, in request
+    self.credentials.before_request(auth_request, method, url, request_headers)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\auth\credentials.py", line 230, in before_request
+    self._blocking_refresh(request)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\auth\credentials.py", line 193, in _blocking_refresh
+    self.refresh(request)
+    ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\oauth2\credentials.py", line 412, in refresh
+    ) = reauth.refresh_grant(
+        ~~~~~~~~~~~~~~~~~~~~^
+        request,
+        ^^^^^^^^
+    ...<6 lines>...
+        enable_reauth_refresh=self._enable_reauth_refresh,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\oauth2\reauth.py", line 337, in refresh_grant
+    ) = _client._token_endpoint_request_no_throw(
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        request, token_uri, body, headers=metrics_header
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\oauth2\_client.py", line 192, in _token_endpoint_request_no_throw
+    response = request(
+        method="POST", url=token_uri, headers=headers_to_use, body=body, **kwargs
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\auth\transport\requests.py", line 195, in __call__
+    raise new_exc from caught_exc
+google.auth.exceptions.TransportError: HTTPSConnectionPool(host='oauth2.googleapis.com', port=443): Max retries exceeded with url: /token (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x0000025C2D5E0550>: Failed to resolve 'oauth2.googleapis.com' ([Errno 11001] getaddrinfo failed)"))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 147, in retry_target
+    result = target()
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\_job_helpers.py", line 151, in do_query
+    query_job._begin(retry=retry, timeout=timeout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\query.py", line 1465, in _begin
+    super(QueryJob, self)._begin(client=client, retry=retry, timeout=timeout)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\base.py", line 825, in _begin
+    api_response = client._call_api(
+        retry,
+    ...<6 lines>...
+        timeout=timeout,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\client.py", line 861, in _call_api
+    return call()
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+        target,
+    ...<3 lines>...
+        on_error=on_error,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+        exc,
+    ...<6 lines>...
+        timeout,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_base.py", line 229, in _retry_error_helper
+    raise final_exc from source_exc
+google.api_core.exceptions.RetryError: Timeout of 600.0s exceeded, last exception: HTTPSConnectionPool(host='oauth2.googleapis.com', port=443): Max retries exceeded with url: /token (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x0000025C2D5E0550>: Failed to resolve 'oauth2.googleapis.com' ([Errno 11001] getaddrinfo failed)"))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 2819, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 2779, in main
+    df_users, df_amount = get_data_for_site(site_id)
+                          ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 421, in get_data_for_site
+    return get_combined_data_for_site(site_id)
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 407, in get_combined_data_for_site
+    df = client.query(query).to_dataframe()
+         ~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\client.py", line 3590, in query
+    return _job_helpers.query_jobs_insert(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<8 lines>...
+        job_retry,
+        ^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\_job_helpers.py", line 205, in query_jobs_insert
+    future = do_query()
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+        target,
+    ...<3 lines>...
+        on_error=on_error,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+        exc,
+    ...<6 lines>...
+        timeout,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_base.py", line 229, in _retry_error_helper
+    raise final_exc from source_exc
+google.api_core.exceptions.RetryError: Timeout of 600.0s exceeded, last exception: Timeout of 600.0s exceeded, last exception: HTTPSConnectionPool(host='oauth2.googleapis.com', port=443): Max retries exceeded with url: /token (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x0000025C2D5E0550>: Failed to resolve 'oauth2.googleapis.com' ([Errno 11001] getaddrinfo failed)"))
+Copying file://latest_report.html [Content-Type=text/html]...
+/ [0 files][    0.0 B/346.0 KiB]                                                -- [1 files][346.0 KiB/346.0 KiB]                                                \
+Operation completed over 1 objects/346.0 KiB.                                    
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+Starting Open Data Sellers Reporting generation at 2026-03-24 18:32:35.574784
+[INFO] FX rates: {'BRL': 5.258452, 'MXN': 17.786528, 'CLP': 923.812301}
+[INFO] Plan cargado (mes 2026-03): {'MLB': {'cf': '195.9', 'de': '258.7', 'total_od': '454.6'}, 'MLM': {'cf': '68.1', 'de': '113.8', 'total_od': '182.0'}, 'MLC': {'cf': '779.3', 'de': '1539.5', 'total_od': '2318.8'}}
+Processing Brasil (MLB)...
+[INFO] Business insights for MLB: 115 rows
+Processing México (MLM)...
+[INFO] Business insights for MLM: 99 rows
+Processing Chile (MLC)...
+[INFO] Business insights for MLC: 58 rows
+[INFO] Running business analyst agent for Brasil...
+[INFO] Analyst agent OK for Brasil
+[INFO] Running business analyst agent for México...
+[INFO] Analyst agent OK for México
+[INFO] Running business analyst agent for Chile...
+[INFO] Analyst agent OK for Chile
+[INFO] Chart.js embebido inline (205,749 bytes)
+[INFO] HTML saved locally: od_report_20260324_183839.html
+[INFO] Latest report saved: latest_report.html
+[OK] HTML uploaded to GCS (public): https://storage.googleapis.com/meli-bi-data-tmp/nrapisardi/od-daily-report/latest_report.html
+[WARN] No email credentials configured. Would send to: nazareno.rapisardi@mercadolibre.com
+[INFO] Set SENDGRID_API_KEY or GMAIL_APP_PASSWORD environment variable
+[OK] Slack notification sent successfully
+Would update Google Sheets: 18uNKmTXJe30ptBz0Xl-iC6KTvf8sIZMyHPwrPUY_-vQ
+[OK] Report generation completed successfully
+Copying file://latest_report.html [Content-Type=text/html]...
+/ [0 files][    0.0 B/350.9 KiB]                                                -- [1 files][350.9 KiB/350.9 KiB]                                                \
+Operation completed over 1 objects/350.9 KiB.                                    
+^CC:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+Starting Open Data Sellers Reporting generation at 2026-03-26 16:12:29.562619
+[INFO] FX rates: {'BRL': 5.231516, 'MXN': 17.768436, 'CLP': 916.615126}
+[INFO] Plan cargado (mes 2026-03): {'MLB': {'cf': '194.9', 'de': '257.4', 'total_od': '452.2'}, 'MLM': {'cf': '68.1', 'de': '113.7', 'total_od': '181.8'}, 'MLC': {'cf': '773.2', 'de': '1527.5', 'total_od': '2300.7'}}
+Processing Brasil (MLB)...
+[INFO] Business insights for MLB: 115 rows
+Processing México (MLM)...
+[INFO] Business insights for MLM: 99 rows
+Processing Chile (MLC)...
+[INFO] Business insights for MLC: 58 rows
+[INFO] Running business analyst agent for Brasil...
+[INFO] Analyst agent OK for Brasil
+[INFO] Running business analyst agent for México...
+[INFO] Analyst agent OK for México
+[INFO] Running business analyst agent for Chile...
+[INFO] Analyst agent OK for Chile
+[INFO] Chart.js embebido inline (205,749 bytes)
+[INFO] HTML saved locally: od_report_20260326_162439.html
+[INFO] Latest report saved: latest_report.html
+[OK] HTML uploaded to GCS (public): https://storage.googleapis.com/meli-bi-data-tmp/nrapisardi/od-daily-report/latest_report.html
+[WARN] No email credentials configured. Would send to: nazareno.rapisardi@mercadolibre.com
+[INFO] Set SENDGRID_API_KEY or GMAIL_APP_PASSWORD environment variable
+[OK] Slack notification sent successfully
+Would update Google Sheets: 18uNKmTXJe30ptBz0Xl-iC6KTvf8sIZMyHPwrPUY_-vQ
+[OK] Report generation completed successfully
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+[INFO] Business insights for MLB: 115 rows
+Processing México (MLM)...
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+[INFO] Business insights for MLM: 99 rows
+Processing Chile (MLC)...
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+[INFO] Business insights for MLC: 58 rows
+[INFO] Running business analyst agent for Brasil...
+[INFO] Analyst agent OK for Brasil
+[INFO] Running business analyst agent for México...
+[INFO] Analyst agent OK for México
+[INFO] Running business analyst agent for Chile...
+[INFO] Analyst agent OK for Chile
+[INFO] Chart.js embebido inline (205,749 bytes)
+[INFO] HTML saved locally: od_report_20260326_163123.html
+[INFO] Latest report saved: latest_report.html
+[OK] HTML uploaded to GCS (public): https://storage.googleapis.com/meli-bi-data-tmp/nrapisardi/od-daily-report/latest_report.html
+[WARN] No email credentials configured. Would send to: nazareno.rapisardi@mercadolibre.com
+[INFO] Set SENDGRID_API_KEY or GMAIL_APP_PASSWORD environment variable
+[OK] Slack notification sent successfully
+Would update Google Sheets: 18uNKmTXJe30ptBz0Xl-iC6KTvf8sIZMyHPwrPUY_-vQ
+[OK] Report generation completed successfully
+[2026-03-27 13:11:46] [SCHEDULER] Task started
+Starting Open Data Sellers Reporting generation at 2026-03-27 13:11:53.482766
+[WARN] No se pudo obtener FX rates: HTTPSConnectionPool(host='open.er-api.com', port=443): Max retries exceeded with url: /v6/latest/USD (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x00000150B1EE6A50>: Failed to resolve 'open.er-api.com' ([Errno 11001] getaddrinfo failed)"))
+Processing Brasil (MLB)...
+[ERROR] main() failed: 'NoneType' object has no attribute 'get'
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 2834, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 2793, in main
+    fx_rate = fx_rates.get(site_info['currency'], 1.0)
+              ^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+
+[WARN] Could not send error to Slack: <urlopen error [Errno 11001] getaddrinfo failed>
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 2834, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 2793, in main
+    fx_rate = fx_rates.get(site_info['currency'], 1.0)
+              ^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+Copying file://latest_report.html [Content-Type=text/html]...
+/ [0 files][    0.0 B/351.0 KiB]                                                
+-
+- [1 files][351.0 KiB/351.0 KiB]                                                
+\
+System.Management.Automation.RemoteException
+Operation completed over 1 objects/351.0 KiB.                                    
+CommandException: Failed to set acl for gs://meli-bi-data-tmp/nrapisardi/od-daily-report/latest_report.html. Please ensure you have OWNER-role access to this resource.
+[2026-03-27 13:12:15] [SCHEDULER] Task finished. Python exit code: 1
+[2026-03-30 15:37:25] [SCHEDULER] Task started
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\table.py:1994: UserWarning: BigQuery Storage module not found, fetch data with the REST endpoint instead.
+  warnings.warn(
+Starting Open Data Sellers Reporting generation at 2026-03-30 15:37:34.530366
+[INFO] FX rates: {'BRL': 5.242772, 'MXN': 18.124957, 'CLP': 926.514949}
+[INFO] Plan cargado (mes 2026-03): {'MLB': {'cf': '195.3', 'de': '257.9', 'total_od': '453.2'}, 'MLM': {'cf': '69.4', 'de': '116.0', 'total_od': '185.4'}, 'MLC': {'cf': '781.5', 'de': '1544.0', 'total_od': '2325.5'}}
+Processing Brasil (MLB)...
+[INFO] Business insights for MLB: 116 rows
+Processing M├®xico (MLM)...
+[INFO] Business insights for MLM: 100 rows
+Processing Chile (MLC)...
+[INFO] Business insights for MLC: 59 rows
+[INFO] Running business analyst agent for Brasil...
+[INFO] Analyst agent OK for Brasil
+[INFO] Running business analyst agent for M├®xico...
+[INFO] Analyst agent OK for M├®xico
+[INFO] Running business analyst agent for Chile...
+[INFO] Analyst agent OK for Chile
+[INFO] Chart.js embebido inline (205,749 bytes)
+[INFO] Cleaned up 2 report file(s) older than 48h
+[INFO] HTML saved locally: od_report_20260330_154626.html
+[INFO] Latest report saved: latest_report.html
+[WARN] Failed to upload HTML to GCS: 400 GET https://storage.googleapis.com/storage/v1/b/meli-bi-data-tmp/o/nrapisardi%2Fod-daily-report%2Flatest_report.html/acl?prettyPrint=false: Cannot get legacy ACL for an object when uniform bucket-level access is enabled. Read more at https://cloud.google.com/storage/docs/uniform-bucket-level-access
+[WARN] No email credentials configured. Would send to: nazareno.rapisardi@mercadolibre.com
+[INFO] Set SENDGRID_API_KEY or GMAIL_APP_PASSWORD environment variable
+[OK] Slack notification sent successfully
+Would update Google Sheets: 18uNKmTXJe30ptBz0Xl-iC6KTvf8sIZMyHPwrPUY_-vQ
+[OK] Report generation completed successfully
+Copying file://latest_report.html [Content-Type=text/html]...
+/ [0 files][    0.0 B/351.1 KiB]                                                
+/ [0 files][320.0 KiB/351.1 KiB]                                                
+-
+- [1 files][351.1 KiB/351.1 KiB]                                                
+\
+System.Management.Automation.RemoteException
+Operation completed over 1 objects/351.1 KiB.                                    
+CommandException: Failed to set acl for gs://meli-bi-data-tmp/nrapisardi/od-daily-report/latest_report.html. Please ensure you have OWNER-role access to this resource.
+[2026-03-30 15:46:59] [SCHEDULER] Task finished. Python exit code: 0
+[2026-04-07 13:00:05] [SCHEDULER] Task started
+[2026-04-07 13:00:05] [INFO] Conectividad de red OK.
+[2026-04-08 13:00:04] [SCHEDULER] Task started
+[2026-04-08 13:00:04] [INFO] Conectividad de red OK.
+[2026-04-09 13:00:03] [SCHEDULER] Task started
+[2026-04-09 13:00:03] [INFO] Conectividad de red OK.
+Starting Open Data Sellers Reporting generation at 2026-04-09 13:00:06.347579
+[INFO] FX rates: {'BRL': 5.10261, 'MXN': 17.436135, 'CLP': 915.974133}
+[INFO] Plan cargado (mes 2026-04): {'MLB': {'cf': '194.0', 'de': '255.1', 'total_od': '449.1'}, 'MLM': {'cf': '64.8', 'de': '112.3', 'total_od': '177.1'}, 'MLC': {'cf': '1432.2', 'de': '2017.5', 'total_od': '3449.7'}}
+Processing Brasil (MLB)...
+[2026-04-10 13:00:06] [SCHEDULER] Task started
+[2026-04-10 13:00:06] [INFO] Conectividad de red OK.
+[2026-04-11 14:33:31] [SCHEDULER] Task started
+[2026-04-11 14:33:31] [INFO] Conectividad de red OK.
+Starting Open Data Sellers Reporting generation at 2026-04-11 14:33:48.270988
+[INFO] FX rates: {'BRL': 5.044206, 'MXN': 17.326169, 'CLP': 892.41758}
+[INFO] Plan cargado (mes 2026-04): {'MLB': {'cf': '191.7', 'de': '252.2', 'total_od': '443.9'}, 'MLM': {'cf': '64.4', 'de': '111.6', 'total_od': '176.0'}, 'MLC': {'cf': '1395.4', 'de': '1965.6', 'total_od': '3361.0'}}
+[MLB] Fetching data...
+[MLM] Fetching data...
+[MLC] Fetching data...
+[MLC] Fetching business insights...
+[MLM] Fetching business insights...
+[2026-04-12 21:51:30] [SCHEDULER] Task started
+[2026-04-13 13:00:03] [SCHEDULER] Task started
+[2026-04-13 13:00:03] [INFO] Conectividad de red OK.
+Starting Open Data Sellers Reporting generation at 2026-04-13 13:00:13.006404
+[INFO] FX rates: {'BRL': 5.019916, 'MXN': 17.413417, 'CLP': 893.991345}
+[INFO] Plan cargado (mes 2026-04): {'MLB': {'cf': '190.8', 'de': '251.0', 'total_od': '441.8'}, 'MLM': {'cf': '64.7', 'de': '112.1', 'total_od': '176.9'}, 'MLC': {'cf': '1397.9', 'de': '1969.1', 'total_od': '3366.9'}}
+[MLB] Fetching data...
+[MLM] Fetching data...
+[MLC] Fetching data...
+[ERROR] main() failed: 403 Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: max_queued_jobs, message: Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas
+
+Location: US
+Job ID: 45fcf33c-537f-462a-b375-3b4ef3fb249c
+
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 3030, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 2984, in main
+    site_id, df_users, df_amount, insights = future.result()
+                                             ~~~~~~~~~~~~~^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 2959, in _fetch_site_data
+    df_users, df_amount = get_data_for_site(site_id)
+                          ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 426, in get_data_for_site
+    return get_combined_data_for_site(site_id)
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 412, in get_combined_data_for_site
+    df = client.query(query).to_dataframe()
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\query.py", line 2170, in to_dataframe
+    query_result = wait_for_query(self, progress_bar_type, max_results=max_results)
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\_tqdm_helpers.py", line 107, in wait_for_query
+    return query_job.result(max_results=max_results)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\query.py", line 1773, in result
+    while not is_job_done():
+              ~~~~~~~~~~~^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+        target,
+    ...<3 lines>...
+        on_error=on_error,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+        exc,
+    ...<6 lines>...
+        timeout,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_base.py", line 214, in _retry_error_helper
+    raise final_exc from source_exc
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 147, in retry_target
+    result = target()
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\query.py", line 1722, in is_job_done
+    raise job_failed_exception
+google.api_core.exceptions.Forbidden: 403 Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: max_queued_jobs, message: Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas
+
+Location: US
+Job ID: 45fcf33c-537f-462a-b375-3b4ef3fb249c
+
+
+[OK] Error notification sent to Slack
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 3030, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 2984, in main
+    site_id, df_users, df_amount, insights = future.result()
+                                             ~~~~~~~~~~~~~^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 2959, in _fetch_site_data
+    df_users, df_amount = get_data_for_site(site_id)
+                          ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 426, in get_data_for_site
+    return get_combined_data_for_site(site_id)
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 412, in get_combined_data_for_site
+    df = client.query(query).to_dataframe()
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\query.py", line 2170, in to_dataframe
+    query_result = wait_for_query(self, progress_bar_type, max_results=max_results)
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\_tqdm_helpers.py", line 107, in wait_for_query
+    return query_job.result(max_results=max_results)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\query.py", line 1773, in result
+    while not is_job_done():
+              ~~~~~~~~~~~^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+        target,
+    ...<3 lines>...
+        on_error=on_error,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+        exc,
+    ...<6 lines>...
+        timeout,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_base.py", line 214, in _retry_error_helper
+    raise final_exc from source_exc
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 147, in retry_target
+    result = target()
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\query.py", line 1722, in is_job_done
+    raise job_failed_exception
+google.api_core.exceptions.Forbidden: 403 Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: max_queued_jobs, message: Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas
+System.Management.Automation.RemoteException
+Location: US
+Job ID: 45fcf33c-537f-462a-b375-3b4ef3fb249c
+System.Management.Automation.RemoteException
+[2026-04-13 13:00:24] [WARN] Intento 1/2 fallÃ³ con exit code 1.
+[2026-04-13 13:00:24] [SCHEDULER] Reintento 2/2 (esperando 3 min...).
+[2026-04-14 13:00:05] [SCHEDULER] Task started
+[2026-04-14 13:00:05] [INFO] Conectividad de red OK.
+[2026-04-14 15:08:49] [SCHEDULER] Task started (sleep guard ON)
+[2026-04-14 15:08:49] [INFO] Conectividad de red OK.
+Starting Open Data Sellers Reporting generation at 2026-04-14 15:09:02.598504
+[INFO] FX rates: {'BRL': 5.011744, 'MXN': 17.326474, 'CLP': 897.737334}
+[INFO] Plan cargado (mes 2026-04): {'MLB': {'cf': '190.5', 'de': '250.6', 'total_od': '441.1'}, 'MLM': {'cf': '64.4', 'de': '111.6', 'total_od': '176.0'}, 'MLC': {'cf': '1403.7', 'de': '1977.3', 'total_od': '3381.0'}}
+[MLB] Fetching data...
+[MLB] Fetching business insights...
+[INFO] Business insights for MLB: 108 rows
+[MLB] Done.
+[MLM] Fetching data...
+[MLM] Fetching business insights...
+[INFO] Business insights for MLM: 95 rows
+[MLM] Done.
+[MLC] Fetching data...
+[MLC] Fetching business insights...
+[INFO] Business insights for MLC: 87 rows
+[MLC] Done.
+[INFO] Fetching portfolio (all sites)...
+[WARN] Portfolio skipped (Cancelled) ÔÇö reporte contin├║a sin portfolio. Para activarlo, solicitar tabla materializada de portfolio EOP a Data Engineering.
+[INFO] Running business analyst agent for Brasil...
+[INFO] Analyst agent OK for Brasil
+[INFO] Running business analyst agent for M├®xico...
+[INFO] Analyst agent OK for M├®xico
+[INFO] Running business analyst agent for Chile...
+[INFO] Analyst agent OK for Chile
+[INFO] Chart.js embebido inline (205,749 bytes)
+[INFO] HTML saved locally: od_report_20260414_152014.html
+[INFO] Latest report saved: latest_report.html
+[OK] HTML uploaded to GCS (public): https://storage.googleapis.com/meli-bi-data-tmp/nrapisardi/od-daily-report/latest_report.html
+[OK] HTML uploaded to GRID: https://grid.adminml.com/d/01KN00VWYR1MH0A4DHPY30JH7N/view
+[WARN] No email credentials configured. Would send to: nazareno.rapisardi@mercadolibre.com
+[INFO] Set SENDGRID_API_KEY or GMAIL_APP_PASSWORD environment variable
+[OK] Slack notification sent successfully
+Would update Google Sheets: 18uNKmTXJe30ptBz0Xl-iC6KTvf8sIZMyHPwrPUY_-vQ
+[OK] Report generation completed successfully
+Copying file://latest_report.html [Content-Type=text/html]...
+/ [0 files][    0.0 B/348.8 KiB]                                                
+-
+- [1 files][348.8 KiB/348.8 KiB]                                                
+\
+System.Management.Automation.RemoteException
+Operation completed over 1 objects/348.8 KiB.                                    
+[2026-04-14 15:20:41] [SCHEDULER] Task finished (sleep guard OFF). Python exit code: 0
+[2026-04-15 14:16:21] [SCHEDULER] Task started (sleep guard ON)
+[2026-04-15 14:16:21] [INFO] Conectividad de red OK.
+[2026-04-20 09:58:25] [SCHEDULER] Task started (sleep guard ON)
+[2026-04-20 09:58:25] [INFO] Conectividad de red OK.
+Starting Open Data Sellers Reporting generation at 2026-04-20 09:58:46.803576
+[INFO] FX rates: {'BRL': 4.979388, 'MXN': 17.355459, 'CLP': 884.610152}
+[INFO] Plan cargado (mes 2026-04): {'MLB': {'cf': '189.3', 'de': '249.0', 'total_od': '438.2'}, 'MLM': {'cf': '64.5', 'de': '111.8', 'total_od': '176.3'}, 'MLC': {'cf': '1383.2', 'de': '1948.4', 'total_od': '3331.6'}}
+[MLB] Fetching data...
+[2026-04-20 15:54:22] [SCHEDULER] Task started (sleep guard ON)
+[2026-04-20 15:54:22] [INFO] Conectividad de red OK.
+Starting Open Data Sellers Reporting generation at 2026-04-20 15:54:35.434242
+[INFO] FX rates: {'BRL': 4.979388, 'MXN': 17.355459, 'CLP': 884.610152}
+[INFO] Plan cargado (mes 2026-04): {'MLB': {'cf': '189.3', 'de': '249.0', 'total_od': '438.2'}, 'MLM': {'cf': '64.5', 'de': '111.8', 'total_od': '176.3'}, 'MLC': {'cf': '1383.2', 'de': '1948.4', 'total_od': '3331.6'}}
+[MLB] Fetching data...
+[MLB] Fetching business insights...
+[INFO] Business insights for MLB: 109 rows
+[MLB] Done.
+[MLM] Fetching data...
+[MLM] Fetching business insights...
+[INFO] Business insights for MLM: 96 rows
+[MLM] Done.
+[MLC] Fetching data...
+[MLC] Fetching business insights...
+[INFO] Business insights for MLC: 88 rows
+[MLC] Done.
+[INFO] Fetching portfolio (all sites)...
+[WARN] Portfolio skipped (TimeoutError) ÔÇö reporte contin├║a sin portfolio. Para activarlo, solicitar tabla materializada de portfolio EOP a Data Engineering.
+[INFO] Running business analyst agent for Brasil...
+[INFO] Analyst agent OK for Brasil
+[INFO] Running business analyst agent for M├®xico...
+[INFO] Analyst agent OK for M├®xico
+[INFO] Running business analyst agent for Chile...
+[INFO] Analyst agent OK for Chile
+[INFO] Chart.js embebido inline (205,749 bytes)
+[INFO] Cleaned up 2 report file(s) older than 48h
+[INFO] HTML saved locally: od_report_20260420_160447.html
+[INFO] Latest report saved: latest_report.html
+[OK] HTML uploaded to GCS (public): https://storage.googleapis.com/meli-bi-data-tmp/nrapisardi/od-daily-report/latest_report.html
+[OK] HTML uploaded to GRID: https://grid.adminml.com/d/01KN00VWYR1MH0A4DHPY30JH7N/view
+[WARN] No email credentials configured. Would send to: nazareno.rapisardi@mercadolibre.com
+[INFO] Set SENDGRID_API_KEY or GMAIL_APP_PASSWORD environment variable
+[OK] Slack notification sent successfully
+Would update Google Sheets: 18uNKmTXJe30ptBz0Xl-iC6KTvf8sIZMyHPwrPUY_-vQ
+[OK] Report generation completed successfully
+Copying file://latest_report.html [Content-Type=text/html]...
+/ [0 files][    0.0 B/349.1 KiB]                                                
+/ [0 files][320.0 KiB/349.1 KiB]                                                
+-
+- [1 files][349.1 KiB/349.1 KiB]                                                
+\
+System.Management.Automation.RemoteException
+Operation completed over 1 objects/349.1 KiB.                                    
+[2026-04-20 16:05:12] [SCHEDULER] Task finished (sleep guard OFF). Python exit code: 0
+[2026-04-27 10:12:57] [SCHEDULER] Task started (sleep guard ON)
+[2026-04-27 10:12:57] [INFO] Conectividad de red OK.
+Starting Open Data Sellers Reporting generation at 2026-04-27 10:13:29.618856
+[INFO] FX rates: {'BRL': 4.989744, 'MXN': 17.41027, 'CLP': 895.458534}
+[INFO] Plan cargado (mes 2026-04): {'MLB': {'cf': '189.7', 'de': '249.5', 'total_od': '439.2'}, 'MLM': {'cf': '64.7', 'de': '112.1', 'total_od': '176.8'}, 'MLC': {'cf': '1400.2', 'de': '1972.3', 'total_od': '3372.5'}}
+[MLB] Fetching data...
+[MLB] Fetching business insights...
+[2026-04-27 18:53:29] [SCHEDULER] Task started (sleep guard ON)
+[2026-04-27 18:53:29] [INFO] Conectividad de red OK.
+Starting Open Data Sellers Reporting generation at 2026-04-27 18:53:47.435781
+[INFO] FX rates: {'BRL': 4.989744, 'MXN': 17.41027, 'CLP': 895.458534}
+[INFO] Plan cargado (mes 2026-04): {'MLB': {'cf': '189.7', 'de': '249.5', 'total_od': '439.2'}, 'MLM': {'cf': '64.7', 'de': '112.1', 'total_od': '176.8'}, 'MLC': {'cf': '1400.2', 'de': '1972.3', 'total_od': '3372.5'}}
+[MLB] Fetching data...
+[MLB] Fetching business insights...
+[INFO] Business insights for MLB: 110 rows
+[MLB] Done.
+[MLM] Fetching data...
+[MLM] Fetching business insights...
+[INFO] Business insights for MLM: 97 rows
+[MLM] Done.
+[MLC] Fetching data...
+[MLC] Fetching business insights...
+[INFO] Business insights for MLC: 89 rows
+[MLC] Done.
+[INFO] Fetching portfolio (all sites)...
+[WARN] Portfolio skipped (Cancelled) ÔÇö reporte contin├║a sin portfolio. Para activarlo, solicitar tabla materializada de portfolio EOP a Data Engineering.
+[INFO] Running business analyst agent for Brasil...
+[INFO] Analyst agent OK for Brasil
+[INFO] Running business analyst agent for M├®xico...
+[INFO] Analyst agent OK for M├®xico
+[INFO] Running business analyst agent for Chile...
+[INFO] Analyst agent OK for Chile
+[INFO] Chart.js embebido inline (205,749 bytes)
+[INFO] Cleaned up 1 report file(s) older than 48h
+[INFO] HTML saved locally: od_report_20260427_190308.html
+[INFO] Latest report saved: latest_report.html
+[OK] HTML uploaded to GCS (public): https://storage.googleapis.com/meli-bi-data-tmp/nrapisardi/od-daily-report/latest_report.html
+[OK] HTML uploaded to GRID: https://grid.adminml.com/d/01KN00VWYR1MH0A4DHPY30JH7N/view
+[WARN] No email credentials configured. Would send to: nazareno.rapisardi@mercadolibre.com
+[INFO] Set SENDGRID_API_KEY or GMAIL_APP_PASSWORD environment variable
+[OK] Slack notification sent successfully
+Would update Google Sheets: 18uNKmTXJe30ptBz0Xl-iC6KTvf8sIZMyHPwrPUY_-vQ
+[OK] Report generation completed successfully
+Copying file://latest_report.html [Content-Type=text/html]...
+/ [0 files][    0.0 B/349.5 KiB]                                                
+/ [0 files][320.0 KiB/349.5 KiB]                                                
+-
+- [1 files][349.5 KiB/349.5 KiB]                                                
+\
+System.Management.Automation.RemoteException
+Operation completed over 1 objects/349.5 KiB.                                    
+[2026-04-27 19:03:41] [SCHEDULER] Task finished (sleep guard OFF). Python exit code: 0
+[2026-04-29 12:42:15] [SCHEDULER] Task started (sleep guard ON)
+[2026-04-29 12:42:15] [INFO] Conectividad de red OK.
+Starting Open Data Sellers Reporting generation at 2026-04-29 12:42:39.817892
+[INFO] FX rates: {'BRL': 4.984997, 'MXN': 17.401963, 'CLP': 895.679407}
+[INFO] Plan cargado (mes 2026-04): {'MLB': {'cf': '189.5', 'de': '249.2', 'total_od': '438.7'}, 'MLM': {'cf': '64.7', 'de': '112.1', 'total_od': '176.8'}, 'MLC': {'cf': '1400.5', 'de': '1972.8', 'total_od': '3373.3'}}
+[MLB] Fetching data...
+[MLB] Fetching business insights...
+[INFO] Business insights for MLB: 110 rows
+[MLB] Done.
+[MLM] Fetching data...
+[MLM] Fetching business insights...
+[INFO] Business insights for MLM: 97 rows
+[MLM] Done.
+[MLC] Fetching data...
+[MLC] Fetching business insights...
+[WARN] Business insights query failed for MLC: 403 Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: max_queued_jobs, message: Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas
+
+Location: US
+Job ID: f6b2a4bc-ced7-48ed-8eae-ad3c45789777
+
+[MLC] Done.
+[INFO] Fetching portfolio (all sites)...
+[WARN] Portfolio skipped (Forbidden) — reporte continúa sin portfolio. Para activarlo, solicitar tabla materializada de portfolio EOP a Data Engineering.
+[INFO] Running business analyst agent for Brasil...
+[INFO] Analyst agent OK for Brasil
+[INFO] Running business analyst agent for México...
+[INFO] Analyst agent OK for México
+[INFO] Running business analyst agent for Chile...
+[INFO] Analyst agent OK for Chile
+[INFO] Chart.js embebido inline (205,749 bytes)
+[INFO] HTML saved locally: od_report_20260429_125057.html
+[INFO] Latest report saved: latest_report.html
+[OK] HTML uploaded to GCS (public): https://storage.googleapis.com/meli-bi-data-tmp/nrapisardi/od-daily-report/latest_report.html
+[OK] HTML uploaded to GRID: https://grid.adminml.com/d/01KN00VWYR1MH0A4DHPY30JH7N/view
+[WARN] No email credentials configured. Would send to: nazareno.rapisardi@mercadolibre.com
+[INFO] Set SENDGRID_API_KEY or GMAIL_APP_PASSWORD environment variable
+[OK] Slack notification sent successfully
+Would update Google Sheets: 18uNKmTXJe30ptBz0Xl-iC6KTvf8sIZMyHPwrPUY_-vQ
+[OK] Report generation completed successfully
+[2026-04-29 12:51:07] [WARN] Intento 1/2 fallÃ³ con exit code .
+[2026-04-29 12:51:07] [SCHEDULER] Reintento 2/2 (esperando 3 min...).
+[2026-04-29 12:54:07] [SCHEDULER] Ejecutando reintento 2/2...
+Starting Open Data Sellers Reporting generation at 2026-04-29 12:54:19.675628
+[INFO] FX rates: {'BRL': 4.984997, 'MXN': 17.401963, 'CLP': 895.679407}
+[INFO] Plan cargado (mes 2026-04): {'MLB': {'cf': '189.5', 'de': '249.2', 'total_od': '438.7'}, 'MLM': {'cf': '64.7', 'de': '112.1', 'total_od': '176.8'}, 'MLC': {'cf': '1400.5', 'de': '1972.8', 'total_od': '3373.3'}}
+[MLB] Fetching data...
+[MLB] Fetching business insights...
+[INFO] Business insights for MLB: 110 rows
+[MLB] Done.
+[MLM] Fetching data...
+[MLM] Fetching business insights...
+[INFO] Business insights for MLM: 97 rows
+[MLM] Done.
+[MLC] Fetching data...
+[ERROR] main() failed: Forbidden: 403 Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: max_queued_jobs, message: Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas
+
+Location: US
+Job ID: 4c176e89-acbb-4fd2-b74c-178820409e0c
+
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 3077, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 3031, in main
+    site_id, df_users, df_amount, insights = future.result()
+                                             ~~~~~~~~~~~~~^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 3005, in _fetch_site_data
+    df_users, df_amount = get_data_for_site(site_id)
+                          ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 431, in get_data_for_site
+    return get_combined_data_for_site(site_id)
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 417, in get_combined_data_for_site
+    df = job.result(timeout=300).to_dataframe()
+         ~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\query.py", line 1780, in result
+    while not is_job_done():
+              ~~~~~~~~~~~^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+        target,
+    ...<3 lines>...
+        on_error=on_error,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+        exc,
+    ...<6 lines>...
+        timeout,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_base.py", line 214, in _retry_error_helper
+    raise final_exc from source_exc
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 147, in retry_target
+    result = target()
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\query.py", line 1722, in is_job_done
+    raise job_failed_exception
+google.api_core.exceptions.Forbidden: 403 Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: max_queued_jobs, message: Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas
+
+Location: US
+Job ID: 4c176e89-acbb-4fd2-b74c-178820409e0c
+
+
+[OK] Error notification sent to Slack
+[STDERR] Traceback (most recent call last):
+[STDERR]   File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 3077, in <module>
+[STDERR]     main()
+[STDERR]     ~~~~^^
+[STDERR]   File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 3031, in main
+[STDERR]     site_id, df_users, df_amount, insights = future.result()
+[STDERR]                                              ~~~~~~~~~~~~~^^
+[STDERR]   File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+[STDERR]     return self.__get_result()
+[STDERR]            ~~~~~~~~~~~~~~~~~^^
+[STDERR]   File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+[STDERR]     raise self._exception
+[STDERR]   File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 59, in run
+[STDERR]     result = self.fn(*self.args, **self.kwargs)
+[STDERR]   File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 3005, in _fetch_site_data
+[STDERR]     df_users, df_amount = get_data_for_site(site_id)
+[STDERR]                           ~~~~~~~~~~~~~~~~~^^^^^^^^^
+[STDERR]   File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 431, in get_data_for_site
+[STDERR]     return get_combined_data_for_site(site_id)
+[STDERR]   File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 417, in get_combined_data_for_site
+[STDERR]     df = job.result(timeout=300).to_dataframe()
+[STDERR]          ~~~~~~~~~~^^^^^^^^^^^^^
+[STDERR]   File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\query.py", line 1780, in result
+[STDERR]     while not is_job_done():
+[STDERR]               ~~~~~~~~~~~^^
+[STDERR]   File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 294, in retry_wrapped_func
+[STDERR]     return retry_target(
+[STDERR]         target,
+[STDERR]     ...<3 lines>...
+[STDERR]         on_error=on_error,
+[STDERR]     )
+[STDERR]   File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 156, in retry_target
+[STDERR]     next_sleep = _retry_error_helper(
+[STDERR]         exc,
+[STDERR]     ...<6 lines>...
+[STDERR]         timeout,
+[STDERR]     )
+[STDERR]   File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_base.py", line 214, in _retry_error_helper
+[STDERR]     raise final_exc from source_exc
+[STDERR]   File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 147, in retry_target
+[STDERR]     result = target()
+[STDERR]   File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\query.py", line 1722, in is_job_done
+[STDERR]     raise job_failed_exception
+[STDERR] google.api_core.exceptions.Forbidden: 403 Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: max_queued_jobs, message: Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas
+[STDERR] 
+[STDERR] Location: US
+[STDERR] Job ID: 4c176e89-acbb-4fd2-b74c-178820409e0c
+[STDERR] 
+[2026-04-29 13:01:22] [WARN] Intento 2/2 fallÃ³ con exit code .
+Copying file://latest_report.html [Content-Type=text/html]...
+/ [0 files][    0.0 B/328.7 KiB]                                                
+-
+- [1 files][328.7 KiB/328.7 KiB]                                                
+\
+System.Management.Automation.RemoteException
+Operation completed over 1 objects/328.7 KiB.                                    
+[2026-04-29 13:01:36] [SCHEDULER] Task finished (sleep guard OFF). Python exit code: 
+[2026-04-29 13:59:29] [SCHEDULER] Task started (sleep guard ON)
+[2026-04-29 13:59:29] [INFO] Conectividad de red OK.
+Starting Open Data Sellers Reporting generation at 2026-04-29 13:59:37.954119
+[INFO] FX rates: {'BRL': 4.984997, 'MXN': 17.401963, 'CLP': 895.679407}
+[INFO] Plan cargado (mes 2026-04): {'MLB': {'cf': '189.5', 'de': '249.2', 'total_od': '438.7'}, 'MLM': {'cf': '64.7', 'de': '112.1', 'total_od': '176.8'}, 'MLC': {'cf': '1400.5', 'de': '1972.8', 'total_od': '3373.3'}}
+[MLB] Fetching data...
+[MLB] Fetching business insights...
+[WARN] Business insights query failed for MLB: 403 Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: max_queued_jobs, message: Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas
+
+Location: US
+Job ID: 4b500866-a0d0-4384-983b-093e9bb74d17
+
+[MLB] Done.
+[MLM] Fetching data...
+[MLC] Fetching data...
+[ERROR] main() failed: Forbidden: 403 Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: max_queued_jobs, message: Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas
+
+Location: US
+Job ID: 9c81ec1b-9142-4e6d-bca7-43a7357e4aa7
+
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 3077, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 3031, in main
+    site_id, df_users, df_amount, insights = future.result()
+                                             ~~~~~~~~~~~~~^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 3005, in _fetch_site_data
+    df_users, df_amount = get_data_for_site(site_id)
+                          ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 431, in get_data_for_site
+    return get_combined_data_for_site(site_id)
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 417, in get_combined_data_for_site
+    df = job.result(timeout=300).to_dataframe()
+         ~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\query.py", line 1780, in result
+    while not is_job_done():
+              ~~~~~~~~~~~^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+        target,
+    ...<3 lines>...
+        on_error=on_error,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+        exc,
+    ...<6 lines>...
+        timeout,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_base.py", line 214, in _retry_error_helper
+    raise final_exc from source_exc
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 147, in retry_target
+    result = target()
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\query.py", line 1722, in is_job_done
+    raise job_failed_exception
+google.api_core.exceptions.Forbidden: 403 Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: max_queued_jobs, message: Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas
+
+Location: US
+Job ID: 9c81ec1b-9142-4e6d-bca7-43a7357e4aa7
+
+
+[OK] Error notification sent to Slack
+[STDERR] Traceback (most recent call last):
+[STDERR]   File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 3077, in <module>
+[STDERR]     main()
+[STDERR]     ~~~~^^
+[STDERR]   File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 3031, in main
+[STDERR]     site_id, df_users, df_amount, insights = future.result()
+[STDERR]                                              ~~~~~~~~~~~~~^^
+[STDERR]   File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+[STDERR]     return self.__get_result()
+[STDERR]            ~~~~~~~~~~~~~~~~~^^
+[STDERR]   File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+[STDERR]     raise self._exception
+[STDERR]   File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 59, in run
+[STDERR]     result = self.fn(*self.args, **self.kwargs)
+[STDERR]   File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 3005, in _fetch_site_data
+[STDERR]     df_users, df_amount = get_data_for_site(site_id)
+[STDERR]                           ~~~~~~~~~~~~~~~~~^^^^^^^^^
+[STDERR]   File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 431, in get_data_for_site
+[STDERR]     return get_combined_data_for_site(site_id)
+[STDERR]   File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_daily_report\ReporteSellersOD.py", line 417, in get_combined_data_for_site
+[STDERR]     df = job.result(timeout=300).to_dataframe()
+[STDERR]          ~~~~~~~~~~^^^^^^^^^^^^^
+[STDERR]   File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\query.py", line 1780, in result
+[STDERR]     while not is_job_done():
+[STDERR]               ~~~~~~~~~~~^^
+[STDERR]   File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 294, in retry_wrapped_func
+[STDERR]     return retry_target(
+[STDERR]         target,
+[STDERR]     ...<3 lines>...
+[STDERR]         on_error=on_error,
+[STDERR]     )
+[STDERR]   File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 156, in retry_target
+[STDERR]     next_sleep = _retry_error_helper(
+[STDERR]         exc,
+[STDERR]     ...<6 lines>...
+[STDERR]         timeout,
+[STDERR]     )
+[STDERR]   File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_base.py", line 214, in _retry_error_helper
+[STDERR]     raise final_exc from source_exc
+[STDERR]   File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\api_core\retry\retry_unary.py", line 147, in retry_target
+[STDERR]     result = target()
+[STDERR]   File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\cloud\bigquery\job\query.py", line 1722, in is_job_done
+[STDERR]     raise job_failed_exception
+[STDERR] google.api_core.exceptions.Forbidden: 403 Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas; reason: quotaExceeded, location: max_queued_jobs, message: Quota exceeded: Your project_and_region exceeded quota for max number of jobs that can be queued per project. For more information, see https://cloud.google.com/bigquery/docs/troubleshoot-quotas
+[STDERR] 
+[STDERR] Location: US
+[STDERR] Job ID: 9c81ec1b-9142-4e6d-bca7-43a7357e4aa7
+[STDERR] 
+Copying file://latest_report.html [Content-Type=text/html]...
+/ [0 files][    0.0 B/328.7 KiB]                                                
+-
+- [1 files][328.7 KiB/328.7 KiB]                                                
+\
+System.Management.Automation.RemoteException
+Operation completed over 1 objects/328.7 KiB.                                    
+[2026-04-29 14:02:44] [SCHEDULER] Task finished (sleep guard OFF). Python exit code: 0
+[2026-04-29 17:52:48] [SCHEDULER] Task started (sleep guard ON)
+[2026-04-29 17:52:48] [INFO] Conectividad de red OK.
+[2026-04-29 18:03:51] [SCHEDULER] Task started (sleep guard ON)
+[2026-04-29 18:03:51] [INFO] Conectividad de red OK.
+Starting Open Data Sellers Reporting generation at 2026-04-29 18:04:02.684985
+[INFO] FX rates: {'BRL': 4.984997, 'MXN': 17.401963, 'CLP': 895.679407}
+[INFO] Plan cargado USD×FX (mes 2026-04): {'MLB': {'cf': '189.5', 'de': '249.2', 'total_od': '438.7'}, 'MLM': {'cf': '64.7', 'de': '112.1', 'total_od': '176.8'}, 'MLC': {'cf': '1400.5', 'de': '1972.8', 'total_od': '3373.3'}}
+[INFO] Plan LC nativo cargado (mes 2026-04): {'MLB': {'cf': '209.1', 'de': '275.0', 'total_od': '484.1'}, 'MLM': {'cf': '71.5', 'de': '124.0', 'total_od': '195.5'}, 'MLC': {'cf': '1469.0', 'de': '2069.3', 'total_od': '3538.3'}}
+[MLB] Fetching data...
+                                                                                                                                                                                                                                                                                                                                                                                  [WARN] Portfolio skipped (Cancelled) — reporte continúa sin portfolio. Para activarlo, solicitar tabla materializada de portfolio EOP a Data Engineering.
+[INFO] Running business analyst agent for Brasil...
+[INFO] Analyst agent OK for Brasil
+[INFO] Running business analyst agent for México...
+[INFO] Analyst agent OK for México
+[INFO] Running business analyst agent for Chile...
+[INFO] Analyst agent OK for Chile
+[INFO] Chart.js embebido inline (205,749 bytes)
+[INFO] HTML saved locally: od_report_20260429_180447.html
+[INFO] Latest report saved: latest_report.html
+[OK] HTML uploaded to GCS (public): https://storage.googleapis.com/meli-bi-data-tmp/nrapisardi/od-daily-report/latest_report.html
+[OK] HTML uploaded to GRID: https://grid.adminml.com/d/01KN00VWYR1MH0A4DHPY30JH7N/view
+[WARN] No email credentials configured. Would send to: nazareno.rapisardi@mercadolibre.com
+[INFO] Set SENDGRID_API_KEY or GMAIL_APP_PASSWORD environment variable
+[OK] Slack notification sent successfully
+Would update Google Sheets: 18uNKmTXJe30ptBz0Xl-iC6KTvf8sIZMyHPwrPUY_-vQ
+[OK] Report generation completed successfully
+Copying file://latest_report.html [Content-Type=text/html]...
+/ [0 files][    0.0 B/356.2 KiB]                                                
+/ [0 files][320.0 KiB/356.2 KiB]                                                
+-
+- [1 files][356.2 KiB/356.2 KiB]                                                
+\
+System.Management.Automation.RemoteException
+Operation completed over 1 objects/356.2 KiB.                                    
+[2026-04-29 18:05:13] [SCHEDULER] Task finished (sleep guard OFF). Python exit code: 0
+Starting Open Data Sellers Reporting generation at 2026-04-29 18:04:02.684985
+[INFO] FX rates: {'BRL': 4.984997, 'MXN': 17.401963, 'CLP': 895.679407}
+[INFO] Plan cargado USD×FX (mes 2026-04): {'MLB': {'cf': '189.5', 'de': '249.2', 'total_od': '438.7'}, 'MLM': {'cf': '64.7', 'de': '112.1', 'total_od': '176.8'}, 'MLC': {'cf': '1400.5', 'de': '1972.8', 'total_od': '3373.3'}}
+[INFO] Plan LC nativo cargado (mes 2026-04): {'MLB': {'cf': '209.1', 'de': '275.0', 'total_od': '484.1'}, 'MLM': {'cf': '71.5', 'de': '124.0', 'total_od': '195.5'}, 'MLC': {'cf': '1469.0', 'de': '2069.3', 'total_od': '3538.3'}}
+[MLB] Fetching data...
+[MLB] Fetching business insights...
+[INFO] Business insights for MLB: 110 rows
+[MLB] Done.
+[MLM] Fetching data...
+[MLM] Fetching business insights...
+[INFO] Business insights for MLM: 97 rows
+[MLM] Done.
+[MLC] Fetching data...
+[MLC] Fetching business insights...
+[INFO] Business insights for MLC: 89 rows
+[MLC] Done.
+[INFO] Fetching portfolio (all sites)...
+[WARN] Portfolio skipped (TimeoutError) — reporte continúa sin portfolio. Para activarlo, solicitar tabla materializada de portfolio EOP a Data Engineering.
+[INFO] Running business analyst agent for Brasil...
+[INFO] Analyst agent OK for Brasil
+[INFO] Running business analyst agent for México...
+[INFO] Analyst agent OK for México
+[INFO] Running business analyst agent for Chile...
+[INFO] Analyst agent OK for Chile
+[INFO] Chart.js embebido inline (205,749 bytes)
+[INFO] HTML saved locally: od_report_20260429_183251.html
+[INFO] Latest report saved: latest_report.html
+[OK] HTML uploaded to GCS (public): https://storage.googleapis.com/meli-bi-data-tmp/nrapisardi/od-daily-report/latest_report.html
+[OK] HTML uploaded to GRID: https://grid.adminml.com/d/01KN00VWYR1MH0A4DHPY30JH7N/view
+[WARN] No email credentials configured. Would send to: nazareno.rapisardi@mercadolibre.com
+[INFO] Set SENDGRID_API_KEY or GMAIL_APP_PASSWORD environment variable
+[OK] Slack notification sent successfully
+Would update Google Sheets: 18uNKmTXJe30ptBz0Xl-iC6KTvf8sIZMyHPwrPUY_-vQ
+[OK] Report generation completed successfully
+Copying file://latest_report.html [Content-Type=text/html]...
+/ [0 files][    0.0 B/355.9 KiB]                                                
+/ [0 files][320.0 KiB/355.9 KiB]                                                
+-
+- [1 files][355.9 KiB/355.9 KiB]                                                
+\
+System.Management.Automation.RemoteException
+Operation completed over 1 objects/355.9 KiB.                                    
+[2026-04-29 18:33:15] [SCHEDULER] Task finished (sleep guard OFF). Python exit code: 0
+[2026-05-11 09:11:20] [SCHEDULER] Task started (sleep guard ON)
+[2026-05-11 09:11:20] [INFO] Conectividad de red OK.
+Starting Open Data Sellers Reporting generation at 2026-05-11 09:11:33.204036
+[INFO] FX rates: {'BRL': 4.900313, 'MXN': 17.21841, 'CLP': 890.955226}
+[INFO] Plan cargado USD×FX (mes 2026-05): {'MLB': {'cf': '207.9', 'de': '246.6', 'total_od': '454.5'}, 'MLM': {'cf': '59.0', 'de': '118.5', 'total_od': '177.5'}, 'MLC': {'cf': '1696.1', 'de': '1794.6', 'total_od': '3490.7'}}
+[INFO] Plan LC nativo cargado (mes 2026-05): {'MLB': {'cf': '233.4', 'de': '276.8', 'total_od': '510.1'}, 'MLM': {'cf': '66.1', 'de': '132.8', 'total_od': '199.0'}, 'MLC': {'cf': '1782.8', 'de': '1886.3', 'total_od': '3669.1'}}
+[MLB] Fetching data...
+[MLB] Fetching business insights...
+[INFO] Business insights for MLB: 108 rows
+[MLB] Done.
+[MLM] Fetching data...
+[MLM] Fetching business insights...
+[INFO] Business insights for MLM: 96 rows
+[MLM] Done.
+[MLC] Fetching data...
+[MLC] Fetching business insights...
+[INFO] Business insights for MLC: 87 rows
+[MLC] Done.
+[INFO] Fetching portfolio (all sites)...
+[WARN] Portfolio skipped (TimeoutError) — reporte continúa sin portfolio. Para activarlo, solicitar tabla materializada de portfolio EOP a Data Engineering.
+[INFO] Running business analyst agent for Brasil...
+[INFO] Analyst agent OK for Brasil
+[INFO] Running business analyst agent for México...
+[INFO] Analyst agent OK for México
+[INFO] Running business analyst agent for Chile...
+[INFO] Analyst agent OK for Chile
+[INFO] Chart.js embebido inline (205,749 bytes)
+[INFO] Cleaned up 4 report file(s) older than 48h
+[INFO] HTML saved locally: od_report_20260511_092448.html
+[INFO] Latest report saved: latest_report.html
+[OK] HTML uploaded to GCS (public): https://storage.googleapis.com/meli-bi-data-tmp/nrapisardi/od-daily-report/latest_report.html
+[WARN] GRID upload failed: HTTPSConnectionPool(host='grid.melioffice.com', port=443): Max retries exceeded with url: /api/v1/engine/run (Caused by NameResolutionError("HTTPSConnection(host='grid.melioffice.com', port=443): Failed to resolve 'grid.melioffice.com' ([Errno 11001] getaddrinfo failed)"))
+[WARN] No email credentials configured. Would send to: nazareno.rapisardi@mercadolibre.com
+[INFO] Set SENDGRID_API_KEY or GMAIL_APP_PASSWORD environment variable
+[OK] Slack notification sent successfully
+Would update Google Sheets: 18uNKmTXJe30ptBz0Xl-iC6KTvf8sIZMyHPwrPUY_-vQ
+[OK] Report generation completed successfully
+Copying file://latest_report.html [Content-Type=text/html]...
+/ [0 files][    0.0 B/357.1 KiB]                                                
+/ [1 files][357.1 KiB/357.1 KiB]                                                
+-
+System.Management.Automation.RemoteException
+Operation completed over 1 objects/357.1 KiB.                                    
+[2026-05-11 09:25:01] [SCHEDULER] Task finished (sleep guard OFF). Python exit code: 0

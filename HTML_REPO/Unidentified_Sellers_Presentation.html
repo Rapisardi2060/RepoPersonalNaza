@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidentified Sellers - México Q3 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: #1A1A1A;
+            color: #FFFFFF;
+            overflow: hidden;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+            padding: 60px 80px;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Colores del tema */
+        .bg-black { background: #1A1A1A; }
+        .bg-white { background: #FFFFFF; color: #1A1A1A; }
+        .bg-gray { background: #F5F5F5; color: #1A1A1A; }
+        .bg-yellow { background: #FFE600; color: #1A1A1A; }
+
+        .text-yellow { color: #FFE600; }
+        .text-white { color: #FFFFFF; }
+        .text-black { color: #1A1A1A; }
+        .text-gray { color: #666666; }
+        .text-gray-light { color: #CCCCCC; }
+
+        /* Tipografía */
+        h1 {
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: 32px;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        h4 {
+            font-size: 24px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+
+        p, li {
+            font-size: 20px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: 28px;
+            font-weight: 300;
+            line-height: 1.4;
+        }
+
+        .small {
+            font-size: 16px;
+        }
+
+        /* Layouts */
+        .center {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            height: 100%;
+        }
+
+        .sidebar-left {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 0;
+            height: 100%;
+        }
+
+        /* Componentes */
+        .yellow-bar {
+            background: #FFE600;
+            width: 80px;
+        }
+
+        .divider {
+            height: 4px;
+            background: #FFE600;
+            width: 200px;
+            margin: 20px 0;
+        }
+
+        .box {
+            background: #F5F5F5;
+            border: 2px solid #DDDDDD;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+
+        .box-dark {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #FFE600;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+
+        .box-header {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #1A1A1A;
+        }
+
+        .box-dark .box-header {
+            color: #FFE600;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li:before {
+            content: "→";
+            color: #FFE600;
+            font-weight: bold;
+            display: inline-block;
+            width: 1.5em;
+            margin-left: 0;
+        }
+
+        .checklist li:before {
+            content: "✓";
+            color: #FFE600;
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        .warning {
+            background: rgba(255, 230, 0, 0.1);
+            border-left: 4px solid #FFE600;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .warning:before {
+            content: "⚠";
+            color: #FFE600;
+            font-size: 28px;
+            margin-right: 12px;
+        }
+
+        /* Tablas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+        }
+
+        th {
+            background: #FFE600;
+            color: #1A1A1A;
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 20px;
+        }
+
+        td {
+            border: 1px solid #DDDDDD;
+            padding: 16px;
+            font-size: 18px;
+            vertical-align: top;
+        }
+
+        /* Flujo/Diagrama */
+        .flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 40px 0;
+            font-size: 18px;
+        }
+
+        .flow-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .flow-arrow {
+            color: #FFE600;
+            font-size: 32px;
+            margin: 0 10px;
+        }
+
+        /* Imágenes */
+        .image-placeholder {
+            width: 100%;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px dashed #666666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666666;
+            font-size: 18px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        /* Navegación */
+        .nav-controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: #FFE600;
+            color: #1A1A1A;
+            border: none;
+            padding: 12px 24px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #FFFFFF;
+            transform: scale(1.05);
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            color: #CCCCCC;
+            font-size: 16px;
+            z-index: 1000;
+        }
+
+        /* Números decorativos */
+        .big-number {
+            font-size: 80px;
+            font-weight: 700;
+            color: #FFE600;
+            line-height: 1;
+        }
+
+        /* Grid de 2 columnas */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide.active > * {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Print styles */
+        @media print {
+            .nav-controls, .slide-counter { display: none; }
+            .slide { page-break-after: always; }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+
+        <!-- SLIDE 1: PORTADA -->
+        <div class="slide active bg-black center">
+            <div style="position: absolute; top: 40px; left: 60px; font-size: 24px; color: #CCCCCC;">
+                🤝 Mercado Pago
+            </div>
+            <h1 class="text-yellow" style="font-size: 80px; margin-bottom: 10px;">UNIDENTIFIED SELLERS</h1>
+            <div class="divider" style="margin: 30px auto;"></div>
+            <p class="text-gray-light" style="font-size: 32px; margin-bottom: 60px;">México · Q3 2025</p>
+            <p class="subtitle text-white" style="max-width: 800px;">Crédito desde el Día 1<br>Para vendedores que aún no conocemos</p>
+            <div style="position: absolute; bottom: 40px; color: #999999; font-size: 18px;">
+                Credits for Sellers · Open Data
+            </div>
+        </div>
+
+        <!-- SLIDE 2: ¿CÓMO FUNCIONAMOS HOY? -->
+        <div class="slide bg-white sidebar-left">
+            <div class="yellow-bar"></div>
+            <div style="padding-left: 40px;">
+                <h2 class="text-black">¿CÓMO FUNCIONAMOS HOY?</h2>
+                <p class="text-gray" style="font-size: 24px; margin-bottom: 40px;">El modelo actual requiere actividad previa</p>
+
+                <div class="box">
+                    <div class="box-header">FLUJO PROACTIVO</div>
+                    <ul class="text-black">
+                        <li>Usuario se registra en MP/ML</li>
+                        <li>Esperamos +30 días de actividad</li>
+                        <li>Si cumple reglas → Scoreo</li>
+                        <li>Si nos gusta → Oferta encendida</li>
+                    </ul>
+                </div>
+
+                <div class="box">
+                    <div class="box-header">FLUJO REACTIVO</div>
+                    <ul class="text-black">
+                        <li>Usuario comparte info externa (SAT, Extractos, RdC)</li>
+                        <li>Scoreo con data externa</li>
+                        <li>Si nos gusta → Oferta encendida</li>
+                    </ul>
+                </div>
+
+                <div class="warning">
+                    <strong>LIMITACIÓN CLAVE:</strong> Necesitamos al menos <strong>1 día de actividad</strong> para analizar
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: LA OPORTUNIDAD -->
+        <div class="slide bg-black">
+            <h2 class="text-yellow">LA OPORTUNIDAD</h2>
+            <p class="text-white subtitle" style="margin-bottom: 10px;">¿Por qué Unidentified Sellers?</p>
+            <div class="divider"></div>
+
+            <div class="two-col" style="margin-top: 40px;">
+                <div class="box-dark">
+                    <div class="box-header">EL PROBLEMA</div>
+                    <ul class="text-white">
+                        <li>Perdemos usuarios en el funnel de registro</li>
+                        <li>No hay incentivo inmediato para completar onboarding</li>
+                        <li>La oferta llega tarde (30+ días después)</li>
+                    </ul>
+                </div>
+
+                <div class="box-dark">
+                    <div class="box-header">LA OPORTUNIDAD</div>
+                    <ul class="text-white">
+                        <li>Scorear con actividad casi NULA</li>
+                        <li>Encender oferta durante el registro/onboarding</li>
+                        <li>El usuario termina día 1 con crédito disponible</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="margin-top: 60px;">
+                <h4 class="text-yellow">RESULTADO ESPERADO</h4>
+                <ul class="checklist text-white" style="font-size: 22px;">
+                    <li>Mayor conversión en registro</li>
+                    <li>Activación inmediata del crédito</li>
+                    <li>Ventaja competitiva vs bancos tradicionales</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: DOS CAMINOS -->
+        <div class="slide bg-white">
+            <h2 class="text-black">DOS CAMINOS, UN OBJETIVO</h2>
+            <p class="text-gray" style="font-size: 24px; margin-bottom: 50px;">Unidentified Sellers se bifurca en dos casos de uso</p>
+
+            <div class="two-col">
+                <div style="border: 3px solid #FFE600; border-radius: 12px; padding: 40px;">
+                    <div class="big-number">1</div>
+                    <h3 class="text-black" style="margin-top: 20px;">POST-REGISTRO</h3>
+                    <p class="text-gray small" style="margin-bottom: 24px;">Flujo transparente</p>
+                    <ul class="text-black" style="font-size: 18px;">
+                        <li>Usuario sigue onboarding normal</li>
+                        <li>Scoreamos en background</li>
+                        <li>Encendemos sin solicitud</li>
+                    </ul>
+                    <p class="text-yellow" style="margin-top: 30px; font-weight: 600; font-size: 22px;">
+                        ➔ Día 1 con crédito
+                    </p>
+                </div>
+
+                <div style="border: 3px solid #FFE600; border-radius: 12px; padding: 40px;">
+                    <div class="big-number">2</div>
+                    <h3 class="text-black" style="margin-top: 20px;">PRE-REGISTRO</h3>
+                    <p class="text-gray small" style="margin-bottom: 24px;">Landing proactiva</p>
+                    <ul class="text-black" style="font-size: 18px;">
+                        <li>Usuario busca crédito</li>
+                        <li>Scoreamos ANTES del registro</li>
+                        <li>Si aprueba → Onboarding</li>
+                    </ul>
+                    <p class="text-yellow" style="margin-top: 30px; font-weight: 600; font-size: 22px;">
+                        ➔ Pre-aprobación inmediata
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: AGENDA POST-REGISTRO -->
+        <div class="slide bg-black">
+            <div style="margin-bottom: 60px;">
+                <h2><span class="text-yellow">❯</span> <span class="text-white">AGENDA</span></h2>
+            </div>
+            <div style="flex: 1; display: flex; align-items: center;">
+                <div style="flex: 1;">
+                    <div class="big-number" style="font-size: 120px; margin-bottom: 20px;">01</div>
+                    <h1 class="text-white" style="font-size: 72px;">POST-REGISTRO</h1>
+                    <p class="text-gray-light subtitle">Overview del flujo</p>
+                </div>
+                <div style="flex: 1; display: flex; justify-content: center;">
+                    <div class="image-placeholder" style="max-width: 400px; height: 600px;">
+                        [Insertar imagen: Congrats contextuales]
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: POST-REGISTRO OVERVIEW -->
+        <div class="slide bg-white">
+            <h2><span class="text-black">POST-REGISTRO</span> <span class="text-gray">│</span> <span class="text-yellow">OVERVIEW</span></h2>
+            <p class="text-gray" style="font-size: 24px; margin-bottom: 50px;">Scoreamos al usuario sin que lo note</p>
+
+            <div class="flow" style="background: #F5F5F5; padding: 40px; border-radius: 8px; margin: 40px 0;">
+                <div class="flow-item text-black">
+                    <strong>REGISTRO</strong>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-item text-black">
+                    <strong>OPT-IN<br>BUREAU</strong><br>
+                    <span class="small text-gray">(obligatorio)</span>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-item text-black">
+                    <strong>ONBOARDING</strong><br>
+                    <span class="small text-gray">(KYC/Face)</span>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-item text-black">
+                    <strong>SCOREO</strong><br>
+                    <span class="small text-gray">(RdC)</span>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-item text-black">
+                    <strong>ENCENDIDO</strong><br>
+                    <span class="small text-gray">(Día 1)</span>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-item text-black">
+                    <strong>HOME</strong><br>
+                    <span class="small text-gray">(Awareness)</span>
+                </div>
+            </div>
+
+            <div style="border-top: 4px solid #FFE600; padding-top: 40px;">
+                <h4 class="text-black">COMPONENTES CLAVE</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px;">
+                    <div>
+                        <p class="text-black"><strong class="text-yellow">✓</strong> <strong>Opt-in de Bureau</strong></p>
+                        <p class="text-gray small">Ya existe en el flujo, lo aprovechamos</p>
+                    </div>
+                    <div>
+                        <p class="text-black"><strong class="text-yellow">✓</strong> <strong>Bifurcación PF/PJ</strong></p>
+                        <p class="text-gray small">Según ingrese RFC o CURP</p>
+                    </div>
+                    <div>
+                        <p class="text-black"><strong class="text-yellow">✓</strong> <strong>Scoreo silencioso</strong></p>
+                        <p class="text-gray small">Mientras hace KYC</p>
+                    </div>
+                    <div>
+                        <p class="text-black"><strong class="text-yellow">✓</strong> <strong>Encendido automático</strong></p>
+                        <p class="text-gray small">Al llegar a Home</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: POST-REGISTRO PASO 1 -->
+        <div class="slide bg-gray">
+            <div style="display: grid; grid-template-columns: 45% 55%; height: 100%; gap: 40px;">
+                <div style="display: flex; align-items: center; justify-content: center;">
+                    <div class="image-placeholder" style="max-width: 350px; height: 500px;">
+                        [Insertar imagen: DDP.jpg]
+                    </div>
+                </div>
+                <div>
+                    <h2><span class="text-black">POST-REGISTRO</span> <span class="text-gray">│</span> <span class="text-yellow">PASO 1</span></h2>
+                    <p class="text-gray" style="font-size: 22px; margin-bottom: 20px;">Declaración de Privacidad</p>
+                    <div class="divider"></div>
+
+                    <h4 class="text-yellow" style="margin-top: 40px;">¿QUÉ PASA AQUÍ?</h4>
+                    <ul class="text-black" style="margin: 20px 0;">
+                        <li>Usuario acepta términos y condiciones</li>
+                        <li><strong>Obtenemos Opt-in de Bureau</strong> (obligatorio, ya existe)</li>
+                    </ul>
+
+                    <div style="background: #FFFFFF; border-left: 4px solid #FFE600; padding: 30px; margin-top: 40px; border-radius: 4px;">
+                        <h4 class="text-yellow">ACCIONABLE CREDITS</h4>
+                        <ul class="checklist text-black" style="margin-top: 16px;">
+                            <li>Disparar consulta a Bureau de Crédito (BC Score + RdC)</li>
+                            <li>Activar modelo de Mobile Device</li>
+                        </ul>
+                        <p class="text-gray" style="margin-top: 20px;">⏱ <strong>Timing:</strong> ~2-5 segundos en background</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: POST-REGISTRO PASO 2 BIFURCADOR -->
+        <div class="slide bg-white">
+            <h2><span class="text-black">POST-REGISTRO</span> <span class="text-gray">│</span> <span class="text-yellow">PASO 2</span></h2>
+            <p class="text-gray" style="font-size: 24px; margin-bottom: 40px;">El Bifurcador: ¿RFC o CURP?</p>
+
+            <div class="image-placeholder" style="height: 200px; margin-bottom: 40px;">
+                [Insertar imagen: Split Seller (Bifurcador) Q3-2025.jpg]
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>SI INGRESA RFC (13 caracteres)</th>
+                        <th>SI INGRESA CURP</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <ul class="text-black">
+                                <li>Es Persona Física vendedora</li>
+                                <li>Scoreamos como Seller</li>
+                                <li>Usamos BC + RdC + Mobile Device</li>
+                            </ul>
+                        </td>
+                        <td>
+                            <ul class="text-black">
+                                <li>Es Individual (consumidor)</li>
+                                <li>Va a flujo OD Individuals</li>
+                                <li>No aplica esta iniciativa</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="background: #F5F5F5; border-left: 4px solid #FFE600; padding: 30px; margin-top: 30px; border-radius: 4px;">
+                <h4 class="text-yellow">ACCIONABLE CREDITS</h4>
+                <ul class="checklist text-black" style="margin-top: 16px;">
+                    <li>Match de Cust ID con RFC</li>
+                    <li>Marcar usuario para "Oferta Inmediata"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: POST-REGISTRO PASO 3 KYC -->
+        <div class="slide bg-black">
+            <h2><span class="text-white">POST-REGISTRO</span> <span class="text-gray">│</span> <span class="text-yellow">PASO 3</span></h2>
+            <p class="text-gray-light" style="font-size: 24px; margin-bottom: 50px;">Onboarding y KYC</p>
+
+            <div class="two-col">
+                <div class="box-dark">
+                    <div class="box-header">MIENTRAS EL USUARIO...</div>
+                    <ul class="text-white">
+                        <li>Face-matching</li>
+                        <li>Validación de documentos (INE/Pasaporte)</li>
+                        <li>Challenges de seguridad</li>
+                    </ul>
+                </div>
+
+                <div class="box-dark">
+                    <div class="box-header">NOSOTROS SCOREAMOS...</div>
+                    <ul class="checklist text-white">
+                        <li>Evaluamos RdC del Bureau</li>
+                        <li>Calculamos oferta según políticas</li>
+                        <li>Preparamos encendido</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin: 60px 0;">
+                <div class="image-placeholder" style="max-width: 300px; height: 300px; margin: 0 auto;">
+                    [Insertar imagen: Spinner - llamando.png]
+                </div>
+            </div>
+
+            <div class="warning" style="background: rgba(255, 230, 0, 0.1); text-align: center;">
+                <strong class="text-white">Si falla KYC</strong>
+                <p class="text-gray-light">→ Proceso de crédito se detiene (protección)</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: POST-REGISTRO PASO 4 CONGRATS -->
+        <div class="slide" style="background: linear-gradient(135deg, #FFE600 50%, #1A1A1A 50%);">
+            <div style="display: grid; grid-template-columns: 45% 55%; height: 100%;">
+                <div style="display: flex; align-items: center; justify-content: center;">
+                    <div class="image-placeholder" style="max-width: 300px; height: 550px; border-color: #1A1A1A;">
+                        [Insertar imagen: Congrats contextuales-1.png]
+                    </div>
+                </div>
+                <div style="padding-left: 60px; color: #FFFFFF;">
+                    <h2><span class="text-white">POST-REGISTRO</span> <span class="text-gray-light">│</span> <span class="text-yellow">PASO 4</span></h2>
+                    <p class="text-gray-light" style="font-size: 24px; margin-bottom: 30px;">El "Congrats"</p>
+
+                    <p style="font-size: 36px; font-style: italic; font-weight: 300; margin: 40px 0;">
+                        "¡Listo! Tu cuenta fue creada"
+                    </p>
+
+                    <div style="height: 2px; background: #FFFFFF; width: 100%; margin: 40px 0;"></div>
+
+                    <h4 class="text-yellow">LO QUE EL USUARIO NO VE:</h4>
+                    <ul class="text-white" style="margin: 20px 0; font-size: 18px;">
+                        <li>Ya tiene una oferta encendida</li>
+                        <li>No la solicitó, es proactiva</li>
+                        <li>Está disponible en su Home</li>
+                    </ul>
+
+                    <div style="background: rgba(0,0,0,0.3); padding: 30px; margin-top: 40px; border-radius: 8px; border-left: 4px solid #FFE600;">
+                        <h4 class="text-yellow">ACCIONABLE CREDITS</h4>
+                        <ul class="checklist text-white" style="margin-top: 16px;">
+                            <li>Encendido silencioso de la oferta</li>
+                            <li>Preparar awareness para el Hub</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: POST-REGISTRO PASO 5 HOME -->
+        <div class="slide bg-white">
+            <h2><span class="text-black">POST-REGISTRO</span> <span class="text-gray">│</span> <span class="text-yellow">PASO 5</span></h2>
+            <p class="text-gray" style="font-size: 24px; margin-bottom: 40px;">Home y Estrategia de Upsell</p>
+
+            <div style="display: grid; grid-template-columns: 40% 60%; gap: 60px;">
+                <div>
+                    <div class="image-placeholder" style="height: 500px;">
+                        [Insertar imagen: Hub de Credits]
+                    </div>
+                    <div class="image-placeholder" style="height: 200px; margin-top: 20px;">
+                        [Insertar imagen: App / Upsell]
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-black">Primera experiencia del usuario:</h3>
+                    <ul class="text-black" style="margin: 30px 0;">
+                        <li>Llega a la Home</li>
+                        <li>Ve su oferta de crédito disponible</li>
+                        <li><strong>Invitación a mejorarla:</strong> "Compartí tu SAT o Extractos Bancarios para aumentar tu monto"</li>
+                    </ul>
+
+                    <div class="box" style="margin-top: 60px;">
+                        <div class="box-header">ACCIONABLE CREDITS</div>
+                        <ul class="checklist text-black">
+                            <li>Mostrar oferta en Hub</li>
+                            <li>Trigger de Upsell si conecta SAT/OCR</li>
+                            <li>Recalcular línea en tiempo real</li>
+                        </ul>
+                    </div>
+
+                    <div class="image-placeholder" style="height: 150px; margin-top: 30px;">
+                        [Insertar imagen: Awareness de mejora]
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 12: POST-REGISTRO RESUMEN PF vs PJ -->
+        <div class="slide bg-gray">
+            <h2 class="text-black">POST-REGISTRO │ <span class="text-yellow">RESUMEN PF vs PJ</span></h2>
+            <p class="text-gray" style="font-size: 22px; margin-bottom: 40px;">Diferencias clave en el flujo según tipo de persona</p>
+
+            <table style="font-size: 17px;">
+                <thead>
+                    <tr>
+                        <th style="width: 25%;">INSTANCIA</th>
+                        <th style="width: 37.5%;">PERSONA FÍSICA (PF)</th>
+                        <th style="width: 37.5%;">PERSONA JURÍDICA (PJ)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Identificación</strong></td>
+                        <td>RFC (13 caracteres)</td>
+                        <td>RFC Empresa (12 caracteres)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Scoreo</strong></td>
+                        <td>BC Score + RdC + Mobile Device</td>
+                        <td>BC Score + RdC Corporativo</td>
+                    </tr>
+                    <tr>
+                        <td><strong>KYC</strong></td>
+                        <td>Face-match + INE</td>
+                        <td>Validación Representante Legal + Poderes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Onboarding</strong></td>
+                        <td>~3-5 minutos</td>
+                        <td>~10-15 minutos (más documentación)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Encendido</strong></td>
+                        <td>Al terminar KYC</td>
+                        <td>Al validar documentos legales</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Upsell</strong></td>
+                        <td>SAT / Extractos Bancarios</td>
+                        <td>SAT / Estados Financieros</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="background: #FFFFFF; padding: 30px; margin-top: 40px; border-left: 4px solid #FFE600; border-radius: 4px;">
+                <h4 class="text-yellow">NOTA IMPORTANTE</h4>
+                <p class="text-black" style="font-size: 18px;">
+                    En ambos casos el usuario <strong>no solicita el crédito</strong>, nosotros lo encendemos proactivamente.
+                    La diferencia está en el tiempo que tarda el onboarding y la documentación requerida.
+                </p>
+            </div>
+        </div>
+
+        <!-- SLIDE 13: AGENDA PRE-REGISTRO -->
+        <div class="slide bg-black">
+            <div style="margin-bottom: 60px;">
+                <h2><span class="text-yellow">❯</span> <span class="text-white">AGENDA</span></h2>
+            </div>
+            <div style="flex: 1; display: flex; align-items: center;">
+                <div style="flex: 1;">
+                    <div class="big-number" style="font-size: 120px; margin-bottom: 20px;">02</div>
+                    <h1 class="text-white" style="font-size: 72px;">PRE-REGISTRO</h1>
+                    <p class="text-gray-light subtitle">De Awareness a Transacción</p>
+                </div>
+                <div style="flex: 1; display: flex; justify-content: center; align-items: center;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 120px; margin-bottom: 20px;">💳</div>
+                        <p class="text-gray-light" style="font-size: 24px;">Landing Transaccional</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 14: PRE-REGISTRO LA IDEA -->
+        <div class="slide bg-white">
+            <h2><span class="text-black">PRE-REGISTRO</span> <span class="text-gray">│</span> <span class="text-yellow">LA IDEA</span></h2>
+            <p class="text-gray" style="font-size: 24px; margin-bottom: 50px;">De Landing de Awareness a Landing Transaccional</p>
+
+            <div class="two-col">
+                <div>
+                    <h3 class="text-black">🔴 HOY</h3>
+                    <div class="box">
+                        <ul class="text-black">
+                            <li>Landing de "Créditos para Vendedores"</li>
+                            <li>Solo awareness, sin acción</li>
+                            <li>Deriva a "Iniciar sesión" o "Crear cuenta"</li>
+                            <li style="color: #999999; font-style: italic; list-style: none; margin-top: 20px;">No hay transacción ni valor inmediato</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-black">🟢 MAÑANA</h3>
+                    <div class="box" style="border: 3px solid #FFE600;">
+                        <ul class="text-black">
+                            <li>Landing con <strong>registro express</strong></li>
+                            <li>Scoreamos CON la información que declaran</li>
+                            <li><strong>Pre-aprobación inmediata</strong></li>
+                            <li>Luego completamos onboarding</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: #FFE600; padding: 40px; margin-top: 60px; border-radius: 8px; text-align: center;">
+                <h3 class="text-black">EL INCENTIVO CAMBIA</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px;">
+                    <div>
+                        <p style="font-size: 48px; margin-bottom: 10px;">❌</p>
+                        <p class="text-gray" style="font-size: 18px;">"Creá una cuenta para vender"</p>
+                    </div>
+                    <div>
+                        <p style="font-size: 48px; margin-bottom: 10px;">✅</p>
+                        <p class="text-black" style="font-size: 20px; font-weight: 600;">"Obtené tu crédito ahora y empezá a vender"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 15: PRE-REGISTRO PASO 1 FORMULARIO -->
+        <div class="slide bg-black">
+            <h2><span class="text-white">PRE-REGISTRO</span> <span class="text-gray">│</span> <span class="text-yellow">PASO 1</span></h2>
+            <p class="text-gray-light" style="font-size: 24px; margin-bottom: 40px;">Formulario Express en la Landing</p>
+
+            <div style="display: grid; grid-template-columns: 50% 50%; gap: 60px;">
+                <div>
+                    <div style="background: #FFFFFF; padding: 50px; border-radius: 12px;">
+                        <h3 class="text-black" style="margin-bottom: 30px;">Obtené tu crédito</h3>
+                        <div style="margin-bottom: 20px;">
+                            <label class="text-gray" style="display: block; margin-bottom: 8px; font-size: 14px;">Email</label>
+                            <div style="border: 2px solid #DDDDDD; padding: 12px; border-radius: 4px; background: #F5F5F5;">
+                                <span class="text-gray">email@ejemplo.com</span>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            <label class="text-gray" style="display: block; margin-bottom: 8px; font-size: 14px;">RFC</label>
+                            <div style="border: 2px solid #DDDDDD; padding: 12px; border-radius: 4px; background: #F5F5F5;">
+                                <span class="text-gray">ABCD123456EF7</span>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 30px;">
+                            <label class="text-gray" style="display: block; margin-bottom: 8px; font-size: 14px;">Teléfono</label>
+                            <div style="border: 2px solid #DDDDDD; padding: 12px; border-radius: 4px; background: #F5F5F5;">
+                                <span class="text-gray">55 1234 5678</span>
+                            </div>
+                        </div>
+                        <div style="background: #FFE600; padding: 16px; text-align: center; border-radius: 8px; font-weight: 600; font-size: 18px;">
+                            Ver mi oferta
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-yellow">INPUTS MÍNIMOS</h4>
+                    <ul class="text-white" style="margin: 20px 0;">
+                        <li>Email</li>
+                        <li>RFC (PF de 13 chars, PJ de 12 chars)</li>
+                        <li>Teléfono</li>
+                    </ul>
+
+                    <div class="box-dark" style="margin-top: 40px;">
+                        <div class="box-header">BIFURCACIÓN AUTOMÁTICA</div>
+                        <table style="margin-top: 20px; font-size: 16px;">
+                            <tr>
+                                <td style="border: 1px solid #FFE600; background: rgba(255,230,0,0.1);">
+                                    <strong class="text-yellow">RFC de 13 caracteres (PF)</strong><br>
+                                    <span class="text-white">→ Mobile Device + Gran Data + BC/RdC</span><br>
+                                    <span class="text-gray-light small">No pedimos CURP (indica intención comercial)</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px solid #FFE600; background: rgba(255,230,0,0.1);">
+                                    <strong class="text-yellow">RFC de 12 caracteres (PJ)</strong><br>
+                                    <span class="text-white">→ Bureau Corporativo</span><br>
+                                    <span class="text-gray-light small">Modelo de riesgo empresarial</span>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <p class="text-white" style="margin-top: 40px; font-size: 22px;">
+                        <strong class="text-yellow">CTA:</strong> "Ver mi oferta"
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 16: PRE-REGISTRO PASO 2 SPINNER -->
+        <div class="slide bg-white center">
+            <div style="max-width: 900px; text-align: center;">
+                <h2><span class="text-black">PRE-REGISTRO</span> <span class="text-gray">│</span> <span class="text-yellow">PASO 2</span></h2>
+                <p class="text-gray" style="font-size: 24px; margin-bottom: 60px;">El Spinner de Evaluación</p>
+
+                <div class="image-placeholder" style="max-width: 350px; height: 350px; margin: 0 auto 60px;">
+                    [Insertar imagen: Spinner - llamando.png]
+                </div>
+
+                <h3 class="text-black" style="font-size: 36px; font-style: italic; margin-bottom: 50px;">
+                    "Estamos calculando tu línea de crédito..."
+                </h3>
+
+                <div class="box" style="text-align: left;">
+                    <div class="box-header">MIENTRAS TANTO...</div>
+                    <ul class="checklist text-black">
+                        <li>Creamos Cust ID</li>
+                        <li>Consultamos Bureau</li>
+                        <li>Corremos modelo de Mobile Device (PF) o Bureau Corporativo (PJ)</li>
+                        <li>Generamos Pre-Oferta</li>
+                    </ul>
+                    <p class="text-gray" style="margin-top: 30px; font-size: 18px;">
+                        ⏱ <strong>Timing:</strong> ~5-10 segundos
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 17: PRE-REGISTRO PASO 3 RESULTADO -->
+        <div class="slide bg-gray">
+            <h2 class="text-black">PRE-REGISTRO │ <span class="text-yellow">PASO 3</span></h2>
+            <p class="text-gray" style="font-size: 24px; margin-bottom: 50px;">Resultado de la Evaluación</p>
+
+            <div class="two-col">
+                <div style="background: #FFFFFF; padding: 50px; border-radius: 12px; border: 4px solid #00AA00;">
+                    <div style="text-align: center; font-size: 72px; margin-bottom: 20px;">✅</div>
+                    <h3 class="text-black" style="text-align: center; margin-bottom: 30px;">APROBADO</h3>
+                    <div style="background: #F5F5F5; padding: 30px; border-radius: 8px; margin-bottom: 30px;">
+                        <p class="text-black" style="font-size: 20px; text-align: center; line-height: 1.6;">
+                            "¡Felicidades! Tenés hasta <strong style="color: #00AA00; font-size: 32px;">$XX,XXX</strong> pesos pre-aprobados."
+                        </p>
+                        <p class="text-gray" style="text-align: center; margin-top: 20px; font-size: 18px;">
+                            Para usarlos, completá tu registro en 3 minutos.
+                        </p>
+                    </div>
+                    <div style="background: #FFE600; padding: 16px; text-align: center; border-radius: 8px; font-weight: 600; font-size: 18px;">
+                        Completar mi registro →
+                    </div>
+                </div>
+
+                <div style="background: #FFFFFF; padding: 50px; border-radius: 12px; border: 4px solid #DD0000;">
+                    <div style="text-align: center; font-size: 72px; margin-bottom: 20px;">❌</div>
+                    <h3 class="text-black" style="text-align: center; margin-bottom: 30px;">RECHAZADO</h3>
+                    <div style="background: #F5F5F5; padding: 30px; border-radius: 8px; margin-bottom: 30px;">
+                        <p class="text-black" style="font-size: 20px; text-align: center; line-height: 1.6;">
+                            "Por ahora no podemos ofrecerte un crédito, pero podés crear tu cuenta para empezar a vender."
+                        </p>
+                    </div>
+                    <div style="background: #DDDDDD; color: #666666; padding: 16px; text-align: center; border-radius: 8px; font-weight: 600; font-size: 18px;">
+                        Crear cuenta de vendedor →
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: #FFFFFF; padding: 30px; margin-top: 40px; border-left: 4px solid #FFE600; border-radius: 4px;">
+                <h4 class="text-black">💡 <strong>CLAVE:</strong> El usuario rechazado no pierde la oportunidad de ser vendedor</h4>
+                <p class="text-gray" style="margin-top: 10px; font-size: 18px;">
+                    Simplemente ingresa al flujo estándar de POST-REGISTRO, donde podrá ser evaluado nuevamente con información interna.
+                </p>
+            </div>
+        </div>
+
+        <!-- SLIDE 18: PRE-REGISTRO PASO 4 ONBOARDING -->
+        <div class="slide bg-black">
+            <h2><span class="text-white">PRE-REGISTRO</span> <span class="text-gray">│</span> <span class="text-yellow">PASO 4</span></h2>
+            <p class="text-gray-light" style="font-size: 24px; margin-bottom: 50px;">Onboarding Guiado con "Flag" Especial</p>
+
+            <h4 class="text-yellow">DIFERENCIAS CON POST-REGISTRO</h4>
+
+            <table style="margin-top: 30px;">
+                <thead>
+                    <tr>
+                        <th style="width: 30%;">ASPECTO</th>
+                        <th style="background: #FFE600;">PRE-REGISTRO</th>
+                        <th style="background: #666666; color: #FFFFFF;">POST-REGISTRO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Usuario sabe que tiene pre-aprobación</strong></td>
+                        <td style="background: rgba(255,230,0,0.1);"><strong class="text-yellow">✅ Sí</strong></td>
+                        <td><strong class="text-gray-light">❌ No</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Motivación</strong></td>
+                        <td style="background: rgba(255,230,0,0.1);">Alta (quiere su crédito)</td>
+                        <td>Estándar</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Datos ya capturados</strong></td>
+                        <td style="background: rgba(255,230,0,0.1);">Email + RFC + Tel</td>
+                        <td>Solo email</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Scoreo</strong></td>
+                        <td style="background: rgba(255,230,0,0.1);">Ya hecho</td>
+                        <td>Se hace durante</td>
+                    </tr>
+                    <tr>
+                        <td><strong>KYC</strong></td>
+                        <td style="background: rgba(255,230,0,0.1);">Valida identidad para <strong>confirmar</strong></td>
+                        <td>Valida identidad para <strong>scorear</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="box-dark" style="margin-top: 50px;">
+                <div class="box-header">ACCIONABLE</div>
+                <p class="text-white" style="font-size: 20px; margin-top: 16px;">
+                    Si el usuario abandona el onboarding → <strong class="text-yellow">Email Retargeting:</strong>
+                </p>
+                <div style="background: rgba(0,0,0,0.5); padding: 20px; border-radius: 8px; margin-top: 20px; text-align: center; border: 2px solid #FFE600;">
+                    <p class="text-white" style="font-size: 22px; font-style: italic;">
+                        "Te falta un paso para cobrar tus $XXX"
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 19: PRE-REGISTRO PASO 5 CONFIRMACIÓN -->
+        <div class="slide bg-white">
+            <h2><span class="text-black">PRE-REGISTRO</span> <span class="text-gray">│</span> <span class="text-yellow">PASO 5</span></h2>
+            <p class="text-gray" style="font-size: 24px; margin-bottom: 40px;">Confirmación y Upsell</p>
+
+            <div style="display: grid; grid-template-columns: 40% 60%; gap: 60px;">
+                <div class="image-placeholder" style="height: 100%;">
+                    [Insertar imagen: Hub de Credits con oferta confirmada]
+                </div>
+                <div>
+                    <div style="background: #F5F5F5; padding: 50px; border-radius: 12px; border-left: 6px solid #FFE600; margin-bottom: 40px;">
+                        <h3 class="text-black" style="font-size: 28px; margin-bottom: 20px;">
+                            "Tu crédito de <span class="text-yellow">$XX,XXX</span> está listo para usar"
+                        </h3>
+                        <div style="background: #FFFFFF; padding: 30px; border-radius: 8px; margin-top: 30px;">
+                            <p class="text-black" style="font-size: 20px;">
+                                💡 <strong>Mejorá tu monto</strong> conectando tu SAT
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="box">
+                        <div class="box-header">VENTAJA SOBRE POST-REGISTRO</div>
+                        <ul class="checklist text-black">
+                            <li>Ya tenemos el RFC desde la landing</li>
+                            <li>La integración con SAT es más fluida</li>
+                            <li>El usuario tiene <strong>expectativa de crédito</strong> desde el inicio</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: #FFE600; padding: 30px; border-radius: 8px; margin-top: 30px; text-align: center;">
+                        <p class="text-black" style="font-size: 22px; font-weight: 600;">
+                            El usuario está "caliente" y más propenso a compartir SAT para mejorar su oferta
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 20: PRE-REGISTRO RESUMEN FUNNEL -->
+        <div class="slide bg-gray">
+            <h2 class="text-black">PRE-REGISTRO │ <span class="text-yellow">RESUMEN DEL FUNNEL</span></h2>
+            <p class="text-gray" style="font-size: 22px; margin-bottom: 50px;">El viaje completo del usuario desde la Landing</p>
+
+            <div class="flow" style="background: #FFFFFF; padding: 40px; border-radius: 8px; flex-wrap: wrap;">
+                <div class="flow-item text-black">
+                    <strong>LANDING</strong><br>
+                    <span class="small text-gray">Awareness</span>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-item text-black">
+                    <strong>FORM<br>EXPRESS</strong><br>
+                    <span class="small text-gray">RFC/Tel</span>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-item text-black">
+                    <strong>SCOREO</strong><br>
+                    <span class="small text-gray">BC+Mobile</span>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-item text-black">
+                    <strong>PRE-<br>APROBACIÓN</strong><br>
+                    <span class="small text-gray">$XX,XXX<br>pre-aprobados</span>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-item text-black">
+                    <strong>ONBOARDING</strong><br>
+                    <span class="small text-gray">KYC/Face</span>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-item text-black">
+                    <strong>ENCENDIDO</strong><br>
+                    <span class="small text-gray">Confirmación</span>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-item text-black">
+                    <strong>UPSELL</strong><br>
+                    <span class="small text-gray">SAT/OCR</span>
+                </div>
+            </div>
+
+            <div style="margin-top: 60px;">
+                <h4 class="text-black">TASA DE CONVERSIÓN ESPERADA</h4>
+                <div class="two-col" style="margin-top: 30px;">
+                    <div class="box">
+                        <ul class="text-black" style="font-size: 18px;">
+                            <li>Landing → Form: <strong class="text-yellow">40-50%</strong></li>
+                            <li>Form → Pre-aprobación: <strong class="text-yellow">25-35%</strong> (según modelo)</li>
+                            <li>Pre-aprobación → Onboarding completo: <strong class="text-yellow">60-70%</strong></li>
+                        </ul>
+                    </div>
+                    <div style="background: #FFE600; padding: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; text-align: center;">
+                        <div>
+                            <p class="text-gray" style="font-size: 18px; margin-bottom: 10px;">Resultado Neto:</p>
+                            <p class="text-black" style="font-size: 56px; font-weight: 700; line-height: 1;">10-15%</p>
+                            <p class="text-gray" style="font-size: 18px; margin-top: 10px;">vs ~5% actual</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 21: COMPLEJIDADES TÉCNICAS -->
+        <div class="slide bg-black">
+            <h2 class="text-yellow">COMPLEJIDADES TÉCNICAS</h2>
+            <p class="text-gray-light" style="font-size: 24px; margin-bottom: 40px;">Desafíos a resolver con Producto, Registro y Onboarding</p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+                <div class="box-dark">
+                    <div class="box-header">1. LATENCIA DE BUREAUS</div>
+                    <ul class="text-white">
+                        <li>Consulta a BC puede tardar 3-8 segundos</li>
+                        <li>Necesitamos UX de carga optimizada</li>
+                    </ul>
+                    <p class="text-yellow" style="margin-top: 20px; font-size: 18px;">
+                        <strong>Propuesta:</strong> Spinners con copy educativo
+                    </p>
+                </div>
+
+                <div class="box-dark">
+                    <div class="box-header">2. MATCH DE IDENTIDAD</div>
+                    <ul class="text-white">
+                        <li>Vincular RFC declarado con INE validado</li>
+                        <li><strong>Riesgo:</strong> Fraude si no matchean</li>
+                    </ul>
+                    <p class="text-yellow" style="margin-top: 20px; font-size: 18px;">
+                        <strong>Propuesta:</strong> Bloqueo automático si hay discrepancia
+                    </p>
+                </div>
+
+                <div class="box-dark">
+                    <div class="box-header">3. MOBILE DEVICE MODEL</div>
+                    <ul class="text-white">
+                        <li>¿Tenemos músculo para desarrollarlo en Q3?</li>
+                    </ul>
+                    <p class="text-yellow" style="margin-top: 20px; font-size: 18px;">
+                        <strong>Alternativa:</strong> Empezar solo con BC + RdC
+                    </p>
+                </div>
+
+                <div class="box-dark">
+                    <div class="box-header">4. GRAN DATA (SOLO PF)</div>
+                    <ul class="text-white">
+                        <li>Integración con proveedor externo</li>
+                    </ul>
+                    <p class="text-yellow" style="margin-top: 20px; font-size: 18px;">
+                        <strong>Timing:</strong> ¿Puede estar listo para Q3?
+                    </p>
+                </div>
+
+                <div class="box-dark">
+                    <div class="box-header">5. SAT EN PRE-REGISTRO</div>
+                    <ul class="text-white">
+                        <li>Alta complejidad de desarrollo</li>
+                    </ul>
+                    <p class="text-yellow" style="margin-top: 20px; font-size: 18px;">
+                        <strong>Propuesta:</strong> Dejarlo para H2 2025, empezar sin esto
+                    </p>
+                </div>
+
+                <div class="box-dark">
+                    <div class="box-header">6. TESTING & ROLLOUT</div>
+                    <ul class="text-white">
+                        <li>¿Cómo hacemos A/B testing?</li>
+                        <li>¿Rollout gradual o big bang?</li>
+                    </ul>
+                    <p class="text-yellow" style="margin-top: 20px; font-size: 18px;">
+                        <strong>Por definir:</strong> Estrategia de deployment
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 22: ROADMAP TÉCNICO -->
+        <div class="slide bg-white">
+            <h2 class="text-black">ROADMAP <span class="text-yellow">TÉCNICO</span></h2>
+            <p class="text-gray" style="font-size: 22px; margin-bottom: 40px;">Timeline de desarrollo e implementación</p>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;">
+                <!-- Q2 2025 -->
+                <div style="background: #F5F5F5; padding: 30px; border-radius: 8px; border-top: 6px solid #FFE600;">
+                    <h3 class="text-black" style="font-size: 32px; margin-bottom: 20px;">Q2 2025</h3>
+                    <ul class="text-black" style="font-size: 16px;">
+                        <li style="margin-bottom: 12px;"><strong>✅</strong> Alineación con Producto, Registro, Onboarding</li>
+                        <li style="margin-bottom: 12px;"><strong>✅</strong> Definición de specs técnicas</li>
+                        <li style="margin-bottom: 12px;"><strong>🔄</strong> Desarrollo Offer Calculator (pre-requisito)</li>
+                        <li style="margin-bottom: 12px;"><strong>🔄</strong> Testing de integración con BC en tiempo real</li>
+                    </ul>
+                </div>
+
+                <!-- Q3 2025 -->
+                <div style="background: #FFE600; padding: 30px; border-radius: 8px; border-top: 6px solid #1A1A1A;">
+                    <h3 class="text-black" style="font-size: 32px; margin-bottom: 20px;">Q3 2025</h3>
+                    <div style="background: rgba(0,0,0,0.05); padding: 20px; border-radius: 8px; margin-bottom: 16px;">
+                        <p class="text-black" style="font-weight: 600; margin-bottom: 8px;">🚀 LAUNCH POST-REGISTRO (Julio)</p>
+                        <ul class="text-black" style="font-size: 14px; padding-left: 20px;">
+                            <li>PF con BC + RdC + Mobile Device</li>
+                            <li>PJ con BC Corporativo</li>
+                        </ul>
+                    </div>
+                    <div style="background: rgba(0,0,0,0.05); padding: 20px; border-radius: 8px;">
+                        <p class="text-black" style="font-weight: 600; margin-bottom: 8px;">🚀 LAUNCH PRE-REGISTRO (Agosto)</p>
+                        <ul class="text-black" style="font-size: 14px; padding-left: 20px;">
+                            <li>Landing express con scoreo</li>
+                            <li>Solo BC + RdC (sin SAT ni Gran Data en v1)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Q4 2025 -->
+                <div style="background: #F5F5F5; padding: 30px; border-radius: 8px; border-top: 6px solid #666666;">
+                    <h3 class="text-black" style="font-size: 32px; margin-bottom: 20px;">Q4 2025</h3>
+                    <ul class="text-black" style="font-size: 16px;">
+                        <li style="margin-bottom: 12px;"><strong>🎯</strong> Iteración con Gran Data (PF)</li>
+                        <li style="margin-bottom: 12px;"><strong>🎯</strong> Integración de SAT en Pre-Registro</li>
+                        <li style="margin-bottom: 12px;"><strong>🎯</strong> Testing de Upsell automático</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="box" style="margin-top: 50px;">
+                <div class="box-header">HITOS CRÍTICOS</div>
+                <ul class="text-black" style="font-size: 18px;">
+                    <li><strong>Junio 2025:</strong> POC Offer Calculator con resultado de viabilidad técnica</li>
+                    <li><strong>Julio 2025:</strong> Lanzamiento Post-Registro (flujo transparente)</li>
+                    <li><strong>Agosto 2025:</strong> Lanzamiento Pre-Registro (landing transaccional)</li>
+                    <li><strong>Septiembre 2025:</strong> Primeras métricas de conversión y calidad de portfolio</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 23: MÉTRICAS DE ÉXITO -->
+        <div class="slide bg-gray">
+            <h2 class="text-black">MÉTRICAS DE <span class="text-yellow">ÉXITO</span></h2>
+            <p class="text-gray" style="font-size: 22px; margin-bottom: 50px;">KPIs a trackear para medir el impacto de la iniciativa</p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px;">
+                <div>
+                    <div style="background: #FFE600; padding: 20px; border-radius: 8px 8px 0 0;">
+                        <h3 class="text-black" style="font-size: 28px;">ADQUISICIÓN</h3>
+                    </div>
+                    <div class="box" style="margin-top: 0; border-radius: 0 0 8px 8px;">
+                        <ul class="text-black" style="font-size: 16px;">
+                            <li>% de conversión Registro → Cuenta Activa</li>
+                            <li>% de usuarios con oferta Día 1</li>
+                            <li>CAC (Costo de Adquisición de Cliente)</li>
+                            <li>Tiempo promedio de registro a primera oferta</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div>
+                    <div style="background: #FFE600; padding: 20px; border-radius: 8px 8px 0 0;">
+                        <h3 class="text-black" style="font-size: 28px;">ACTIVACIÓN</h3>
+                    </div>
+                    <div class="box" style="margin-top: 0; border-radius: 0 0 8px 8px;">
+                        <ul class="text-black" style="font-size: 16px;">
+                            <li>% de ofertas encendidas que se usan</li>
+                            <li>Días hasta primera transacción con crédito</li>
+                            <li>Monto promedio de primera transacción</li>
+                            <li>% de usuarios que completan Upsell (SAT/OCR)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div>
+                    <div style="background: #FFE600; padding: 20px; border-radius: 8px 8px 0 0;">
+                        <h3 class="text-black" style="font-size: 28px;">CALIDAD</h3>
+                    </div>
+                    <div class="box" style="margin-top: 0; border-radius: 0 0 8px 8px;">
+                        <ul class="text-black" style="font-size: 16px;">
+                            <li>NPL 30/60/90 de cohorte "Unidentified"</li>
+                            <li>% de Upsell exitoso (SAT/OCR)</li>
+                            <li>Evolución de línea promedio</li>
+                            <li>Comparación vs cohorte estándar</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: #FFFFFF; padding: 40px; margin-top: 50px; border-radius: 8px; border-left: 6px solid #FFE600;">
+                <h4 class="text-black" style="margin-bottom: 20px;">META PRINCIPAL</h4>
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 40px; align-items: center;">
+                    <p class="text-black" style="font-size: 22px; line-height: 1.6;">
+                        Aumentar la <strong>tasa de conversión de registro</strong> del <strong>5% actual</strong> al
+                        <strong class="text-yellow">12-15%</strong> para Q4 2025, manteniendo <strong>NPL &lt; 3%</strong> a 90 días.
+                    </p>
+                    <div style="text-align: center; background: #FFE600; padding: 30px; border-radius: 8px;">
+                        <p class="text-gray" style="font-size: 18px; margin-bottom: 8px;">Objetivo</p>
+                        <p class="text-black" style="font-size: 64px; font-weight: 700; line-height: 1;">3x</p>
+                        <p class="text-gray" style="font-size: 18px;">conversión</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 24: NEXT STEPS -->
+        <div class="slide bg-black">
+            <h2 class="text-yellow">NEXT STEPS</h2>
+            <p class="text-gray-light" style="font-size: 24px; margin-bottom: 50px;">¿Qué necesitamos de cada equipo?</p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+                <div class="box-dark">
+                    <div class="box-header">PRODUCTO LANDINGS</div>
+                    <ul class="checklist text-white">
+                        <li>Diseño de Landing Pre-Registro</li>
+                        <li>Integración con motor de scoreo</li>
+                        <li>UX de pre-aprobación y rechazo</li>
+                        <li>A/B testing framework</li>
+                    </ul>
+                </div>
+
+                <div class="box-dark">
+                    <div class="box-header">PRODUCTO REGISTRO/ONBOARDING</div>
+                    <ul class="checklist text-white">
+                        <li>Timing exacto de cada pantalla</li>
+                        <li>Inserción de consulta a BC en flujo</li>
+                        <li>Manejo de flags de "pre-aprobado"</li>
+                        <li>Email retargeting para abandonos</li>
+                    </ul>
+                </div>
+
+                <div class="box-dark">
+                    <div class="box-header">IT/BACKEND</div>
+                    <ul class="checklist text-white">
+                        <li>API de scoreo real-time</li>
+                        <li>Integración con Bureaus</li>
+                        <li>Sistema de encendido automático</li>
+                        <li>Tracking y logs de auditoría</li>
+                    </ul>
+                </div>
+
+                <div class="box-dark">
+                    <div class="box-header">CREDITS (NOSOTROS)</div>
+                    <ul class="checklist text-white">
+                        <li>Políticas de riesgo para "actividad nula"</li>
+                        <li>Desarrollo de Mobile Device model</li>
+                        <li>Monitoreo de portfolio</li>
+                        <li>Estrategia de Upsell</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="background: rgba(255, 230, 0, 0.1); border: 2px solid #FFE600; padding: 40px; margin-top: 50px; border-radius: 8px; text-align: center;">
+                <h3 class="text-yellow" style="margin-bottom: 20px;">PRÓXIMA REUNIÓN</h3>
+                <p class="text-white" style="font-size: 22px; line-height: 1.6;">
+                    Definir <strong>timing exacto</strong> de cada pantalla del flujo de registro/onboarding<br>
+                    para identificar <strong>ventanas de oportunidad</strong> para insertar scoreo y encendido
+                </p>
+            </div>
+        </div>
+
+        <!-- SLIDE 25: CIERRE -->
+        <div class="slide bg-yellow center">
+            <div style="max-width: 900px;">
+                <h1 class="text-black" style="font-size: 80px; margin-bottom: 40px;">UNIDENTIFIED SELLERS</h1>
+                <div style="height: 4px; background: #1A1A1A; width: 300px; margin: 0 auto 60px;"></div>
+
+                <div style="text-align: left; margin-bottom: 60px;">
+                    <h3 class="text-black" style="font-size: 32px; margin-bottom: 20px;">El objetivo:</h3>
+                    <p class="text-black" style="font-size: 24px; line-height: 1.6; margin-bottom: 40px;">
+                        Convertir el registro en una <strong>experiencia de crédito instantáneo</strong>
+                    </p>
+
+                    <h3 class="text-black" style="font-size: 32px; margin-bottom: 20px;">La promesa:</h3>
+                    <p class="text-black" style="font-size: 24px; line-height: 1.6; margin-bottom: 40px;">
+                        Cualquier vendedor puede tener una oferta <strong>el día 1</strong>, sin esperar 30 días
+                    </p>
+
+                    <h3 class="text-black" style="font-size: 32px; margin-bottom: 20px;">El diferencial:</h3>
+                    <p class="text-black" style="font-size: 24px; line-height: 1.6;">
+                        Somos el <strong>único player</strong> en LATAM que puede hacer esto a escala
+                    </p>
+                </div>
+
+                <div style="background: #1A1A1A; color: #FFFFFF; padding: 40px; border-radius: 12px;">
+                    <h2 style="font-size: 48px; margin-bottom: 20px;">¿Preguntas?</h2>
+                    <p style="font-size: 20px; color: #CCCCCC;">Credits for Sellers · Open Data · México 2025</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Controles de navegación -->
+    <div class="nav-controls">
+        <button class="nav-btn" onclick="previousSlide()">← Anterior</button>
+        <button class="nav-btn" onclick="nextSlide()">Siguiente →</button>
+    </div>
+
+    <div class="slide-counter">
+        <span id="current-slide">1</span> / <span id="total-slides">25</span>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('total-slides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Navegación con teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault(); // Evita scroll con espacio
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                previousSlide();
+            }
+        });
+
+        // Click en cualquier parte de la slide (excepto botones)
+        document.querySelectorAll('.slide').forEach(slide => {
+            slide.addEventListener('click', (e) => {
+                if (!e.target.closest('.nav-btn')) {
+                    nextSlide();
+                }
+            });
+        });
+
+        // Imprimir
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+                e.preventDefault();
+                window.print();
+            }
+        });
+    </script>
+</body>
+</html>

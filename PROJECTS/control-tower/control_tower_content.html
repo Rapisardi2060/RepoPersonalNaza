@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Control Tower — Open Data Cross 2026</title>
+<style>
+  :root {
+    --yellow: #FFE600; --yellow-dark: #F0C000;
+    --blue: #3483FA; --blue-dark: #2968C8;
+    --green: #00A650; --red: #F23D4F; --orange: #FF7733;
+    --gray: #8C8C8C; --light-gray: #EDEDED;
+    --white: #FFFFFF; --bg: #F5F5F5; --text: #333333;
+    --border: #DEDEDE; --shadow: 0 2px 8px rgba(0,0,0,0.10); --radius: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); font-size: 13px; }
+
+  header { background: var(--yellow); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid var(--yellow-dark); }
+  header h1 { font-size: 18px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  header span { font-size: 12px; color: #555; background: rgba(0,0,0,0.08); padding: 4px 10px; border-radius: 20px; }
+
+  .container { padding: 20px 24px; max-width: 1600px; margin: 0 auto; }
+
+  .filters { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+  .filters label { font-weight: 600; font-size: 12px; color: #555; }
+  .filters select, .filters input { padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; background: white; color: var(--text); cursor: pointer; }
+  .filters select:focus, .filters input:focus { outline: 2px solid var(--blue); border-color: transparent; }
+  .filter-group { display: flex; align-items: center; gap: 6px; }
+
+  .global-status-bar { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+  .gs-card { flex: 1; min-width: 110px; background: white; border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; cursor: pointer; transition: box-shadow 0.2s, transform 0.15s; border-top: 4px solid transparent; }
+  .gs-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.14); transform: translateY(-1px); }
+  .gs-card .gs-count { font-size: 28px; font-weight: 800; line-height: 1; }
+  .gs-card .gs-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+  .gs-card .gs-pct   { font-size: 10px; color: #aaa; }
+  .gs-card-on-track    { border-color: #00A650; } .gs-card-on-track    .gs-count { color: #00652F; } .gs-card-on-track    .gs-label { color: #00A650; }
+  .gs-card-done        { border-color: #3483FA; } .gs-card-done        .gs-count { color: #1150A0; } .gs-card-done        .gs-label { color: #3483FA; }
+  .gs-card-delay       { border-color: #F23D4F; } .gs-card-delay       .gs-count { color: #9B0010; } .gs-card-delay       .gs-label { color: #F23D4F; }
+  .gs-card-warning     { border-color: #F0C000; } .gs-card-warning     .gs-count { color: #7A5000; } .gs-card-warning     .gs-label { color: #c09000; }
+  .gs-card-postponed   { border-color: #8C8C8C; } .gs-card-postponed   .gs-count { color: #555; }   .gs-card-postponed   .gs-label { color: #8C8C8C; }
+  .gs-card-not-started { border-color: #DEDEDE; } .gs-card-not-started .gs-count { color: #aaa; }   .gs-card-not-started .gs-label { color: #aaa; }
+  .gs-card-adelantado  { border-color: #9B59F5; } .gs-card-adelantado  .gs-count { color: #5B1FA8; } .gs-card-adelantado  .gs-label { color: #9B59F5; }
+
+  .summary-controls { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .summary-controls h2 { margin: 0; }
+  .sq-toggles { display: flex; gap: 5px; }
+  .sq-btn { padding: 5px 12px; border-radius: 20px; border: 1.5px solid var(--border); background: white; font-size: 11px; font-weight: 700; cursor: pointer; color: #888; transition: all 0.15s; }
+  .sq-btn:hover { border-color: #aaa; color: #555; }
+  .sq-btn.active { background: #2B2B2B; color: white; border-color: #2B2B2B; }
+  .sq-btn[data-q="Q1"].active { background: #3483FA; border-color: #3483FA; }
+  .sq-btn[data-q="Q2"].active { background: #00A650; border-color: #00A650; }
+  .sq-btn[data-q="Q3"].active { background: #FF7733; border-color: #FF7733; }
+  .sq-btn[data-q="Q4"].active { background: #F23D4F; border-color: #F23D4F; }
+
+  .summary-row-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #bbb; margin-bottom: 8px; margin-top: 20px; }
+
+  .sm-row { display: flex; align-items: flex-start; gap: 12px; background: white; border-radius: var(--radius); box-shadow: var(--shadow); padding: 10px 14px; margin-bottom: 8px; }
+  .sm-milestone { font-size: 11px; font-weight: 700; color: #555; min-width: 180px; max-width: 180px; padding-top: 3px; line-height: 1.3; }
+  .sm-tasks { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; }
+  .task-chip { display: inline-block; font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 10px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: default; position: relative; }
+  .task-chip[title]:hover::after { content: attr(title); position: absolute; bottom: calc(100% + 4px); left: 0; background: #333; color: white; padding: 5px 9px; border-radius: 5px; font-size: 10px; white-space: normal; max-width: 260px; z-index: 200; box-shadow: 0 2px 8px rgba(0,0,0,0.2); line-height: 1.4; pointer-events: none; }
+
+  .milestone-card.collapsible h3 { cursor: pointer; user-select: none; display: flex; align-items: center; justify-content: space-between; }
+  .milestone-card.collapsible h3::after { content: '▾'; font-size: 11px; color: #bbb; transition: transform 0.2s; flex-shrink: 0; margin-left: 6px; }
+  .milestone-card.collapsible.collapsed h3::after { content: '▸'; }
+  .milestone-card.collapsible.collapsed .status-list, .milestone-card.collapsible.collapsed .total-row { display: none; }
+
+  .summary-section { margin-bottom: 24px; }
+  .summary-section h2 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #777; margin-bottom: 12px; }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .milestone-card { background: white; border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px; border-left: 4px solid var(--blue); transition: box-shadow 0.2s; }
+  .milestone-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.14); }
+  .milestone-card h3 { font-size: 12px; font-weight: 700; margin-bottom: 10px; color: var(--text); line-height: 1.3; }
+
+  .status-list { display: flex; flex-direction: column; gap: 5px; margin: 8px 0; }
+  .sl-row { display: flex; align-items: center; gap: 7px; padding: 2px 4px; border-radius: 5px; cursor: pointer; transition: background 0.1s; }
+  .sl-row:hover { background: #F5F5F5; }
+  .sl-row .badge { min-width: 82px; text-align: center; flex-shrink: 0; }
+  .sl-bar-wrap { flex: 1; height: 6px; background: #EBEBEB; border-radius: 3px; overflow: hidden; min-width: 40px; }
+  .sl-bar { height: 100%; border-radius: 3px; transition: width 0.4s ease; }
+  .sl-count { font-size: 11px; font-weight: 700; color: #333; min-width: 16px; text-align: right; }
+  .sl-pct   { font-size: 10px; color: #aaa; min-width: 32px; text-align: right; }
+  .total-row { margin-top: 8px; padding-top: 8px; border-top: 1px solid #F0F0F0; font-size: 11px; color: #888; font-weight: 600; }
+
+  .table-section h2 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #777; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+  .table-actions { display: flex; gap: 8px; }
+
+  .btn { padding: 7px 14px; border-radius: 6px; border: none; font-size: 12px; font-weight: 600; cursor: pointer; transition: background 0.15s, transform 0.1s; display: inline-flex; align-items: center; gap: 5px; }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--blue); color: white; } .btn-primary:hover { background: var(--blue-dark); }
+  .btn-success { background: var(--green); color: white; } .btn-success:hover { background: #007A3B; }
+  .btn-danger  { background: var(--red);   color: white; } .btn-danger:hover  { background: #C0001E; }
+  .btn-ghost { background: transparent; color: #555; border: 1px solid var(--border); } .btn-ghost:hover { background: var(--light-gray); }
+  .btn-sm { padding: 4px 8px; font-size: 11px; }
+
+  .table-wrap { background: white; border-radius: var(--radius); box-shadow: var(--shadow); overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  thead tr { background: #2B2B2B; color: white; }
+  thead th { padding: 10px 12px; text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap; position: sticky; top: 0; z-index: 2; }
+  thead th:first-child { border-radius: 8px 0 0 0; } thead th:last-child { border-radius: 0 8px 0 0; }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; }
+  tbody tr:hover { background: #F9F9F9; } tbody tr:last-child { border-bottom: none; }
+  tbody td { padding: 8px 12px; vertical-align: middle; }
+
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 12px; font-size: 10px; font-weight: 700; white-space: nowrap; text-transform: uppercase; letter-spacing: 0.3px; }
+  .badge-on-track    { background: #D4F0E0; color: #00652F; }
+  .badge-done        { background: #D0E8FF; color: #1150A0; }
+  .badge-delay       { background: #FFD6DA; color: #9B0010; }
+  .badge-warning     { background: #FFF3CD; color: #7A5000; }
+  .badge-postponed   { background: #E8E8E8; color: #555; }
+  .badge-not-started { background: #F0F0F0; color: #888; }
+  .badge-adelantado  { background: #EDE0FF; color: #5B1FA8; }
+
+  td.quarter-q1 { border-left: 3px solid #3483FA; }
+  td.quarter-q2 { border-left: 3px solid #00A650; }
+  td.quarter-q3 { border-left: 3px solid #FF7733; }
+  td.quarter-q4 { border-left: 3px solid #F23D4F; }
+
+  .editable-cell { cursor: pointer; border-radius: 4px; padding: 3px 6px; transition: background 0.15s; min-width: 60px; display: inline-block; }
+  .editable-cell:hover { background: #EEF4FF; }
+  .editable-cell.editing { outline: 2px solid var(--blue); background: white; border-radius: 4px; }
+
+  .status-select { border: none; border-radius: 6px; font-size: 10px; font-weight: 700; padding: 3px 8px; cursor: pointer; text-transform: uppercase; appearance: none; -webkit-appearance: none; outline: none; }
+
+  tr.row-on-track    { background: #F4FDF8 !important; }
+  tr.row-done        { background: #F0F6FF !important; }
+  tr.row-delay       { background: #FFF5F5 !important; }
+  tr.row-warning     { background: #FFFBEE !important; }
+  tr.row-postponed   { background: #F9F9F9 !important; }
+  tr.row-adelantado  { background: #F7F0FF !important; }
+  tr.row-not-started { background: #FFFFFF !important; }
+
+  .row-actions { display: flex; gap: 4px; opacity: 0; transition: opacity 0.15s; }
+  tr:hover .row-actions { opacity: 1; }
+
+  input.inline-edit, textarea.inline-edit { width: 100%; border: 1px solid var(--blue); border-radius: 4px; padding: 4px 6px; font-size: 12px; font-family: inherit; resize: vertical; }
+  textarea.inline-edit { min-height: 48px; }
+
+  .milestone-tag { font-size: 10px; background: #F0F0F0; color: #555; padding: 2px 7px; border-radius: 10px; white-space: nowrap; }
+
+  .eta-select { font-size: 11px; font-weight: 600; color: #c06000; background: #FFF3E0; border: none; border-radius: 8px; padding: 2px 6px; cursor: pointer; appearance: none; -webkit-appearance: none; outline: none; }
+  .eta-select option { background: white; color: #333; }
+
+  .comment-text { font-size: 11px; color: #666; font-style: italic; max-width: 220px; white-space: pre-wrap; word-break: break-word; }
+
+  .add-row-panel { background: white; border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; margin-top: 16px; display: none; border: 2px dashed var(--blue); }
+  .add-row-panel.open { display: block; }
+  .add-row-panel h3 { font-size: 13px; font-weight: 700; margin-bottom: 12px; color: var(--blue); }
+  .add-row-grid { display: grid; grid-template-columns: 120px 80px 80px 1fr 1fr 100px 1fr; gap: 8px; align-items: start; }
+  .add-row-grid label { font-size: 10px; font-weight: 600; color: #777; display: block; margin-bottom: 2px; }
+  .add-row-grid select, .add-row-grid input, .add-row-grid textarea { width: 100%; border: 1px solid var(--border); border-radius: 5px; padding: 6px 8px; font-size: 12px; font-family: inherit; }
+  .add-row-grid textarea { resize: vertical; min-height: 56px; }
+  .add-row-actions { display: flex; gap: 8px; margin-top: 12px; justify-content: flex-end; }
+
+  .empty-state { text-align: center; padding: 40px; color: #aaa; font-size: 13px; }
+
+  .save-indicator { font-size: 11px; color: var(--green); font-weight: 600; opacity: 0; transition: opacity 0.4s; }
+  .save-indicator.visible { opacity: 1; }
+
+  .q-tabs { display: flex; gap: 6px; margin-bottom: 0; }
+  .q-tab { padding: 6px 14px; border-radius: 6px 6px 0 0; border: none; font-size: 12px; font-weight: 700; cursor: pointer; background: #E0E0E0; color: #555; transition: background 0.15s; }
+  .q-tab.active { background: white; color: var(--blue); border-bottom: 2px solid var(--blue); }
+  .q-tab[data-q="Q1"].active { color: #3483FA; border-color: #3483FA; }
+  .q-tab[data-q="Q2"].active { color: #00A650; border-color: #00A650; }
+  .q-tab[data-q="Q3"].active { color: #FF7733; border-color: #FF7733; }
+  .q-tab[data-q="Q4"].active { color: #F23D4F; border-color: #F23D4F; }
+  .q-tab[data-q="All"].active { color: var(--blue); border-color: var(--blue); }
+
+  /* ── PAGE TABS ─────────────────────────────── */
+  .page-tabs { display: flex; gap: 0; background: #2B2B2B; padding: 0 24px; }
+  .page-tab { padding: 10px 20px; border: none; font-size: 13px; font-weight: 700; cursor: pointer; background: transparent; color: #999; transition: all 0.15s; border-bottom: 3px solid transparent; }
+  .page-tab:hover { color: #ccc; }
+  .page-tab.active { color: white; border-bottom-color: var(--yellow); }
+  .page-content { display: none; }
+  .page-content.active { display: block; }
+
+  /* ── CHANGELOG TABLE ─────────────────────────── */
+  .changelog-section { padding: 20px 24px; max-width: 1600px; margin: 0 auto; }
+  .changelog-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .changelog-header h2 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #777; }
+  .changelog-stats { display: flex; gap: 10px; font-size: 11px; color: #888; }
+  .changelog-filters { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+  .changelog-filters select, .changelog-filters input { padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; background: white; }
+  .log-table { width: 100%; border-collapse: collapse; background: white; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+  .log-table thead tr { background: #2B2B2B; color: white; }
+  .log-table thead th { padding: 10px 12px; text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap; }
+  .log-table thead th:first-child { border-radius: 8px 0 0 0; } .log-table thead th:last-child { border-radius: 0 8px 0 0; }
+  .log-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; }
+  .log-table tbody tr:hover { background: #F9F9F9; }
+  .log-table tbody td { padding: 8px 12px; font-size: 12px; vertical-align: middle; }
+  .log-action { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+  .log-action-edit   { background: #FFF3CD; color: #7A5000; }
+  .log-action-add    { background: #D4F0E0; color: #00652F; }
+  .log-action-delete { background: #FFD6DA; color: #9B0010; }
+  .log-change-detail { font-size: 11px; color: #555; }
+  .log-change-detail .old-val { text-decoration: line-through; color: #999; }
+  .log-change-detail .arrow { color: #bbb; margin: 0 4px; }
+  .log-change-detail .new-val { font-weight: 600; color: #333; }
+  .log-empty { text-align: center; padding: 60px 20px; color: #aaa; font-size: 13px; }
+  .log-date { font-size: 11px; color: #888; white-space: nowrap; }
+
+  @media (max-width: 900px) { .add-row-grid { grid-template-columns: 1fr 1fr; } .cards-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .add-row-grid { grid-template-columns: 1fr; } .cards-grid { grid-template-columns: 1fr; } header { flex-direction: column; gap: 8px; align-items: flex-start; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>📊 Control Tower — Open Data Cross 2026</h1>
+  </div>
+  <div style="display:flex; align-items:center; gap:12px;">
+    <span id="saveIndicator" class="save-indicator">✓ Guardado</span>
+    <span id="totalBadge">— ítems</span>
+  </div>
+</header>
+
+<div class="page-tabs">
+  <button class="page-tab active" data-page="tracks" onclick="switchPage('tracks')">Tracks</button>
+  <button class="page-tab" data-page="changelog" onclick="switchPage('changelog')">Changelog</button>
+</div>
+
+<div class="page-content active" id="page-tracks">
+<div class="container">
+
+  <div class="summary-section">
+    <div class="summary-controls">
+      <h2 style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#777;">Resumen</h2>
+      <div class="sq-toggles" id="sqToggles">
+        <button class="sq-btn active" data-q="All">Todos</button>
+        <button class="sq-btn" data-q="Q1">Q1</button>
+        <button class="sq-btn" data-q="Q2">Q2</button>
+        <button class="sq-btn" data-q="Q3">Q3</button>
+        <button class="sq-btn" data-q="Q4">Q4</button>
+      </div>
+    </div>
+
+    <div class="summary-row-label" style="margin-top:0;">Status General</div>
+    <div class="global-status-bar" id="globalStatusBar"></div>
+
+    <div class="summary-row-label">Por Milestone</div>
+    <div class="cards-grid" id="summaryCards"></div>
+
+    <div class="summary-row-label" style="display:flex;align-items:center;justify-content:space-between;">
+      <span>Por Track</span>
+      <button class="sq-btn" id="toggleTracks" onclick="toggleTrackSection()" style="font-size:10px;padding:3px 10px;">Ocultar ▾</button>
+    </div>
+    <div class="cards-grid" id="subMilestoneSection"></div>
+  </div>
+
+  <div class="table-section">
+    <h2>
+      <span>Detalle de Tracks</span>
+      <div class="table-actions">
+        <div class="q-tabs" id="qTabs">
+          <button class="q-tab active" data-q="All">Todo</button>
+          <button class="q-tab" data-q="Q1">Q1</button>
+          <button class="q-tab" data-q="Q2">Q2</button>
+          <button class="q-tab" data-q="Q3">Q3</button>
+          <button class="q-tab" data-q="Q4">Q4</button>
+        </div>
+      </div>
+    </h2>
+
+    <div style="display:flex; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
+      <div class="filter-group">
+        <label>Milestone</label>
+        <select id="filterMilestone"><option value="">Todos</option></select>
+      </div>
+      <div class="filter-group">
+        <label>Status</label>
+        <select id="filterStatus">
+          <option value="">Todos</option>
+          <option value="On Track">On Track</option>
+          <option value="Done">Done</option>
+          <option value="Delay">Delay</option>
+          <option value="Warning">Warning</option>
+          <option value="Postponed">Postponed</option>
+          <option value="Not Started">Not Started</option>
+          <option value="Adelantado">Adelantado</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Buscar</label>
+        <input type="text" id="filterSearch" placeholder="Buscar track..." style="width:180px;">
+      </div>
+      <button class="btn btn-ghost" onclick="clearFilters()" style="margin-left:auto;">✕ Limpiar filtros</button>
+      <button class="btn btn-primary" onclick="toggleAddPanel()">+ Agregar track</button>
+    </div>
+
+    <div class="table-wrap">
+      <table id="mainTable">
+        <thead>
+          <tr>
+            <th style="width:110px;">Status</th>
+            <th style="width:40px;">Año</th>
+            <th style="width:45px;">Q</th>
+            <th style="width:200px;">Milestone</th>
+            <th>Track / Tarea</th>
+            <th style="width:100px;">New ETA</th>
+            <th style="width:240px;">Comments</th>
+            <th style="width:70px;"></th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      <div id="emptyState" class="empty-state" style="display:none;">
+        <div style="font-size:32px;">🔍</div>
+        No se encontraron ítems con los filtros actuales.
+      </div>
+    </div>
+  </div>
+
+  <div class="add-row-panel" id="addRowPanel">
+    <h3>+ Nuevo track</h3>
+    <div class="add-row-grid">
+      <div>
+        <label>Status *</label>
+        <select id="newStatus">
+          <option value="Not Started">Not Started</option>
+          <option value="On Track">On Track</option>
+          <option value="Done">Done</option>
+          <option value="Delay">Delay</option>
+          <option value="Warning">Warning</option>
+          <option value="Postponed">Postponed</option>
+          <option value="Adelantado">Adelantado</option>
+        </select>
+      </div>
+      <div>
+        <label>Año</label>
+        <input type="text" id="newYear" value="26" maxlength="4">
+      </div>
+      <div>
+        <label>Quarter *</label>
+        <select id="newQ">
+          <option value="Q1">Q1</option>
+          <option value="Q2">Q2</option>
+          <option value="Q3">Q3</option>
+          <option value="Q4">Q4</option>
+        </select>
+      </div>
+      <div>
+        <label>Milestone *</label>
+        <select id="newMilestone">
+          <option value="Flujo de Decisión Online (FDO)">Flujo de Decisión Online (FDO)</option>
+          <option value="Smart Upselling &amp; Data Collection">Smart Upselling &amp; Data Collection</option>
+          <option value="Continous Improvement">Continous Improvement</option>
+          <option value="Unidentified Users | MLB">Unidentified Users | MLB</option>
+          <option value="Unidentified Users | MLM">Unidentified Users | MLM</option>
+          <option value="[Sellers] External Data Sources">[Sellers] External Data Sources</option>
+          <option value="[Dependencias] - Real Time Scoring 2.0">[Dependencias] - Real Time Scoring 2.0</option>
+        </select>
+      </div>
+      <div>
+        <label>Track / Tarea *</label>
+        <input type="text" id="newPoroto" placeholder="Descripción de la tarea">
+      </div>
+      <div>
+        <label>New ETA</label>
+        <select id="newETA">
+          <option value="">—</option>
+          <option value="Q1">Q1</option>
+          <option value="Q2">Q2</option>
+          <option value="Q3">Q3</option>
+          <option value="Q4">Q4</option>
+          <option value="TBD">TBD</option>
+        </select>
+      </div>
+      <div>
+        <label>Comments</label>
+        <textarea id="newComments" placeholder="Comentarios opcionales"></textarea>
+      </div>
+    </div>
+    <div class="add-row-actions">
+      <button class="btn btn-ghost" onclick="toggleAddPanel()">Cancelar</button>
+      <button class="btn btn-success" onclick="addRow()">✓ Agregar</button>
+    </div>
+  </div>
+
+</div>
+</div><!-- /page-tracks -->
+
+<div class="page-content" id="page-changelog">
+  <div class="changelog-section">
+    <div class="changelog-header">
+      <h2>Changelog</h2>
+      <div class="changelog-stats">
+        <span id="logCount">0 cambios registrados</span>
+        <button class="btn btn-ghost btn-sm" onclick="clearChangelog()">Limpiar log</button>
+      </div>
+    </div>
+    <div class="changelog-filters">
+      <div class="filter-group">
+        <label>Acción</label>
+        <select id="logFilterAction" onchange="buildChangelogTable()">
+          <option value="">Todas</option>
+          <option value="edit">Edición</option>
+          <option value="add">Agregado</option>
+          <option value="delete">Eliminado</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Buscar</label>
+        <input type="text" id="logFilterSearch" placeholder="Buscar en changelog..." style="width:200px;" oninput="buildChangelogTable()">
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="log-table" id="logTable">
+        <thead>
+          <tr>
+            <th style="width:150px;">Fecha</th>
+            <th style="width:90px;">Acción</th>
+            <th style="width:100px;">Campo</th>
+            <th>Track</th>
+            <th>Detalle del cambio</th>
+          </tr>
+        </thead>
+        <tbody id="logBody"></tbody>
+      </table>
+      <div id="logEmpty" class="log-empty" style="display:none;">
+        <div style="font-size:32px;">📋</div>
+        No hay cambios registrados aún.
+      </div>
+    </div>
+  </div>
+</div><!-- /page-changelog -->
+
+<script>
+// ─────────────────────────────────────────────
+//  DATA SEED
+// ─────────────────────────────────────────────
+const RAW = [
+  ["On Track","26","Q1","Flujo de Decisión Online (FDO)","Quick Win Testing (último dígito Cust-ID)","",""],
+  ["On Track","26","Q1","Flujo de Decisión Online (FDO)","Migración Política - TC MLM","",""],
+  ["Done","26","Q1","Flujo de Decisión Online (FDO)","Migración Política - BNPL MLM","",""],
+  ["On Track","26","Q1","Flujo de Decisión Online (FDO)","Migración Política - BNPL MLA","",""],
+  ["Delay","26","Q1","Smart Upselling & Data Collection","Evolución modelos OPF (menor SLA)","",""],
+  ["On Track","26","Q1","Smart Upselling & Data Collection","[MLM] Migración Upsell Mxp","",""],
+  ["On Track","26","Q1","Continous Improvement","Lanzamiento evaluación consignados","",""],
+  ["On Track","26","Q1","Continous Improvement","Evolución resumen bancario","",""],
+  ["Done","26","Q1","Continous Improvement","Maxwell en Adquisición","",""],
+  ["Delay","26","Q1","Continous Improvement","Modelo Serasa (*)","",""],
+  ["On Track","26","Q1","Continous Improvement","Andes 3.0","",""],
+  ["On Track","26","Q1","Continous Improvement","High Traffic 3.0 (cross - calidad)","",""],
+  ["On Track","26","Q1","Unidentified Users | MLB","SRT TC en QA (Marketplace)","",""],
+  ["Postponed","26","Q1","Unidentified Users | MLB","Test Billing + Test Landings (encendido TC Users, A/B testing)","Q2-26",""],
+  ["On Track","26","Q1","Unidentified Users | MLM","Construcción NISE Online (test encendido + política Zs)","Se termina en Q2 NISE Online",""],
+  ["On Track","26","Q1","Unidentified Users | MLM","API CROSS: integración TC MLM (calidad)","",""],
+  ["On Track","26","Q1","[Sellers] External Data Sources","[MLM - Sellers] Reporte de crédito PJ","","Lo vamos a realizar en R1Q2 porque lo tradeoffeamos por el optin de OPF en marketplace para cerrar el end-to-end en Q1"],
+  ["Done","26","Q1","[Sellers] External Data Sources","[MLC - Sellers] Endpoint Tax Return","",""],
+  ["Warning","26","Q1","[Dependencias] - Real Time Scoring 2.0","Evaluation through CPF - Tactical Solution","","Se detectó un issue en trazabilidad que esta WIP"],
+  ["On Track","26","Q1","[Dependencias] - Real Time Scoring 2.0","MVP Feature Store Infrastructure","",""],
+  ["Delay","26","Q1","[Dependencias] - Real Time Scoring 2.0","Open Finance near Real Time","","Se termina el modelo de TC en Q1, pero la integración con Credits IT quedaría para Q2. Dependencia de múltiples equipos en el E2E"],
+  ["Not Started","26","Q2","Flujo de Decisión Online (FDO)","Migración políticas: Consignados","",""],
+  ["Not Started","26","Q2","Flujo de Decisión Online (FDO)","Reglas de elegibilidad y distribución","",""],
+  ["Not Started","26","Q2","Flujo de Decisión Online (FDO)","Disponibilización RCI Online/Calculada/Global","",""],
+  ["On Track","26","Q2","Flujo de Decisión Online (FDO)","Catálogo online en EoC","",""],
+  ["Postponed","26","Q2","Smart Upselling & Data Collection","INSS en todos los RUDs (nuevas fuentes)","Q3'26",""],
+  ["Not Started","26","Q2","Smart Upselling & Data Collection","RUD TC MLM FDM (integración de pedido - sin encendido automático)","",""],
+  ["On Track","26","Q2","Smart Upselling & Data Collection","Explotación de OPT-INs","Contemplado para Q2","Estamos repensando toda la arquitectura"],
+  ["Not Started","26","Q2","Smart Upselling & Data Collection","Mejoras en RUD","",""],
+  ["Not Started","26","Q2","Continous Improvement","Evolución consignados","",""],
+  ["Not Started","26","Q2","Continous Improvement","Proveedor BDS","",""],
+  ["Not Started","26","Q2","Continous Improvement","Maxwell RUD","",""],
+  ["Not Started","26","Q2","Continous Improvement","Monto por plazo 2.0","",""],
+  ["On Track","26","Q2","Unidentified Users | MLB","Integración evaluación en landings de Mercado Pago (Landings MP)","","Estamos avanzando con landing manejada por SEO"],
+  ["Not Started","26","Q2","Unidentified Users | MLB","Evaluación async con OPF (desarrollo marketplace)","Sujeto a A/B Testing fila 15",""],
+  ["Postponed","26","Q2","Unidentified Users | MLB","Integración registro web en landings (*)","Q2-26",""],
+  ["Postponed","26","Q1","Unidentified Users | MLM","SRT en QA (marketplace)","Q2'26",""],
+  ["Not Started","26","Q2","Unidentified Users | MLM","Modelo Devices MLM (modelling)","Desarrollo Q2 - Integración Q3",""],
+  ["Not Started","26","Q2","Unidentified Users | MLM","Integración solución calculadora","",""],
+  ["Not Started","26","Q2","Unidentified Users | MLM","Integración Calculadora en ML","Mismo track que fila 38",""],
+  ["Not Started","26","Q2","[Sellers] External Data Sources","[MLA - Sellers] LUFE (*)","",""],
+  ["Not Started","26","Q2","[Sellers] External Data Sources","[MLB - Sellers] Receita Federal","",""],
+  ["Not Started","26","Q2","[Sellers] External Data Sources","[MLM - Individuo] BDS","",""],
+  ["Not Started","26","Q2","[Sellers] External Data Sources","[MLM - Sellers] Accionar encendido con reporte de crédito","",""],
+  ["Not Started","26","Q2","[Sellers] External Data Sources","[MLC - Sellers] Credenciales SII","",""],
+  ["Not Started","26","Q2","[Dependencias] - Real Time Scoring 2.0","Open Finance Features Calculation","",""],
+  ["Not Started","26","Q2","[Dependencias] - Real Time Scoring 2.0","Develop & Integrate the Open Finance Model","",""],
+  ["Not Started","26","Q2","[Dependencias] - Real Time Scoring 2.0","Integration of data sources for the \"Devices\" Model (Z's Model) + Geo Fingerprint Model","",""],
+  ["Not Started","26","Q2","[Dependencias] - Real Time Scoring 2.0","Analysis Context features","",""],
+  ["Not Started","26","Q2","[Dependencias] - Real Time Scoring 2.0","Analysis Unified Feature Catalog","",""],
+  ["Not Started","26","Q3","Flujo de Decisión Online (FDO)","Centralización fuentes info externa (Offer Calculator Sellers, Multiscoring Online Sellers, Módulo Killers, Integrador de políticas)","",""],
+  ["Not Started","26","Q3","Flujo de Decisión Online (FDO)","Ejecución de riesgo y negocio (ABM para priorización)","",""],
+  ["Not Started","26","Q3","Flujo de Decisión Online (FDO)","Evolución cálculo de oferta (bundles y multiproducto)","",""],
+  ["Not Started","26","Q3","Flujo de Decisión Online (FDO)","Motor de decisión compra info externa","",""],
+  ["Not Started","26","Q3","Flujo de Decisión Online (FDO)","Workflows (propuesta 2027)","",""],
+  ["Not Started","26","Q3","Flujo de Decisión Online (FDO)","Nuevos casos de uso (integrar FDM y CDUs de OD)","",""],
+  ["Not Started","26","Q3","Smart Upselling & Data Collection","Upsell TC y CC en adquisición (mejores ofertas crediticias)","",""],
+  ["Adelantado","26","Q3","Smart Upselling & Data Collection","[MLM] Resumen Bancario TC y CC (nuevas fuentes)","",""],
+  ["Not Started","26","Q3","Continous Improvement","Consignados: nuevo modelo Turn Over","",""],
+  ["Not Started","26","Q3","Continous Improvement","SRT Personal Loan (nuevos productos)","",""],
+  ["Not Started","26","Q3","Continous Improvement","Upsell Línea Seller (*)","",""],
+  ["Not Started","26","Q3","Unidentified Users | MLB","Integración evaluación en Drawer (marketplace)","",""],
+  ["Not Started","26","Q3","Unidentified Users | MLM","Evaluación por CURP (*) (New Placements marketplace)","",""],
+  ["Not Started","26","Q3","Unidentified Users | MLM","Evaluación por CURP (registro + landings MP)","",""],
+  ["Not Started","26","Q3","Unidentified Users | MLB","Integración evaluación en VIP (marketplace)","",""],
+  ["Not Started","26","Q3","[Sellers] External Data Sources","[MLB/MLM - Sellers] Mastercard","",""],
+  ["Not Started","26","Q3","[Sellers] External Data Sources","[MLC - Sellers] Boletas inhouse (*)","",""],
+  ["Not Started","26","Q3","[Dependencias] - Real Time Scoring 2.0","Integration of MLM Devices Model (Landings)","",""],
+  ["Not Started","26","Q3","[Dependencias] - Real Time Scoring 2.0","Development and integration of a real-time revenue model (site to be defined)","",""],
+  ["Not Started","26","Q3","[Dependencias] - Real Time Scoring 2.0","Development and integration of credit scoring models (site to be defined)","",""],
+  ["Not Started","26","Q4","Flujo de Decisión Online (FDO)","Evolución de Cálculo de oferta (Construcción de Bundles y Multiproducto)","",""],
+  ["Not Started","26","Q4","Flujo de Decisión Online (FDO)","Motor de decisión de compra de información externa (No contempla ABM)","",""],
+  ["Not Started","26","Q4","Flujo de Decisión Online (FDO)","Workflows (Diseño Propuesta 2027)","",""],
+  ["Not Started","26","Q4","Flujo de Decisión Online (FDO)","Nuevos casos de uso","",""],
+  ["Not Started","26","Q4","Flujo de Decisión Online (FDO)","Diseño para integración de FDM y resto de CDUs de OD","",""],
+  ["Not Started","26","Q4","Smart Upselling & Data Collection","[MLA] Resumen Bancario TC y CC (nuevas fuentes)","",""],
+  ["Not Started","26","Q4","Continous Improvement","SRT Dinero Extra (*1) (nuevos productos)","",""]
+];
+
+const STORAGE_KEY = 'od_control_tower_v1';
+const STATUS_LIST = ['On Track','Done','Delay','Warning','Postponed','Not Started','Adelantado'];
+
+const MILESTONE_GROUP = {
+  'Unidentified Users | MLB': 'Unidentified Users',
+  'Unidentified Users | MLM': 'Unidentified Users',
+  '[Sellers] External Data Sources': 'Continous Improvement',
+  '[Dependencias] - Real Time Scoring 2.0': 'Real Time Scoring 2.0',
+  'Continous Improvement': 'Continous Improvement',
+  'Flujo de Decisión Online (FDO)': 'Flujo de Decisión Online (FDO)',
+  'Smart Upselling & Data Collection': 'Smart Upselling & Data Collection',
+};
+function groupMilestone(m) { return MILESTONE_GROUP[m] || m; }
+
+// ─────────────────────────────────────────────
+//  STATE
+// ─────────────────────────────────────────────
+let data = [];
+let filterQ = 'All';
+let filterMilestone = '';
+let filterStatus = '';
+let filterSearch = '';
+let summaryQs = new Set(['All']);
+
+let changelog = [];
+
+function getSummaryData() {
+  if (summaryQs.has('All')) return data;
+  return data.filter(r => summaryQs.has(r.q));
+}
+
+// ─────────────────────────────────────────────
+//  CHANGELOG
+// ─────────────────────────────────────────────
+function logChange(action, trackName, field, oldVal, newVal) {
+  changelog.unshift({
+    ts: new Date().toISOString(),
+    action,       // 'edit' | 'add' | 'delete'
+    track: trackName || '',
+    field: field || '',
+    oldVal: oldVal || '',
+    newVal: newVal || ''
+  });
+}
+
+function switchPage(page) {
+  document.querySelectorAll('.page-tab').forEach(t => t.classList.toggle('active', t.dataset.page === page));
+  document.querySelectorAll('.page-content').forEach(p => p.classList.toggle('active', p.id === 'page-' + page));
+  if (page === 'changelog') buildChangelogTable();
+}
+
+function buildChangelogTable() {
+  const tbody = document.getElementById('logBody');
+  const empty = document.getElementById('logEmpty');
+  const actionFilter = document.getElementById('logFilterAction').value;
+  const searchFilter = (document.getElementById('logFilterSearch').value || '').toLowerCase();
+
+  let filtered = changelog;
+  if (actionFilter) filtered = filtered.filter(e => e.action === actionFilter);
+  if (searchFilter) filtered = filtered.filter(e =>
+    e.track.toLowerCase().includes(searchFilter) ||
+    e.field.toLowerCase().includes(searchFilter) ||
+    e.oldVal.toLowerCase().includes(searchFilter) ||
+    e.newVal.toLowerCase().includes(searchFilter)
+  );
+
+  document.getElementById('logCount').textContent = `${changelog.length} cambios registrados`;
+
+  if (!filtered.length) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  const FIELD_LABELS = { status: 'Status', poroto: 'Track / Tarea', eta: 'New ETA', comments: 'Comments', milestone: 'Milestone', q: 'Quarter', year: 'Año' };
+  const ACTION_LABELS = { edit: 'Edición', add: 'Agregado', delete: 'Eliminado' };
+
+  tbody.innerHTML = filtered.map(e => {
+    const d = new Date(e.ts);
+    const dateStr = d.toLocaleDateString('es-AR', { day: '2-digit', month: 'short', year: 'numeric' });
+    const timeStr = d.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+
+    let detail = '';
+    if (e.action === 'edit') {
+      detail = `<span class="old-val">${escHtml(e.oldVal || '(vacío)')}</span><span class="arrow">→</span><span class="new-val">${escHtml(e.newVal || '(vacío)')}</span>`;
+    } else if (e.action === 'add') {
+      detail = `<span class="new-val">Nuevo track agregado</span>`;
+    } else if (e.action === 'delete') {
+      detail = `<span class="old-val">Track eliminado</span>`;
+    }
+
+    return `<tr>
+      <td class="log-date">${dateStr} ${timeStr}</td>
+      <td><span class="log-action log-action-${e.action}">${ACTION_LABELS[e.action] || e.action}</span></td>
+      <td style="font-size:11px;color:#555;">${escHtml(FIELD_LABELS[e.field] || e.field)}</td>
+      <td style="font-size:12px;font-weight:500;">${escHtml(e.track)}</td>
+      <td><div class="log-change-detail">${detail}</div></td>
+    </tr>`;
+  }).join('');
+}
+
+function clearChangelog() {
+  if (!confirm('¿Limpiar todo el changelog?')) return;
+  changelog = [];
+  saveData();
+  buildChangelogTable();
+}
+
+// ─────────────────────────────────────────────
+//  PERSISTENCE — GRID.state + localStorage
+// ─────────────────────────────────────────────
+async function loadData() {
+  // 1. GRID.state (fuente primaria — persiste entre viewers)
+  if (window.GRID && window.GRID.state) {
+    try {
+      const { state } = await window.GRID.state.get();
+      if (state && state.tracks && state.tracks.length) {
+        data = state.tracks;
+        changelog = state.changelog || [];
+        return;
+      }
+    } catch(e) { console.warn('GRID.state.get failed:', e); }
+  }
+  // 2. localStorage (fallback local)
+  const stored = localStorage.getItem(STORAGE_KEY);
+  if (stored) {
+    try {
+      const parsed = JSON.parse(stored);
+      if (Array.isArray(parsed)) { data = parsed; }
+      else { data = parsed.tracks || parsed; changelog = parsed.changelog || []; }
+      return;
+    } catch(e) {}
+  }
+  // 3. Seed con datos RAW
+  data = RAW.map((r, i) => ({
+    id: Date.now() + i,
+    status: r[0], year: r[1], q: r[2],
+    milestone: r[3], poroto: r[4], eta: r[5], comments: r[6]
+  }));
+  await saveData();
+}
+
+async function saveData() {
+  const payload = { tracks: data, changelog };
+  // 1. GRID.state
+  if (window.GRID && window.GRID.state) {
+    try {
+      const { state } = await window.GRID.state.get();
+      await window.GRID.state.set({ ...(state || {}), ...payload });
+    } catch(e) { console.warn('GRID.state.set failed:', e); }
+  }
+  // 2. localStorage siempre
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+  const ind = document.getElementById('saveIndicator');
+  ind.classList.add('visible');
+  setTimeout(() => ind.classList.remove('visible'), 1800);
+}
+
+// ─────────────────────────────────────────────
+//  STATUS HELPERS
+// ─────────────────────────────────────────────
+function statusClass(s) {
+  const map = { 'On Track':'on-track','Done':'done','Delay':'delay','Warning':'warning','Postponed':'postponed','Not Started':'not-started','Adelantado':'adelantado' };
+  return map[s] || 'not-started';
+}
+function statusBadge(s) { return `<span class="badge badge-${statusClass(s)}">${s}</span>`; }
+
+const STATUS_COLORS = {
+  'On Track':    { bg: '#D4F0E0', color: '#00652F' },
+  'Done':        { bg: '#D0E8FF', color: '#1150A0' },
+  'Delay':       { bg: '#FFD6DA', color: '#9B0010' },
+  'Warning':     { bg: '#FFF3CD', color: '#7A5000' },
+  'Postponed':   { bg: '#E8E8E8', color: '#555555' },
+  'Not Started': { bg: '#F0F0F0', color: '#888888' },
+  'Adelantado':  { bg: '#EDE0FF', color: '#5B1FA8' }
+};
+const STATUS_BAR_COLOR = {
+  'On Track':'#00A650','Done':'#3483FA','Delay':'#F23D4F',
+  'Warning':'#F0C000','Postponed':'#8C8C8C','Not Started':'#DEDEDE','Adelantado':'#9B59F5'
+};
+
+function toggleTrackSection() {
+  const section = document.getElementById('subMilestoneSection');
+  const btn = document.getElementById('toggleTracks');
+  const hidden = section.style.display === 'none';
+  section.style.display = hidden ? '' : 'none';
+  btn.textContent = hidden ? 'Ocultar ▾' : 'Ver ▸';
+}
+
+function buildMilestoneCard(title, rows, filterGroup) {
+  const total = rows.length;
+  const counts = {};
+  STATUS_LIST.forEach(s => { counts[s] = 0; });
+  rows.forEach(r => { if (counts[r.status] !== undefined) counts[r.status]++; });
+
+  const listRows = STATUS_LIST.filter(s => counts[s] > 0).map(s => {
+    const n = counts[s];
+    const pct = Math.round(n / total * 100);
+    const sc = statusClass(s);
+    const barColor = STATUS_BAR_COLOR[s] || '#CCC';
+    return `<div class="sl-row" onclick="setFilterMilestone('${filterGroup}','${s}')" title="Filtrar: ${s}">
+      <span class="badge badge-${sc}">${s}</span>
+      <div class="sl-bar-wrap"><div class="sl-bar" style="width:${pct}%;background:${barColor};"></div></div>
+      <span class="sl-count">${n}</span>
+      <span class="sl-pct">${pct}%</span>
+    </div>`;
+  }).join('');
+
+  return `<div class="milestone-card">
+    <h3>${escHtml(title)}</h3>
+    <div class="status-list">${listRows}</div>
+    <div class="total-row">${total} ítems en total</div>
+  </div>`;
+}
+
+function buildGlobalSummary() {
+  const bar = document.getElementById('globalStatusBar');
+  const d = getSummaryData();
+  const total = d.length;
+  const counts = {};
+  STATUS_LIST.forEach(s => { counts[s] = 0; });
+  d.forEach(r => { if (counts[r.status] !== undefined) counts[r.status]++; });
+
+  let html = '';
+  for (const s of STATUS_LIST) {
+    const n = counts[s];
+    if (!n) continue;
+    const pct = Math.round(n / total * 100);
+    const sc = statusClass(s);
+    html += `<div class="gs-card gs-card-${sc}" onclick="setGlobalFilter('${s}')" title="Filtrar por ${s}">
+      <span class="gs-count">${n}</span>
+      <span class="gs-label">${s}</span>
+      <span class="gs-pct">${pct}% del total</span>
+    </div>`;
+  }
+  html += `<div class="gs-card" style="border-color:#FFE600; cursor:default;" onclick="clearFilters()">
+    <span class="gs-count" style="color:#333;">${total}</span>
+    <span class="gs-label" style="color:#999;">Total</span>
+    <span class="gs-pct">100%</span>
+  </div>`;
+  bar.innerHTML = html;
+}
+
+function setGlobalFilter(s) {
+  filterStatus = s; filterQ = 'All'; filterMilestone = '';
+  document.getElementById('filterStatus').value = s;
+  document.getElementById('filterMilestone').value = '';
+  document.querySelectorAll('.q-tab').forEach(t => t.classList.toggle('active', t.dataset.q === 'All'));
+  buildTable();
+  document.getElementById('mainTable').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function buildSummary() {
+  const container = document.getElementById('summaryCards');
+  const d = getSummaryData();
+  const milestones = [...new Set(d.map(r => groupMilestone(r.milestone)))];
+  container.innerHTML = milestones.map(m => buildMilestoneCard(m, d.filter(r => groupMilestone(r.milestone) === m), m)).join('');
+}
+
+function buildSubMilestoneSummary() {
+  const container = document.getElementById('subMilestoneSection');
+  const d = getSummaryData();
+  const milestones = [...new Set(d.map(r => r.milestone))];
+  container.innerHTML = milestones.map(m => buildMilestoneCard(m, d.filter(r => r.milestone === m), groupMilestone(m))).join('');
+}
+
+// ─────────────────────────────────────────────
+//  TABLE
+// ─────────────────────────────────────────────
+function getFiltered() {
+  return data.filter(r => {
+    if (filterQ !== 'All' && r.q !== filterQ) return false;
+    if (filterMilestone && groupMilestone(r.milestone) !== filterMilestone) return false;
+    if (filterStatus && r.status !== filterStatus) return false;
+    if (filterSearch) {
+      const q = filterSearch.toLowerCase();
+      if (!r.poroto.toLowerCase().includes(q) && !r.milestone.toLowerCase().includes(q) && !r.comments.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function qColor(q) {
+  return { Q1:'#3483FA', Q2:'#00A650', Q3:'#FF7733', Q4:'#F23D4F' }[q] || '#aaa';
+}
+
+function buildTable() {
+  const rows = getFiltered();
+  const tbody = document.getElementById('tableBody');
+  const empty = document.getElementById('emptyState');
+  document.getElementById('totalBadge').textContent = `${rows.length} ítems`;
+
+  if (!rows.length) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+
+  let html = '';
+  for (const r of rows) {
+    const sc = statusClass(r.status);
+    const qc = `quarter-${r.q.toLowerCase()}`;
+    const etaOpts = ['','Q1','Q2','Q3','Q4','TBD'].map(v => `<option value="${v}" ${v===r.eta?'selected':''}>${v||'—'}</option>`).join('');
+    const comment = r.comments ? `<span class="comment-text">${escHtml(r.comments)}</span>` : '';
+    const col = STATUS_COLORS[r.status] || { bg: '#F0F0F0', color: '#888' };
+    const statusOpts = STATUS_LIST.map(s => `<option value="${s}" ${s===r.status?'selected':''}>${s}</option>`).join('');
+
+    html += `<tr data-id="${r.id}" class="row-${sc}">
+      <td>
+        <select class="status-select" onchange="updateField(${r.id},'status',this.value); rebadge(this); recolorRow(this)" style="background:${col.bg}; color:${col.color};">
+          ${statusOpts}
+        </select>
+      </td>
+      <td style="color:#aaa; font-size:11px;">${escHtml(r.year)}</td>
+      <td class="${qc}"><span style="font-weight:700; font-size:11px; color:${qColor(r.q)}">${escHtml(r.q)}</span></td>
+      <td><span class="milestone-tag">${escHtml(r.milestone)}</span></td>
+      <td><span class="editable-cell" onclick="editCell(this, ${r.id}, 'poroto')">${escHtml(r.poroto)}</span></td>
+      <td><select class="eta-select" onchange="updateField(${r.id},'eta',this.value)">${etaOpts}</select></td>
+      <td>${comment}<span class="editable-cell" style="${r.comments?'display:none':''} font-size:11px; color:#ccc;" onclick="editCell(this, ${r.id}, 'comments')">agregar...</span></td>
+      <td>
+        <div class="row-actions">
+          <button class="btn btn-danger btn-sm" onclick="deleteRow(${r.id})" title="Eliminar">✕</button>
+        </div>
+      </td>
+    </tr>`;
+  }
+  tbody.innerHTML = html;
+  applyStatusColors();
+}
+
+function applyStatusColors() {
+  document.querySelectorAll('.status-select').forEach(sel => { rebadge(sel); recolorRow(sel); });
+}
+
+function rebadge(sel) {
+  const col = STATUS_COLORS[sel.value] || { bg: '#F0F0F0', color: '#888' };
+  sel.style.background = col.bg;
+  sel.style.color = col.color;
+}
+
+function recolorRow(sel) {
+  const tr = sel.closest('tr');
+  if (!tr) return;
+  tr.className = tr.className.replace(/row-\S+/, '');
+  tr.classList.add(`row-${statusClass(sel.value)}`);
+}
+
+function escHtml(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ─────────────────────────────────────────────
+//  INLINE EDIT
+// ─────────────────────────────────────────────
+function editCell(span, id, field) {
+  if (span.querySelector('input, textarea')) return;
+  const row = data.find(r => r.id === id);
+  if (!row) return;
+  const isLong = field === 'comments' || field === 'poroto';
+  let input;
+  if (isLong) { input = document.createElement('textarea'); input.className = 'inline-edit'; input.rows = 2; }
+  else        { input = document.createElement('input');    input.className = 'inline-edit'; }
+  input.value = row[field] || '';
+  span.innerHTML = '';
+  span.appendChild(input);
+  span.classList.add('editing');
+  input.focus();
+
+  async function commit() {
+    await updateField(id, field, input.value);
+    render();
+  }
+  input.addEventListener('blur', commit);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); commit(); }
+    if (e.key === 'Escape') render();
+  });
+}
+
+async function updateField(id, field, value) {
+  const row = data.find(r => r.id === id);
+  if (!row) return;
+  const oldVal = row[field];
+  if (oldVal === value) return;
+  row[field] = value;
+  logChange('edit', row.poroto, field, oldVal, value);
+  await saveData();
+  if (field === 'status') { buildGlobalSummary(); buildSummary(); buildSubMilestoneSummary(); }
+}
+
+// ─────────────────────────────────────────────
+//  ADD / DELETE
+// ─────────────────────────────────────────────
+async function addRow() {
+  const poroto = document.getElementById('newPoroto').value.trim();
+  if (!poroto) {
+    document.getElementById('newPoroto').focus();
+    document.getElementById('newPoroto').style.borderColor = 'var(--red)';
+    return;
+  }
+  document.getElementById('newPoroto').style.borderColor = '';
+
+  const newRow = {
+    id: Date.now(),
+    status:    document.getElementById('newStatus').value,
+    year:      document.getElementById('newYear').value || '26',
+    q:         document.getElementById('newQ').value,
+    milestone: document.getElementById('newMilestone').value,
+    poroto,
+    eta:       document.getElementById('newETA').value,
+    comments:  document.getElementById('newComments').value.trim()
+  };
+  data.push(newRow);
+  logChange('add', poroto, '', '', `${newRow.q} · ${newRow.milestone} · ${newRow.status}`);
+  await saveData();
+  document.getElementById('newPoroto').value = '';
+  document.getElementById('newETA').value = '';
+  document.getElementById('newComments').value = '';
+  toggleAddPanel();
+  render();
+}
+
+async function deleteRow(id) {
+  if (!confirm('¿Eliminar este track?')) return;
+  const row = data.find(r => r.id === id);
+  if (row) logChange('delete', row.poroto, '', `${row.q} · ${row.milestone} · ${row.status}`, '');
+  data = data.filter(r => r.id !== id);
+  await saveData();
+  render();
+}
+
+// ─────────────────────────────────────────────
+//  FILTERS
+// ─────────────────────────────────────────────
+function populateMilestoneFilter() {
+  const sel = document.getElementById('filterMilestone');
+  const milestones = [...new Set(data.map(r => groupMilestone(r.milestone)))];
+  sel.innerHTML = '<option value="">Todos los milestones</option>' +
+    milestones.map(m => `<option value="${m}">${m}</option>`).join('');
+}
+
+function setFilterMilestone(m, s) {
+  document.getElementById('filterMilestone').value = m;
+  document.getElementById('filterStatus').value = s;
+  filterMilestone = m; filterStatus = s;
+  buildTable();
+  document.getElementById('mainTable').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function clearFilters() {
+  filterQ = 'All'; filterMilestone = ''; filterStatus = ''; filterSearch = '';
+  document.getElementById('filterMilestone').value = '';
+  document.getElementById('filterStatus').value = '';
+  document.getElementById('filterSearch').value = '';
+  document.querySelectorAll('.q-tab').forEach(t => t.classList.toggle('active', t.dataset.q === 'All'));
+  buildTable();
+}
+
+function toggleAddPanel() {
+  const p = document.getElementById('addRowPanel');
+  p.classList.toggle('open');
+  if (p.classList.contains('open')) p.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function render() {
+  buildGlobalSummary(); buildSummary(); buildSubMilestoneSummary(); buildTable();
+}
+
+// ─────────────────────────────────────────────
+//  INIT
+// ─────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', async () => {
+  await loadData();
+  populateMilestoneFilter();
+
+  document.getElementById('sqToggles').addEventListener('click', e => {
+    const btn = e.target.closest('.sq-btn');
+    if (!btn) return;
+    const q = btn.dataset.q;
+    if (q === 'All') { summaryQs = new Set(['All']); }
+    else {
+      summaryQs.delete('All');
+      if (summaryQs.has(q)) { summaryQs.delete(q); if (summaryQs.size === 0) summaryQs.add('All'); }
+      else { summaryQs.add(q); }
+    }
+    document.querySelectorAll('.sq-btn').forEach(b => {
+      b.classList.toggle('active', (b.dataset.q === 'All' && summaryQs.has('All')) || (b.dataset.q !== 'All' && summaryQs.has(b.dataset.q)));
+    });
+    buildGlobalSummary(); buildSummary(); buildSubMilestoneSummary();
+  });
+
+  document.getElementById('qTabs').addEventListener('click', e => {
+    const tab = e.target.closest('.q-tab');
+    if (!tab) return;
+    filterQ = tab.dataset.q;
+    document.querySelectorAll('.q-tab').forEach(t => t.classList.toggle('active', t === tab));
+    buildTable();
+  });
+
+  document.getElementById('filterMilestone').addEventListener('change', e => { filterMilestone = e.target.value; buildTable(); });
+  document.getElementById('filterStatus').addEventListener('change', e => { filterStatus = e.target.value; buildTable(); });
+  document.getElementById('filterSearch').addEventListener('input', e => { filterSearch = e.target.value; buildTable(); });
+
+  render();
+});
+</script>
+</body>
+</html>

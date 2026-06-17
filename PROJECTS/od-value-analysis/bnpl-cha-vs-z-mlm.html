@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BNPL Originaciones MLM — CHA vs Z</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --brand-yellow: #ffe600;
+  --brand-blue:   #434ce4;
+  --text-primary:   #282834;
+  --text-secondary: #646587;
+  --text-disabled:  #9c9ebf;
+  --text-accent:    #434ce4;
+  --text-inverse:   #ffffff;
+  --bg-primary:   #ffffff;
+  --bg-secondary: #f4f5f9;
+  --surface-hover:  #f4f5f9;
+  --surface-active: #e7e9f3;
+  --border-primary:  #d0d4e6;
+  --positive-loud:  #1f8923; --positive-quiet:  #defade;
+  --caution-loud:   #d74009; --caution-quiet:   #ffedc7;
+  --negative-loud:  #9e0015; --negative-quiet:  #ffe5e9;
+  --neutral-loud:   #646587; --neutral-quiet:   #e7e9f3;
+  --info-loud:      #434ce4; --info-quiet:      #e9f1ff;
+  --gray-100: #f4f5f9; --gray-200: #e7e9f3; --gray-300: #d0d4e6;
+  --gray-400: #b5b9d4; --gray-500: #9c9ebf; --gray-600: #8788ab;
+  --gray-700: #646587; --gray-800: #434565; --gray-900: #282834;
+  --shadow-low:  0 2px 4px 0 rgba(40,40,52,0.10);
+  --shadow-high: 0 8px 12px 0 rgba(40,40,52,0.10);
+  --r-8: 8px; --r-12: 12px; --r-16: 16px; --r-20: 20px; --r-full: 9999px;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* chart colors */
+  --cha-color:  #434ce4;
+  --z-color:    #1f8923;
+  --sc-color:   #b5b9d4;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font); background: var(--bg-secondary); color: var(--text-primary); font-size: 14px; line-height: 1.4; }
+
+/* ── NAVBAR ── */
+.navbar {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--brand-yellow);
+  height: 56px; display: flex; align-items: center;
+  padding: 0 24px; gap: 16px;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.navbar img { height: 28px; }
+.navbar-title { font-size: 14px; font-weight: 600; color: var(--gray-900); opacity: 0.7; }
+
+/* ── LAYOUT ── */
+.page { max-width: 1100px; margin: 0 auto; padding: 32px 24px 48px; }
+
+/* ── HEADER ── */
+.header { margin-bottom: 28px; }
+.header-eyebrow { font-size: 12px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+.header-title { font-size: 28px; font-weight: 700; color: var(--text-primary); line-height: 1.2; margin-bottom: 6px; }
+.header-subtitle { font-size: 15px; color: var(--text-secondary); }
+
+/* ── KPI ROW ── */
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.kpi-card {
+  background: var(--bg-primary); border: 1px solid var(--border-primary);
+  border-radius: var(--r-16); padding: 20px 20px 16px;
+  position: relative; overflow: hidden;
+}
+.kpi-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+}
+.kpi-card.blue::before { background: var(--cha-color); }
+.kpi-card.green::before { background: var(--z-color); }
+.kpi-card.gray::before { background: var(--gray-400); }
+.kpi-card.accent::before { background: var(--brand-yellow); border-bottom: 2px solid #e6cc00; }
+
+.kpi-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+.kpi-value { font-size: 28px; font-weight: 700; color: var(--text-primary); line-height: 1.1; }
+.kpi-delta { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; margin-top: 6px; padding: 2px 8px; border-radius: var(--r-full); }
+.kpi-delta.up { background: var(--positive-quiet); color: var(--positive-loud); }
+.kpi-delta.neutral { background: var(--neutral-quiet); color: var(--neutral-loud); }
+.kpi-sub { font-size: 11px; color: var(--text-disabled); margin-top: 4px; }
+
+/* ── CARD ── */
+.card {
+  background: var(--bg-primary); border: 1px solid var(--border-primary);
+  border-radius: var(--r-20); padding: 24px; margin-bottom: 20px;
+  box-shadow: var(--shadow-low);
+}
+.card-header { margin-bottom: 20px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.card-title { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+.card-subtitle { font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
+
+/* ── TOGGLE ── */
+.toggle-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.legend-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: var(--r-full);
+  border: 1.5px solid transparent; cursor: pointer;
+  font-size: 12px; font-weight: 600; transition: all 0.18s;
+  user-select: none;
+}
+.legend-pill .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.legend-pill.active { border-color: currentColor; background: var(--bg-primary); }
+.legend-pill.inactive { border-color: var(--border-primary); background: var(--bg-secondary); color: var(--text-disabled); }
+.legend-pill.inactive .dot { background: var(--gray-300) !important; }
+
+.pill-cha { color: var(--cha-color); }
+.pill-z   { color: var(--z-color); }
+.pill-sc  { color: var(--gray-600); }
+
+/* toggle switch */
+.toggle-switch { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary); margin-left: auto; }
+.switch { position: relative; display: inline-block; width: 36px; height: 20px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute; cursor: pointer; inset: 0;
+  background: var(--gray-300); border-radius: var(--r-full);
+  transition: background 0.2s;
+}
+.slider::before {
+  content: ''; position: absolute; height: 14px; width: 14px;
+  left: 3px; bottom: 3px; background: white; border-radius: 50%;
+  transition: transform 0.2s;
+}
+.switch input:checked + .slider { background: var(--gray-500); }
+.switch input:checked + .slider::before { transform: translateX(16px); }
+
+/* ── CHART WRAPPER ── */
+.chart-wrap { position: relative; width: 100%; }
+
+/* ── INSIGHT BOX ── */
+.insight-box {
+  background: #f0f4ff; border: 1px solid #c5cdf8; border-radius: var(--r-12);
+  padding: 16px 20px; margin-top: 20px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+}
+.insight-item { }
+.insight-item .ins-label { font-size: 11px; font-weight: 600; color: var(--brand-blue); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+.insight-item .ins-value { font-size: 18px; font-weight: 700; color: var(--text-primary); }
+.insight-item .ins-desc { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+/* ── SEGMENT LEGEND TABLE ── */
+.seg-legend { display: flex; gap: 24px; margin-bottom: 16px; flex-wrap: wrap; }
+.seg-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); }
+.seg-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+
+/* ── SECTION LABEL ── */
+.section-label {
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--text-secondary);
+  margin-bottom: 16px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+/* ── FOOTER ── */
+.footer {
+  margin-top: 40px; padding-top: 20px;
+  border-top: 1px solid var(--border-primary);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+}
+.footer-logo img { height: 20px; opacity: 0.5; }
+.footer-note { font-size: 11px; color: var(--text-disabled); line-height: 1.5; max-width: 600px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  .insight-box { grid-template-columns: 1fr; }
+  .card-header { flex-direction: column; }
+}
+@media (max-width: 480px) {
+  .kpi-row { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <img src="data:image/png;base64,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" alt="MercadoPago">
+  <span class="navbar-title">Open Data Individuals · MLM</span>
+</nav>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-eyebrow">Consumer Credits · Mexico (MLM)</div>
+    <h1 class="header-title">BNPL Originaciones MLM &mdash; CHA vs Z</h1>
+    <p class="header-subtitle">Oct&#8209;25 a Mar&#8209;26 &middot; Usuarios clasificados por scoring Open Data &middot; Datos BQ al 22&#8209;Abr&#8209;2026</p>
+  </div>
+
+  <!-- KPI ROW -->
+  <div class="kpi-row">
+    <div class="kpi-card green">
+      <div class="kpi-label">Usuarios Z (Mar-26)</div>
+      <div class="kpi-value">775K</div>
+      <span class="kpi-delta up">&#9650; +41% vs Oct-25</span>
+      <div class="kpi-sub">Sin scoring previo (SD)</div>
+    </div>
+    <div class="kpi-card blue">
+      <div class="kpi-label">Usuarios CHA (Mar-26)</div>
+      <div class="kpi-value">140K</div>
+      <span class="kpi-delta up">&#9650; +46% vs Oct-25</span>
+      <div class="kpi-sub">Con scoring E&#8209;J</div>
+    </div>
+    <div class="kpi-card accent">
+      <div class="kpi-label">Z / OD-clasificados</div>
+      <div class="kpi-value">85%</div>
+      <span class="kpi-delta neutral">Estable 6 meses</span>
+      <div class="kpi-sub">CHA + Z = 100%</div>
+    </div>
+    <div class="kpi-card gray">
+      <div class="kpi-label">TPV Z (Mar-26)</div>
+      <div class="kpi-value">$698M</div>
+      <span class="kpi-delta up">&#9650; +63% vs Oct-25</span>
+      <div class="kpi-sub">MXN originado</div>
+    </div>
+  </div>
+
+  <!-- MAIN CHART — ORIGINADORES -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Originadores por Segmento &mdash; Mensual</div>
+        <div class="card-subtitle">Usuarios &uacute;nicos que originaron cr&eacute;dito BNPL en MLM (en miles)</div>
+      </div>
+      <div class="toggle-switch">
+        <span>Mostrar Prescored</span>
+        <label class="switch">
+          <input type="checkbox" id="toggleSC" onchange="toggleSinClasificar()">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="seg-legend">
+      <div class="seg-item"><div class="seg-dot" style="background:var(--cha-color)"></div>CHA (Scoring E&#8209;J)</div>
+      <div class="seg-item"><div class="seg-dot" style="background:var(--z-color)"></div>Z (Sin Datos / sin scoring)</div>
+      <div class="seg-item" id="sc-legend" style="display:none"><div class="seg-dot" style="background:var(--sc-color)"></div>Sin clasificar (Prescored)</div>
+    </div>
+
+    <div class="chart-wrap" style="height:300px">
+      <canvas id="chartOriginadores"></canvas>
+    </div>
+
+    <!-- Insight box -->
+    <div class="insight-box">
+      <div class="insight-item">
+        <div class="ins-label">Dominio Z</div>
+        <div class="ins-value">~85%</div>
+        <div class="ins-desc">Z representa ~85% de los originadores OD&#8209;clasificados (CHA+Z) en todos los meses</div>
+      </div>
+      <div class="insight-item">
+        <div class="ins-label">Crecimiento Z</div>
+        <div class="ins-value">+41%</div>
+        <div class="ins-desc">548K &rarr; 775K originadores entre Oct&#8209;25 y Mar&#8209;26 &middot; CHA crece +46% (96K &rarr; 140K)</div>
+      </div>
+      <div class="insight-item">
+        <div class="ins-label">Sin clasificar</div>
+        <div class="ins-value">~73%</div>
+        <div class="ins-desc">Del total de originaciones &mdash; usuarios Prescored sin evaluaci&oacute;n OD (canal Prescored)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TPV CHART -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">TPV Originado &mdash; CHA vs Z</div>
+        <div class="card-subtitle">Millones de MXN originados por mes &middot; excluye Prescored (Sin clasificar)</div>
+      </div>
+    </div>
+    <div class="chart-wrap" style="height:220px">
+      <canvas id="chartTPV"></canvas>
+    </div>
+    <div style="margin-top:16px;padding:14px 16px;background:var(--positive-quiet);border-radius:var(--r-12);border:1px solid #a8daa9;">
+      <p style="font-size:13px;color:var(--positive-loud);font-weight:600;">&#10003; Ticket Z comparable a CHA</p>
+      <p style="font-size:12px;color:var(--text-secondary);margin-top:4px;">
+        Ticket promedio por cr&eacute;dito: <strong>Z &#8776; $391 MXN</strong> &middot; <strong>CHA &#8776; $413 MXN</strong>.
+        La brecha es m&iacute;nima (&lt;6%). El segmento Z no es de menor valor — el mito del ticket bajo no se sostiene con datos.
+      </p>
+    </div>
+  </div>
+
+  <!-- SHARE CHART -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Share Z vs CHA (% de OD&#8209;clasificados)</div>
+        <div class="card-subtitle">Sobre el universo CHA + Z solamente (excluye Prescored)</div>
+      </div>
+    </div>
+    <div class="chart-wrap" style="height:200px">
+      <canvas id="chartShare"></canvas>
+    </div>
+  </div>
+
+  <!-- METHODOLOGY -->
+  <div style="padding:16px 20px;background:var(--bg-secondary);border:1px solid var(--border-primary);border-radius:var(--r-12);margin-top:4px;">
+    <p class="section-label" style="margin-bottom:8px;border-bottom:none;padding-bottom:0;">Nota metodol&oacute;gica</p>
+    <p style="font-size:12px;color:var(--text-secondary);line-height:1.6;">
+      <strong>CHA/Z:</strong> clasificado v&iacute;a <code>CC_ENCENDIDOS_MA_RATING_CHAR</code> (con fallback <code>CC_TRAFICO_RATING_CHAR</code>) de <code>DM_MP_CRD_OPEN_DATA_DASHBOARD</code>. Se toma el rating m&aacute;s reciente disponible por usuario en MLM (lookback Oct&#8209;24 a Mar&#8209;26). <strong>Z = SD</strong> (Sin Datos, sin scoring previo). <strong>CHA = ratings E a J</strong> (usuario con historial crediticio interno). <strong>Sin clasificar = Prescored</strong>, usuarios sin evaluaci&oacute;n OD (no pasan por el funnel Mar Abierto). <strong>BNPL MLM:</strong> <code>CRD_PRODUCT_ID IN (&#39;CON_MLM_1&#39;, &#39;MA_CON_MLM&#39;, &#39;MICRO_CON_MLM&#39;, &#39;MICRO_MA_CON_MLM&#39;)</code>, excluye PL (<code>PER_CON_MLM_1</code>) y DE (<code>CON_MLM_DE</code>). Fuente: <code>BT_MP_CREDITS_CREDIT_DETAIL</code> · Oct&#8209;2025 a Mar&#8209;2026. Ticket en USD calculado con tipo de cambio &#8776;17.5 MXN/USD.
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-logo">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAI4AAAAlCAMAAACj+CEXAAAAolBMVEVMaXEIAIAFAIgKAIAJAYAOAIMGAIAJAIAJAIAJAIAJAYEKAYAJAH8KAYAJAIAJAX8KAIAJAIEJAIAJAH8JAH8FTbUHMKEJAYAJAIAFYMELD4oHKZwKAID///8AvP8NE4319PoWIpUNCYYyP6MAtvxsecAmMJwBqvTW1OuutNyCjMmRmtDJyeUDgdgDeNIEbMrl5PICmulTY7ZBUa0Did0CkeJpwjfHAAAAHHRSTlMAOwn40RAi7+AvdJNQr2jCRhmCn1r8/rml/fDtxpUefAAAAAlwSFlzAAALEwAACxMBAJqcGAAABg9JREFUeJzVWGl3qkgQbfZ9F1xyCQJKXBKTaPL//9qc6mb16XuZzOScmftBsKG7rrWXjP3XEVnhzLdt2/ZnrqTLPydIdv0/nC7FgbJ6SJenl4+Pl9Nr+rCC6bg/RMkDtN881mNjlb48PU6w+Vw+KJ70E3TM39GxPCX9fLyJp+XKnN3aI81CmTEtnFntQhS63S2TJZek6cOS5M4koWk5DKOOjj7z3ejq4GihLDeP9/GyUn/RkGUCMFxfARDodIgHAIK5liiAxSSVlgyfMRbS6zBsxphNW2xOR5/TKpKJnlwjnRrp/TVNl6fx2klxpj4UGRjBlJnG5QHwGdM4DctS+iW9u3WZ3+/S5G7PfHSyg2xip1NRXrbbc11lp0FlT4U60akDBL4DQIl9lQQ6wNzSbcDQ6B5BoquAGloeYLIYcDSZPmUD8MIZEdFiwJQ01yCWHeb187Yo0hcuevPxmpX7nGN9bArh3E8vadGcV2SSDioMmbEFYDOmAwkzoJDKF8CMifN1ADpjmmmakRvHEWM2kITEjjGJ6JgAOYE/Uo9Xr/M8f942VZmmWVXiQt9b7LZNhQpFfdjl+XE10o+BgNxAnKfA0wHD8zxPBeJISJyJS+vafhKQfRMbcMQBoD10213pwKaTvn4+HvZvzZlut2VVP3frPb2teoMOBY4BzxocydHBH/riMjg+VCCJuUJJvbBavhqgtK9Vu04YF11fSFVls99tq21+jTq+S0cHVElAb+l02tF1nQVAIsmhoMO1YwJRS0Pv1RgcJvLOZLljxRd35dhswnaVdo9O5zuypsktHVKYLlxIU7g5fCBxAVKyRQZShQ/HgMcP1aupxOay39dla6Z13bxd8TnHd+kkgOpalIaslg5JU90wIGE8DVHu8SmyEsk1gQXRM3wpVoBQhOuVQdbbut4ODM/FxJR5/ry6SyfqckjMOjpSm2wMnSoU6Jsp93nHiBjZULhbG66Ha3tMcajaoO9QRffoMM3h8nxuHuHDIit7FO08/RoO2XPWrzLZMbpcTVCKqt52IXQL++o4eM7xUrRavQ3ZksapiQeNZbXupllWnyc0y+pyvKyP9mDzdEqL4nyf0XMh7LnblsiWn9nNYvpvAbwuvS+L8pjnu2vH5XgrL+v1oalSXjEefpbOe1ezy7Isq3PdjBw5z9/qNwqwcqheq6G4/ACM175GZtv8rTg8X+rzyL33FOrretkXUl4TBCJ74S1EgxnZief43EkkZz5PWs6zRTBPfuds15hnA519nu/yfN0c6mbQz56S0CHtXnodOriZiGIzYiwUzYYh8YxGCDTGtDaKF1+nE/fWenwt952hSpFtjhTk++JwLF66XrXoqxZVZIMiNmCU2NS5SdmWVk1aXfDarsyJUhfGf4aFQT2vWdX6clPz6F43dDkXWcfm8RV9Vl4Ac5lZBiBZvD+QFSi06vBiBY2qgMWYC96JfBEBBu95TC/rHSloeyjP62cKqmO+boYX3hWqQQJtq+IAMWUU2bIB8LooqkPYNRJBVwG+ghDof/vjJq0gsvC6eiMN7aqmyPqO8KlA0m80APrRM+q8IqctEKwtzQ7gJrxN5fdftxYVk49RY/pRbC9konK3bg75W3XqfYvYGNotOlStlIDS/T+nQw3iyF6P78u0XOd77PMdymL05L0Yd7REh6pVDMQxkMh8hZlQiOQccLu+Jphs+yPIG7PJIJEWZbEsq2r5PnTumyWv1RM6HuNlPFxw7+ANzIKrhOLLlUTNliD6oC9DMoBqMmY9EY/NeOWjvA5YSjWmZ5B1aKgIfZO8iDquYE4ZySUVGQtPmf6KL4AGEBTLq3l4wOYlo25lWq0o1/DcZ7FunKKMKJoZ3uVF/DnPB38PMs1FwHisGvCZFlxCP+72dDQnUBOKfMszTdUT9UJKgoW04P4i+3NV9b5Tc6U2oWfL08hhnj6WGecyNEhjOjfOCWc0sGs0tHyDxfggMS0TijLLsqwURLgV7F/1fZsODaE2dXv9RPNt6HZr7ClM52ZSFc3pNeT2COXKtN+D5sZzsxvuASNw/HtKD+nPlBsn0F8X+PX/jv8j/gK9SgGqRn5lnwAAAABJRU5ErkJggg==" alt="MP">
+    </div>
+    <div class="footer-note">
+      Generado con html-builder &middot; 22-Abr-2026 &middot; Fuente: BigQuery WHOWNER &middot; Billing: meli-bi-data
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<script>
+const MONTHS = ['Oct-25','Nov-25','Dic-25','Ene-26','Feb-26','Mar-26'];
+
+const DATA = {
+  cha: { orig: [96107, 114082, 115048, 114105, 120785, 139973], tpv: [81.51, 118.28, 106.42, 94.79, 101.71, 123.65] },
+  z:   { orig: [548976, 666302, 662431, 655611, 685163, 775038], tpv: [428.65, 669.09, 612.09, 554.12, 589.52, 697.81] },
+  sc:  { orig: [1725525, 1874741, 1738317, 1617724, 1573437, 1629431], tpv: [2306.54, 3081.19, 2673.68, 2231.98, 2163.85, 2364.82] }
+};
+
+const CHA_COLOR = '#434ce4';
+const Z_COLOR   = '#1f8923';
+const SC_COLOR  = '#b5b9d4';
+
+const CHA_BG = 'rgba(67,76,228,0.85)';
+const Z_BG   = 'rgba(31,137,35,0.85)';
+const SC_BG  = 'rgba(181,185,212,0.5)';
+
+// Chart defaults
+Chart.defaults.font.family = "'Inter', -apple-system, sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#646587';
+
+// ── CHART 1: ORIGINADORES ──
+const ctxOrig = document.getElementById('chartOriginadores').getContext('2d');
+const origData = {
+  labels: MONTHS,
+  datasets: [
+    {
+      label: 'CHA (E-J)',
+      data: DATA.cha.orig.map(v => Math.round(v/1000)),
+      backgroundColor: CHA_BG,
+      borderColor: CHA_COLOR,
+      borderWidth: 1.5,
+      borderRadius: 4,
+      order: 1
+    },
+    {
+      label: 'Z (Sin Datos)',
+      data: DATA.z.orig.map(v => Math.round(v/1000)),
+      backgroundColor: Z_BG,
+      borderColor: Z_COLOR,
+      borderWidth: 1.5,
+      borderRadius: 4,
+      order: 0
+    },
+    {
+      label: 'Sin clasificar (Prescored)',
+      data: DATA.sc.orig.map(v => Math.round(v/1000)),
+      backgroundColor: SC_BG,
+      borderColor: SC_COLOR,
+      borderWidth: 1,
+      borderRadius: 4,
+      hidden: true,
+      order: 2
+    }
+  ]
+};
+
+const chartOrig = new Chart(ctxOrig, {
+  type: 'bar',
+  data: origData,
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString('es')}K`
+        }
+      }
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 12 } } },
+      y: {
+        title: { display: true, text: 'Originadores (miles)', font: { size: 11 } },
+        grid: { color: '#e7e9f3' },
+        ticks: { callback: v => v + 'K' }
+      }
+    }
+  }
+});
+
+// ── CHART 2: TPV ──
+const ctxTPV = document.getElementById('chartTPV').getContext('2d');
+const chartTPV = new Chart(ctxTPV, {
+  type: 'line',
+  data: {
+    labels: MONTHS,
+    datasets: [
+      {
+        label: 'CHA — TPV (M MXN)',
+        data: DATA.cha.tpv,
+        borderColor: CHA_COLOR,
+        backgroundColor: 'rgba(67,76,228,0.08)',
+        borderWidth: 2.5,
+        pointRadius: 4,
+        pointBackgroundColor: CHA_COLOR,
+        tension: 0.35,
+        fill: true
+      },
+      {
+        label: 'Z — TPV (M MXN)',
+        data: DATA.z.tpv,
+        borderColor: Z_COLOR,
+        backgroundColor: 'rgba(31,137,35,0.08)',
+        borderWidth: 2.5,
+        pointRadius: 4,
+        pointBackgroundColor: Z_COLOR,
+        tension: 0.35,
+        fill: true
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'top', align: 'start',
+        labels: { boxWidth: 12, padding: 16 }
+      },
+      tooltip: {
+        callbacks: { label: ctx => ` ${ctx.dataset.label}: $${ctx.parsed.y.toFixed(1)}M MXN` }
+      }
+    },
+    scales: {
+      x: { grid: { display: false } },
+      y: {
+        grid: { color: '#e7e9f3' },
+        ticks: { callback: v => '$' + v + 'M' }
+      }
+    }
+  }
+});
+
+// ── CHART 3: SHARE ──
+const ctxShare = document.getElementById('chartShare').getContext('2d');
+const shareZ   = MONTHS.map((_, i) => {
+  const total = DATA.cha.orig[i] + DATA.z.orig[i];
+  return +((DATA.z.orig[i] / total) * 100).toFixed(1);
+});
+const shareCHA = MONTHS.map((_, i) => {
+  const total = DATA.cha.orig[i] + DATA.z.orig[i];
+  return +((DATA.cha.orig[i] / total) * 100).toFixed(1);
+});
+
+new Chart(ctxShare, {
+  type: 'bar',
+  data: {
+    labels: MONTHS,
+    datasets: [
+      { label: 'Z', data: shareZ,   backgroundColor: Z_BG,   borderRadius: 4, stack: 'share' },
+      { label: 'CHA', data: shareCHA, backgroundColor: CHA_BG, borderRadius: 4, stack: 'share' }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'top', align: 'start', labels: { boxWidth: 12, padding: 16 } },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y}%` } }
+    },
+    scales: {
+      x: { stacked: true, grid: { display: false } },
+      y: { stacked: true, max: 100, grid: { color: '#e7e9f3' }, ticks: { callback: v => v + '%' } }
+    }
+  }
+});
+
+// ── TOGGLE SIN CLASIFICAR ──
+function toggleSinClasificar() {
+  const checked = document.getElementById('toggleSC').checked;
+  const ds = chartOrig.data.datasets[2];
+  ds.hidden = !checked;
+  document.getElementById('sc-legend').style.display = checked ? 'flex' : 'none';
+  chartOrig.update();
+}
+</script>
+</body>
+</html>

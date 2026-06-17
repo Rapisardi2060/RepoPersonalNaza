@@ -1,0 +1,627 @@
+[2026-04-06 17:40:31] === OD Strategic Report START | mode=monthly | ref=2026-04-01 ===
+[2026-04-06 17:40:31] Period: March 2026 | Comparison: February 2026
+[2026-04-06 17:40:31] [ERROR] 'charmap' codec can't encode character '\u2192' in position 53: character maps to <undefined>
+[2026-04-06 17:40:48] === OD Strategic Report START | mode=monthly | ref=2026-04-01 ===
+[2026-04-06 17:40:48] Period: March 2026 | Comparison: February 2026
+[2026-04-06 17:40:48] BQ query [current]: 2026-03-01 to 2026-03-31
+[2026-04-06 17:40:54] [ERROR] BQ error: C:\Users\nrapisardi\CLAUDE TOOLS\TOOLS\google-cloud-sdk\platform/bq\third_party\requests\__init__.py:103: RequestsDependencyWarning: urllib3 (1.26.9) or chardet (5.2.0)/charset_normalizer (2.0.7) doesn't match a supported version!
+  warnings.warn("urllib3 ({}) or chardet ({})/charset_normalizer ({}) doesn't match a supported "
+FATAL Flags parsing error: Unknown command line flag 'use_legacy_sql'
+Run 'bq.py help' to get help
+
+[2026-04-06 17:40:54] Traceback (most recent call last):
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\run_analysis.py", line 431, in main
+    curr_data = run_bq(period["curr_start"], period["curr_end"], "current")
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\run_analysis.py", line 167, in run_bq
+    raise RuntimeError(f"BQ error: {result.stderr[:500]}")
+RuntimeError: BQ error: C:\Users\nrapisardi\CLAUDE TOOLS\TOOLS\google-cloud-sdk\platform/bq\third_party\requests\__init__.py:103: RequestsDependencyWarning: urllib3 (1.26.9) or chardet (5.2.0)/charset_normalizer (2.0.7) doesn't match a supported version!
+  warnings.warn("urllib3 ({}) or chardet ({})/charset_normalizer ({}) doesn't match a supported "
+FATAL Flags parsing error: Unknown command line flag 'use_legacy_sql'
+Run 'bq.py help' to get help
+
+
+[2026-04-06 17:41:55] === OD Strategic Report START | mode=monthly | ref=2026-04-01 ===
+[2026-04-06 17:41:55] Period: March 2026 | Comparison: February 2026
+[2026-04-06 17:41:55] BQ query [current]: 2026-03-01 to 2026-03-31
+[2026-04-06 17:42:11] BQ [current]: sites=['MLB', 'MLC', 'MLM']
+[2026-04-06 17:42:11] BQ query [comparison]: 2026-02-01 to 2026-02-28
+[2026-04-06 17:42:20] BQ [comparison]: sites=['MLB', 'MLC', 'MLM']
+[2026-04-06 17:42:20] BQ query [yoy]: 2025-03-01 to 2025-03-31
+[2026-04-06 17:42:30] BQ [yoy]: sites=['MLB', 'MLC', 'MLM']
+[2026-04-06 17:42:30] Data summary built
+[2026-04-06 17:42:30] Calling Claude CLI to generate HTML...
+[2026-04-06 17:42:31] [ERROR] [WinError 2] El sistema no puede encontrar el archivo especificado
+[2026-04-06 17:42:31] Traceback (most recent call last):
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\run_analysis.py", line 428, in main
+    html = generate_html_via_claude(data_summary, period)
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\run_analysis.py", line 299, in generate_html_via_claude
+    result = subprocess.run(
+        ["claude", "--print", "--output-format", "text", prompt],
+        capture_output=True, text=True, encoding="utf-8", timeout=300
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1554, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+                             # no special security
+                             ^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+                             cwd,
+                             ^^^^
+                             startupinfo)
+                             ^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] El sistema no puede encontrar el archivo especificado
+
+[2026-04-06 17:42:46] === OD Strategic Report START | mode=monthly | ref=2026-04-01 ===
+[2026-04-06 17:42:46] Period: March 2026 | Comparison: February 2026
+[2026-04-06 17:42:46] BQ query [current]: 2026-03-01 to 2026-03-31
+[2026-04-06 17:42:53] BQ [current]: sites=['MLB', 'MLC', 'MLM']
+[2026-04-06 17:42:53] BQ query [comparison]: 2026-02-01 to 2026-02-28
+[2026-04-06 17:42:58] BQ [comparison]: sites=['MLB', 'MLC', 'MLM']
+[2026-04-06 17:42:58] BQ query [yoy]: 2025-03-01 to 2025-03-31
+[2026-04-06 17:43:02] BQ [yoy]: sites=['MLB', 'MLC', 'MLM']
+[2026-04-06 17:43:02] Data summary built
+[2026-04-06 17:43:02] Calling Claude CLI: C:\Users\nrapisardi\.claude\bin\claude.cmd
+[2026-04-06 17:43:34] HTML generated: 639 chars
+[2026-04-06 17:43:34] HTML saved: C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\report_monthly_2026-03-01.html
+[2026-04-06 17:43:35] Grid upload: ok=True doc_id=01KNJ8JNMEXWDZBS4R5265AYH7 url=https://grid.adminml.com/d/01KNJ8JNMEXWDZBS4R5265AYH7/view
+[2026-04-06 17:43:35] FIRST RUN: save GRID_MONTHLY_DOC_ID=01KNJ8JNMEXWDZBS4R5265AYH7 in .env to reuse this doc permanently
+[2026-04-06 17:43:35] Slack: no webhook configured, skipping
+[2026-04-06 17:43:35] === OD Strategic Report DONE | https://grid.adminml.com/d/01KNJ8JNMEXWDZBS4R5265AYH7/view ===
+[2026-04-06 17:44:41] === OD Strategic Report START | mode=monthly | ref=2026-04-01 ===
+[2026-04-06 17:44:41] Period: March 2026 | Comparison: February 2026
+[2026-04-06 17:44:41] BQ query [current]: 2026-03-01 to 2026-03-31
+[2026-04-06 17:44:46] BQ [current]: sites=['MLB', 'MLC', 'MLM']
+[2026-04-06 17:44:46] BQ query [comparison]: 2026-02-01 to 2026-02-28
+[2026-04-06 17:44:52] BQ [comparison]: sites=['MLB', 'MLC', 'MLM']
+[2026-04-06 17:44:52] BQ query [yoy]: 2025-03-01 to 2025-03-31
+[2026-04-06 17:44:59] BQ [yoy]: sites=['MLB', 'MLC', 'MLM']
+[2026-04-06 17:44:59] Data summary built
+[2026-04-06 17:44:59] Calling Claude CLI via stdin: C:\Users\nrapisardi\.claude\bin\claude.cmd
+[2026-04-06 17:46:54] HTML generated: 24,518 chars
+[2026-04-06 17:46:54] HTML saved: C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\report_monthly_2026-03-01.html
+[2026-04-06 17:46:55] Grid upload: ok=True doc_id=01KNJ8RS5W4BPZ29DZQ1TZ1PX5 url=https://grid.adminml.com/d/01KNJ8RS5W4BPZ29DZQ1TZ1PX5/view
+[2026-04-06 17:46:55] FIRST RUN: save GRID_MONTHLY_DOC_ID=01KNJ8RS5W4BPZ29DZQ1TZ1PX5 in .env to reuse this doc permanently
+[2026-04-06 17:46:55] Slack: no webhook configured, skipping
+[2026-04-06 17:46:55] === OD Strategic Report DONE | https://grid.adminml.com/d/01KNJ8RS5W4BPZ29DZQ1TZ1PX5/view ===
+[2026-04-06 17:47:31] === OD Strategic Report START | mode=monthly | ref=2026-04-01 ===
+[2026-04-06 17:47:31] Period: March 2026 | Comparison: February 2026
+[2026-04-06 17:47:31] BQ query [current]: 2026-03-01 to 2026-03-31
+[2026-04-06 17:47:36] BQ [current]: sites=['MLB', 'MLC', 'MLM']
+[2026-04-06 17:47:36] BQ query [comparison]: 2026-02-01 to 2026-02-28
+[2026-04-06 17:47:40] BQ [comparison]: sites=['MLB', 'MLC', 'MLM']
+[2026-04-06 17:47:40] BQ query [yoy]: 2025-03-01 to 2025-03-31
+[2026-04-06 17:47:44] BQ [yoy]: sites=['MLB', 'MLC', 'MLM']
+[2026-04-06 17:47:44] Data summary built
+[2026-04-06 17:47:44] Calling Claude CLI via stdin: C:\Users\nrapisardi\.claude\bin\claude.cmd
+[2026-04-06 17:49:26] HTML generated: 23,291 chars
+[2026-04-06 17:49:26] HTML saved: C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\report_monthly_2026-03-01.html
+[2026-04-06 17:49:32] Grid upload: ok=True doc_id=01KNJ8JNMEXWDZBS4R5265AYH7 url=https://grid.adminml.com/d/01KNJ8JNMEXWDZBS4R5265AYH7/view
+[2026-04-06 17:49:32] Slack: status=200
+[2026-04-06 17:49:32] === OD Strategic Report DONE | https://grid.adminml.com/d/01KNJ8JNMEXWDZBS4R5265AYH7/view ===
+[2026-04-06 17:58:02] === OD Analyst Agent START | mode=monthly | ref=2026-04-01 ===
+[2026-04-06 17:58:02] Period: March 2026
+[2026-04-06 17:58:02] Agent starting | period=March 2026 | model=claude-opus-4-6
+[2026-04-06 17:58:02] Agent iteration 1 (tool_calls=0)
+[2026-04-06 17:58:06] [ERROR] Error code: 429 - {'type': 'error', 'error': {'type': 'rate_limit_error', 'message': 'Error'}, 'request_id': 'req_011CZoBqWt5CecCepQkVYeCG'}
+[2026-04-06 17:58:06] Traceback (most recent call last):
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\analyst_agent.py", line 491, in main
+    html, executive_summary = run_agent(period)
+                              ~~~~~~~~~^^^^^^^^
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\analyst_agent.py", line 337, in run_agent
+    response = client.messages.create(
+        model="claude-opus-4-6",
+    ...<3 lines>...
+        messages=messages,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_utils\_utils.py", line 282, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\resources\messages\messages.py", line 996, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/v1/messages",
+        ^^^^^^^^^^^^^^^
+    ...<30 lines>...
+        stream_cls=Stream[RawMessageStreamEvent],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_base_client.py", line 1364, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_base_client.py", line 1137, in request
+    raise self._make_status_error_from_response(err.response) from None
+anthropic.RateLimitError: Error code: 429 - {'type': 'error', 'error': {'type': 'rate_limit_error', 'message': 'Error'}, 'request_id': 'req_011CZoBqWt5CecCepQkVYeCG'}
+
+[2026-04-06 17:58:36] === OD Analyst Agent START | mode=monthly | ref=2026-04-01 ===
+[2026-04-06 17:58:36] Period: March 2026
+[2026-04-06 17:58:36] Agent starting | period=March 2026 | model=claude-sonnet-4-6
+[2026-04-06 17:58:36] Agent iteration 1 (tool_calls=0)
+[2026-04-06 17:58:38] Rate limit hit — waiting 30s (attempt 1/4)
+[2026-04-06 17:59:10] Rate limit hit — waiting 60s (attempt 2/4)
+[2026-04-06 18:00:12] Rate limit hit — waiting 120s (attempt 3/4)
+[2026-04-06 18:02:15] Rate limit hit — waiting 240s (attempt 4/4)
+[2026-04-06 18:06:15] [ERROR] Error code: 429 - {'type': 'error', 'error': {'type': 'rate_limit_error', 'message': 'Error'}, 'request_id': 'req_011CZoC9tXKu5HRP5CLcxgX4'}
+[2026-04-06 18:06:15] Traceback (most recent call last):
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\analyst_agent.py", line 503, in main
+    html, executive_summary = run_agent(period)
+                              ~~~~~~~~~^^^^^^^^
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\analyst_agent.py", line 342, in run_agent
+    response = client.messages.create(
+        model=model,
+    ...<3 lines>...
+        messages=messages,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_utils\_utils.py", line 282, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\resources\messages\messages.py", line 996, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/v1/messages",
+        ^^^^^^^^^^^^^^^
+    ...<30 lines>...
+        stream_cls=Stream[RawMessageStreamEvent],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_base_client.py", line 1364, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_base_client.py", line 1137, in request
+    raise self._make_status_error_from_response(err.response) from None
+anthropic.RateLimitError: Error code: 429 - {'type': 'error', 'error': {'type': 'rate_limit_error', 'message': 'Error'}, 'request_id': 'req_011CZoC9tXKu5HRP5CLcxgX4'}
+
+[2026-04-07 13:15:10] [SCHEDULER-MONTHLY] Task started (mode=monthly)
+[2026-04-07 13:15:11] [SCHEDULER-MONTHLY] Network OK
+[2026-04-07 13:15:11] [SCHEDULER-MONTHLY] .env loaded
+[2026-04-07 13:15:11] [SCHEDULER-MONTHLY] Python attempt 1/2
+[2026-04-13 16:01:51] === OD Analyst Agent START | mode=weekly | ref=2026-04-13 ===
+[2026-04-13 16:01:51] Period: Semana 06 Apr - 12 Apr 2026
+[2026-04-13 16:01:52] Agent starting | period=Semana 06 Apr - 12 Apr 2026 | model=claude-sonnet-4-6
+[2026-04-13 16:01:52] Agent iteration 1 (tool_calls=0)
+[2026-04-13 16:01:54] Rate limit hit — waiting 30s (attempt 1/4)
+[2026-04-13 16:02:26] Rate limit hit — waiting 60s (attempt 2/4)
+[2026-04-13 16:03:28] Rate limit hit — waiting 120s (attempt 3/4)
+[2026-04-13 16:05:30] Rate limit hit — waiting 240s (attempt 4/4)
+[2026-04-13 16:09:30] [ERROR] Error code: 429 - {'type': 'error', 'error': {'type': 'rate_limit_error', 'message': 'Error'}, 'request_id': 'req_011Ca2HuzCzKH2tCrqXHp6cd'}
+[2026-04-13 16:09:30] Traceback (most recent call last):
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\analyst_agent.py", line 503, in main
+    html, executive_summary = run_agent(period)
+                              ~~~~~~~~~^^^^^^^^
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\analyst_agent.py", line 342, in run_agent
+    response = client.messages.create(
+        model=model,
+    ...<3 lines>...
+        messages=messages,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_utils\_utils.py", line 282, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\resources\messages\messages.py", line 996, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/v1/messages",
+        ^^^^^^^^^^^^^^^
+    ...<30 lines>...
+        stream_cls=Stream[RawMessageStreamEvent],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_base_client.py", line 1364, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\anthropic\_base_client.py", line 1137, in request
+    raise self._make_status_error_from_response(err.response) from None
+anthropic.RateLimitError: Error code: 429 - {'type': 'error', 'error': {'type': 'rate_limit_error', 'message': 'Error'}, 'request_id': 'req_011Ca2HuzCzKH2tCrqXHp6cd'}
+
+[2026-04-13 16:10:00] === OD Strategic Report START | mode=weekly | ref=2026-04-13 ===
+[2026-04-13 16:10:00] Period: Semana 06 Apr–12 Apr 2026 | Comparison: Semana 30 Mar–05 Apr 2026
+[2026-04-13 16:10:00] BQ query [current]: 2026-04-06 to 2026-04-12
+[2026-04-13 16:10:08] BQ [current]: sites=['MLB', 'MLC', 'MLM']
+[2026-04-13 16:10:08] BQ query [comparison]: 2026-03-30 to 2026-04-05
+[2026-04-13 16:10:14] BQ [comparison]: sites=['MLB', 'MLC', 'MLM']
+[2026-04-13 16:10:14] Data summary built
+[2026-04-13 16:10:14] Calling Claude CLI via stdin: C:\Users\nrapisardi\.claude\bin\claude.cmd
+[2026-04-13 16:11:59] HTML generated: 21,235 chars
+[2026-04-13 16:11:59] HTML saved: C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\report_weekly_2026-04-06.html
+[2026-04-13 16:12:00] Grid upload: ok=True doc_id=01KP443ZWF1MY7058XXP3CMQRF url=https://grid.adminml.com/d/01KP443ZWF1MY7058XXP3CMQRF/view
+[2026-04-13 16:12:00] FIRST RUN: save GRID_WEEKLY_DOC_ID=01KP443ZWF1MY7058XXP3CMQRF in .env to reuse this doc permanently
+[2026-04-13 16:12:00] Slack: status=200
+[2026-04-13 16:12:00] === OD Strategic Report DONE | https://grid.adminml.com/d/01KP443ZWF1MY7058XXP3CMQRF/view ===
+[2026-04-20 09:58:24] [SCHEDULER-WEEKLY] Task started (mode=weekly)
+[2026-04-20 09:58:26] [SCHEDULER-WEEKLY] Network OK
+[2026-04-20 09:58:26] [SCHEDULER-WEEKLY] .env loaded
+[2026-04-20 09:58:26] [SCHEDULER-WEEKLY] Python attempt 1/2
+[ 2 0 2 6 - 0 4 - 2 0   0 9 : 5 8 : 4 3 ]   = = =   O D   S t r a t e g i c   R e p o r t   S T A R T   |   m o d e = w e e k l y   |   r e f = 2 0 2 6 - 0 4 - 2 0   = = =  
+ p y t h o n   :   T r a c e b a c k   ( m o s t   r e c e n t   c a l l   l a s t ) :  
+ E n   C : \ U s e r s \ n r a p i s a r d i \ C L A U D E   T O O L S \ P R O J E C T S \ o d _ s t r a t e g i c _ r e p o r t s \ r u n _ s c h e d u l e d . p s 1 :   6 3   C a r � c t e r :   5  
+ +           p y t h o n   r u n _ a n a l y s i s . p y   - - m o d e   $ M o d e   * > >   $ L o g F i l e  
+ +           ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~  
+         +   C a t e g o r y I n f o                     :   N o t S p e c i f i e d :   ( T r a c e b a c k   ( m o s t   r e c e n t   c a l l   l a s t ) : : S t r i n g )   [ ] ,   R e m o t e E x c e p t i o n  
+         +   F u l l y Q u a l i f i e d E r r o r I d   :   N a t i v e C o m m a n d E r r o r  
+    
+     F i l e   " C : \ U s e r s \ n r a p i s a r d i \ C L A U D E   T O O L S \ P R O J E C T S \ o d _ s t r a t e g i c _ r e p o r t s \ r u n _ a n a l y s i s . p y " ,   l i n e   5 0 1 ,   i n   < m o d u l e >  
+         m a i n ( )  
+         ~ ~ ~ ~ ^ ^  
+     F i l e   " C : \ U s e r s \ n r a p i s a r d i \ C L A U D E   T O O L S \ P R O J E C T S \ o d _ s t r a t e g i c _ r e p o r t s \ r u n _ a n a l y s i s . p y " ,   l i n e   4 3 7 ,   i n   m a i n  
+         l o g ( f " = = =   O D   S t r a t e g i c   R e p o r t   S T A R T   |   m o d e = { a r g s . m o d e }   |   r e f = { r e f _ d a t e }   = = = " )  
+         ~ ~ ~ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^  
+     F i l e   " C : \ U s e r s \ n r a p i s a r d i \ C L A U D E   T O O L S \ P R O J E C T S \ o d _ s t r a t e g i c _ r e p o r t s \ r u n _ a n a l y s i s . p y " ,   l i n e   6 2 ,   i n   l o g  
+         w i t h   o p e n ( L O G _ F I L E ,   " a " ,   e n c o d i n g = " u t f - 8 " )   a s   f :  
+                   ~ ~ ~ ~ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^  
+ P e r m i s s i o n E r r o r :   [ E r r n o   1 3 ]   P e r m i s s i o n   d e n i e d :   ' C : \ \ U s e r s \ \ n r a p i s a r d i \ \ C L A U D E    
+ T O O L S \ \ P R O J E C T S \ \ o d _ s t r a t e g i c _ r e p o r t s \ \ r u n _ l o g . t x t '  
+ [2026-04-20 09:58:43] [SCHEDULER-WEEKLY] Python FAILED (exit 1)
+[2026-04-20 09:58:43] [SCHEDULER-WEEKLY] Retrying in 3 minutes...
+[2026-04-20 10:01:44] [SCHEDULER-WEEKLY] Python attempt 2/2
+[ 2 0 2 6 - 0 4 - 2 0   1 0 : 0 1 : 5 1 ]   = = =   O D   S t r a t e g i c   R e p o r t   S T A R T   |   m o d e = w e e k l y   |   r e f = 2 0 2 6 - 0 4 - 2 0   = = =  
+ p y t h o n   :   T r a c e b a c k   ( m o s t   r e c e n t   c a l l   l a s t ) :  
+ E n   C : \ U s e r s \ n r a p i s a r d i \ C L A U D E   T O O L S \ P R O J E C T S \ o d _ s t r a t e g i c _ r e p o r t s \ r u n _ s c h e d u l e d . p s 1 :   6 3   C a r � c t e r :   5  
+ +           p y t h o n   r u n _ a n a l y s i s . p y   - - m o d e   $ M o d e   * > >   $ L o g F i l e  
+ +           ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~  
+         +   C a t e g o r y I n f o                     :   N o t S p e c i f i e d :   ( T r a c e b a c k   ( m o s t   r e c e n t   c a l l   l a s t ) : : S t r i n g )   [ ] ,   R e m o t e E x c e p t i o n  
+         +   F u l l y Q u a l i f i e d E r r o r I d   :   N a t i v e C o m m a n d E r r o r  
+    
+     F i l e   " C : \ U s e r s \ n r a p i s a r d i \ C L A U D E   T O O L S \ P R O J E C T S \ o d _ s t r a t e g i c _ r e p o r t s \ r u n _ a n a l y s i s . p y " ,   l i n e   5 0 1 ,   i n   < m o d u l e >  
+         m a i n ( )  
+         ~ ~ ~ ~ ^ ^  
+     F i l e   " C : \ U s e r s \ n r a p i s a r d i \ C L A U D E   T O O L S \ P R O J E C T S \ o d _ s t r a t e g i c _ r e p o r t s \ r u n _ a n a l y s i s . p y " ,   l i n e   4 3 7 ,   i n   m a i n  
+         l o g ( f " = = =   O D   S t r a t e g i c   R e p o r t   S T A R T   |   m o d e = { a r g s . m o d e }   |   r e f = { r e f _ d a t e }   = = = " )  
+         ~ ~ ~ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^  
+     F i l e   " C : \ U s e r s \ n r a p i s a r d i \ C L A U D E   T O O L S \ P R O J E C T S \ o d _ s t r a t e g i c _ r e p o r t s \ r u n _ a n a l y s i s . p y " ,   l i n e   6 2 ,   i n   l o g  
+         w i t h   o p e n ( L O G _ F I L E ,   " a " ,   e n c o d i n g = " u t f - 8 " )   a s   f :  
+                   ~ ~ ~ ~ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^  
+ P e r m i s s i o n E r r o r :   [ E r r n o   1 3 ]   P e r m i s s i o n   d e n i e d :   ' C : \ \ U s e r s \ \ n r a p i s a r d i \ \ C L A U D E    
+ T O O L S \ \ P R O J E C T S \ \ o d _ s t r a t e g i c _ r e p o r t s \ \ r u n _ l o g . t x t '  
+ [2026-04-20 10:01:52] [SCHEDULER-WEEKLY] Python FAILED (exit 1)
+[2026-04-20 10:01:52] [SCHEDULER-WEEKLY] Task finished (exit 1)
+[2026-04-20 16:16:36] === OD Strategic Report START | mode=weekly | ref=2026-04-20 ===
+[2026-04-20 16:16:36] Period: Semana 13 Apr–19 Apr 2026 | Comparison: Semana 06 Apr–12 Apr 2026
+[2026-04-20 16:16:36] BQ query [current]: 2026-04-13 to 2026-04-19
+[2026-04-20 16:16:46] BQ [current]: sites=['MLB', 'MLC', 'MLM']
+[2026-04-20 16:16:46] BQ query [comparison]: 2026-04-06 to 2026-04-12
+[2026-04-20 16:17:04] BQ [comparison]: sites=['MLB', 'MLC', 'MLM']
+[2026-04-20 16:17:04] Data summary built
+[2026-04-20 16:17:04] Calling Claude CLI via stdin: C:\Users\nrapisardi\.claude\bin\claude.cmd
+[2026-04-20 16:19:59] HTML generated: 27,895 chars
+[2026-04-20 16:19:59] HTML saved: C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\report_weekly_2026-04-13.html
+[2026-04-20 16:20:00] Grid upload: ok=True doc_id=01KP443ZWF1MY7058XXP3CMQRF url=https://grid.adminml.com/d/01KP443ZWF1MY7058XXP3CMQRF/view
+[2026-04-20 16:20:01] Slack: status=200
+[2026-04-20 16:20:01] === OD Strategic Report DONE | https://grid.adminml.com/d/01KP443ZWF1MY7058XXP3CMQRF/view ===
+[2026-04-27 10:12:55] [SCHEDULER-WEEKLY] Task started (mode=weekly)
+[2026-04-27 10:12:57] [SCHEDULER-WEEKLY] Network OK
+[2026-04-27 10:12:57] [SCHEDULER-WEEKLY] .env loaded
+[2026-04-27 10:12:57] [SCHEDULER-WEEKLY] Python attempt 1/2
+[2026-04-27 10:13:23] === OD Strategic Report START | mode=weekly | ref=2026-04-27 ===
+[2026-04-27 10:13:23] Period: Semana 20 Apr–26 Apr 2026 | Comparison: Semana 13 Apr–19 Apr 2026
+[2026-04-27 10:13:23] BQ query [current]: 2026-04-20 to 2026-04-26
+[2026-04-27 10:13:50] BQ [current]: sites=['MLB', 'MLC', 'MLM']
+[2026-04-27 10:13:50] BQ query [comparison]: 2026-04-13 to 2026-04-19
+[2026-04-27 10:14:04] BQ [comparison]: sites=['MLB', 'MLC', 'MLM']
+[2026-04-27 10:14:04] BQ rolling [rolling]: 2026-02-23 to 2026-04-19
+[2026-04-27 10:14:44] BQ rolling [rolling]: sites=['MLB', 'MLC', 'MLM']
+[2026-04-27 10:14:44] Data summary built
+[2026-04-27 10:14:44] Calling Claude CLI via stdin: C:\Users\nrapisardi\.claude\bin\claude.cmd
+[2026-04-27 10:17:44] HTML generated: 1,008 chars
+[2026-04-27 10:17:44] HTML saved: C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\report_weekly_2026-04-20.html
+[2026-05-01 11:17:40] [SCHEDULER-MONTHLY] Task started (mode=monthly)
+[2026-05-01 11:17:43] [SCHEDULER-MONTHLY] Network OK
+[2026-05-01 11:17:43] [SCHEDULER-MONTHLY] .env loaded
+[2026-05-01 11:17:43] [SCHEDULER-MONTHLY] Python attempt 1/2
+[2026-05-01 11:17:58] === OD Strategic Report START | mode=monthly | ref=2026-05-01 ===
+[2026-05-01 11:17:58] Period: April 2026 | Comparison: March 2026
+[2026-05-01 11:17:58] BQ query [current]: 2026-04-01 to 2026-04-30
+[2026-05-01 11:18:17] BQ [current]: sites=['MLB', 'MLC', 'MLM']
+[2026-05-01 11:18:17] BQ query [comparison]: 2026-03-01 to 2026-03-31
+[2026-05-01 11:18:30] BQ [comparison]: sites=['MLB', 'MLC', 'MLM']
+[2026-05-01 11:18:30] BQ rolling [rolling]: 2025-10-01 to 2026-03-31
+[2026-05-01 11:19:13] BQ rolling [rolling]: sites=['MLB', 'MLC', 'MLM']
+[2026-05-01 11:19:13] BQ query [yoy]: 2025-04-01 to 2025-04-30
+[2026-05-01 11:19:26] BQ [yoy]: sites=['MLB', 'MLC', 'MLM']
+[2026-05-01 11:19:26] Data summary built
+[2026-05-01 11:19:26] Calling Claude CLI via stdin: C:\Users\nrapisardi\.claude\bin\claude.cmd
+[2026-05-01 11:22:13] [ERROR] Claude CLI error (rc=3221225786): ^C
+[2026-05-11 09:11:18] [SCHEDULER-WEEKLY] Task started (mode=weekly)
+[2026-05-11 09:11:20] [SCHEDULER-WEEKLY] Network OK
+[2026-05-11 09:11:20] [SCHEDULER-WEEKLY] .env loaded
+[2026-05-11 09:11:20] [SCHEDULER-WEEKLY] Python attempt 1/2
+[2026-05-11 09:11:28] === OD Strategic Report START | mode=weekly | ref=2026-05-11 ===
+[2026-05-11 09:11:28] Period: Semana 04 May–10 May 2026 | Comparison: Semana 27 Apr–03 May 2026
+[2026-05-11 09:11:28] BQ query [current]: 2026-05-04 to 2026-05-10
+[2026-05-11 09:11:40] BQ [current]: sites=['MLB', 'MLC', 'MLM']
+[2026-05-11 09:11:40] BQ query [comparison]: 2026-04-27 to 2026-05-03
+[2026-05-11 09:11:49] BQ [comparison]: sites=['MLB', 'MLC', 'MLM']
+[2026-05-11 09:11:49] BQ rolling [rolling]: 2026-03-09 to 2026-05-03
+[2026-05-11 09:12:18] BQ rolling [rolling]: sites=['MLB', 'MLC', 'MLM']
+[2026-05-11 09:12:18] Data summary built
+[2026-05-11 09:12:18] Calling Claude CLI via stdin: C:\Users\nrapisardi\.claude\bin\claude.cmd
+[2026-05-11 09:12:57] [ERROR] Claude CLI error (rc=1): 
+[2026-05-11 09:12:57] Traceback (most recent call last):
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\run_analysis.py", line 602, in main
+    html = generate_html_via_claude(data_summary, period)
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\run_analysis.py", line 474, in generate_html_via_claude
+    raise RuntimeError(f"Claude CLI error (rc={result.returncode}): {result.stderr[:500]}")
+RuntimeError: Claude CLI error (rc=1): 
+
+[2026-05-11 09:12:57] [SCHEDULER-WEEKLY] Python FAILED (exit 1)
+[2026-05-11 09:12:57] [SCHEDULER-WEEKLY] Retrying in 3 minutes...
+[2026-05-11 09:15:57] [SCHEDULER-WEEKLY] Python attempt 2/2
+[2026-05-11 09:16:00] === OD Strategic Report START | mode=weekly | ref=2026-05-11 ===
+[2026-05-11 09:16:00] Period: Semana 04 May–10 May 2026 | Comparison: Semana 27 Apr–03 May 2026
+[2026-05-11 09:16:00] BQ query [current]: 2026-05-04 to 2026-05-10
+[2026-05-11 09:16:03] BQ [current]: sites=['MLB', 'MLC', 'MLM']
+[2026-05-11 09:16:03] BQ query [comparison]: 2026-04-27 to 2026-05-03
+[2026-05-11 09:16:07] BQ [comparison]: sites=['MLB', 'MLC', 'MLM']
+[2026-05-11 09:16:07] BQ rolling [rolling]: 2026-03-09 to 2026-05-03
+[2026-05-11 09:16:11] BQ rolling [rolling]: sites=['MLB', 'MLC', 'MLM']
+[2026-05-11 09:16:11] Data summary built
+[2026-05-11 09:16:11] Calling Claude CLI via stdin: C:\Users\nrapisardi\.claude\bin\claude.cmd
+[2026-05-11 09:16:30] [ERROR] Claude CLI error (rc=1): 
+[2026-05-11 09:16:30] Traceback (most recent call last):
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\run_analysis.py", line 602, in main
+    html = generate_html_via_claude(data_summary, period)
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\run_analysis.py", line 474, in generate_html_via_claude
+    raise RuntimeError(f"Claude CLI error (rc={result.returncode}): {result.stderr[:500]}")
+RuntimeError: Claude CLI error (rc=1): 
+
+[2026-05-11 09:16:30] [SCHEDULER-WEEKLY] Python FAILED (exit 1)
+[2026-05-11 09:16:30] [SCHEDULER-WEEKLY] Task finished (exit 1)
+[2026-05-18 09:15:19] [SCHEDULER-WEEKLY] Task started (mode=weekly)
+[2026-05-18 09:15:23] [SCHEDULER-WEEKLY] Network OK
+[2026-05-18 09:15:23] [SCHEDULER-WEEKLY] .env loaded
+[2026-05-18 09:15:23] [SCHEDULER-WEEKLY] Python attempt 1/2
+[2026-05-18 09:15:35] === OD Strategic Report START | mode=weekly | ref=2026-05-18 ===
+[2026-05-18 09:15:35] Period: Semana 11 May–17 May 2026 | Comparison: Semana 04 May–10 May 2026
+[2026-05-18 09:15:35] BQ query [current]: 2026-05-11 to 2026-05-17
+[2026-05-18 09:15:54] BQ [current]: sites=['MLB', 'MLC', 'MLM']
+[2026-05-18 09:15:54] BQ query [comparison]: 2026-05-04 to 2026-05-10
+[2026-05-18 09:16:04] BQ [comparison]: sites=['MLB', 'MLC', 'MLM']
+[2026-05-18 09:16:04] BQ rolling [rolling]: 2026-03-16 to 2026-05-10
+[2026-05-18 09:16:37] BQ rolling [rolling]: sites=['MLB', 'MLC', 'MLM']
+[2026-05-18 09:16:37] Data summary built
+[2026-05-18 09:16:37] Calling Claude CLI via stdin: C:\Users\nrapisardi\.claude\bin\claude.cmd
+[2026-06-01 10:34:59] [SCHEDULER-WEEKLY] Task started (mode=weekly)
+[2026-06-01 10:35:01] [SCHEDULER-WEEKLY] Network OK
+[2026-06-01 10:35:01] [SCHEDULER-WEEKLY] .env loaded
+[2026-06-01 10:35:01] [SCHEDULER-WEEKLY] Python attempt 1/2
+[2026-06-01 10:35:01] [SCHEDULER-MONTHLY] Network OK
+[2026-06-01 10:35:01] [SCHEDULER-MONTHLY] .env loaded
+[2026-06-01 10:35:01] [SCHEDULER-MONTHLY] Python attempt 1/2
+[2026-06-01 10:35:11] === OD Strategic Report START | mode=monthly | ref=2026-06-01 ===
+[2026-06-01 10:35:11] Period: Semana 25 May–31 May 2026 | Comparison: Semana 18 May–24 May 2026
+[2026-06-01 10:35:11] Period: May 2026 | Comparison: April 2026
+[2026-06-01 10:35:11] BQ query [current]: 2026-05-25 to 2026-05-31
+[2026-06-01 10:35:11] BQ query [current]: 2026-05-01 to 2026-05-31
+[2026-06-01 10:35:25] BQ [current]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-01 10:35:25] BQ query [comparison]: 2026-05-18 to 2026-05-24
+[2026-06-01 10:35:32] BQ [current]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-01 10:35:32] BQ query [comparison]: 2026-04-01 to 2026-04-30
+[2026-06-01 10:35:33] BQ [comparison]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-01 10:35:33] BQ rolling [rolling]: 2026-03-30 to 2026-05-24
+[2026-06-01 10:35:50] BQ [comparison]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-01 10:35:50] BQ rolling [rolling]: 2025-11-01 to 2026-04-30
+[2026-06-01 10:36:07] BQ rolling [rolling]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-01 10:36:07] Data summary built
+[2026-06-01 10:36:07] Calling Claude CLI via stdin: C:\Users\nrapisardi\.claude\bin\claude.cmd
+[2026-06-01 10:36:48] [ERROR] Claude CLI error (rc=1): 
+[2026-06-01 10:36:48] Traceback (most recent call last):
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\run_analysis.py", line 602, in main
+    html = generate_html_via_claude(data_summary, period)
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\run_analysis.py", line 474, in generate_html_via_claude
+    raise RuntimeError(f"Claude CLI error (rc={result.returncode}): {result.stderr[:500]}")
+RuntimeError: Claude CLI error (rc=1): 
+
+[2026-06-01 10:36:48] [SCHEDULER-WEEKLY] Python FAILED (exit 1)
+[2026-06-01 10:36:48] [SCHEDULER-WEEKLY] Retrying in 3 minutes...
+[2026-06-01 10:37:14] BQ rolling [rolling]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-01 10:37:14] BQ query [yoy]: 2025-05-01 to 2025-05-31
+[2026-06-01 10:37:28] BQ [yoy]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-01 10:37:28] Data summary built
+[2026-06-01 10:37:28] Calling Claude CLI via stdin: C:\Users\nrapisardi\.claude\bin\claude.cmd
+[2026-06-01 10:37:54] [ERROR] Claude CLI error (rc=1): 
+[2026-06-01 10:37:54] Traceback (most recent call last):
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\run_analysis.py", line 602, in main
+    html = generate_html_via_claude(data_summary, period)
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\run_analysis.py", line 474, in generate_html_via_claude
+    raise RuntimeError(f"Claude CLI error (rc={result.returncode}): {result.stderr[:500]}")
+RuntimeError: Claude CLI error (rc=1): 
+
+[2026-06-01 10:37:54] [SCHEDULER-MONTHLY] Python FAILED (exit 1)
+[2026-06-01 10:37:54] [SCHEDULER-MONTHLY] Retrying in 3 minutes...
+[2026-06-01 10:39:49] [SCHEDULER-WEEKLY] Python attempt 2/2
+[2026-06-01 10:39:52] === OD Strategic Report START | mode=weekly | ref=2026-06-01 ===
+[2026-06-01 10:39:52] Period: Semana 25 May–31 May 2026 | Comparison: Semana 18 May–24 May 2026
+[2026-06-01 10:39:52] BQ query [current]: 2026-05-25 to 2026-05-31
+[2026-06-01 10:39:57] BQ [current]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-01 10:39:57] BQ query [comparison]: 2026-05-18 to 2026-05-24
+[2026-06-01 10:40:04] BQ [comparison]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-01 10:40:04] BQ rolling [rolling]: 2026-03-30 to 2026-05-24
+[2026-06-01 10:40:09] BQ rolling [rolling]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-01 10:40:09] Data summary built
+[2026-06-01 10:40:09] Calling Claude CLI via stdin: C:\Users\nrapisardi\.claude\bin\claude.cmd
+[2026-06-01 10:40:34] [ERROR] Claude CLI error (rc=1): 
+[2026-06-01 10:40:34] Traceback (most recent call last):
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\run_analysis.py", line 602, in main
+    html = generate_html_via_claude(data_summary, period)
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\run_analysis.py", line 474, in generate_html_via_claude
+    raise RuntimeError(f"Claude CLI error (rc={result.returncode}): {result.stderr[:500]}")
+RuntimeError: Claude CLI error (rc=1): 
+
+[2026-06-01 10:40:34] [SCHEDULER-WEEKLY] Python FAILED (exit 1)
+[2026-06-01 10:40:34] [SCHEDULER-WEEKLY] Task finished (exit 1)
+[2026-06-01 10:40:54] [SCHEDULER-MONTHLY] Python attempt 2/2
+[2026-06-01 10:40:57] === OD Strategic Report START | mode=monthly | ref=2026-06-01 ===
+[2026-06-01 10:40:57] Period: May 2026 | Comparison: April 2026
+[2026-06-01 10:40:57] BQ query [current]: 2026-05-01 to 2026-05-31
+[2026-06-01 10:41:03] BQ [current]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-01 10:41:03] BQ query [comparison]: 2026-04-01 to 2026-04-30
+[2026-06-01 10:41:11] BQ [comparison]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-01 10:41:11] BQ rolling [rolling]: 2025-11-01 to 2026-04-30
+[2026-06-01 10:41:17] BQ rolling [rolling]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-01 10:41:17] BQ query [yoy]: 2025-05-01 to 2025-05-31
+[2026-06-01 10:41:21] BQ [yoy]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-01 10:41:21] Data summary built
+[2026-06-01 10:41:21] Calling Claude CLI via stdin: C:\Users\nrapisardi\.claude\bin\claude.cmd
+[2026-06-01 10:41:41] [ERROR] Claude CLI error (rc=1): 
+[2026-06-01 10:41:41] Traceback (most recent call last):
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\run_analysis.py", line 602, in main
+    html = generate_html_via_claude(data_summary, period)
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\run_analysis.py", line 474, in generate_html_via_claude
+    raise RuntimeError(f"Claude CLI error (rc={result.returncode}): {result.stderr[:500]}")
+RuntimeError: Claude CLI error (rc=1): 
+
+[2026-06-01 10:41:42] [SCHEDULER-MONTHLY] Python FAILED (exit 1)
+[2026-06-01 10:41:42] [SCHEDULER-MONTHLY] Task finished (exit 1)
+[2026-06-03 15:12:54] === OD Strategic Report START | mode=weekly | ref=2026-06-03 ===
+[2026-06-03 15:12:54] Period: Semana 25 May–31 May 2026 | Comparison: Semana 18 May–24 May 2026
+[2026-06-03 15:12:54] BQ query [current]: 2026-05-25 to 2026-05-31
+[2026-06-03 15:13:04] BQ [current]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-03 15:13:04] BQ query [comparison]: 2026-05-18 to 2026-05-24
+[2026-06-03 15:13:11] BQ [comparison]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-03 15:13:11] BQ rolling [rolling]: 2026-03-30 to 2026-05-24
+[2026-06-03 15:13:27] BQ rolling [rolling]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-03 15:13:27] Data summary built
+[2026-06-03 15:13:27] Calling Claude CLI via stdin: C:\Users\nrapisardi\.claude\bin\claude.cmd
+[2026-06-03 15:15:59] HTML generated: 26,685 chars
+[2026-06-03 15:15:59] HTML saved: C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\report_weekly_2026-05-25.html
+[2026-06-03 15:16:00] Grid upload: ok=True doc_id=01KP443ZWF1MY7058XXP3CMQRF url=https://grid.adminml.com/d/01KP443ZWF1MY7058XXP3CMQRF/view
+[2026-06-03 15:16:01] Slack: status=200
+[2026-06-03 15:16:01] === OD Strategic Report DONE | https://grid.adminml.com/d/01KP443ZWF1MY7058XXP3CMQRF/view ===
+[2026-06-03 15:17:58] === OD Strategic Report START | mode=weekly | ref=2026-06-03 ===
+[2026-06-03 15:17:58] Period: Semana 25 May–31 May 2026 | Comparison: Semana 18 May–24 May 2026
+[2026-06-03 15:17:58] BQ query [current]: 2026-05-25 to 2026-05-31
+[2026-06-03 15:18:02] BQ [current]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-03 15:18:02] BQ query [comparison]: 2026-05-18 to 2026-05-24
+[2026-06-03 15:18:05] BQ [comparison]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-03 15:18:05] BQ rolling [rolling]: 2026-03-30 to 2026-05-24
+[2026-06-03 15:18:09] BQ rolling [rolling]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-03 15:18:09] Data summary built
+[2026-06-03 15:18:09] Calling Claude CLI via node: C:\Users\nrapisardi\.claude\node_modules\@anthropic-ai\claude-code\dist\cli.js
+[2026-06-03 15:20:38] HTML generated: 26,567 chars
+[2026-06-03 15:20:38] HTML saved: C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\report_weekly_2026-05-25.html
+[2026-06-03 15:20:39] Grid upload: ok=True doc_id=01KP443ZWF1MY7058XXP3CMQRF url=https://grid.adminml.com/d/01KP443ZWF1MY7058XXP3CMQRF/view
+[2026-06-03 15:20:40] Slack: status=200
+[2026-06-03 15:20:40] === OD Strategic Report DONE | https://grid.adminml.com/d/01KP443ZWF1MY7058XXP3CMQRF/view ===
+[2026-06-08 13:00:04] [SCHEDULER-WEEKLY] Task started (mode=weekly)
+[2026-06-08 13:01:47] === OD Strategic Report START | mode=weekly | ref=2026-06-08 ===
+[2026-06-08 13:01:47] Period: Semana 01 Jun–07 Jun 2026 | Comparison: Semana 25 May–31 May 2026
+[2026-06-08 13:01:47] BQ query [current]: 2026-06-01 to 2026-06-07
+[2026-06-08 13:02:34] BQ [current]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-08 13:02:34] BQ query [comparison]: 2026-05-25 to 2026-05-31
+[2026-06-08 13:02:57] BQ [comparison]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-08 13:02:57] BQ rolling [rolling]: 2026-04-06 to 2026-05-31
+[2026-06-08 13:03:19] BQ rolling [rolling]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-08 13:03:19] Data summary built
+[2026-06-08 13:03:19] Calling Claude CLI via node: C:\Users\nrapisardi\.claude\node_modules\@anthropic-ai\claude-code\dist\cli.js
+[2026-06-08 13:06:01] HTML generated: 29,647 chars
+[2026-06-08 13:06:01] HTML saved: C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\report_weekly_2026-06-01.html
+[2026-06-08 13:07:26] [ERROR] HTTPSConnectionPool(host='grid.melioffice.com', port=443): Max retries exceeded with url: /api/v1/engine/run (Caused by ConnectTimeoutError(<HTTPSConnection(host='grid.melioffice.com', port=443) at 0x28d35bc7c50>, 'Connection to grid.melioffice.com timed out. (connect timeout=60)'))
+[2026-06-08 13:07:26] Traceback (most recent call last):
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+TimeoutError: [WinError 10060] Se produjo un error durante el intento de conexión ya que la parte conectada no respondió adecuadamente tras un periodo de tiempo, o bien se produjo un error en la conexión establecida ya que el host conectado no ha podido responder
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 759, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 213, in _new_conn
+    raise ConnectTimeoutError(
+    ...<2 lines>...
+    ) from e
+urllib3.exceptions.ConnectTimeoutError: (<HTTPSConnection(host='grid.melioffice.com', port=443) at 0x28d35bc7c50>, 'Connection to grid.melioffice.com timed out. (connect timeout=60)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\requests\adapters.py", line 667, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\retry.py", line 535, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='grid.melioffice.com', port=443): Max retries exceeded with url: /api/v1/engine/run (Caused by ConnectTimeoutError(<HTTPSConnection(host='grid.melioffice.com', port=443) at 0x28d35bc7c50>, 'Connection to grid.melioffice.com timed out. (connect timeout=60)'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\run_analysis.py", line 617, in main
+    grid_result = upload_to_grid(html_path, period, doc_id or None)
+  File "C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\run_analysis.py", line 509, in upload_to_grid
+    resp = requests.post(
+        GRID_API,
+    ...<2 lines>...
+        timeout=60,
+    )
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\requests\api.py", line 115, in post
+    return request("post", url, data=data, json=json, **kwargs)
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\requests\api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\requests\sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\nrapisardi\AppData\Local\Programs\Python\Python313\Lib\site-packages\requests\adapters.py", line 688, in send
+    raise ConnectTimeout(e, request=request)
+requests.exceptions.ConnectTimeout: HTTPSConnectionPool(host='grid.melioffice.com', port=443): Max retries exceeded with url: /api/v1/engine/run (Caused by ConnectTimeoutError(<HTTPSConnection(host='grid.melioffice.com', port=443) at 0x28d35bc7c50>, 'Connection to grid.melioffice.com timed out. (connect timeout=60)'))
+
+[2026-06-15 21:17:40] [SCHEDULER-WEEKLY] Task started (mode=weekly)
+[2026-06-16 15:48:08] === OD Strategic Report START | mode=weekly | ref=2026-06-16 ===
+[2026-06-16 15:48:08] Period: Semana 08 Jun–14 Jun 2026 | Comparison: Semana 01 Jun–07 Jun 2026
+[2026-06-16 15:48:08] BQ query [current]: 2026-06-08 to 2026-06-14
+[2026-06-16 15:48:27] BQ [current]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-16 15:48:27] BQ query [comparison]: 2026-06-01 to 2026-06-07
+[2026-06-16 15:48:42] BQ [comparison]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-16 15:48:42] BQ rolling [rolling]: 2026-04-13 to 2026-06-07
+[2026-06-16 15:49:01] BQ rolling [rolling]: sites=['MLB', 'MLC', 'MLM']
+[2026-06-16 15:49:02] Data summary built
+[2026-06-16 15:49:02] Calling Claude CLI via node: C:\Users\nrapisardi\.claude\node_modules\@anthropic-ai\claude-code\dist\cli.js
+[2026-06-16 15:51:36] HTML generated: 28,899 chars
+[2026-06-16 15:51:37] HTML saved: C:\Users\nrapisardi\CLAUDE TOOLS\PROJECTS\od_strategic_reports\report_weekly_2026-06-08.html
+[2026-06-16 15:51:38] Grid upload: ok=True doc_id=01KP443ZWF1MY7058XXP3CMQRF url=https://grid.adminml.com/d/01KP443ZWF1MY7058XXP3CMQRF/view
+[2026-06-16 15:51:38] Slack: status=200
+[2026-06-16 15:51:38] === OD Strategic Report DONE | https://grid.adminml.com/d/01KP443ZWF1MY7058XXP3CMQRF/view ===

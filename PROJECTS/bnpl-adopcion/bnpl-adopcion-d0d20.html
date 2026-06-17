@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consumer Credits MLB | Adopción D0→D20</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root {
+  --brand-yellow: #ffe600;
+  --text-primary: #282834; --text-secondary: #646587;
+  --bg-secondary: #f4f5f9; --border-primary: #d0d4e6;
+  --gray-100: #f4f5f9; --gray-200: #e7e9f3;
+  --seg-a-bg: #e9f1ff; --seg-a-border: #434ce4; --seg-a-accent: #434ce4;
+  --seg-b-bg: #fff8e1; --seg-b-border: #f0a500; --seg-b-accent: #8a5a00;
+  --seg-c-bg: #defade; --seg-c-border: #1f8923; --seg-c-accent: #1f8923;
+  --seg-t-bg: #282834; --seg-t-border: #282834; --seg-t-accent: #ffffff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg-secondary); color: var(--text-primary); font-size: 13px; line-height: 1.5; }
+
+.navbar { background: var(--brand-yellow); padding: 14px 32px; display: flex; align-items: center; gap: 16px; position: sticky; top: 0; z-index: 100; }
+.navbar-logo { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; color: #282834; }
+.navbar-divider { width: 1px; height: 24px; background: rgba(40,40,52,0.2); }
+.navbar-title { font-size: 13px; font-weight: 600; color: #282834; flex: 1; }
+.print-btn { background: #282834; color: #fff; border: none; padding: 8px 18px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.print-btn:hover { background: #434ce4; }
+
+.hero { background: #fff; border-bottom: 1px solid var(--border-primary); padding: 24px 32px 20px; }
+.hero h1 { font-size: 22px; font-weight: 800; color: #282834; letter-spacing: -0.5px; }
+.hero .subtitle { margin-top: 4px; font-size: 13px; color: var(--text-secondary); }
+.hero .meta { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+.badge-blue   { background: #e9f1ff; color: #434ce4; }
+.badge-green  { background: #defade; color: #1f8923; }
+.badge-orange { background: #fff8e1; color: #8a5a00; }
+.badge-purple { background: #f3e8ff; color: #7c3aed; }
+
+.tabs-bar { background: #fff; border-bottom: 2px solid var(--border-primary); padding: 0 32px; display: flex; }
+.tab-btn { padding: 14px 24px; font-size: 13px; font-weight: 600; color: var(--text-secondary); border: none; background: none; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.15s; }
+.tab-btn:hover { color: #282834; }
+.tab-btn.active           { color: #282834;  border-bottom-color: #434ce4; }
+.tab-btn.active.tab-bnpl  { color: #1f8923;  border-bottom-color: #1f8923; }
+.tab-btn.active.tab-pl    { color: #7c3aed;  border-bottom-color: #7c3aed; }
+
+.main { max-width: 1400px; margin: 0 auto; padding: 24px 32px; }
+.grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.section-card { background: #fff; border-radius: 10px; border: 2px solid; overflow: hidden; }
+.card-header  { padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; }
+.card-header h2 { font-size: 14px; font-weight: 700; }
+.card-seg-a { border-color: var(--seg-a-border); }
+.card-seg-a .card-header { background: var(--seg-a-bg); color: var(--seg-a-accent); }
+.card-seg-b { border-color: var(--seg-b-border); }
+.card-seg-b .card-header { background: var(--seg-b-bg); color: var(--seg-b-accent); }
+.card-seg-c { border-color: var(--seg-c-border); }
+.card-seg-c .card-header { background: var(--seg-c-bg); color: var(--seg-c-accent); }
+.card-seg-t { border-color: var(--seg-t-border); }
+.card-seg-t .card-header { background: var(--seg-t-bg); color: var(--seg-t-accent); }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+th { background: var(--gray-100); padding: 6px 8px; text-align: center; font-weight: 600; color: var(--text-secondary); border-bottom: 1px solid var(--border-primary); white-space: nowrap; font-size: 11px; }
+td { padding: 7px 8px; text-align: center; border-bottom: 1px solid var(--gray-200); white-space: nowrap; }
+td.row-label { text-align: left; font-weight: 600; color: var(--text-secondary); font-size: 11px; padding-left: 14px; }
+tr:last-child td { border-bottom: none; }
+.adop-val       { font-weight: 700; color: #282834; }
+.delta-pos-high { color: #1f8923; font-weight: 600; }
+.delta-pos-mid  { color: #5a9b5e; font-weight: 500; }
+.delta-pos-low  { color: #9b9b9b; }
+.delta-dash     { color: #ccc; }
+.card-seg-t table th { background: #1a1a26; color: #9c9ebf; }
+.card-seg-t table td { color: #fff; background: #282834; border-bottom-color: #3a3a4e; }
+.card-seg-t table td.row-label { color: #9c9ebf; }
+.card-seg-t table .adop-val       { color: #ffe600; }
+.card-seg-t table .delta-pos-high { color: #50d853; }
+.card-seg-t table .delta-pos-mid  { color: #80c983; }
+.card-seg-t table .delta-pos-low  { color: #6a6a8a; }
+
+.summary-section { margin-top: 24px; background: #fff; border-radius: 10px; padding: 20px 24px; border: 1px solid var(--border-primary); }
+.summary-section h3 { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
+.summary-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.summary-table th { background: var(--gray-100); padding: 8px 12px; text-align: left; font-weight: 600; color: var(--text-secondary); border-bottom: 2px solid var(--border-primary); }
+.summary-table td { padding: 10px 12px; border-bottom: 1px solid var(--gray-200); }
+.summary-table tr:last-child td { border-bottom: none; }
+
+.info-box { background: #e9f1ff; border: 1px solid #434ce4; border-radius: 6px; padding: 10px 14px; margin-top: 16px; font-size: 12px; color: #282834; line-height: 1.6; }
+.info-box strong { color: #434ce4; }
+
+.footnote { margin-top: 24px; background: #fff; border-radius: 10px; padding: 16px 20px; border: 1px solid var(--border-primary); font-size: 11.5px; color: var(--text-secondary); line-height: 1.7; }
+.footnote strong { color: #282834; }
+.footnote .sources { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.footnote .source-box { background: var(--gray-100); border-radius: 6px; padding: 8px 12px; font-size: 11px; }
+.footnote .source-box strong { display: block; margin-bottom: 2px; }
+
+.footer { text-align: center; padding: 24px; color: var(--text-secondary); font-size: 11px; }
+
+@media print {
+  .print-btn, .navbar, .tabs-bar { display: none !important; }
+  body { background: #fff; font-size: 11px; }
+  .main { padding: 12px; }
+  .grid-4 { grid-template-columns: 1fr 1fr; gap: 10px; }
+  table { font-size: 9.5px; }
+  .section-card, .summary-section { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <span class="navbar-logo">MercadoPago</span>
+  <div class="navbar-divider"></div>
+  <span class="navbar-title">Consumer Credits — MLB | Adopción D0→D20</span>
+  <button class="print-btn" onclick="window.print()">Imprimir / PDF</button>
+</nav>
+
+<div class="hero">
+  <h1>Adopción Acumulada D0→D20 por Segmento y Producto</h1>
+  <div class="subtitle">Promedio 6 cohorts Nov–2025 → Abr–2026 | Brasil (MLB) | Consumer Credits</div>
+  <div class="meta">
+    <span class="badge badge-blue">SIT_SITE_ID = MLB</span>
+    <span class="badge badge-green">CRD_CREDIT_TYPE = CONSUMER</span>
+    <span class="badge badge-orange">Encendido BNPL = primera aprobación (PROPOSAL_DETAIL)</span>
+    <span class="badge badge-purple">Encendido PL = primer snapshot disponible (PROP_BY_SNAPSHOT)</span>
+  </div>
+</div>
+
+<div class="tabs-bar">
+  <button class="tab-btn active"   onclick="switchTab('AMBOS', this)">AMBOS (BNPL + PL)</button>
+  <button class="tab-btn tab-bnpl" onclick="switchTab('BNPL',  this)">Solo BNPL</button>
+  <button class="tab-btn tab-pl"   onclick="switchTab('PL',    this)">Solo PL</button>
+</div>
+
+<div class="main">
+  <div id="content-area"></div>
+</div>
+
+<script>
+const DATA = {
+  AMBOS: {
+    A: { vals: [2.73,4.42,5.38,6.14,6.8,7.33,7.83,8.32,8.74,9.12,9.44,9.79,10.08,10.33,10.57,10.8,11.03,11.24,11.44,11.62,11.79], n: 9080842 },
+    B: { vals: [0.76,1.43,1.94,2.41,2.84,3.23,3.61,3.95,4.27,4.59,4.9,5.18,5.45,5.71,5.95,6.18,6.42,6.66,6.89,7.09,7.29],         n: 8861365 },
+    C: { vals: [5.31,9.5,12.56,15.27,17.7,19.81,21.88,23.79,25.48,27.14,28.8,30.22,31.46,32.71,33.87,34.99,36.13,37.2,38.18,39.11,39.99], n: 3245041 },
+    T: { vals: [2.13,3.78,4.88,5.82,6.66,7.36,8.04,8.71,9.28,9.84,10.37,10.9,11.31,11.71,12.1,12.47,12.83,13.18,13.51,13.82,14.12], n: 21187248 }
+  },
+  BNPL: {
+    A: { vals: [3.11,4.89,5.89,6.64,7.28,7.8,8.29,8.78,9.18,9.54,9.86,10.23,10.51,10.77,11.0,11.23,11.43,11.62,11.81,11.97,12.14], n: 8017907 },
+    B: { vals: [1.51,2.47,3.28,3.96,4.59,5.13,5.75,6.3,6.8,7.29,7.84,8.33,8.75,9.21,9.62,10.0,10.4,10.77,11.12,11.43,11.77],      n: 4956736 },
+    C: { vals: [5.7,9.7,12.79,15.42,17.71,19.71,21.83,23.76,25.4,27.11,28.74,30.07,31.25,32.54,33.72,34.8,35.92,36.95,37.89,38.78,39.69], n: 2863539 },
+    T: { vals: [2.72,4.66,5.96,7.03,7.95,8.71,9.48,10.24,10.9,11.54,12.15,12.77,13.24,13.71,14.15,14.56,14.98,15.37,15.73,16.07,16.41], n: 15838182 }
+  },
+  PL: {
+    A: { vals: [1.89,3.79,5.01,6.15,7.23,8.15,8.98,9.76,10.45,11.07,11.61,12.13,12.64,13.09,13.53,13.97,14.39,14.8,15.19,15.53,15.86], n: 1614779 },
+    B: { vals: [0.79,1.6,2.21,2.77,3.28,3.74,4.15,4.54,4.91,5.27,5.59,5.89,6.17,6.44,6.68,6.93,7.19,7.44,7.67,7.88,8.09],           n: 5508637 },
+    C: { vals: [5.2,10.24,13.66,16.95,20.1,22.77,25.11,27.35,29.3,31.11,32.96,34.76,36.34,37.68,38.97,40.32,41.53,42.77,43.84,44.81,45.68], n: 1091226 },
+    T: { vals: [1.54,3.06,4.1,5.1,6.05,6.86,7.59,8.27,8.88,9.46,10.01,10.53,11.01,11.44,11.85,12.25,12.65,13.05,13.42,13.76,14.06], n: 8214642 }
+  }
+};
+
+const SUMMARIES = {
+  AMBOS: [
+    ['A — Primer encendido', '11.8%', 'D0→D1 (+62%)', 'D10'],
+    ['B — Ya tuvo oferta',   '7.3%',  'D0→D1 (+88%)', 'Sin plateau claro a D20'],
+    ['C — Ya originó',       '40.0%', 'D0→D1 (+79%)', 'Sin plateau a D20 (+2%/día)'],
+    ['TOTAL',                '14.1%', 'D0→D1 (+77%)', 'D10']
+  ],
+  BNPL: [
+    ['A — Primer encendido', '12.1%', 'D0→D1 (+57%)', 'D10'],
+    ['B — Ya tuvo oferta',   '11.8%', 'D0→D1 (+64%)', 'Sin plateau claro a D20'],
+    ['C — Ya originó',       '39.7%', 'D0→D1 (+70%)', 'Sin plateau (+2%/día)'],
+    ['TOTAL',                '16.4%', 'D0→D1 (+71%)', 'D10']
+  ],
+  PL: [
+    ['A — Primer encendido', '15.9%', 'D0→D1 (+101%)', 'Sin plateau claro a D20'],
+    ['B — Ya tuvo oferta',   '8.1%',  'D0→D1 (+103%)', 'Sin plateau claro a D20'],
+    ['C — Ya originó',       '45.7%', 'D0→D1 (+97%)',  'Sin plateau (+1.5%/día)'],
+    ['TOTAL',                '14.1%', 'D0→D1 (+99%)',  'Sin plateau claro a D20']
+  ]
+};
+
+const SOURCES = {
+  AMBOS: 'Universo = unión de BNPL (primera aprobación) + PL (primer snapshot). Deduplicado por fecha más temprana.',
+  BNPL:  'Universo = primera propuesta aprobada con FLAG_PERSONAL_LOAN=0. Tabla: BT_MP_CREDITS_PROPOSAL_DETAIL.',
+  PL:    'Universo = primer día con oferta PL disponible. Tabla: DM_MP_CREDITS_PROP_BY_SNAPSHOT (FLAG_PERSONAL_LOAN=1).'
+};
+
+const SEGMENTS = [
+  { key:'A', cls:'card-seg-a', label:'A — Primer encendido',          desc:'Sin propuestas ni créditos previos (lookback 24M)' },
+  { key:'B', cls:'card-seg-b', label:'B — Ya tuvo oferta, sin originar', desc:'Tuvo propuesta aprobada previa, nunca originó' },
+  { key:'C', cls:'card-seg-c', label:'C — Ya originó antes',            desc:'Al menos un crédito originado en los 24 meses previos' },
+  { key:'T', cls:'card-seg-t', label:'TOTAL',                           desc:'Todos los segmentos combinados' }
+];
+
+function fmtN(n) {
+  if (n >= 1e6) return (n/1e6).toFixed(1)+'M';
+  if (n >= 1e3) return (n/1e3).toFixed(0)+'K';
+  return n.toString();
+}
+
+function buildTable(key, prod) {
+  const vals = DATA[prod][key].vals;
+  let aRow = '', dRow = '';
+  for (let i = 0; i <= 20; i++) {
+    aRow += `<td class="adop-val">${vals[i].toFixed(2)}%</td>`;
+    if (i === 0) { dRow += `<td class="delta-dash">—</td>`; }
+    else {
+      const p = vals[i-1], pct = p > 0 ? Math.round(((vals[i]-p)/p)*100) : 0;
+      const cls = pct >= 20 ? 'delta-pos-high' : pct >= 8 ? 'delta-pos-mid' : 'delta-pos-low';
+      dRow += `<td class="${cls}">${pct>=0?'+':''}${pct}%</td>`;
+    }
+  }
+  const hdrs = Array.from({length:21},(_,i)=>`<th>D${i}`).join('');
+  return `<div class="table-wrap"><table>
+    <thead><tr><th style="text-align:left;padding-left:14px">Métrica</th>${hdrs}</tr></thead>
+    <tbody>
+      <tr><td class="row-label">Adopción acum. %</td>${aRow}</tr>
+      <tr><td class="row-label">vs día anterior</td>${dRow}</tr>
+    </tbody></table></div>`;
+}
+
+function buildCards(prod) {
+  return SEGMENTS.map(s => {
+    const d = DATA[prod][s.key];
+    return `<div class="section-card ${s.cls}">
+      <div class="card-header">
+        <div><h2>${s.label}</h2><div style="font-size:10px;opacity:.75;margin-top:2px">${s.desc}</div></div>
+        <span style="font-size:11px;font-weight:500;opacity:.85">N = ${fmtN(d.n)}</span>
+      </div>${buildTable(s.key, prod)}</div>`;
+  }).join('');
+}
+
+function buildSummary(prod) {
+  const rows = SUMMARIES[prod].map(r =>
+    `<tr><td><strong>${r[0]}</strong></td><td style="font-weight:700;color:#434ce4">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`
+  ).join('');
+  return `<div class="summary-section">
+    <h3>Resumen Ejecutivo</h3>
+    <table class="summary-table">
+      <thead><tr><th>Segmento</th><th>D20 acum.</th><th>Codo principal</th><th>Plateau desde</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div class="info-box" style="margin-top:14px"><strong>Fuente de universo:</strong> ${SOURCES[prod]}</div>
+  </div>`;
+}
+
+function render(prod) {
+  document.getElementById('content-area').innerHTML = `
+    <div class="grid-4">${buildCards(prod)}</div>
+    ${buildSummary(prod)}
+    <div class="footnote">
+      <strong>Encendido (D0):</strong><br>
+      &bull; <strong>BNPL</strong>: primera propuesta aprobada con <code>FLAG_PERSONAL_LOAN=0</code> en <code>BT_MP_CREDITS_PROPOSAL_DETAIL</code>.<br>
+      &bull; <strong>PL</strong>: primer día en que el usuario aparece con <code>FLAG_PERSONAL_LOAN=1</code> en <code>DM_MP_CREDITS_PROP_BY_SNAPSHOT</code> (oferta disponible, no necesariamente aceptada).<br><br>
+      <strong>Adopción:</strong> primer crédito originado en <code>BT_MP_CREDITS_CREDIT_DETAIL</code> con fecha ≥ fecha de encendido.<br><br>
+      <strong>Segmentación:</strong> basada en historial de los 24 meses previos al inicio del período de cohorts (lookback: 30 meses → 6 meses atrás).<br><br>
+      <strong>Cohorts:</strong> promedio simple de 6 cohorts mensuales cerrados (Nov-2025 → Abr-2026). Todos los cohorts tienen madurez completa (≥20 días).
+    </div>
+    <div class="footer">MercadoPago Data Analytics &nbsp;·&nbsp; Consumer Credits MLB &nbsp;·&nbsp; 2026-05-18</div>`;
+}
+
+function switchTab(prod, el) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  render(prod);
+}
+render('AMBOS');
+</script>
+</body>
+</html>

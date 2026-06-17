@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDD · El Flujo Completo · Credits Data Science</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --yellow:#ffe600; --yellow-border:rgba(255,230,0,0.35);
+  --bg:#0f1117; --bg-card:#181b22; --bg-card-hover:#1e2230; --bg-modal:#181b22;
+  --border:rgba(255,255,255,0.08); --text:#f0f2f5;
+  --text-secondary:#8b8fa8; --text-muted:#5a5e72;
+  --font:'Inter',-apple-system,sans-serif;
+  --r-lg:16px; --r-md:12px; --r-16:16px; --r-12:12px;
+  --positive:#50d853;
+}
+html,body { width:100%; height:100%; background:var(--bg); color:var(--text); font-family:var(--font); overflow:hidden; }
+.navbar { background:var(--yellow); height:52px; display:flex; align-items:center; padding:0 24px; gap:10px; position:fixed; top:0; left:0; right:0; z-index:100; }
+.navbar-center { position:absolute; left:50%; transform:translateX(-50%); font-size:13px; font-weight:700; color:#1a1a2e; letter-spacing:.02em; white-space:nowrap; }
+.navbar-counter { font-size:11px; font-weight:600; color:rgba(26,26,46,0.5); margin-left:auto; }
+.page { position:fixed; top:52px; bottom:40px; left:0; right:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px 32px; opacity:0; transform:translateX(60px); pointer-events:none; transition:opacity .42s cubic-bezier(.4,0,.2,1), transform .42s cubic-bezier(.4,0,.2,1); }
+.page.active { opacity:1; transform:translateX(0); pointer-events:all; }
+.page.exit-left { opacity:0; transform:translateX(-60px); pointer-events:none; }
+.hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(92,112,250,.15); border:1px solid rgba(92,112,250,.4); border-radius:999px; padding:6px 16px; font-size:13px; font-weight:600; color:#7a95ff; margin-bottom:28px; }
+.team-badge { margin-top:32px; display:flex; align-items:center; gap:10px; color:var(--text-secondary); font-size:14px; font-weight:600; }
+.team-dot { width:8px; height:8px; border-radius:50%; background:var(--yellow); flex-shrink:0; }
+.title-deco-circle { position:absolute; right:80px; top:50%; transform:translateY(-50%); width:260px; height:260px; border-radius:50%; background:radial-gradient(circle, rgba(255,230,0,.07) 0%, rgba(92,112,250,.04) 50%, transparent 70%); pointer-events:none; }
+.s1-h1 { font-size:clamp(2rem,4.5vw,3.2rem); font-weight:700; line-height:1.1; letter-spacing:-.02em; color:var(--text); margin-bottom:16px; }
+.s1-h1 .accent { color:var(--yellow); }
+.s1-subtitle { font-size:clamp(1rem,1.8vw,1.15rem); color:var(--text-secondary); line-height:1.5; max-width:540px; }
+.s1-footnote { margin-top:24px; font-size:11px; color:var(--text-secondary); line-height:1.6; }
+/* Orchestrator */
+.orchestrator-box { background:linear-gradient(135deg,rgba(255,230,0,.10),rgba(255,230,0,.04)); border:1.5px solid var(--yellow-border); border-radius:18px; padding:12px 24px; display:flex; align-items:center; gap:14px; cursor:pointer; transition:all .22s ease; width:580px; max-width:90vw; animation:orch-pulse 4s ease infinite; }
+.orchestrator-box:hover { background:linear-gradient(135deg,rgba(255,230,0,.18),rgba(255,230,0,.08)); border-color:rgba(255,230,0,.7); transform:translateY(-2px); box-shadow:0 10px 30px rgba(255,230,0,.12); }
+@keyframes orch-pulse { 0%,100%{box-shadow:0 0 0 0 rgba(255,230,0,.25);} 50%{box-shadow:0 0 0 8px rgba(255,230,0,0);} }
+.orch-icon { font-size:26px; line-height:1; flex-shrink:0; }
+.orch-info h2 { font-size:15px; font-weight:800; color:var(--yellow); margin-bottom:2px; }
+.orch-info p { font-size:11px; color:var(--text-secondary); }
+.orch-badge { margin-left:auto; background:rgba(255,230,0,.1); border:1px solid rgba(255,230,0,.25); border-radius:999px; padding:3px 10px; font-size:10px; font-weight:700; color:var(--yellow); white-space:nowrap; flex-shrink:0; }
+.orch-badge--glow { animation:badge-pulse 2.8s ease-in-out infinite; }
+@keyframes badge-pulse { 0%,100%{box-shadow:0 0 4px 1px rgba(255,230,0,.15);} 50%{box-shadow:0 0 12px 3px rgba(255,230,0,.40);} }
+/* Flow */
+.flow-wrap { overflow-x:auto; max-width:100%; padding-bottom:4px; margin-top:88px; }
+.flow-container { display:flex; align-items:center; gap:10px; width:fit-content; margin:0 auto; }
+#arrows-svg { position:fixed; top:0; left:0; width:100vw; height:100vh; pointer-events:none; z-index:5; overflow:visible; }
+.flow-arrow { animation:draw-arrow .6s ease forwards; }
+@keyframes draw-arrow { to { stroke-dashoffset:0; } }
+.parallel-step { display:flex; flex-direction:column; align-items:center; gap:2px; }
+.parallel-pair { display:flex; flex-direction:column; gap:5px; }
+.parallel-label { font-size:8px; font-weight:700; color:var(--text-muted); letter-spacing:.12em; text-transform:uppercase; text-align:center; margin-top:3px; }
+/* Agent cards */
+.agent-card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--r-lg); padding:10px 12px; cursor:pointer; transition:all .2s ease; width:88px; text-align:center; }
+.agent-card:hover { background:var(--bg-card-hover); transform:translateY(-3px); box-shadow:0 10px 24px rgba(0,0,0,.35); }
+.agent-card.color-y { border-color:rgba(255,230,0,.22); } .agent-card.color-y:hover { border-color:rgba(255,230,0,.6); }
+.agent-card.color-b { border-color:rgba(67,76,228,.22); } .agent-card.color-b:hover { border-color:rgba(67,76,228,.6); }
+.agent-card.color-g { border-color:rgba(31,137,35,.22); } .agent-card.color-g:hover { border-color:rgba(31,137,35,.6); }
+.agent-card .ac-icon { font-size:18px; display:block; margin-bottom:5px; }
+.agent-card .ac-name { font-size:10px; font-weight:800; color:var(--text); display:block; white-space:nowrap; }
+.agent-card .ac-role { font-size:9px; color:var(--text-muted); display:block; margin-top:2px; white-space:nowrap; }
+.agent-card .ac-out { font-size:8px; color:var(--text-muted); margin-top:6px; background:rgba(255,255,255,.04); border-radius:4px; padding:2px 5px; white-space:nowrap; font-family:monospace; }
+.slide-title { text-align:center; }
+.slide-title h1 { font-size:26px; font-weight:800; letter-spacing:-.025em; background:linear-gradient(120deg,#fff 30%,#ffe600 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:6px; }
+.slide-title p { font-size:12px; color:var(--text-muted); }
+/* Modal */
+.overlay { position:fixed; inset:0; background:rgba(0,0,0,.72); backdrop-filter:blur(6px); z-index:500; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .22s ease; }
+.overlay.open { opacity:1; pointer-events:all; }
+.modal { background:var(--bg-modal); border:1px solid rgba(255,255,255,.1); border-radius:22px; padding:28px 32px; max-width:640px; width:90vw; max-height:82vh; overflow-y:auto; transform:scale(.94) translateY(12px); transition:transform .22s ease; }
+.overlay.open .modal { transform:scale(1) translateY(0); }
+.modal::-webkit-scrollbar{width:4px;} .modal::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px;}
+.mh { display:flex; align-items:flex-start; gap:14px; margin-bottom:18px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.mh-icon { font-size:34px; line-height:1; }
+.mh-text h2 { font-size:19px; font-weight:800; color:var(--text); margin-bottom:3px; }
+.mh-text .mh-role { font-size:12px; font-weight:600; }
+.mh-close { margin-left:auto; background:rgba(255,255,255,.06); border:1px solid var(--border); border-radius:8px; color:var(--text-secondary); width:30px; height:30px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:14px; transition:all .15s; flex-shrink:0; }
+.mh-close:hover { background:rgba(255,255,255,.12); color:var(--text); }
+.ms { margin-bottom:14px; }
+.ms-title { font-size:10px; font-weight:700; color:var(--text-muted); letter-spacing:.12em; text-transform:uppercase; margin-bottom:8px; }
+.ms ul { list-style:none; display:flex; flex-direction:column; gap:5px; }
+.ms ul li { font-size:12.5px; color:var(--text-secondary); padding-left:16px; position:relative; line-height:1.45; }
+.ms ul li::before { content:'›'; position:absolute; left:0; font-size:10px; top:2px; }
+.io-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.io-box { background:rgba(255,255,255,.03); border:1px solid var(--border); border-radius:var(--r-md); padding:11px; }
+.io-box-label { font-size:9px; font-weight:700; color:var(--text-muted); letter-spacing:.12em; text-transform:uppercase; margin-bottom:5px; }
+.io-box p { font-size:11.5px; color:var(--text-secondary); line-height:1.4; }
+.ex-box { background:linear-gradient(135deg,rgba(67,76,228,.09),rgba(67,76,228,.04)); border:1px solid rgba(67,76,228,.22); border-radius:var(--r-md); padding:13px; }
+.ex-label { font-size:9px; font-weight:700; color:#7a95ff; letter-spacing:.12em; text-transform:uppercase; margin-bottom:7px; }
+.ex-box p { font-size:12px; color:var(--text-secondary); line-height:1.5; }
+/* Controls */
+.controls { position:fixed; bottom:10px; right:18px; z-index:300; display:flex; gap:6px; }
+.slide-dots { display:flex; gap:8px; align-items:center; }
+.sdot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.15); cursor:pointer; transition:all .2s; border:none; }
+.sdot.active { background:var(--yellow); transform:scale(1.35); }
+.footer-line { position:fixed; bottom:0; left:0; right:0; height:40px; display:flex; align-items:center; padding:0 24px; font-size:10px; color:var(--text-muted); border-top:1px solid var(--border); background:var(--bg); z-index:50; gap:8px; }
+.footer-line .dot { width:3px; height:3px; border-radius:50%; background:var(--text-muted); }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <svg width="80" height="22" viewBox="0 0 80 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <text x="0" y="17" font-family="Arial" font-weight="900" font-size="14" fill="#1a1a2e">MercadoPago</text>
+  </svg>
+  <div class="navbar-center">SDD · Science con Estructura · Credits Data Science</div>
+  <span id="slide-counter" class="navbar-counter">1 / 3</span>
+</nav>
+
+<!-- SLIDE 1 – OPENING -->
+<div id="page-1" class="page active" style="overflow:hidden;">
+  <div style="position:absolute;inset:8px;border:1px solid rgba(255,255,255,.07);border-radius:24px;pointer-events:none;"></div>
+  <div class="title-deco-circle"></div>
+  <div style="display:flex;align-items:center;gap:48px;width:100%;max-width:860px;flex-shrink:0;">
+    <div style="display:flex;flex-direction:column;align-items:flex-start;flex:1;">
+      <div class="hero-badge">◆ Spec-Driven Development</div>
+      <h1 class="s1-h1">COE Science SDD<br><span class="accent">Agentes Especializados</span></h1>
+      <p class="s1-subtitle">Un sistema de agentes de IA coordinados para llevar features de Ciencia de Datos desde la idea hasta el código — con especificaciones auditables en cada paso.</p>
+      <div class="team-badge"><div class="team-dot"></div>COE Science · 2026</div>
+      <div class="s1-footnote"><span style="color:#7a95ff;">→</span> Comandos: <code style="color:#7a95ff;font-size:10.5px;background:rgba(92,112,250,.12);padding:1px 6px;border-radius:3px;font-family:monospace;">sdd:init · sdd:new · sdd:ff · sdd:apply · sdd:verify · sdd:archive</code></div>
+      <div class="s1-footnote" style="margin-top:8px;"><span style="color:var(--positive);">✦</span> <strong style="color:var(--positive);font-size:11px;">Nuevo:</strong> SDD Manager — Kanban en <code style="color:var(--positive);font-size:10.5px;background:rgba(80,216,83,.1);padding:1px 6px;border-radius:3px;font-family:monospace;">localhost:7655</code></div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:0;flex-shrink:0;width:190px;">
+      <div style="width:100%;background:rgba(255,230,0,.07);border:1px solid rgba(255,230,0,.4);border-radius:16px;padding:18px 16px;text-align:center;">
+        <div style="font-size:15px;font-weight:700;color:var(--yellow);">Orquestador</div>
+        <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">Agente que coordina</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;">
+        <div style="width:1px;height:18px;background:rgba(255,230,0,.3);"></div>
+        <div style="font-size:14px;color:rgba(255,230,0,.5);">↓</div>
+        <div style="width:1px;height:6px;background:rgba(255,230,0,.3);"></div>
+      </div>
+      <div style="width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:16px;text-align:center;">
+        <div style="font-size:22px;font-weight:800;color:#7a95ff;">9</div>
+        <div style="font-size:12px;font-weight:600;color:var(--text);margin-top:4px;line-height:1.4;">sub-agentes<br>especializados</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 2 – FLOW DIAGRAM -->
+<div id="page-2" class="page" style="gap:16px;">
+  <div class="slide-title">
+    <h1>Spec-Driven Development — El Flujo Completo</h1>
+    <p>Click en cualquier agente para ver detalles · ← → para navegar</p>
+  </div>
+
+  <div id="orch-box" class="orchestrator-box" onclick="openModal('orchestrator')">
+    <span class="orch-icon">🎯</span>
+    <div class="orch-info">
+      <h2>Orquestador</h2>
+      <p>sdd:new · sdd:ff · sdd:apply · sdd:verify · sdd:archive · Lee Jira · acepta Drive URLs · gate entre fases</p>
+    </div>
+    <div class="orch-badge" style="background:rgba(255,230,0,.07);border-color:rgba(255,230,0,.18);color:rgba(255,230,0,.65);">Nunca escribe código</div>
+    <div class="orch-badge orch-badge--glow">Reduce context drag</div>
+  </div>
+
+  <div class="flow-wrap">
+    <div class="flow-container">
+      <div><div id="a-init" class="agent-card color-y" onclick="openModal('init')">
+        <span class="ac-icon">⚙️</span><span class="ac-name">sdd-init</span><span class="ac-role">Bootstrap</span><div class="ac-out">config.yaml</div>
+      </div></div>
+      <div><div id="a-explore" class="agent-card color-y" onclick="openModal('explore')">
+        <span class="ac-icon">🔍</span><span class="ac-name">sdd-explore</span><span class="ac-role">Reconocimiento</span><div class="ac-out">exploration.md</div>
+      </div></div>
+      <div><div id="a-propose" class="agent-card color-y" onclick="openModal('propose')">
+        <span class="ac-icon">💡</span><span class="ac-name">sdd-propose</span><span class="ac-role">Propuesta</span><div class="ac-out">proposal.md</div>
+      </div></div>
+      <div class="parallel-step">
+        <div id="a-parallel" class="parallel-pair">
+          <div id="a-spec" class="agent-card color-b" onclick="openModal('spec')">
+            <span class="ac-icon">📋</span><span class="ac-name">sdd-spec</span><span class="ac-role">Requisitos</span><div class="ac-out">specs/</div>
+          </div>
+          <div id="a-design" class="agent-card color-b" onclick="openModal('design')">
+            <span class="ac-icon">🏗️</span><span class="ac-name">sdd-design</span><span class="ac-role">Arquitectura</span><div class="ac-out">design.md</div>
+          </div>
+        </div>
+        <div class="parallel-label">⸸ paralelo</div>
+      </div>
+      <div><div id="a-tasks" class="agent-card color-b" onclick="openModal('tasks')">
+        <span class="ac-icon">📝</span><span class="ac-name">sdd-tasks</span><span class="ac-role">Plan</span><div class="ac-out">tasks.md</div>
+      </div></div>
+      <div><div id="a-apply" class="agent-card color-b" onclick="openModal('apply')">
+        <span class="ac-icon">⚡</span><span class="ac-name">sdd-apply</span><span class="ac-role">Implementa</span><div class="ac-out">código</div>
+      </div></div>
+      <div><div id="a-verify" class="agent-card color-g" onclick="openModal('verify')">
+        <span class="ac-icon">✅</span><span class="ac-name">sdd-verify</span><span class="ac-role">Auditoría</span><div class="ac-out">verify-report</div>
+      </div></div>
+      <div><div id="a-archive" class="agent-card color-g" onclick="openModal('archive')">
+        <span class="ac-icon">📚</span><span class="ac-name">sdd-archive</span><span class="ac-role">Legado</span><div class="ac-out">openspec/specs/</div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3 – CONCLUSION -->
+<div id="page-3" class="page" style="overflow:hidden;">
+  <div style="width:100%;max-width:860px;">
+    <div style="display:inline-flex;align-items:center;background:rgba(255,230,0,.12);color:var(--yellow);border:1px solid rgba(255,230,0,.3);border-radius:999px;padding:4px 14px;font-size:12px;font-weight:600;text-transform:uppercase;margin-bottom:16px;">Conclusión</div>
+    <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:700;line-height:1.2;margin-bottom:6px;">¿Por qué no solo <span style="color:var(--yellow)">Claude Code?</span></h2>
+    <p style="font-size:clamp(1rem,2vw,1.15rem);color:var(--text-secondary);margin-bottom:16px;">Claude Code es la herramienta. SDD es cómo el equipo la usa bien.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <div style="background:rgba(80,216,83,.05);border:1px solid rgba(80,216,83,.25);border-radius:16px;padding:18px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--positive);margin-bottom:14px;">COE-Science-SDD</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:10px;"><span style="color:var(--positive);font-weight:700;flex-shrink:0;">✓</span><div><div style="font-size:12px;font-weight:600;color:var(--text);">Contexto fresco por fase</div><div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">9 agentes especializados, cada uno con una tarea. La calidad no degrada.</div></div></div>
+          <div style="display:flex;gap:10px;"><span style="color:var(--positive);font-weight:700;flex-shrink:0;">✓</span><div><div style="font-size:12px;font-weight:600;color:var(--text);">Workflow predecible y reproducible</div><div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">DAG con prerequisitos. Ningún agente corre sin los artifacts anteriores.</div></div></div>
+          <div style="display:flex;gap:10px;"><span style="color:var(--positive);font-weight:700;flex-shrink:0;">✓</span><div><div style="font-size:12px;font-weight:600;color:var(--text);">Specs como documentación viva</div><div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">Artifacts en openspec/, versionados en git.</div></div></div>
+          <div style="display:flex;gap:10px;"><span style="color:var(--positive);font-weight:700;flex-shrink:0;">✓</span><div><div style="font-size:12px;font-weight:600;color:var(--text);">El developer controla el ritmo</div><div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">Approval gates entre fases. Paso a paso o fast-forward.</div></div></div>
+          <div style="display:flex;gap:10px;"><span style="color:var(--positive);font-weight:700;flex-shrink:0;">✓</span><div><div style="font-size:12px;font-weight:600;color:var(--text);">SDD Manager <span style="font-size:9px;background:rgba(80,216,83,.15);border:1px solid rgba(80,216,83,.4);border-radius:4px;padding:1px 5px;color:var(--positive);font-weight:700;">NUEVO</span></div><div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">Dashboard Kanban en localhost:7655.</div></div></div>
+        </div>
+      </div>
+      <div style="background:rgba(160,100,255,.07);border:1px solid rgba(160,100,255,.3);border-radius:16px;padding:18px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#c084fc;margin-bottom:14px;">Casos de Uso · Q1 2026</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="background:rgba(160,100,255,.1);border:1px solid rgba(160,100,255,.35);border-radius:12px;padding:14px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;"><span style="color:#c084fc;font-size:18px;">🔬</span><div style="font-size:12px;font-weight:700;color:#c084fc;">POC Score no crediticio</div><div style="font-size:10px;color:rgba(160,100,255,.6);font-weight:600;margin-left:auto;">⏱ 2 días</div></div>
+            <div style="font-size:11px;color:var(--text-secondary);">Levantar usuarios rechazados por riesgo vía preguntas conductuales (Maxwell).</div>
+          </div>
+          <div style="background:rgba(160,100,255,.1);border:1px solid rgba(160,100,255,.35);border-radius:12px;padding:14px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;"><span style="color:#c084fc;font-size:18px;">🧠</span><div style="font-size:12px;font-weight:700;color:#c084fc;">POC Behaviour Block</div><div style="font-size:10px;color:rgba(160,100,255,.6);font-weight:600;margin-left:auto;">⏱ 2 días</div></div>
+            <div style="font-size:11px;color:var(--text-secondary);">Comportamiento en-app predice riesgo y churn antes de confirmar el préstamo.</div>
+          </div>
+          <div style="background:rgba(160,100,255,.1);border:1px solid rgba(160,100,255,.35);border-radius:12px;padding:14px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;"><span style="color:#c084fc;font-size:18px;">📊</span><div style="font-size:12px;font-weight:700;color:#c084fc;">Módulo Lift — Agencias Cobranzas</div></div>
+            <div style="font-size:11px;color:var(--text-secondary);">Previsto Q2, adelantado a R3 Q1 con SDD.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:14px;background:rgba(255,230,0,.06);border:1px solid rgba(255,230,0,.25);border-radius:12px;padding:12px 20px;text-align:center;">
+      <span style="font-size:13px;font-weight:600;color:var(--yellow);">Más velocidad en el corto plazo · Más calidad en el largo · Conocimiento que queda en el equipo</span>
+    </div>
+  </div>
+</div>
+
+<svg id="arrows-svg"></svg>
+
+<div class="overlay" id="overlay" onclick="closeOnBackdrop(event)">
+  <div class="modal" id="modal-body"></div>
+</div>
+
+<div class="footer-line">
+  <span class="dot"></span><span>Credits Data Science Team</span>
+  <span class="dot"></span><span>SDD · COE Science · 2026</span>
+</div>
+
+<div class="controls">
+  <div class="slide-dots">
+    <button class="sdot active" id="dot-0" onclick="goToSlide(0)"></button>
+    <button class="sdot"        id="dot-1" onclick="goToSlide(1)"></button>
+    <button class="sdot"        id="dot-2" onclick="goToSlide(2)"></button>
+  </div>
+</div>
+
+<script>
+const AGENTS = {
+  orchestrator: { icon:'🎯', name:'Orquestador', role:'El cerebro del sistema — coordina, verifica, nunca ejecuta', accent:'#ffe600',
+    what:['Verifica prerrequisitos del DAG antes de lanzar cualquier agente (openspec/config.yaml)','Lee tickets de Jira via acli y distribuye contexto a los agentes relevantes','Acepta URLs de Google Drive — sdd-explore las consume directamente con gcloud','Modo paso-a-paso: gate entre cada fase. Modo sdd:ff: pipeline completo sin interrupciones','Nunca escribe código, specs, ni toca archivos del proyecto. Nunca sugiere operaciones git.'],
+    input:'Comando sdd:new / sdd:ff / sdd:apply / sdd:verify / sdd:archive + Jira key + URL Drive (opcionales)',
+    output:'No produce artefactos propios. Solo coordina.',
+    example:'Usuario: "sdd:new MLCC-123". El orquestador verifica openspec/config.yaml, lee el ticket vía acli, pregunta modo (paso-a-paso o sdd:ff) y lanza sdd-explore con el contexto del ticket como PRD.' },
+  init: { icon:'⚙️', name:'sdd-init', role:'Bootstrap del proyecto — se corre una sola vez', accent:'#ffe600',
+    what:['Crea la estructura openspec/ con config.yaml y directorios base','Detecta tasks.yml, pyproject.toml, notebooks, SQL y acli disponible','Configura integración con Jira (project key, campos a leer)','Registra MCPs disponibles: coe-science-devkit + mlops-credits-documentation','Establece templates base para specs, diseño y tareas del equipo'],
+    input:'Ninguno — se configura interactivamente la primera vez',
+    output:'openspec/config.yaml + estructura de directorios del equipo',
+    example:'El equipo de Credits corre sdd:init una vez. Detecta los MCPs disponibles automáticamente, configura project key MLCC. A partir de ahí cada cambio tiene contexto compartido desde el día 1.' },
+  explore: { icon:'🔍', name:'sdd-explore', role:'Reconocimiento — el más completo del flujo', accent:'#ffe600',
+    what:['Fuente primaria: Jira description pasada por el orquestador (equivale al PRD completo)','Si hay URL de Drive: la consume directamente con gcloud + Drive scope','Escanea el codebase: pipelines existentes, modelos anteriores, patrones reutilizables','Consulta MCPs: coe-science-devkit + mlops-credits-documentation (docs internos)','NO interrumpe al usuario — corre hasta completarse. Documenta gaps y alternativas.'],
+    input:'Nombre del cambio + Jira summary + Jira description + URL Drive (opcional)',
+    output:'exploration.md — hallazgos, riesgos identificados, alternativas documentadas',
+    example:'Para MLCC-123: detecta que la tabla tiene 14 meses de historial vs 24 requeridos. No pregunta — documenta el riesgo con 3 alternativas. Consulta mlops-credits-documentation para verificar si el feature ya existe en el Feature Store.' },
+  propose: { icon:'💡', name:'sdd-propose', role:'Propuesta ajustada a la realidad del proyecto', accent:'#ffe600',
+    what:['Toma exploration.md y propone el approach técnico concreto','¿El gap cambia el entregable de negocio? → sugiere modificar PRD','Si el gap es solo técnico: lo absorbe con deuda técnica documentada','Identifica qué reutilizar del codebase vs construir desde cero','Define qué decisiones quedan abiertas para la fase de diseño'],
+    input:'exploration.md + Jira summary',
+    output:'proposal.md — approach, decisiones tomadas, deuda técnica, decisiones abiertas',
+    example:'Gap de 14 vs 24 meses: si Compliance tarda semanas, propone modificar el PRD a 14 meses y registra DT-01 "re-entrenar cuando llegue el historial". Regla: ¿cambia el entregable? → modifica PRD. ¿Solo implementación? → propose lo absorbe.' },
+  spec: { icon:'📋', name:'sdd-spec', role:'Requisitos formales y verificables — el QUÉ', accent:'#434ce4',
+    what:['Traduce la propuesta en Requisitos Funcionales (RF) y No Funcionales (RNF)','Define escenarios E2E con criterios de aceptación concretos','No describe implementación — describe comportamiento esperado y medible','Corre EN PARALELO con sdd-design (ambos dependen solo de proposal.md)','Los criterios de la spec son exactamente los que sdd-verify usará para auditar'],
+    input:'proposal.md',
+    output:'openspec/changes/{change}/specs/ — RF, RNF, escenarios E2E formales',
+    example:'Para mora temprana: RF-01 "AUC-ROC ≥ 0.75 en test set", RF-02 "inferencia batch < 4h", RNF-01 "pipeline determinístico dado mismo seed". E2E-01 "usuario con 3+ pagos en mora → clasificado alto riesgo".' },
+  design: { icon:'🏗️', name:'sdd-design', role:'Arquitectura técnica — el CÓMO', accent:'#434ce4',
+    what:['Traduce la propuesta en decisiones de implementación concretas y justificadas','Define el contrato de interfaces: inputs, outputs, schemas de datos','Elige tecnologías, frameworks y patrones con fundamento explícito','Corre EN PARALELO con sdd-spec (ambos dependen solo de proposal.md)','Las decisiones quedan justificadas para quienes lleguen después'],
+    input:'proposal.md',
+    output:'design.md — arquitectura, contratos de interfaces, decisiones justificadas',
+    example:'Para mora temprana: serving batch diario (latencia online inviable — justificado). Output: {user_id, score: float, risk_label: str, model_version: str}. Quien llegue en 6 meses entiende por qué batch sin preguntar.' },
+  tasks: { icon:'📝', name:'sdd-tasks', role:'Plan de implementación en fases y tareas concretas', accent:'#434ce4',
+    what:['Espera que AMBOS (spec y design) estén completos antes de correr','Genera checklist de tareas agrupadas en fases manejables','Cada tarea referencia qué RF o decisión de diseño implementa','El orquestador usará este plan para enviar batches a sdd-apply','Incluye sección de deuda técnica con criterios de trigger'],
+    input:'proposal.md + specs/ + design.md',
+    output:'tasks.md — checklist por fases con criterios de completitud',
+    example:'Para mora temprana: Fase 1 (Data & Features), Fase 2 (Modelo), Fase 3 (Serving). El orquestador envía Fase 1 a sdd-apply, pausa, pide aprobación, luego Fase 2.' },
+  apply: { icon:'⚡', name:'sdd-apply', role:'El único agente que escribe código de producción', accent:'#434ce4',
+    what:['El ÚNICO agente autorizado a escribir código — propiedad explícita','Recibe tareas en batches del orquestador (nunca todo el tasks.md)','Puede marcar [x] en tasks.md al completar cada tarea','Puede agregar "## Deviaciones" si algo cambió vs el diseño','Solo actualiza "## Interfaces / Contratos" en design.md para ajustes de schema'],
+    input:'proposal.md + specs/ + design.md + tasks.md + batch de tareas',
+    output:'Código + tasks.md con tareas marcadas [x] + Deviaciones si aplica',
+    example:'El orquestador envía: "Implementa Fase 1, tareas 1.1 a 1.3". sdd-apply implementa el pipeline reutilizando el feature store. Marca las 3 tareas como [x]. Si agrega un campo al schema, lo registra en Deviaciones — no reescribe design.md.' },
+  verify: { icon:'✅', name:'sdd-verify', role:'Auditoría formal de trazabilidad — no es code review', accent:'#1f8923',
+    what:['Verifica que lo implementado cumple cada requisito formal de la spec','Compara el contrato de output real vs el definido en design.md','Valida que las deviaciones registradas en tasks.md tienen justificación','Produce reporte por requisito: ✓ cumplido / ✗ incumplido / ⚠ parcial','No evalúa si el código es bueno — evalúa si el código es el correcto'],
+    input:'specs/ + design.md + tasks.md + código implementado',
+    output:'verify-report.md — estado por RF, RNF y escenario E2E',
+    example:'Para mora temprana: ✓ RF-01 AUC-ROC=0.79, ✓ RF-02 batch dentro de ventana, ⚠ RNF-01 reproducibilidad parcial (seed fijado en entrenamiento pero no en split), ✗ E2E-03 sin implementar.' },
+  archive: { icon:'📚', name:'sdd-archive', role:'El legado — el conocimiento queda, no las personas', accent:'#1f8923',
+    what:['Sincroniza specs del cambio hacia openspec/specs/ (conocimiento central)','El único agente que toca openspec/specs/ — propiedad exclusiva','Actualiza el índice del equipo con decisiones y contexto del cambio','Cualquier nuevo integrante entiende el historial sin preguntar','El conocimiento deja de vivir en cabezas y pasa a vivir en el repositorio'],
+    input:'verify-report.md + specs/ + tasks.md + proposal.md + design.md',
+    output:'openspec/specs/{domain}/spec.md actualizado — conocimiento central del equipo',
+    example:'Después de archivar: un nuevo data scientist lee openspec/specs/scoring/ y sabe qué modelos existen, por qué batch y no online, qué deuda técnica quedó — sin preguntarle a nadie.' }
+};
+
+function openModal(key) {
+  const a = AGENTS[key]; if (!a) return;
+  const body = document.getElementById('modal-body');
+  const hex = a.accent;
+  const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+  body.style.borderColor = `rgba(${r},${g},${b},0.3)`;
+  body.innerHTML = `
+    <div class="mh">
+      <span class="mh-icon">${a.icon}</span>
+      <div class="mh-text"><h2>${a.name}</h2><div class="mh-role" style="color:${a.accent}">${a.role}</div></div>
+      <button class="mh-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="ms"><div class="ms-title">Qué hace</div><ul>${a.what.map(w=>`<li>${w}</li>`).join('')}</ul></div>
+    <div class="ms"><div class="io-row">
+      <div class="io-box"><div class="io-box-label">Input</div><p>${a.input}</p></div>
+      <div class="io-box"><div class="io-box-label">Output</div><p>${a.output}</p></div>
+    </div></div>
+    <div class="ms"><div class="ex-box"><div class="ex-label">Ejemplo — Modelo de Mora Temprana · Credits</div><p>${a.example}</p></div></div>`;
+  document.getElementById('overlay').classList.add('open');
+}
+function closeModal() { document.getElementById('overlay').classList.remove('open'); }
+function closeOnBackdrop(e) { if (e.target === document.getElementById('overlay')) closeModal(); }
+
+let currentSlide = 0;
+const pages = [document.getElementById('page-1'), document.getElementById('page-2'), document.getElementById('page-3')];
+
+function goToSlide(n) {
+  if (n === currentSlide) return;
+  pages[currentSlide].classList.remove('active'); pages[currentSlide].classList.add('exit-left');
+  setTimeout(() => pages[currentSlide].classList.remove('exit-left'), 450);
+  pages[n].classList.add('active'); currentSlide = n;
+  document.getElementById('slide-counter').textContent = (n+1) + ' / 3';
+  document.querySelectorAll('.sdot').forEach((d,i) => d.classList.toggle('active', i===n));
+  if (n===1) setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(drawArrows)), 430);
+  else document.getElementById('arrows-svg').innerHTML = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); return; }
+  if (e.key === 'ArrowRight' && currentSlide < 2) goToSlide(currentSlide+1);
+  if (e.key === 'ArrowLeft'  && currentSlide > 0) goToSlide(currentSlide-1);
+});
+
+function drawArrows() {
+  const svg = document.getElementById('arrows-svg');
+  const orch = document.getElementById('orch-box').getBoundingClientRect();
+  const ox = orch.left + orch.width/2, oy = orch.bottom;
+  const ids = ['a-init','a-explore','a-propose','a-tasks','a-apply','a-verify','a-archive','a-parallel'];
+  const targets = ids.map(id => {
+    const el = document.getElementById(id); if (!el) return null;
+    const r = el.getBoundingClientRect(); return { x: r.left+r.width/2, y: r.top };
+  }).filter(Boolean).sort((a,b) => a.x-b.x);
+  const stroke = 'rgba(255,230,0,0.28)', head = 'rgba(255,230,0,0.55)';
+  let html = `<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="${head}"/></marker></defs>`;
+  targets.forEach((t,i) => {
+    const vg = t.y-oy;
+    const d = `M${ox},${oy} C${ox},${oy+vg*0.5} ${t.x},${t.y-vg*0.35} ${t.x},${t.y}`;
+    html += `<path class="flow-arrow" d="${d}" stroke="${stroke}" stroke-width="1.5" fill="none" marker-end="url(#arr)" data-delay="${(i*0.06).toFixed(2)}"/>`;
+  });
+  svg.innerHTML = html;
+  svg.querySelectorAll('.flow-arrow').forEach(p => {
+    const len = Math.ceil(p.getTotalLength())+10;
+    p.style.strokeDasharray = p.style.strokeDashoffset = len;
+    p.style.animationDelay = p.dataset.delay + 's';
+  });
+}
+window.addEventListener('resize', () => { if (currentSlide===1) drawArrows(); });
+</script>
+</body>
+</html>

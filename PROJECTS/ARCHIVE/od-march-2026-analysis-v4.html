@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OD Sellers — Marzo 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: #f7f8fa; color: #1a1a2e; font-size: 14px; line-height: 1.5; }
+
+/* ── NAV ── */
+.topnav {
+  position: sticky; top: 0; z-index: 200;
+  background: white;
+  border-bottom: 1px solid #e0e2ef;
+  display: flex; align-items: center;
+  padding: 0 48px; height: 48px; gap: 0;
+}
+.topnav a {
+  text-decoration: none; color: #646587; font-size: 13px; font-weight: 600;
+  padding: 0 18px; height: 48px; display: flex; align-items: center;
+  border-bottom: 3px solid transparent; transition: all .15s;
+}
+.topnav a:hover { color: #1a1a2e; }
+.topnav a.active, .topnav a:target { color: #1a1a2e; border-bottom-color: #1a1a2e; }
+.topnav .nav-flag { margin-right: 6px; }
+.nav-divider { width: 1px; height: 20px; background: #e0e2ef; margin: 0 8px; }
+
+/* ── COVER ── */
+.cover {
+  background: #1a1a2e; color: white;
+  padding: 52px 64px 44px;
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 32px;
+}
+.cover-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #ffe600; margin-bottom: 14px; }
+.cover-title { font-size: 42px; font-weight: 800; line-height: 1.1; margin-bottom: 10px; }
+.cover-subtitle { font-size: 16px; color: rgba(255,255,255,0.5); }
+.cover-meta { text-align: right; font-size: 11px; color: rgba(255,255,255,0.35); line-height: 2.2; }
+.cover-meta strong { color: rgba(255,255,255,0.55); display: block; font-size: 12px; }
+
+/* ── SITUATION ── */
+.situation {
+  background: #ffe600; padding: 16px 64px;
+  font-size: 15px; font-weight: 600; color: #1a1a2e; line-height: 1.45;
+}
+.situation span { font-weight: 400; color: #555; }
+
+/* ── SECTION WRAPPER ── */
+.section { max-width: 1100px; margin: 0 auto; padding: 52px 40px; }
+.section + .section { padding-top: 0; }
+.section-divider { border: none; border-top: 2px solid #e0e2ef; margin: 0 40px; }
+
+/* ── COUNTRY HEADER ── */
+.country-header {
+  padding: 36px 64px 0;
+  display: flex; align-items: center; gap: 20px;
+}
+.country-flag-big { font-size: 48px; }
+.country-header-text {}
+.country-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #9c9ebf; margin-bottom: 4px; }
+.country-headline { font-size: 24px; font-weight: 800; line-height: 1.2; color: #1a1a2e; }
+.country-headline .accent-mlb { color: #434ce4; }
+.country-headline .accent-mlm { color: #c9184a; }
+.country-headline .accent-mlc { color: #2d6a4f; }
+
+/* ── LABELS & TITLES ── */
+.section-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #9c9ebf; margin-bottom: 18px; }
+.finding-title { font-size: 19px; font-weight: 700; line-height: 1.3; margin-bottom: 6px; }
+.finding-lead { font-size: 13px; color: #646587; line-height: 1.55; max-width: 720px; margin-bottom: 24px; }
+
+/* ── TAKEAWAY GRID ── */
+.takeaway-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: #e0e2ef; border-radius: 12px; overflow: hidden; margin-bottom: 32px; }
+.takeaway-card { background: white; padding: 26px 22px; position: relative; }
+.takeaway-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; }
+.tk-green::before { background: #1a7a1e; }
+.tk-blue::before  { background: #434ce4; }
+.tk-orange::before { background: #d04000; }
+.takeaway-n { font-size: 10px; font-weight: 700; color: #9c9ebf; margin-bottom: 8px; }
+.takeaway-headline { font-size: 14px; font-weight: 700; line-height: 1.35; color: #1a1a2e; margin-bottom: 6px; }
+.takeaway-body { font-size: 12px; color: #646587; line-height: 1.5; }
+.takeaway-body strong { color: #1a1a2e; font-weight: 600; }
+
+/* ── KPI STRIP ── */
+.kpi-strip { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+.kpi { background: white; border-radius: 10px; padding: 16px 20px; border: 1px solid #e0e2ef; flex: 1; min-width: 150px; }
+.kpi-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #9c9ebf; margin-bottom: 6px; }
+.kpi-value { font-size: 26px; font-weight: 800; line-height: 1.1; color: #1a1a2e; margin-bottom: 3px; }
+.kpi-value.sm { font-size: 20px; }
+.kpi-delta { font-size: 12px; font-weight: 600; }
+.kpi-sub { font-size: 11px; color: #b0b2c0; margin-top: 2px; }
+.pos { color: #1a7a1e; }
+.neg { color: #c0001a; }
+.warn { color: #d04000; }
+
+/* ── CHARTS ── */
+.chart-wrap { background: white; border-radius: 12px; border: 1px solid #e0e2ef; padding: 24px 28px; }
+.chart-insight { font-size: 14px; font-weight: 700; color: #1a1a2e; margin-bottom: 3px; }
+.chart-desc { font-size: 11px; color: #9c9ebf; margin-bottom: 18px; }
+.charts-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+.charts-3col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+@media (max-width: 860px) { .charts-2col, .charts-3col, .takeaway-grid { grid-template-columns: 1fr; } .cover { flex-direction: column; padding: 36px 28px; } .country-header { padding: 28px 28px 0; } .topnav { padding: 0 16px; } }
+
+/* ── INSIGHT BOX ── */
+.insight-box { display: flex; gap: 12px; background: #fafbff; border: 1px solid #e0e2ef; border-left: 3px solid #434ce4; border-radius: 0 8px 8px 0; padding: 14px 16px; margin-top: 16px; }
+.insight-box.alert { border-left-color: #d04000; background: #fff9f5; }
+.insight-box.good  { border-left-color: #1a7a1e; background: #f5fdf5; }
+.insight-icon { font-size: 16px; flex-shrink: 0; }
+.insight-text { font-size: 13px; color: #444; line-height: 1.5; }
+.insight-text strong { color: #1a1a2e; }
+
+/* ── FOOTER ── */
+footer { border-top: 1px solid #e0e2ef; padding: 18px 64px; display: flex; justify-content: space-between; align-items: center; background: white; }
+footer img { height: 17px; opacity: 0.3; }
+.footer-text { font-size: 11px; color: #c0c2d0; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="topnav" id="topnav">
+  <a href="#overview">Overview</a>
+  <div class="nav-divider"></div>
+  <a href="#mlb"><span class="nav-flag">🇧🇷</span>Brasil MLB</a>
+  <a href="#mlm"><span class="nav-flag">🇲🇽</span>México MLM</a>
+  <a href="#mlc"><span class="nav-flag">🇨🇱</span>Chile MLC</a>
+</nav>
+
+<!-- COVER -->
+<div class="cover">
+  <div>
+    <div class="cover-eyebrow">Credit Analytics · Open Data Sellers</div>
+    <div class="cover-title">Análisis Mensual<br>Marzo 2026</div>
+    <div class="cover-subtitle">Overview regional + Deep dive por país</div>
+  </div>
+  <div class="cover-meta">
+    <strong>Fecha</strong>6 de abril de 2026
+    <strong>Período</strong>Mar-26 vs Feb-26 · YoY Mar-25
+    <strong>Mercados</strong>MLB · MLM · MLC
+    <strong>Audiencia</strong>C-Level
+  </div>
+</div>
+
+<!-- SITUATION -->
+<div class="situation">
+  El negocio Open Data crece en los tres mercados — Marzo cierra por encima de Febrero en todos los países.
+  <span>La pregunta estratégica es si estamos convirtiendo la base BAU disponible al ritmo correcto.</span>
+</div>
+
+<!-- ════════════════════════════════════════════ OVERVIEW ════════════════════ -->
+<div id="overview"></div>
+<div class="section">
+
+  <div class="section-label">Conclusiones principales</div>
+  <div class="takeaway-grid">
+    <div class="takeaway-card tk-green">
+      <div class="takeaway-n">01</div>
+      <div class="takeaway-headline">El negocio crece, pero el BAU nos corre por delante</div>
+      <div class="takeaway-body">OD Amount sube en los 3 mercados. El BAU crece más rápido que los usuarios OD en todos los países — la penetración cae YoY en todos. <strong>El techo potencial se amplía, pero no lo capturamos a la misma velocidad.</strong></div>
+    </div>
+    <div class="takeaway-card tk-blue">
+      <div class="takeaway-n">02</div>
+      <div class="takeaway-headline">MLM: la mayor oportunidad sin capturar</div>
+      <div class="takeaway-body">BAU de MLM casi se duplicó en un año (+99% YoY). Penetración cayó de 25% a 15%. <strong>~177K sellers con acceso a crédito sin haber originado en OD.</strong> El ticket ya es saludable — el limitante es la conversión.</div>
+    </div>
+    <div class="takeaway-card tk-orange">
+      <div class="takeaway-n">03</div>
+      <div class="takeaway-headline">MLC: CF requiere atención — declive sostenido 4 meses</div>
+      <div class="takeaway-body">CF lleva 4 meses seguidos cayendo desde su pico de Nov-25 (<strong>−64% en amount, −55% en usuarios</strong>). DE sostiene el total. La caída de penetración de Marzo es ruido de denominador — el fondo de CF no lo es.</div>
+    </div>
+  </div>
+
+  <!-- Overview comparative charts -->
+  <div class="charts-2col">
+    <div class="chart-wrap">
+      <div class="chart-insight">Penetración OD/BAU: caída sostenida en los 3 mercados</div>
+      <div class="chart-desc">% sellers BAU con originación OD · Oct-25 → Mar-26</div>
+      <canvas id="ov_pen" height="220"></canvas>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-insight">BAU crece más rápido que OD — el gap se amplía en MLM</div>
+      <div class="chart-desc">Índice base 100 = Oct-25 · BAU (línea punteada) vs OD Users (línea sólida)</div>
+      <canvas id="ov_gap" height="220"></canvas>
+    </div>
+  </div>
+
+</div>
+
+<hr class="section-divider">
+
+<!-- ════════════════════════════════════════════ MLB ════════════════════════ -->
+<div id="mlb"></div>
+<div class="country-header">
+  <span class="country-flag-big">🇧🇷</span>
+  <div class="country-header-text">
+    <div class="country-label">Deep Dive · Brasil · BRL</div>
+    <div class="country-headline">Marzo recupera tras estacionalidad de Q4 — <span class="accent-mlb">+36% YoY en amount</span></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="kpi-strip">
+    <div class="kpi">
+      <div class="kpi-label">OD Amount Mar-26</div>
+      <div class="kpi-value">R$479MM</div>
+      <div class="kpi-delta pos">+15.9% MoM · +36% YoY</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">OD Users</div>
+      <div class="kpi-value sm">783,785</div>
+      <div class="kpi-delta pos">+10.8% MoM · +14% YoY</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Penetración OD/BAU</div>
+      <div class="kpi-value sm">64.8%</div>
+      <div class="kpi-delta pos">+0.72pp MoM</div>
+      <div class="kpi-sub">vs 70.5% en Mar-25</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">LS · Nuevo producto</div>
+      <div class="kpi-value sm">R$5.2MM</div>
+      <div class="kpi-delta pos">+27.9% MoM</div>
+      <div class="kpi-sub">Lanzado Dic-2025</div>
+    </div>
+  </div>
+
+  <div class="charts-2col">
+    <div class="chart-wrap">
+      <div class="chart-insight">Composición OD: DE domina en usuarios, CF lidera en amount por ticket</div>
+      <div class="chart-desc">MM BRL · Oct-25 → Mar-26 · Stacked CF + DE + LS</div>
+      <canvas id="mlb_stack" height="220"></canvas>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-insight">La penetración cae por BAU más grande, no por pérdida de usuarios OD</div>
+      <div class="chart-desc">MLB: OD Users vs BAU en miles · Oct-25 → Mar-26</div>
+      <canvas id="mlb_bau" height="220"></canvas>
+    </div>
+  </div>
+
+  <div class="insight-box good">
+    <div class="insight-icon">💡</div>
+    <div class="insight-text">
+      <strong>Lectura correcta:</strong> MLB en tendencia saludable. La caída de penetración YoY (70.5% → 64.8%) refleja que el BAU creció +24% mientras los usuarios OD crecieron +14%. El numerador sube — el denominador sube más. Dic-Feb fueron meses estacionalmente bajos; Marzo confirma la recuperación. LS suma R$5MM en su tercer mes — señal de adopción temprana a monitorear.
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ════════════════════════════════════════════ MLM ════════════════════════ -->
+<div id="mlm"></div>
+<div class="country-header">
+  <span class="country-flag-big">🇲🇽</span>
+  <div class="country-header-text">
+    <div class="country-label">Deep Dive · México · MXN</div>
+    <div class="country-headline"><span class="accent-mlm">+140% YoY en amount</span> — impulsado por ticket, no por usuarios</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="kpi-strip">
+    <div class="kpi">
+      <div class="kpi-label">OD Amount Mar-26</div>
+      <div class="kpi-value sm">MXN 227MM</div>
+      <div class="kpi-delta pos">+12.3% MoM · +140% YoY</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">OD Users</div>
+      <div class="kpi-value sm">31,882</div>
+      <div class="kpi-delta pos">+16.1% MoM · +20% YoY</div>
+      <div class="kpi-sub">vs +140% en amount YoY</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Penetración OD/BAU</div>
+      <div class="kpi-value sm">15.3%</div>
+      <div class="kpi-delta pos">+0.97pp MoM ↑</div>
+      <div class="kpi-sub">vs 25.3% en Mar-25</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Oportunidad no capturada</div>
+      <div class="kpi-value sm">~177K</div>
+      <div class="kpi-delta warn">sellers sin originar OD</div>
+      <div class="kpi-sub">de 208K BAU total</div>
+    </div>
+  </div>
+
+  <div class="charts-2col">
+    <div class="chart-wrap">
+      <div class="chart-insight">El amount crece mucho más rápido que los usuarios — el ticket está creciendo</div>
+      <div class="chart-desc">Barras = OD Users (eje izq.) · Línea = OD Amount MXN MM (eje der.)</div>
+      <canvas id="mlm_diverge" height="220"></canvas>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-insight">BAU casi se duplicó en un año — la conversión no sigue el mismo ritmo</div>
+      <div class="chart-desc">MLM: BAU vs OD Users en miles · la brecha es la oportunidad</div>
+      <canvas id="mlm_gap" height="220"></canvas>
+    </div>
+  </div>
+
+  <div class="insight-box">
+    <div class="insight-icon">💡</div>
+    <div class="insight-text">
+      <strong>El recorrido existe y el perfil crediticio está probado.</strong> El ticket promedio de DE creció de MXN 2.4K a MXN 5.8K YoY — los sellers que acceden usan más el producto. Si MLM recuperara la penetración de Mar-25 (25%) sobre la base BAU actual (208K sellers), estaríamos hablando de <strong>~52K usuarios OD activos vs los 32K de hoy</strong>. La penetración subió +0.97pp MoM este mes — primera señal de recuperación en 6 meses.
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ════════════════════════════════════════════ MLC ════════════════════════ -->
+<div id="mlc"></div>
+<div class="country-header">
+  <span class="country-flag-big">🇨🇱</span>
+  <div class="country-header-text">
+    <div class="country-label">Deep Dive · Chile · CLP</div>
+    <div class="country-headline">Hipercrecimiento YoY — <span class="accent-mlc">CF requiere atención inmediata</span></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="kpi-strip">
+    <div class="kpi">
+      <div class="kpi-label">OD Amount Mar-26</div>
+      <div class="kpi-value sm">CLP 3.9B</div>
+      <div class="kpi-delta pos">+9.2% MoM · +792% YoY</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">CF Amount (alerta)</div>
+      <div class="kpi-value sm">CLP 288MM</div>
+      <div class="kpi-delta neg">−45.4% MoM · −64% vs pico</div>
+      <div class="kpi-sub">Pico: CLP 808MM (Nov-25)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">DE Amount</div>
+      <div class="kpi-value sm">CLP 3.6B</div>
+      <div class="kpi-delta pos">+18.6% MoM</div>
+      <div class="kpi-sub">Sostiene el crecimiento total</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Penetración Mar-26</div>
+      <div class="kpi-value sm">21.9%</div>
+      <div class="kpi-delta warn">−9pp MoM (efecto BAU)</div>
+      <div class="kpi-sub">BAU +45.5% en 1 mes</div>
+    </div>
+  </div>
+
+  <div class="charts-2col">
+    <div class="chart-wrap">
+      <div class="chart-insight">CF cae 4 meses seguidos — DE sostiene el total</div>
+      <div class="chart-desc">CLP MM · Oct-25 → Mar-26 · La divergencia entre CF y DE es la señal a investigar</div>
+      <canvas id="mlc_stack" height="220"></canvas>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-insight">CF: caída acelerada en usuarios — el pool se contrae mes a mes</div>
+      <div class="chart-desc">Usuarios CF y DE activos · Oct-25 → Mar-26</div>
+      <canvas id="mlc_users" height="220"></canvas>
+    </div>
+  </div>
+
+  <div class="insight-box alert">
+    <div class="insight-icon">⚠️</div>
+    <div class="insight-text">
+      <strong>Dos lecturas separadas para Marzo:</strong><br>
+      (1) La caída de penetración de −9pp MoM no es señal operativa — el BAU subió +45.5% por un evento de onboarding/migración. Los usuarios OD crecieron +3%. Sin ese evento, penetración hubiera sido ~31.9% (plana).<br>
+      (2) CF sí es una señal real: 4 meses de caída continua, de 737 usuarios en Nov-25 a 335 en Mar-26 (−55%). El total OD crece porque DE compensa, pero la dinámica de CF merece diagnóstico.
+    </div>
+  </div>
+</div>
+
+<footer>
+  <img src="data:image/png;base64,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" alt="MP">
+  <div class="footer-text">Credit Analytics · Análisis ad-hoc · Marzo 2026 · Confidencial</div>
+</footer>
+
+<script>
+Chart.register(ChartDataLabels);
+
+const M = ['Oct-25','Nov-25','Dic-25','Ene-26','Feb-26','Mar-26'];
+const G = '#f0f1f7';
+const last = i => i === M.length - 1;
+
+const base = {
+  responsive:true, maintainAspectRatio:true,
+  plugins:{
+    legend:{position:'top', labels:{font:{size:11},boxWidth:10,padding:10}},
+    datalabels:{display:false}
+  },
+  scales:{
+    x:{grid:{display:false}, ticks:{font:{size:10}}},
+    y:{grid:{color:G}, ticks:{font:{size:10}}}
+  }
+};
+
+// ── DATA ──────────────────────────────────────────────────────────────────
+const D = {
+  MLB_cf:  [213.53,173.75,142.10,155.58,146.30,175.44],
+  MLB_de:  [256.60,249.11,258.03,284.26,262.98,298.45],
+  MLB_ls:  [0,0,0.77,4.46,4.09,5.23],
+  MLB_od:  [801122,741870,697022,783088,707541,783785],
+  MLB_bau: [1235228,1183198,1122898,1188881,1103872,1209174],
+  MLB_pen: [64.86,62.70,62.07,65.87,64.10,64.82],
+
+  MLM_od_u:[26827,26983,26507,26373,27471,31882],
+  MLM_od_a:[172.07,188.40,199.76,188.26,202.06,226.81],
+  MLM_bau: [159834,167457,166732,186202,192119,208729],
+  MLM_pen: [16.78,16.11,15.90,14.16,14.30,15.27],
+
+  MLC_cf:  [343.93,808.30,563.25,608.39,525.85,287.52],
+  MLC_de:  [1704.12,1894.71,2242.82,3115.94,3052.55,3620.71],
+  MLC_cf_u:[308,737,486,607,534,335],
+  MLC_de_u:[3311,3579,3862,5178,5121,5489],
+  MLC_pen: [27.76,28.04,26.28,33.40,30.98,21.93],
+};
+
+const idx = arr => arr.map(v => Math.round(v / arr[0] * 100));
+const hilast = (arr, color, alpha=0.35) =>
+  arr.map((_,i) => last(i) ? color : color.replace(')',`,${alpha})`).replace('rgb','rgba'));
+
+// ── OVERVIEW: Penetración ────────────────────────────────────────────────
+new Chart('ov_pen', { type:'line', data:{ labels:M, datasets:[
+  {label:'MLB', data:D.MLB_pen, borderColor:'#434ce4', tension:.35, pointRadius:4, borderWidth:2.5, backgroundColor:'transparent'},
+  {label:'MLM', data:D.MLM_pen, borderColor:'#c9184a', tension:.35, pointRadius:4, borderWidth:2.5, backgroundColor:'transparent'},
+  {label:'MLC', data:D.MLC_pen, borderColor:'#2d6a4f', tension:.35, pointRadius:4, borderWidth:2.5, backgroundColor:'transparent', borderDash:[4,3]},
+]}, options:{...base, layout:{padding:{right:42}},
+  plugins:{...base.plugins, datalabels:{
+    display:ctx=>last(ctx.dataIndex), anchor:'end', align:'right', offset:6,
+    font:{size:11,weight:'700'},
+    formatter:v=>v.toFixed(1)+'%',
+    color:ctx=>['#434ce4','#c9184a','#2d6a4f'][ctx.datasetIndex]
+  }},
+  scales:{x:base.scales.x, y:{...base.scales.y, min:10, ticks:{callback:v=>v+'%',font:{size:10}}}}
+}});
+
+// ── OVERVIEW: BAU vs OD gap ───────────────────────────────────────────────
+new Chart('ov_gap', { type:'line', data:{ labels:M, datasets:[
+  {label:'MLB BAU',  data:idx(D.MLB_bau), borderColor:'rgba(67,76,228,0.4)',  borderDash:[4,2], tension:.3, pointRadius:3, borderWidth:1.5, backgroundColor:'transparent'},
+  {label:'MLB OD',   data:idx(D.MLB_od),  borderColor:'#434ce4',              tension:.3, pointRadius:3, borderWidth:2.5, backgroundColor:'transparent'},
+  {label:'MLM BAU',  data:idx(D.MLM_bau), borderColor:'rgba(201,24,74,0.4)',  borderDash:[4,2], tension:.3, pointRadius:3, borderWidth:1.5, backgroundColor:'transparent'},
+  {label:'MLM OD',   data:idx(D.MLM_od_u),borderColor:'#c9184a',              tension:.3, pointRadius:3, borderWidth:2.5, backgroundColor:'transparent'},
+]}, options:{...base, layout:{padding:{right:36}},
+  plugins:{...base.plugins, datalabels:{
+    display:ctx=>last(ctx.dataIndex)&&(ctx.datasetIndex===1||ctx.datasetIndex===3),
+    anchor:'end', align:'right', offset:6,
+    font:{size:10,weight:'700'}, formatter:v=>v,
+    color:ctx=>ctx.datasetIndex===1?'#434ce4':'#c9184a'
+  },
+  tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${ctx.raw} (base 100=Oct-25)`}}},
+  scales:{x:base.scales.x, y:{...base.scales.y, title:{display:true,text:'Índice (Oct-25 = 100)',font:{size:9},color:'#9c9ebf'}}}
+}});
+
+// ── MLB: Stack CF+DE+LS ───────────────────────────────────────────────────
+new Chart('mlb_stack', { type:'bar', data:{ labels:M, datasets:[
+  {label:'CF', data:D.MLB_cf, backgroundColor:M.map((_,i)=>last(i)?'#434ce4':'rgba(67,76,228,0.45)'), borderRadius:3, stack:'s'},
+  {label:'DE', data:D.MLB_de, backgroundColor:M.map((_,i)=>last(i)?'#009ee3':'rgba(0,158,227,0.45)'), borderRadius:3, stack:'s'},
+  {label:'LS', data:D.MLB_ls, backgroundColor:M.map((_,i)=>last(i)?'#1a7a1e':'rgba(26,122,30,0.45)'), borderRadius:3, stack:'s'},
+]}, options:{...base,
+  plugins:{...base.plugins, datalabels:{
+    display:ctx=>last(ctx.dataIndex)&&ctx.dataset.data[ctx.dataIndex]>5,
+    anchor:'center', align:'center', font:{size:10,weight:'700'}, color:'white',
+    formatter:v=>v.toFixed(0)
+  }},
+  scales:{x:base.scales.x, y:{...base.scales.y, stacked:true}}
+}});
+
+// ── MLB: BAU vs OD users ──────────────────────────────────────────────────
+new Chart('mlb_bau', { type:'line', data:{ labels:M, datasets:[
+  {label:'BAU (miles)', data:D.MLB_bau.map(v=>Math.round(v/1000)), borderColor:'rgba(67,76,228,0.4)', borderDash:[4,2], tension:.3, pointRadius:3, borderWidth:1.5, backgroundColor:'transparent'},
+  {label:'OD Users (miles)', data:D.MLB_od.map(v=>Math.round(v/1000)), borderColor:'#434ce4', tension:.3, pointRadius:4, borderWidth:2.5, backgroundColor:'rgba(67,76,228,0.06)', fill:true},
+]}, options:{...base,
+  plugins:{...base.plugins, datalabels:{
+    display:ctx=>last(ctx.dataIndex), anchor:'end', align:'top', offset:6,
+    font:{size:10,weight:'700'}, formatter:v=>v+'K',
+    color:ctx=>ctx.datasetIndex===0?'rgba(67,76,228,0.6)':'#434ce4'
+  }},
+  layout:{padding:{right:36, top:16}},
+  scales:{x:base.scales.x, y:{...base.scales.y, ticks:{callback:v=>v+'K',font:{size:10}}}}
+}});
+
+// ── MLM: Divergence users vs amount ──────────────────────────────────────
+new Chart('mlm_diverge', { type:'bar', data:{ labels:M, datasets:[
+  {
+    label:'OD Users', data:D.MLM_od_u,
+    backgroundColor:M.map((_,i)=>last(i)?'#c9184a':'rgba(201,24,74,0.25)'),
+    borderRadius:5, yAxisID:'y', order:2
+  },
+  {
+    label:'OD Amount (MXN MM)', data:D.MLM_od_a,
+    type:'line', borderColor:'#1a1a2e', backgroundColor:'transparent',
+    tension:.35, pointRadius:4, borderWidth:2.5, yAxisID:'y2', order:1
+  }
+]}, options:{...base,
+  plugins:{...base.plugins, datalabels:{
+    display:ctx=>ctx.datasetIndex===0&&last(ctx.dataIndex),
+    anchor:'end', align:'top', font:{size:10,weight:'700'},
+    formatter:v=>v.toLocaleString(), color:'#c9184a', offset:4
+  },
+  tooltip:{callbacks:{label:ctx=>ctx.datasetIndex===0?`Usuarios: ${ctx.raw.toLocaleString()}`:`Amount: MXN ${ctx.raw.toFixed(0)}MM`}}},
+  scales:{
+    x:base.scales.x,
+    y:{grid:{color:G}, position:'left',  ticks:{font:{size:9}}, title:{display:true,text:'Usuarios OD',font:{size:9},color:'#9c9ebf'}},
+    y2:{grid:{display:false},position:'right', ticks:{font:{size:9},callback:v=>v+'MM'}, title:{display:true,text:'Amount MXN MM',font:{size:9},color:'#555'}}
+  }
+}});
+
+// ── MLM: BAU vs OD gap ────────────────────────────────────────────────────
+new Chart('mlm_gap', { type:'line', data:{ labels:M, datasets:[
+  {label:'BAU (miles)', data:D.MLM_bau.map(v=>Math.round(v/1000)), borderColor:'rgba(201,24,74,0.35)', borderDash:[4,2], tension:.3, pointRadius:3, borderWidth:1.5, backgroundColor:'transparent'},
+  {label:'OD Users', data:D.MLM_od_u, borderColor:'#c9184a', tension:.3, pointRadius:4, borderWidth:2.5, backgroundColor:'rgba(201,24,74,0.06)', fill:false},
+]}, options:{...base, layout:{padding:{right:36,top:16}},
+  plugins:{...base.plugins, datalabels:{
+    display:ctx=>last(ctx.dataIndex),
+    anchor:'end', align:'top', offset:6,
+    font:{size:10,weight:'700'},
+    formatter:(v,ctx)=>ctx.datasetIndex===0?v+'K':v.toLocaleString(),
+    color:ctx=>ctx.datasetIndex===0?'rgba(201,24,74,0.5)':'#c9184a'
+  }},
+  scales:{x:base.scales.x, y:{...base.scales.y, ticks:{font:{size:10}}}}
+}});
+
+// ── MLC: CF vs DE stack ───────────────────────────────────────────────────
+new Chart('mlc_stack', { type:'bar', data:{ labels:M, datasets:[
+  {label:'CF', data:D.MLC_cf, backgroundColor:M.map((_,i)=>last(i)?'#434ce4':'rgba(67,76,228,0.45)'), borderRadius:3, stack:'s'},
+  {label:'DE', data:D.MLC_de, backgroundColor:M.map((_,i)=>last(i)?'#2d6a4f':'rgba(45,106,79,0.45)'), borderRadius:3, stack:'s'},
+]}, options:{...base,
+  plugins:{...base.plugins, datalabels:{
+    display:ctx=>last(ctx.dataIndex)&&ctx.dataset.data[ctx.dataIndex]>200,
+    anchor:'center', align:'center', font:{size:10,weight:'700'}, color:'white',
+    formatter:v=>v.toFixed(0)
+  }},
+  scales:{x:base.scales.x, y:{...base.scales.y, stacked:true, ticks:{font:{size:9}}}}
+}});
+
+// ── MLC: CF vs DE users ───────────────────────────────────────────────────
+new Chart('mlc_users', { type:'line', data:{ labels:M, datasets:[
+  {label:'CF usuarios', data:D.MLC_cf_u, borderColor:'#434ce4', tension:.3, pointRadius:5, borderWidth:2.5, backgroundColor:'transparent'},
+  {label:'DE usuarios', data:D.MLC_de_u, borderColor:'#2d6a4f', tension:.3, pointRadius:5, borderWidth:2.5, backgroundColor:'rgba(45,106,79,0.08)', fill:true},
+]}, options:{...base, layout:{padding:{right:36,top:16}},
+  plugins:{...base.plugins, datalabels:{
+    display:ctx=>last(ctx.dataIndex),
+    anchor:'end', align:ctx=>ctx.datasetIndex===0?'left':'right', offset:6,
+    font:{size:10,weight:'700'}, formatter:v=>v.toLocaleString(),
+    color:ctx=>ctx.datasetIndex===0?'#434ce4':'#2d6a4f'
+  }},
+  scales:{x:base.scales.x, y:{...base.scales.y, ticks:{font:{size:10}}}}
+}});
+
+// ── Active nav highlight on scroll ────────────────────────────────────────
+const sections = ['overview','mlb','mlm','mlc'];
+const navLinks = document.querySelectorAll('.topnav a');
+window.addEventListener('scroll', () => {
+  let current = 'overview';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 120) current = id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#'+current);
+  });
+});
+</script>
+</body>
+</html>

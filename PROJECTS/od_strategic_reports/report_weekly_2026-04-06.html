@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Data Sellers — Reporte Estratégico Semanal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1a1a2e;
+            line-height: 1.6;
+            background: #f5f5f5;
+        }
+        
+        .nav {
+            position: sticky;
+            top: 0;
+            background: #1a1a2e;
+            padding: 1rem 2rem;
+            z-index: 1000;
+            display: flex;
+            gap: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        
+        .nav a:hover {
+            color: #ffe600;
+        }
+        
+        .cover {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .eyebrow {
+            background: #ffe600;
+            color: #1a1a2e;
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cover h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .cover .meta {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 1rem;
+        }
+        
+        .situation {
+            background: #ffe600;
+            padding: 2rem;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        .section {
+            margin-bottom: 4rem;
+        }
+        
+        .section-header {
+            margin-bottom: 2rem;
+        }
+        
+        .country-flag {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-header .subhead {
+            font-size: 1rem;
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .takeaways {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .takeaway {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-left: 4px solid #009EE3;
+        }
+        
+        .takeaway h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #009EE3;
+            margin-bottom: 0.5rem;
+        }
+        
+        .takeaway p {
+            font-size: 0.95rem;
+            color: #333;
+        }
+        
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .kpi {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        
+        .kpi-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        
+        .kpi-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #009EE3;
+            margin-bottom: 0.5rem;
+        }
+        
+        .kpi-change {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+        
+        .kpi-change.positive {
+            color: #00c853;
+        }
+        
+        .kpi-change.negative {
+            color: #d32f2f;
+        }
+        
+        .kpi-change.neutral {
+            color: #666;
+        }
+        
+        .chart-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+        
+        .chart-container h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 1.5rem;
+        }
+        
+        .insight-box {
+            background: linear-gradient(135deg, #434ce4 0%, #009EE3 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .insight-box h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .insight-box p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+        
+        hr {
+            border: none;
+            border-top: 2px solid #e0e0e0;
+            margin: 3rem 0;
+        }
+        
+        .footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            .cover h1 {
+                font-size: 2rem;
+            }
+            
+            .nav {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            
+            .kpis {
+                grid-template-columns: 1fr;
+            }
+            
+            .takeaways {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="nav">
+    <a href="#overview">Overview</a>
+    <a href="#brasil">🇧🇷 Brasil MLB</a>
+    <a href="#mexico">🇲🇽 México MLM</a>
+    <a href="#chile">🇨🇱 Chile MLC</a>
+</nav>
+
+<div class="cover">
+    <div class="eyebrow">Reporte Estratégico Semanal</div>
+    <h1>Open Data Sellers</h1>
+    <div class="meta">
+        Semana 06 Abr – 12 Abr 2026<br>
+        Para: C-Level Leadership
+    </div>
+</div>
+
+<div class="situation">
+    Brasil acelera con expansión sostenida mientras México experimenta retracción en penetración que requiere intervención inmediata
+</div>
+
+<div class="container">
+    <section id="overview" class="section">
+        <div class="section-header">
+            <h2>Resumen Ejecutivo</h2>
+            <div class="subhead">Tres movimientos estratégicos que definen la semana</div>
+        </div>
+        
+        <div class="takeaways">
+            <div class="takeaway">
+                <h3>Brasil consolida liderazgo regional</h3>
+                <p>MLB crece +24.2% en originación OD con 219k sellers activos (+22.1%), impulsado por Dinero Express que aporta 85MM BRL. La expansión es rentable: ticket promedio estable en 601 BRL mientras penetración baja 6pp por crecimiento agresivo de BAU.</p>
+            </div>
+            
+            <div class="takeaway">
+                <h3>México requiere intervención urgente en penetración</h3>
+                <p>MLM sufre contracción -9.1% en usuarios OD y -3.2% en amount, con penetración cayendo de 16.9% a 11.2% (-5.7pp). El ticket sube +6.5% a 6,073 MXN señalando selectividad excesiva que sacrifica volumen por calidad.</p>
+            </div>
+            
+            <div class="takeaway">
+                <h3>Chile reactiva con foco en Crédito Fijo</h3>
+                <p>MLC logra +7.9% en originación OD con ticket promedio saltando +8.4% a 695k CLP. Crédito Fijo explota +220.6% en amount (322MM CLP) compensando caída -14.5% en Dinero Express. La estrategia premium está funcionando.</p>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <section id="brasil" class="section">
+        <div class="section-header">
+            <div class="country-flag">🇧🇷</div>
+            <h2>Brasil lidera expansión regional con crecimiento equilibrado en volumen y calidad</h2>
+            <div class="subhead">MLB · Semana 06–12 Abr 2026</div>
+        </div>
+        
+        <div class="kpis">
+            <div class="kpi">
+                <div class="kpi-label">OD Amount Total</div>
+                <div class="kpi-value">131.5MM</div>
+                <div class="kpi-change positive">+24.2% vs sem anterior (105.9MM)</div>
+            </div>
+            
+            <div class="kpi">
+                <div class="kpi-label">OD Users · Penetración</div>
+                <div class="kpi-value">218.8k</div>
+                <div class="kpi-change positive">+22.1% usuarios | 53.2% penetración (-6pp)</div>
+            </div>
+            
+            <div class="kpi">
+                <div class="kpi-label">Ticket Promedio</div>
+                <div class="kpi-value">601 BRL</div>
+                <div class="kpi-change positive">+1.7% vs sem anterior (591 BRL)</div>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <h3>Dinero Express domina la originación con 85MM BRL en la semana</h3>
+            <canvas id="chartBrasil"></canvas>
+        </div>
+        
+        <div class="insight-box">
+            <h3>💡 Implicancia Estratégica</h3>
+            <p>Brasil ha encontrado el equilibrio entre escala y rentabilidad. El crecimiento simultáneo en usuarios (+22%) y amount (+24%) con ticket estable indica que la máquina de originación está optimizada. La caída de penetración es saludable: refleja expansión agresiva de BAU (totalizador) más rápida que OD, señal de que el mercado total se está ampliando. Dinero Express es el motor con 85MM BRL (+28.4%). Prioridad: mantener momentum de DE y acelerar conversión de CF para capturar sellers premium que hoy representan solo 34% del amount OD.</p>
+        </div>
+    </section>
+
+    <hr>
+
+    <section id="mexico" class="section">
+        <div class="section-header">
+            <div class="country-flag">🇲🇽</div>
+            <h2>México enfrenta retracción crítica en usuarios mientras ticket premium crece</h2>
+            <div class="subhead">MLM · Semana 06–12 Abr 2026</div>
+        </div>
+        
+        <div class="kpis">
+            <div class="kpi">
+                <div class="kpi-label">OD Amount Total</div>
+                <div class="kpi-value">50.0MM</div>
+                <div class="kpi-change negative">-3.2% vs sem anterior (51.7MM)</div>
+            </div>
+            
+            <div class="kpi">
+                <div class="kpi-label">OD Users · Penetración</div>
+                <div class="kpi-value">8.2k</div>
+                <div class="kpi-change negative">-9.1% usuarios | 11.2% penetración (-5.7pp)</div>
+            </div>
+            
+            <div class="kpi">
+                <div class="kpi-label">Ticket Promedio</div>
+                <div class="kpi-value">6,073 MXN</div>
+                <div class="kpi-change positive">+6.5% vs sem anterior (5,703 MXN)</div>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <h3>Divergencia peligrosa: usuarios caen mientras ticket sube por selectividad excesiva</h3>
+            <canvas id="chartMexico"></canvas>
+        </div>
+        
+        <div class="insight-box">
+            <h3>💡 Implicancia Estratégica</h3>
+            <p>México está en zona de alerta roja. La caída simultánea de usuarios (-9.1%) y amount (-3.2%) con ticket subiendo +6.5% revela una estrategia no intencional de selectividad que está sacrificando volumen. La penetración colapsando de 16.9% a 11.2% (-5.7pp) indica pérdida de market share dentro del mismo pool de sellers activos (BAU creció +37%). Todos los productos sufren: CF -12.8% users, DE -9.0% users, LS +12.4% pero desde base ínfima (235 users). Acción inmediata requerida: revisar scoring/políticas de aprobación en DE (71% de amount) y reactivar conversión bottom-funnel. El crecimiento de ticket no compensa la pérdida de escala.</p>
+        </div>
+    </section>
+
+    <hr>
+
+    <section id="chile" class="section">
+        <div class="section-header">
+            <div class="country-flag">🇨🇱</div>
+            <h2>Chile pivotea exitosamente hacia Crédito Fijo con explosión de 220% en amount</h2>
+            <div class="subhead">MLC · Semana 06–12 Abr 2026</div>
+        </div>
+        
+        <div class="kpis">
+            <div class="kpi">
+                <div class="kpi-label">OD Amount Total</div>
+                <div class="kpi-value">1,141MM</div>
+                <div class="kpi-change positive">+7.9% vs sem anterior (1,057MM)</div>
+            </div>
+            
+            <div class="kpi">
+                <div class="kpi-label">OD Users · Penetración</div>
+                <div class="kpi-value">1.6k</div>
+                <div class="kpi-change negative">-0.5% usuarios | 23.9% penetración (-2.4pp)</div>
+            </div>
+            
+            <div class="kpi">
+                <div class="kpi-label">Ticket Promedio</div>
+                <div class="kpi-value">694.7k CLP</div>
+                <div class="kpi-change positive">+8.4% vs sem anterior (640.8k CLP)</div>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <h3>Crédito Fijo triplica su originación mientras Dinero Express retrocede</h3>
+            <canvas id="chartChile"></canvas>
+        </div>
+        
+        <div class="insight-box">
+            <h3>💡 Implicancia Estratégica</h3>
+            <p>Chile está ejecutando una estrategia premium claramente definida. El salto de CF a 322MM CLP (+220.6%) con solo 270 users (+181%) señala focalización en sellers de alto valor con tickets gigantes (~1.2MM CLP). Esto compensa holgadamente la caída de DE (-14.5% en amount, -10.1% en users) que aporta 818MM pero con 1,405 transacciones de menor ticket. El resultado neto es positivo: +7.9% en originación total con ticket promedio subiendo +8.4% a 695k CLP. La penetración cae solo -2.4pp (vs -5.7pp en México) porque BAU crece moderadamente +9.4%. Próximo paso: escalar CF sin canibalizar DE — hay espacio para crecer ambos productos en paralelo si se segmenta bien.</p>
+        </div>
+    </section>
+</div>
+
+<div class="footer">
+    Fuente: BT_MP_CREDITS_CREDIT_DETAIL | Semana 06/04–12/04/2026 | Generado: 2026-04-13 | Análisis automático
+</div>
+
+<script>
+Chart.register(ChartDataLabels);
+
+// Brasil - Stacked Bar CF+DE+LS
+const ctxBrasil = document.getElementById('chartBrasil').getContext('2d');
+new Chart(ctxBrasil, {
+    type: 'bar',
+    data: {
+        labels: ['Sem 30 Mar–05 Abr', 'Sem 06 Abr–12 Abr'],
+        datasets: [
+            {
+                label: 'Crédito Fijo',
+                data: [38.56, 45.23],
+                backgroundColor: 'rgba(0, 158, 227, 0.3)',
+                borderColor: 'rgba(0, 158, 227, 1)',
+                borderWidth: 2
+            },
+            {
+                label: 'Dinero Express',
+                data: [66.06, 84.83],
+                backgroundColor: 'rgba(67, 76, 228, 0.3)',
+                borderColor: 'rgba(67, 76, 228, 1)',
+                borderWidth: 2
+            },
+            {
+                label: 'Línea Seller',
+                data: [1.22, 1.46],
+                backgroundColor: 'rgba(255, 230, 0, 0.3)',
+                borderColor: 'rgba(255, 230, 0, 1)',
+                borderWidth: 2
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        aspectRatio: 2.5,
+        scales: {
+            x: {
+                stacked: true,
+                grid: { display: false }
+            },
+            y: {
+                stacked: true,
+                beginAtZero: true,
+                ticks: {
+                    callback: function(value) {
+                        return value + 'MM';
+                    }
+                },
+                title: {
+                    display: true,
+                    text: 'Amount (MM BRL)'
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                position: 'bottom'
+            },
+            datalabels: {
+                display: false
+            },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        return context.dataset.label + ': ' + context.parsed.y.toFixed(2) + 'MM BRL';
+                    }
+                }
+            }
+        }
+    }
+});
+
+// México - Combo: Bars (Users) + Line (Amount)
+const ctxMexico = document.getElementById('chartMexico').getContext('2d');
+new Chart(ctxMexico, {
+    type: 'bar',
+    data: {
+        labels: ['Sem 30 Mar–05 Abr', 'Sem 06 Abr–12 Abr'],
+        datasets: [
+            {
+                label: 'OD Users',
+                data: [9069, 8242],
+                backgroundColor: ['rgba(0, 158, 227, 0.3)', 'rgba(0, 158, 227, 1)'],
+                borderColor: 'rgba(0, 158, 227, 1)',
+                borderWidth: 2,
+                yAxisID: 'y'
+            },
+            {
+                label: 'OD Amount (MM MXN)',
+                data: [51.72, 50.05],
+                type: 'line',
+                borderColor: 'rgba(211, 47, 47, 1)',
+                backgroundColor: 'rgba(211, 47, 47, 0.1)',
+                borderWidth: 3,
+                yAxisID: 'y1',
+                tension: 0.3,
+                pointRadius: 5,
+                pointBackgroundColor: 'rgba(211, 47, 47, 1)'
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        aspectRatio: 2.5,
+        scales: {
+            y: {
+                type: 'linear',
+                position: 'left',
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'OD Users'
+                }
+            },
+            y1: {
+                type: 'linear',
+                position: 'right',
+                beginAtZero: true,
+                grid: {
+                    drawOnChartArea: false
+                },
+                title: {
+                    display: true,
+                    text: 'OD Amount (MM MXN)'
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                position: 'bottom'
+            },
+            datalabels: {
+                display: false
+            }
+        }
+    }
+});
+
+// Chile - Stacked Bar CF+DE (LS desaparece por 0)
+const ctxChile = document.getElementById('chartChile').getContext('2d');
+new Chart(ctxChile, {
+    type: 'bar',
+    data: {
+        labels: ['Sem 30 Mar–05 Abr', 'Sem 06 Abr–12 Abr'],
+        datasets: [
+            {
+                label: 'Crédito Fijo',
+                data: [100.52, 322.24],
+                backgroundColor: 'rgba(0, 158, 227, 0.3)',
+                borderColor: 'rgba(0, 158, 227, 1)',
+                borderWidth: 2
+            },
+            {
+                label: 'Dinero Express',
+                data: [956.77, 818.49],
+                backgroundColor: 'rgba(67, 76, 228, 0.3)',
+                borderColor: 'rgba(67, 76, 228, 1)',
+                borderWidth: 2
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        aspectRatio: 2.5,
+        scales: {
+            x: {
+                stacked: true,
+                grid: { display: false }
+            },
+            y: {
+                stacked: true,
+                beginAtZero: true,
+                ticks: {
+                    callback: function(value) {
+                        return value + 'MM';
+                    }
+                },
+                title: {
+                    display: true,
+                    text: 'Amount (MM CLP)'
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                position: 'bottom'
+            },
+            datalabels: {
+                display: false
+            },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        return context.dataset.label + ': ' + context.parsed.y.toFixed(2) + 'MM CLP';
+                    }
+                }
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

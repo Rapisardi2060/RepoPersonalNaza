@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roadmap Resumen</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f6fa;color:#1a1a2e;font-size:13px}
+.top-bar{background:#1a1a2e;color:#fff;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.top-bar h1{font-size:15px;font-weight:600;letter-spacing:.3px}
+.top-right{display:flex;align-items:center;gap:10px}
+.sync-btn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:5px 12px;font-size:12px;font-weight:500;cursor:pointer;transition:background .15s}
+.sync-btn:hover{background:rgba(255,255,255,.22)}
+.sync-lbl{font-size:10px;opacity:.5;white-space:nowrap}
+.save-indicator{font-size:11px;opacity:.7}
+.save-indicator.saved{color:#4ade80;opacity:1}
+.save-indicator.saving{color:#facc15;opacity:1}
+.save-indicator.error{color:#f87171;opacity:1}
+.container{padding:20px;max-width:1100px;margin:0 auto}
+.section-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#64748b;margin:24px 0 10px;padding-left:4px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:24px}
+thead tr{background:#f1f5f9}
+th{padding:9px 12px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:#64748b;text-align:left;white-space:nowrap}
+th:not(:first-child){text-align:center}
+td{padding:0;border-top:1px solid #e2e8f0;vertical-align:middle}
+td.lbl{padding:10px 12px;font-weight:600;font-size:13px;color:#1e293b;white-space:nowrap;min-width:180px}
+.sem-cell{text-align:center;width:72px}
+.circle{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid #e2e8f0;vertical-align:middle;cursor:pointer}
+.circle.verde{background:#22c55e;border-color:#16a34a}
+.circle.amarillo{background:#eab308;border-color:#ca8a04}
+.circle.rojo{background:#ef4444;border-color:#dc2626}
+.circle.none{background:#e2e8f0;border-color:#cbd5e1}
+.status-cell{width:220px;padding:6px 10px}
+.status-edit{min-height:28px;padding:5px 8px;border:1px solid transparent;border-radius:6px;font-size:12px;color:#334155;outline:none;width:100%;transition:border .15s}
+.status-edit:hover{border-color:#e2e8f0;background:#f8fafc}
+.status-edit:focus{border-color:#94a3b8;background:#fff}
+.status-edit:empty:before{content:attr(data-ph);color:#94a3b8}
+.q-cell{text-align:center;width:90px;padding:6px 4px}
+.svg-flag{display:inline-block;width:22px;height:14px;overflow:hidden;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+.svg-flag svg{width:100%;height:100%;display:block}
+.flag-trigger{display:flex;justify-content:center;align-items:center;gap:3px;flex-wrap:wrap;min-height:24px;cursor:pointer;border:1px solid transparent;border-radius:6px;padding:3px 6px;transition:border .15s}
+.flag-trigger:hover{border-color:#e2e8f0;background:#f8fafc}
+.flag-ph{color:#cbd5e1;font-size:16px;line-height:1}
+.portal-dd{display:none;position:absolute;background:#fff;border:1px solid #e2e8f0;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.12);padding:6px;z-index:1000;pointer-events:all}
+.portal-dd.open{display:block}
+.flag-opt{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.flag-opt:hover{background:#f1f5f9}
+.flag-opt.selected{background:#eff6ff}
+.flag-chk{margin-left:auto;color:#3b82f6;font-size:13px;opacity:0}
+.flag-opt.selected .flag-chk{opacity:1}
+.tr-odd{background:#fafafa}
+.sem-opt-row{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;cursor:pointer;font-size:12px;white-space:nowrap}
+.sem-opt-row:hover{background:#f1f5f9}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <h1>Roadmap Resumen &#8212; Modelos &amp; Iniciativas</h1>
+  <div class="top-right">
+    <span class="sync-lbl" id="sync-lbl">Sincronizado 2-jun-2026</span>
+    <button class="sync-btn" id="sync-btn">&#8635; Sync desde completo</button>
+    <div class="save-indicator" id="save-indicator">Cargando...</div>
+  </div>
+</div>
+<div class="container" id="main"></div>
+<script>
+/* ── baked state (auto-generated — no editar) ── */
+var BAKED_STATE = {
+  "cp-ei-semaforo":   "verde",
+  "cp-ei-q2":         "ar",
+  "cp-ei-q3":         "br,mx",
+  "cp-ei-status":     "On track — lanzado AR en Q2, BR+MX en Q3",
+  "cp-cha-semaforo":  "verde",
+  "cp-cha-q2":        "ar",
+  "cp-cha-q3":        "br,mx",
+  "cp-cha-q4":        "ar,br,mx,cl",
+  "cp-cha-2027":      "br,mx,cl",
+  "cp-cha-status":    "Rollout progresivo — AR Q2, BR+MX Q3, todos Q4",
+  "cp-grafo-semaforo":"verde",
+  "cp-grafo-q4":      "mx,cl",
+  "cp-grafo-2027":    "ar,br",
+  "cp-grafo-status":  "Inicio Q4 MX+CL, expansión AR+BR en 2027",
+  "cp-fund-semaforo": "none",
+  "cp-fund-q3":       "ar,br,mx",
+  "cp-fund-status":   "Desarrollo en curso — AR+BR+MX Q3",
+  "tr-ei-semaforo":   "amarillo",
+  "tr-ei-q3":         "br,mx",
+  "tr-ei-status":     "En revisión — BR+MX Q3",
+  "tr-cha-semaforo":  "verde",
+  "tr-cha-q3":        "br,mx",
+  "tr-cha-q4":        "ar,br,mx,cl",
+  "tr-cha-status":    "BR+MX Q3 → todos Q4",
+  "tr-grafo-semaforo":"verde",
+  "tr-grafo-q2":      "ar",
+  "tr-grafo-q3":      "br,mx",
+  "tr-grafo-q4":      "cl",
+  "tr-grafo-status":  "AR Q2, BR+MX Q3, CL Q4",
+  "tr-fund-semaforo": "verde",
+  "tr-fund-q3":       "ar,br,mx",
+  "tr-fund-status":   "AR+BR+MX Q3"
+};
+
+/* ── data ── */
+var FLAGS = {
+  ar: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2"><rect width="3" height="2" fill="#74ACDF"/><rect width="3" height="0.667" y="0.667" fill="#fff"/><circle cx="1.5" cy="1" r="0.18" fill="#F6B40E"/></svg>',
+  br: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 3"><rect width="4" height="3" fill="#009C3B"/><polygon points="2,0.28 3.85,1.5 2,2.72 0.15,1.5" fill="#FFDF00"/><circle cx="2" cy="1.5" r="0.62" fill="#002776"/></svg>',
+  mx: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2"><rect width="1" height="2" fill="#006847"/><rect width="1" height="2" x="1" fill="#fff"/><rect width="1" height="2" x="2" fill="#CE1126"/></svg>',
+  cl: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2"><rect width="3" height="2" fill="#D52B1E"/><rect width="3" height="1" fill="#fff"/><rect width="1" height="1" fill="#0039A6"/><polygon points="0.5,0.18 0.6,0.46 0.9,0.46 0.66,0.63 0.75,0.91 0.5,0.74 0.25,0.91 0.34,0.63 0.1,0.46 0.4,0.46" fill="#fff"/></svg>'
+};
+var COUNTRIES   = [{id:'ar',name:'Argentina'},{id:'br',name:'Brasil'},{id:'mx',name:'México'},{id:'cl',name:'Chile'}];
+var Q_COLS      = ['q2','q3','q4','2027'];
+var SEM_OPTS    = ['none','verde','amarillo','rojo'];
+var SEM_LABEL   = {none:'Sin definir',verde:'Verde',amarillo:'Amarillo',rojo:'Rojo'};
+var SECTIONS    = [{id:'cp',label:'Card Payments'},{id:'tr',label:'Transfers'}];
+var INITIATIVES = [
+  {id:'ei',    label:'Estimador de Ingresos'},
+  {id:'cha',   label:'Modelos CHA / BHV'},
+  {id:'grafo', label:'Modelos Grafo'},
+  {id:'fund',  label:'Modelo Fundacional'}
+];
+
+var currentState = {}, lastUpdatedAt = null, saveTimer = null;
+var semRefs = {}, statusRefs = {}, flagAppliers = {};
+
+function mkFlag(id) {
+  var s = document.createElement('span');
+  s.className = 'svg-flag';
+  s.innerHTML = FLAGS[id];
+  return s;
+}
+
+var portal = document.createElement('div');
+portal.style.cssText = 'position:absolute;top:0;left:0;width:0;height:0;overflow:visible;z-index:9999;pointer-events:none;';
+document.body.appendChild(portal);
+
+function closeAll() {
+  portal.querySelectorAll('.portal-dd.open').forEach(function(d){ d.classList.remove('open'); });
+}
+document.addEventListener('click', closeAll);
+
+function showDD(dd, trigger) {
+  closeAll();
+  portal.appendChild(dd);
+  var r = trigger.getBoundingClientRect();
+  dd.style.top  = (r.bottom + (window.scrollY  || 0) + 3) + 'px';
+  dd.style.left = (r.left   + (window.scrollX  || 0))     + 'px';
+  dd.classList.add('open');
+}
+
+function buildSem(cell, rowKey) {
+  var btn = document.createElement('div');
+  btn.className = 'circle none';
+  var dd = document.createElement('div');
+  dd.className = 'portal-dd';
+  SEM_OPTS.forEach(function(opt) {
+    var row = document.createElement('div');
+    row.className = 'sem-opt-row';
+    var dot = document.createElement('span');
+    dot.className = 'circle ' + opt;
+    dot.style.cursor = 'default';
+    var lbl = document.createElement('span');
+    lbl.textContent = SEM_LABEL[opt];
+    row.appendChild(dot);
+    row.appendChild(lbl);
+    row.addEventListener('click', function(e) {
+      e.stopPropagation();
+      btn.className = 'circle ' + opt;
+      currentState[rowKey + '-semaforo'] = opt;
+      closeAll();
+      scheduleSave();
+    });
+    dd.appendChild(row);
+  });
+  btn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    var isOpen = dd.classList.contains('open');
+    closeAll();
+    if (!isOpen) showDD(dd, btn);
+  });
+  cell.appendChild(btn);
+  semRefs[rowKey] = btn;
+}
+
+function buildStatus(cell, stateKey) {
+  var d = document.createElement('div');
+  d.className = 'status-edit';
+  d.contentEditable = 'true';
+  d.setAttribute('data-ph', 'Escribir...');
+  d.addEventListener('input', function() {
+    currentState[stateKey] = d.innerText;
+    scheduleSave();
+  });
+  cell.appendChild(d);
+  statusRefs[stateKey] = d;
+}
+
+function buildFlags(cell, stateKey) {
+  var trigger = document.createElement('div');
+  trigger.className = 'flag-trigger';
+  var selected = [];
+  var dd = document.createElement('div');
+  dd.className = 'portal-dd';
+  var optEls = COUNTRIES.map(function(country) {
+    var opt = document.createElement('div');
+    opt.className = 'flag-opt';
+    opt.appendChild(mkFlag(country.id));
+    var nm = document.createElement('span');
+    nm.textContent = country.name;
+    opt.appendChild(nm);
+    var ck = document.createElement('span');
+    ck.className = 'flag-chk';
+    ck.textContent = '✓';
+    opt.appendChild(ck);
+    opt.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var idx = selected.indexOf(country.id);
+      if (idx === -1) { selected.push(country.id); opt.classList.add('selected'); }
+      else            { selected.splice(idx, 1);   opt.classList.remove('selected'); }
+      renderTrig();
+      currentState[stateKey] = selected.join(',');
+      scheduleSave();
+    });
+    dd.appendChild(opt);
+    return opt;
+  });
+
+  function renderTrig() {
+    trigger.innerHTML = '';
+    if (!selected.length) {
+      var ph = document.createElement('span');
+      ph.className = 'flag-ph';
+      ph.textContent = '—';
+      trigger.appendChild(ph);
+    } else {
+      selected.forEach(function(id) {
+        var m = COUNTRIES.find(function(x){ return x.id === id; });
+        if (m) trigger.appendChild(mkFlag(m.id));
+      });
+    }
+  }
+
+  function apply(val) {
+    selected = val ? val.split(',').filter(Boolean) : [];
+    optEls.forEach(function(el, i) {
+      el.classList.toggle('selected', selected.indexOf(COUNTRIES[i].id) !== -1);
+    });
+    renderTrig();
+  }
+
+  trigger.addEventListener('click', function(e) {
+    e.stopPropagation();
+    var isOpen = dd.classList.contains('open');
+    closeAll();
+    if (!isOpen) showDD(dd, trigger);
+  });
+  cell.appendChild(trigger);
+  renderTrig();
+  return apply;
+}
+
+function buildTable(sec) {
+  var wrap = document.createElement('div');
+  var title = document.createElement('div');
+  title.className   = 'section-title';
+  title.textContent = sec.label;
+  wrap.appendChild(title);
+  var table  = document.createElement('table');
+  var thead  = document.createElement('thead');
+  var trHead = document.createElement('tr');
+  ['Iniciativa','Semáforo','Status / ETA','Q2','Q3','Q4','2027'].forEach(function(h) {
+    var th = document.createElement('th');
+    th.textContent = h;
+    trHead.appendChild(th);
+  });
+  thead.appendChild(trHead);
+  table.appendChild(thead);
+  var tbody = document.createElement('tbody');
+  INITIATIVES.forEach(function(init, ii) {
+    var rowKey = sec.id + '-' + init.id;
+    var tr = document.createElement('tr');
+    if (ii % 2 === 1) tr.className = 'tr-odd';
+    var tdL = document.createElement('td');
+    tdL.className   = 'lbl';
+    tdL.textContent = init.label;
+    tr.appendChild(tdL);
+    var tdSem = document.createElement('td');
+    tdSem.className = 'sem-cell';
+    buildSem(tdSem, rowKey);
+    tr.appendChild(tdSem);
+    var tdSt = document.createElement('td');
+    tdSt.className = 'status-cell';
+    buildStatus(tdSt, rowKey + '-status');
+    tr.appendChild(tdSt);
+    Q_COLS.forEach(function(q) {
+      var tdF = document.createElement('td');
+      tdF.className = 'q-cell';
+      flagAppliers[rowKey + '-' + q] = buildFlags(tdF, rowKey + '-' + q);
+      tr.appendChild(tdF);
+    });
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  wrap.appendChild(table);
+  return wrap;
+}
+
+var container = document.getElementById('main');
+SECTIONS.forEach(function(sec){ container.appendChild(buildTable(sec)); });
+
+/* ── state ── */
+function setInd(msg, cls) {
+  var el = document.getElementById('save-indicator');
+  el.textContent = msg;
+  el.className   = 'save-indicator ' + (cls || '');
+}
+
+function applyState(state) {
+  Object.keys(state).forEach(function(key) {
+    var val = state[key];
+    if (key.endsWith('-semaforo')) {
+      var b = semRefs[key.replace('-semaforo', '')];
+      if (b) b.className = 'circle ' + (val || 'none');
+    } else if (key.endsWith('-status')) {
+      var d = statusRefs[key];
+      if (d) d.innerText = val || '';
+    } else if (flagAppliers[key]) {
+      flagAppliers[key](val);
+    }
+  });
+}
+
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  setInd('Guardando...', 'saving');
+  saveTimer = setTimeout(saveState, 700);
+}
+
+async function saveState() {
+  if (!window.GRID || !window.GRID.state) { setInd('Guardado ✓', 'saved'); return; }
+  try {
+    await window.GRID.state.set(currentState, lastUpdatedAt);
+    setInd('Guardado ✓', 'saved');
+    var r = await window.GRID.state.get();
+    lastUpdatedAt = r.updated_at;
+  } catch(e) {
+    if (e && e.status === 409) {
+      var r2 = await window.GRID.state.get();
+      lastUpdatedAt = r2.updated_at;
+      currentState  = Object.assign({}, r2.state, currentState);
+      await window.GRID.state.set(currentState, lastUpdatedAt);
+      setInd('Guardado ✓', 'saved');
+    }
+  }
+}
+
+async function loadState() {
+  /* 1. try GRID.state (handles edits made after last sync) */
+  if (window.GRID && window.GRID.state) {
+    try {
+      var r = await window.GRID.state.get();
+      if (r && r.state && Object.keys(r.state).length > 0) {
+        lastUpdatedAt = r.updated_at;
+        currentState  = Object.assign({}, r.state);
+        applyState(currentState);
+        setInd('Listo ✓', 'saved');
+        return;
+      }
+    } catch(e) { /* fall through to baked state */ }
+  }
+  /* 2. first load or GRID.state unavailable — use baked state and seed */
+  currentState = Object.assign({}, BAKED_STATE);
+  applyState(currentState);
+  setInd('Listo ✓', 'saved');
+  /* seed GRID.state so future loads are editable */
+  if (window.GRID && window.GRID.state) {
+    try {
+      await window.GRID.state.set(currentState, null);
+      var r2 = await window.GRID.state.get();
+      lastUpdatedAt = r2.updated_at;
+    } catch(e) { /* ignore */ }
+  }
+}
+
+/* ── sync button (server-side via Claude) ── */
+document.getElementById('sync-btn').addEventListener('click', function() {
+  var btn = document.getElementById('sync-btn');
+  btn.textContent = 'Pedí a Claude: "sync resumen"';
+  setTimeout(function(){ btn.textContent = '↻ Sync desde completo'; }, 3000);
+});
+
+loadState();
+</script>
+</body>
+</html>

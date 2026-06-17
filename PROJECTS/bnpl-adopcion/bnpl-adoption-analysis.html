@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BNPL Adoption Analysis — Open Data Individuals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --brand-yellow:#ffe600; --brand-blue:#5c70fa;
+    --text-primary:#f4f5f5; --text-secondary:#83868d; --text-disabled:#555870;
+    --bg-page:#181a1f; --bg-card:#1f2228; --bg-card2:#252930;
+    --border:#30333b;
+    --positive:#50d853; --positive-bg:rgba(80,216,83,.12);
+    --caution:#ff9d47;  --caution-bg:rgba(255,157,71,.12);
+    --negative:#fb5067; --negative-bg:rgba(251,80,103,.12);
+    --info:#5c70fa;     --info-bg:rgba(92,112,250,.12);
+    --neutral:#83868d;  --neutral-bg:rgba(131,134,141,.12);
+    --shadow:0 2px 12px rgba(0,0,0,.35);
+    --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:16px}
+  body{font-family:var(--font);background:var(--bg-page);color:var(--text-primary);min-height:100vh;line-height:1.5}
+
+  /* ── Navbar ── */
+  .navbar{background:var(--brand-yellow);height:52px;display:flex;align-items:center;padding:0 32px;gap:16px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  .navbar img{height:26px}
+  .navbar-title{font-size:.875rem;font-weight:700;color:#1a1a2e;border-left:2px solid rgba(0,0,0,.2);padding-left:16px;line-height:1.2}
+  .navbar-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+  .navbar-badge{background:rgba(0,0,0,.12);color:#1a1a2e;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:9999px}
+
+  /* ── Site Toggle ── */
+  .site-bar{background:var(--bg-card);border-bottom:1px solid var(--border);padding:10px 32px;display:flex;align-items:center;gap:12px;position:sticky;top:52px;z-index:99}
+  .site-label{font-size:.75rem;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.05em}
+  .site-toggle{display:flex;background:var(--bg-page);border:1px solid var(--border);border-radius:9999px;padding:3px;gap:2px}
+  .site-btn{background:none;border:none;color:var(--text-secondary);font-family:var(--font);font-size:.8125rem;font-weight:700;padding:5px 18px;border-radius:9999px;cursor:pointer;transition:all .15s;white-space:nowrap}
+  .site-btn.active{background:var(--brand-yellow);color:#1a1a2e}
+  .site-btn:not(.active):hover{color:var(--text-primary)}
+  .site-flag{font-size:1rem}
+  .site-diff-badge{background:var(--info-bg);color:var(--info);border:1px solid rgba(92,112,250,.25);border-radius:9999px;font-size:.6875rem;font-weight:600;padding:2px 10px}
+
+  /* ── Tab nav ── */
+  .tab-nav{background:var(--bg-card);border-bottom:1px solid var(--border);display:flex;padding:0 32px;gap:4px;position:sticky;top:100px;z-index:98}
+  .tab-btn{background:none;border:none;color:var(--text-secondary);font-family:var(--font);font-size:.875rem;font-weight:600;padding:14px 20px;cursor:pointer;border-bottom:3px solid transparent;transition:all .15s;white-space:nowrap}
+  .tab-btn:hover{color:var(--text-primary)}
+  .tab-btn.active{color:var(--brand-blue);border-bottom-color:var(--brand-blue)}
+  .tab-btn.hidden-tab{display:none}
+
+  /* ── Layout ── */
+  .page{max-width:1280px;margin:0 auto;padding:32px 32px 64px}
+  .tab-panel{display:none}
+  .tab-panel.active{display:block}
+  .section{margin-bottom:40px}
+  .section-title{font-size:1.125rem;font-weight:700;color:var(--text-primary);margin-bottom:4px}
+  .section-sub{font-size:.8125rem;color:var(--text-secondary);margin-bottom:20px}
+
+  /* ── KPI Cards ── */
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:32px}
+  .kpi-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:20px 24px;position:relative;overflow:hidden}
+  .kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+  .kpi-card.green::before{background:var(--positive)} .kpi-card.amber::before{background:var(--caution)}
+  .kpi-card.red::before{background:var(--negative)}   .kpi-card.blue::before{background:var(--info)}
+  .kpi-label{font-size:.75rem;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+  .kpi-value{font-size:2rem;font-weight:700;color:var(--text-primary);line-height:1.1;margin-bottom:6px}
+  .kpi-sub{font-size:.8125rem;color:var(--text-secondary)}
+  .kpi-delta{display:inline-flex;align-items:center;gap:4px;font-size:.8125rem;font-weight:600;padding:2px 8px;border-radius:9999px;margin-top:6px}
+  .kpi-delta.pos{background:var(--positive-bg);color:var(--positive)}
+  .kpi-delta.neg{background:var(--negative-bg);color:var(--negative)}
+
+  /* ── Cards ── */
+  .card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:20px}
+  .card-title{font-size:.9375rem;font-weight:700;color:var(--text-primary);margin-bottom:4px}
+  .card-sub{font-size:.75rem;color:var(--text-secondary);margin-bottom:20px}
+  .chart-wrap{position:relative}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:900px){.grid-2{grid-template-columns:1fr}}
+
+  /* ── Insight / Warning ── */
+  .insight{display:flex;align-items:flex-start;gap:10px;background:var(--info-bg);border:1px solid rgba(92,112,250,.25);border-radius:12px;padding:12px 16px;margin-top:12px;font-size:.8125rem;color:var(--text-primary);line-height:1.5}
+  .insight-icon{font-size:1rem;flex-shrink:0;margin-top:1px}
+  .insight b{color:#7a95ff}
+  .warning{display:flex;align-items:flex-start;gap:10px;background:var(--caution-bg);border:1px solid rgba(255,157,71,.25);border-radius:12px;padding:12px 16px;margin-top:12px;font-size:.8125rem;color:var(--text-primary);line-height:1.5}
+
+  /* ── Tables ── */
+  .tbl-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border)}
+  table{width:100%;border-collapse:collapse;font-size:.8125rem}
+  thead tr{background:#252930}
+  thead th{padding:10px 14px;text-align:left;font-size:.6875rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary);white-space:nowrap}
+  tbody tr{border-top:1px solid var(--border);transition:background .1s}
+  tbody tr:hover{background:rgba(255,255,255,.03)}
+  td{padding:9px 14px;color:var(--text-primary)}
+
+  /* ── Heatmap ── */
+  .heatmap-grid{display:grid;gap:4px;font-size:.75rem}
+  .hm-header{background:#252930;border-radius:6px;padding:6px 8px;font-weight:700;text-align:center;color:var(--text-secondary);font-size:.6875rem;text-transform:uppercase;letter-spacing:.05em}
+  .hm-rating{background:#252930;border-radius:6px;padding:8px;font-weight:700;text-align:center;color:var(--text-primary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  .hm-rating small{font-size:.5625rem;font-weight:400;color:var(--text-secondary)}
+  .hm-tile{border-radius:8px;padding:8px 6px;text-align:center;cursor:default;transition:transform .1s}
+  .hm-tile:hover{transform:scale(1.05);z-index:2}
+  .hm-tile .rate{font-weight:700;font-size:.875rem}
+  .hm-tile .users{font-size:.5625rem;color:rgba(255,255,255,.6);margin-top:2px}
+
+  /* ── Channel bars ── */
+  .ch-bar-row{display:flex;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--border)}
+  .ch-label{width:280px;flex-shrink:0;font-size:.6875rem;color:var(--text-primary)}
+  .ch-bar-bg{flex:1;background:rgba(255,255,255,.06);border-radius:4px;height:8px}
+  .ch-bar-fill{height:100%;border-radius:4px}
+  .ch-pct{width:48px;text-align:right;font-size:.75rem;font-weight:700;flex-shrink:0}
+  .ch-vol{width:80px;text-align:right;font-size:.6875rem;color:var(--text-secondary);flex-shrink:0}
+
+  /* ── Notes ── */
+  .notes-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px 28px;margin-bottom:20px}
+  .notes-card h3{font-size:.9375rem;font-weight:700;margin-bottom:12px;color:var(--brand-blue)}
+  .notes-card ul{list-style:none}
+  .notes-card ul li{padding:6px 0 6px 16px;position:relative;font-size:.8125rem;color:var(--text-secondary);border-bottom:1px solid rgba(255,255,255,.04);line-height:1.6}
+  .notes-card ul li:last-child{border-bottom:none}
+  .notes-card ul li::before{content:'—';position:absolute;left:0;color:var(--border)}
+  .notes-card code{background:rgba(92,112,250,.15);color:#7a95ff;padding:1px 6px;border-radius:4px;font-size:.75rem;font-family:'Menlo','Consolas',monospace}
+  .caveat-row{display:flex;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.8125rem;color:var(--text-secondary);line-height:1.6}
+  .caveat-row:last-child{border-bottom:none}
+  .caveat-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:var(--caution-bg);color:var(--caution);border-radius:50%;font-size:.6875rem;font-weight:700;flex-shrink:0;margin-right:8px}
+
+  /* ── Divider / Status ── */
+  .divider{border:none;border-top:1px solid var(--border);margin:28px 0}
+  .status-banner{background:var(--caution-bg);border:1px solid rgba(255,157,71,.3);border-radius:10px;padding:10px 16px;font-size:.8125rem;color:var(--caution);display:flex;align-items:center;gap:8px;margin-bottom:16px}
+
+  /* ── MLM info banner ── */
+  .mlm-banner{background:linear-gradient(135deg,rgba(92,112,250,.1),rgba(80,216,83,.08));border:1px solid rgba(92,112,250,.2);border-radius:12px;padding:12px 16px;font-size:.8125rem;color:var(--text-primary);margin-bottom:20px;line-height:1.6}
+  .mlm-banner strong{color:#7a95ff}
+
+  /* ── Footer ── */
+  footer{background:var(--bg-card);border-top:1px solid var(--border);padding:16px 32px;display:flex;align-items:center;gap:16px;font-size:.75rem;color:var(--text-secondary);margin-top:40px}
+  footer img{height:18px;filter:invert(1);opacity:.5}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <img src="data:image/png;base64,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" alt="MP">
+  <span class="navbar-title">BNPL Adoption Analysis<br><span style="font-weight:400;font-size:.75rem">Open Data Individuals</span></span>
+  <div class="navbar-right">
+    <span class="navbar-badge" id="navbar-period">Abr 2025 – Abr 2026</span>
+  </div>
+</nav>
+
+<!-- Site Toggle -->
+<div class="site-bar">
+  <span class="site-label">País</span>
+  <div class="site-toggle">
+    <button class="site-btn active" id="btn-mlb" onclick="switchSite('mlb')">🇧🇷 MLB — Brasil</button>
+    <button class="site-btn" id="btn-mlm" onclick="switchSite('mlm')">🇲🇽 MLM — México</button>
+  </div>
+  <span class="site-diff-badge" id="site-diff-badge">BRL · OPF disponible</span>
+</div>
+
+<!-- Tab Navigation -->
+<div class="tab-nav" id="tab-nav">
+  <button class="tab-btn active" onclick="switchTab(0)">📊 Funnel &amp; Cohort</button>
+  <button class="tab-btn" onclick="switchTab(1)">🔬 Segmentación</button>
+  <button class="tab-btn" id="tab-opf-btn" onclick="switchTab(2)">🔗 Open Finance</button>
+  <button class="tab-btn" onclick="switchTab(3)">📋 Metodología</button>
+</div>
+
+<!-- ═══════════ TAB 0: FUNNEL ═══════════ -->
+<div class="tab-panel active" id="tab0">
+<div class="page">
+  <div id="mlm-banner-funnel" class="mlm-banner" style="display:none">
+    <strong>México (MLM)</strong> — BNPL = CRD_PRODUCT_ID NOT IN ('PER_CON_MLM_1') · Sin análisis de Open Finance (OPF no disponible en MLM). Moneda: MXN.
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="kpi-grid" id="kpi-grid">
+    <!-- filled by JS -->
+  </div>
+
+  <!-- Cohort chart -->
+  <div class="card">
+    <div class="card-title">Evolución mensual — Volumen &amp; Tasa de adopción ≤30d</div>
+    <div class="card-sub" id="cohort-chart-sub">Aprobados BNPL (barras) · Tasa adopción ≤30d % (línea) · Cohorte = mes de solicitud aprobada</div>
+    <div class="chart-wrap"><canvas id="chartCohort" height="100"></canvas></div>
+    <div class="warning">
+      <span>⚠️</span>
+      <span>Los cohortes <b>Mar-Abr 2026</b> muestran adopción &gt;30d artificialmente baja por <b>truncamiento temporal</b>: esos usuarios aún no completaron su ventana de 30+ días.</span>
+    </div>
+  </div>
+
+  <!-- Stacked -->
+  <div class="card">
+    <div class="card-title">Distribución del universo aprobado por cohorte</div>
+    <div class="card-sub">Adoptados ≤30d · Adoptados &gt;30d · No originaron</div>
+    <div class="chart-wrap"><canvas id="chartStacked" height="90"></canvas></div>
+  </div>
+
+  <!-- Pie pair -->
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title" id="pie-fst-title">Adoption Bucket — Primer crédito (FST_CRED = 1)</div>
+      <div class="card-sub" id="pie-fst-sub"></div>
+      <div class="chart-wrap"><canvas id="chartPieFst" height="160"></canvas></div>
+      <div class="insight" id="pie-fst-insight">
+        <span class="insight-icon">💡</span>
+        <span id="pie-fst-text"></span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Adoption Bucket — Recurrente (FST_CRED = 0)</div>
+      <div class="card-sub" id="pie-rec-sub"></div>
+      <div class="chart-wrap"><canvas id="chartPieRec" height="160"></canvas></div>
+      <div class="insight">
+        <span class="insight-icon">💡</span>
+        <span id="pie-rec-text"></span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ TAB 1: SEGMENTACIÓN ═══════════ -->
+<div class="tab-panel" id="tab1">
+<div class="page">
+  <div id="mlm-banner-seg" class="mlm-banner" style="display:none">
+    <strong>Nota MLM:</strong> Heatmap Rating×NISE usa <code>DM_MP_CRD_OPEN_DATA_DASHBOARD</code> (proxy, incluye PL). Rating <strong>SD = Sin Dato</strong> (sin rating interno) es el segmento dominante en México — patrón muy diferente de Brasil.
+  </div>
+
+  <!-- Heatmap -->
+  <div class="section">
+    <div class="section-title">Heatmap Rating × NISE — Tasa de adopción ≤30d</div>
+    <div class="section-sub" id="heatmap-sub">Rating interno de propuesta × Segmento NISE · 12m</div>
+    <div class="card" style="padding:20px">
+      <div class="heatmap-grid" id="heatmapGrid"></div>
+      <div class="grid-2" style="margin-top:16px;gap:12px">
+        <div class="insight"><span class="insight-icon">🎯</span><span id="hm-insight1"></span></div>
+        <div class="insight"><span class="insight-icon">⚠️</span><span id="hm-insight2"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Canal -->
+  <div class="section">
+    <div class="section-title">Canal de entrada — Tasa de adopción ≤30d</div>
+    <div class="section-sub">SOURCE_PLACEMENT × FLOW_RESOLUTION · ordenado por tasa · 12m</div>
+    <div class="card" style="padding:20px 24px">
+      <div id="channelBars"></div>
+      <div class="grid-2" style="margin-top:16px;gap:12px">
+        <div class="insight"><span class="insight-icon">🏆</span><span id="ch-insight1"></span></div>
+        <div class="insight"><span class="insight-icon">🔴</span><span id="ch-insight2"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Monto -->
+  <div class="section">
+    <div class="section-title">Distribución de créditos BNPL por monto</div>
+    <div class="section-sub" id="monto-sub">Originaciones BNPL · bucket de monto · 12m</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Volumen de usuarios por bucket</div>
+        <div class="chart-wrap"><canvas id="chartMontoVol" height="180"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Tasa adopción ≤30d por bucket</div>
+        <div class="chart-wrap"><canvas id="chartMontoTasa" height="180"></canvas></div>
+      </div>
+    </div>
+    <div class="insight"><span class="insight-icon">💡</span><span id="monto-insight"></span></div>
+  </div>
+
+  <!-- Monto by OPF segment (MLB only) -->
+  <div class="section" id="monto-seg-section" style="display:none">
+    <div class="section-title">Tasa adopción ≤30d por monto — Con OPF vs Sin OPF previo</div>
+    <div class="section-sub">Segmento A (OPF previo a la solicitud) vs Segmento B (sin OPF) · MLB 12m · Solo originantes</div>
+    <div class="card">
+      <div class="grid-2">
+        <div>
+          <div class="card-title" style="margin-bottom:12px">Volumen de originantes</div>
+          <div class="chart-wrap"><canvas id="chartMontoSegVol" height="200"></canvas></div>
+        </div>
+        <div>
+          <div class="card-title" style="margin-bottom:12px">Tasa adopción ≤30d</div>
+          <div class="chart-wrap"><canvas id="chartMontoSegTasa" height="200"></canvas></div>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:16px;gap:12px">
+        <div class="insight"><span class="insight-icon">🔗</span><span><b>Segmento A (con OPF)</b> muestra tasas levemente superiores en todos los buckets (+1-2pp). Con 12.8K originantes vs 1.78M sin OPF, es un segmento muy pequeño pero consistentemente más adoptador.</span></div>
+        <div class="insight"><span class="insight-icon">⚠️</span><span><b>Segmento C (rechazado → OPF → aprobado 5d)</b>: 94 aprobaciones en 12 meses (0.47% de los 19.8K rechazados con OPF). El pathway es esencialmente inactivo: ampliar a 30d llega a 580 (2.9%) y a 90d a 1.352 (6.8%), confirmando que el consentimiento OPF no activa re-evaluación inmediata en BNPL.</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════ TAB 2: OPEN FINANCE (MLB ONLY) ═══════════ -->
+<div class="tab-panel" id="tab2">
+<div class="page">
+  <div class="section">
+    <div class="section-title">Open Finance (OPF) previo a la solicitud</div>
+    <div class="section-sub">Usuarios con OPT_IN_INITIATIVE = consumer-open-sea antes de la fecha de solicitud · MLB 12m</div>
+
+    <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:20px">
+      <div class="kpi-card blue"><div class="kpi-label">Con OPF previo</div><div class="kpi-value">~16.5K</div><div class="kpi-sub">0.38% del universo aprobado</div></div>
+      <div class="kpi-card green"><div class="kpi-label">Tasa CON OPF</div><div class="kpi-value">~46%</div><div class="kpi-sub">promedio 12 meses</div></div>
+      <div class="kpi-card amber"><div class="kpi-label">Tasa SIN OPF</div><div class="kpi-value">~27%</div><div class="kpi-sub">promedio 12 meses</div></div>
+      <div class="kpi-card green"><div class="kpi-label">Delta OPF</div><div class="kpi-value">+19pp</div><div class="kpi-sub">ventaja adopción con OPF</div><div class="kpi-delta pos">↑ selección positiva</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Evolución mensual — Tasa adopción ≤30d con y sin OPF previo</div>
+      <div class="card-sub">Gap se amplía de ~15pp (Abr 2025) a ~30pp (Mar 2026)</div>
+      <div class="chart-wrap"><canvas id="chartOPF" height="100"></canvas></div>
+      <div class="insight" style="margin-top:16px">
+        <span class="insight-icon">💡</span>
+        <span>Usuarios con OPF previo demuestran <b>mayor intención de crédito</b> (selección positiva). El gap creciente sugiere que los usuarios OPF son cada vez más selectivos — en 2026 alcanzan 56% cuando el promedio cae a 21-26%.</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:0">
+      <div class="card-title">Detalle por cohorte</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Cohorte</th><th>Con OPF (usuarios)</th><th>Tasa CON OPF</th><th>Sin OPF (usuarios)</th><th>Tasa SIN OPF</th><th>Delta (pp)</th></tr></thead>
+          <tbody id="opfTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-title">OPF post-rechazo — Flujo second stage</div>
+    <div class="section-sub">Rechazados que dan OPF consent vía consumer-open-sea · MLB 12m</div>
+    <!-- Q6 KPIs - populated from D.mlb.q6 by JS -->
+    <div id="q6-kpis"></div>
+    <div class="card">
+      <div class="card-title">Timing del OPF post-rechazo</div>
+      <div class="card-sub">Días entre rechazo y opt-in consumer-open-sea · últimos 6m MLB</div>
+      <div class="chart-wrap"><canvas id="chartOPFTiming" height="100"></canvas></div>
+      <div class="insight" style="margin-top:12px">
+        <span class="insight-icon">💡</span>
+        <span>El <b>80%+ del OPF post-rechazo ocurre el mismo día (Día 0)</b> — flujo automático en la pantalla de rechazo. La iniciativa correcta es <b>consumer-open-sea</b>, no consumer-short-loan-second-stage.</span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ TAB 3: METODOLOGÍA ═══════════ -->
+<div class="tab-panel" id="tab3">
+<div class="page">
+  <div class="notes-card" id="notes-product">
+    <h3>Definición del producto BNPL</h3>
+    <ul id="notes-product-list"></ul>
+  </div>
+
+  <div class="notes-card">
+    <h3>Definición de adopción</h3>
+    <ul>
+      <li><b>Adopción ≤30d</b> = <code>DATE_DIFF(CRD_CREDIT_CREATION_DATE_ID, DATE(APP.DATE_CREATED), DAY) ≤ 30</code></li>
+      <li>Denominador = usuarios aprobados con propuesta consumer (<code>STATUS = 'approved'</code> AND <code>CRD_PROP_ID IS NOT NULL</code>)</li>
+      <li>Join: <code>BT_CRD_OM_APPLICATIONS.CRD_PROP_ID = BT_MP_CREDITS_CREDIT_DETAIL.CRD_PROP_ID</code></li>
+    </ul>
+  </div>
+
+  <div class="notes-card">
+    <h3>Tablas fuente</h3>
+    <ul>
+      <li><code>BT_CRD_OM_APPLICATIONS</code> — sin partición · filtro: <code>DATE(DATE_CREATED)</code></li>
+      <li><code>BT_MP_CREDITS_CREDIT_DETAIL</code> — sin partición · filtro: <code>CRD_CREDIT_CREATION_DATE_ID</code></li>
+      <li><code>BT_MP_CREDITS_PROPOSAL_HIST</code> — sin partición · INTERNAL_RATING</li>
+      <li><code>BT_VU_ASSUMED_INCOME</code> — NISE_TAG con vigencia temporal</li>
+      <li id="notes-opf-row"><code>BT_CRD_BURO_CREDITO_OPT_IN</code> — particionada por OPT_IN_DATE · solo MLB</li>
+      <li id="notes-od-row">Para heatmap MLM: <code>DM_MP_CRD_OPEN_DATA_DASHBOARD</code> (particionada) — proxy Rating×NISE</li>
+    </ul>
+  </div>
+
+  <div class="notes-card">
+    <h3>Caveats</h3>
+    <div id="caveats-list"></div>
+  </div>
+
+  <div class="notes-card">
+    <h3>Próximos pasos</h3>
+    <ul>
+      <li>Completar Q6 MLB (aprobación post-OPF + cambio NISE) con mayor timeout o tabla materializada</li>
+      <li>Buscar scores BVS/Serasa nativos para Consumer Credits MLB (<code>BT_REGULATIONS_BUREAU</code>)</li>
+      <li>Para MLM: validar scores SAT/Belvo equivalentes al bureau score de BVS</li>
+      <li>Análisis de retención: ¿qué % de adoptados ≤30d origina un segundo crédito?</li>
+      <li>Campaña de activación: segmento D/E + BRONZE/SILVER MLB (55-58%), SD + BRONZE MLM (33%)</li>
+      <li>Investigar caída MLB agosto 2025 (24.85% vs ~30% en meses adyacentes)</li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<footer>
+  <img src="data:image/png;base64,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" alt="MP">
+  <span>BNPL Adoption Analysis — Open Data Individuals — <span id="footer-site">MLB</span> 2025-2026 &nbsp;|&nbsp; Fuente: BQ WHOWNER &nbsp;|&nbsp; Actualizado: Abril 2026</span>
+</footer>
+
+<script>
+// ═══════════════════════ DATA ═══════════════════════
+const D = {
+  mlb: {
+    site: 'MLB', currency: 'BRL', flag: '🇧🇷',
+    badge: 'BRL · OPF disponible',
+    kpis: { total:'4.36M', adop30:'1.25M', pct30:'28.8%', noOrig:'2.77M', tasaProm:'27.4%' },
+    cohort: {
+      labels:['Abr-25','May-25','Jun-25','Jul-25','Ago-25','Sep-25','Oct-25','Nov-25','Dic-25','Ene-26','Feb-26','Mar-26','Abr-26'],
+      aprobados:[89344,245742,243133,246919,300938,473968,451679,412574,425985,442546,410685,444044,372724],
+      adop30:[27612,73833,72104,71989,74790,141719,132570,117075,111053,104548,105514,116826,78776],
+      adopGt30:[37614,105700,102480,101022,101586,166486,153691,120180,124735,91962,61871,19793,0],
+      noOrig:[44125,120508,121662,125925,176597,255247,246395,239268,252850,297046,279416,319894,293948],
+      tasa:[30.91,30.04,29.66,29.15,24.85,29.90,29.35,28.38,26.07,23.62,25.69,26.31,21.14],
+    },
+    pieFst:{ total:1765307, buckets:[1227954,220132,124844,74031,118346], pct30:70 },
+    pieRec:{ total:2417938, buckets:[704618,465866,407995,344305,495154], pct30:30 },
+    heatmap: [
+      ['B','BRONZE',20,20,100.0],['B','GOLD',7,7,100.0],['B','PLATINUM',3,3,100.0],['B','SILVER',22,22,100.0],
+      ['C','BRONZE',13083,4733,36.18],['C','GOLD',3933,1558,39.61],['C','PLATINUM',732,292,39.89],['C','SILVER',8194,3340,40.76],['C','Sin NISE',10671,3003,28.14],
+      ['D','BRONZE',48399,26842,55.46],['D','GOLD',14597,7087,48.55],['D','PLATINUM',3012,900,29.88],['D','SILVER',33635,18506,55.02],['D','Sin NISE',22032,11697,53.09],
+      ['E','BRONZE',92492,53748,58.11],['E','GOLD',24760,11972,48.35],['E','PLATINUM',5256,1691,32.17],['E','SILVER',55728,31916,57.27],['E','Sin NISE',27842,11909,42.77],
+      ['F','BRONZE',153394,69263,45.15],['F','GOLD',41666,13948,33.48],['F','PLATINUM',8538,1992,23.33],['F','SILVER',89319,38848,43.49],['F','Sin NISE',65432,9743,14.89],
+      ['G','BRONZE',255928,115261,45.04],['G','GOLD',53755,18911,35.18],['G','PLATINUM',8309,2315,27.86],['G','SILVER',134935,57283,42.45],['G','Sin NISE',96427,12538,13.0],
+      ['H','BRONZE',2077287,626828,30.18],['H','GOLD',265060,75371,28.44],['H','PLATINUM',34218,8232,24.06],['H','SILVER',736970,239108,32.44],['H','Sin NISE',242383,30108,12.42],
+      ['I','BRONZE',209699,118777,56.64],['I','GOLD',36538,18229,49.89],['I','PLATINUM',4701,2214,47.10],['I','SILVER',103744,57264,55.20],['I','Sin NISE',58910,16745,28.42],
+      ['J','BRONZE',843064,179144,21.25],['J','GOLD',107006,17815,16.65],['J','PLATINUM',13321,1817,13.64],['J','SILVER',313238,62990,20.11],['J','Sin NISE',145900,12052,8.26],
+      ['Z','BRONZE',407259,108363,26.61],['Z','GOLD',27365,7547,27.58],['Z','PLATINUM',4675,1004,21.48],['Z','SILVER',62354,21627,34.68],['Z','Sin NISE',725269,75788,10.45],
+    ],
+    heatmapRatings:['B','C','D','E','F','G','H','I','J','Z'],
+    heatmapLabels:{B:'Mejor',C:'',D:'',E:'',F:'Mid',G:'',H:'Bulk',I:'',J:'Peor',Z:'Riesgo'},
+    hmInsights:['Rating D/E con NISE BRONZE/SILVER: <b>55–58% adopción</b> (mejor segmento). Riesgo moderado-bajo + ingreso bajo-medio = mayor urgencia.','<b>Sin NISE</b> siempre muestra la peor adopción dentro de cada rating (hasta -25pp). Sin datos de ingreso = menor engagement.'],
+    channels:[
+      {label:'credit_card_component / on_line',vol:465984,tasa:56.52,type:'green'},
+      {label:'credit_line_on_hold / off_line_on_hold',vol:245916,tasa:42.28,type:'green'},
+      {label:'credit_line_on_hold / off_line_retry',vol:17546,tasa:37.66,type:'green'},
+      {label:'main_widget / off_line_retry',vol:826654,tasa:31.60,type:'green'},
+      {label:'drawer / on_line',vol:56501,tasa:30.95,type:'green'},
+      {label:'main_widget / on_line',vol:140470,tasa:33.35,type:'green'},
+      {label:'on_boarding / on_line',vol:245965,tasa:27.86,type:'amber'},
+      {label:'drawer / off_line_retry',vol:207790,tasa:27.86,type:'amber'},
+      {label:'push / on_line',vol:112855,tasa:29.02,type:'amber'},
+      {label:'on_boarding / off_line_retry',vol:500003,tasa:26.14,type:'amber'},
+      {label:'push / off_line_retry',vol:385806,tasa:21.61,type:'amber'},
+      {label:'credit_card_component / off_line_retry',vol:67009,tasa:16.73,type:'amber'},
+      {label:'onboarding / on_line',vol:875315,tasa:9.22,type:'red'},
+      {label:'credit_card_component / off_line_kyc',vol:52408,tasa:7.31,type:'red'},
+      {label:'push / off_line_kyc',vol:74906,tasa:2.40,type:'red'},
+    ],
+    chInsights:['<b>credit_card_component | on_line</b> = 56.5% adopción con 466K usuarios. Usuario interactuando con TC → alta intención.','<b>off_line_kyc</b> = peor adopción (2-7%). KYC pendiente genera friction que detiene la originación.'],
+    montoLabels:['< 100','100-200','200-300','300-500','500-700','700-900','> 900'],
+    montoVol:[1001095,570013,128093,70857,13308,4562,4344],
+    montoTasa:[68.94,70.30,66.07,64.21,54.01,51.67,31.08],
+    montoInsight:'El bucket 100-200 BRL tiene la <b>mayor tasa de adopción (70.3%)</b> — ligeramente mayor que &lt;100 BRL. A partir de 300 BRL la tasa cae sostenidamente hasta 31% en &gt;900 BRL.',
+    montoSegA:{vol:[4074,2673,640,318,62,19,12],tasa:[70.67,71.53,70.63,68.24,77.42,52.63,58.33]},
+    montoSegB:{vol:[1000573,564733,126766,70364,13155,4546,4337],tasa:[68.97,70.24,65.99,64.19,53.81,51.98,31.36]},
+    q6:{totalOpf:23828,conRechazo:19861,pctConRechazo:83.35,aprobados72h:84,aprobados5d:94,tasaAprobacion72h:0.42,tasaAprobacion:0.47,aprobados30d:580,aprobados90d:1352,aprobadosEver:1858,originaron:11,adoptaron30d:11,tasaAdopcion:64.71},
+    hasOPF: true,
+    caveats:[
+      'BT_OD_SCORING_LOG cubre solo SELLERS_LINE (Merchants). BVS/Serasa no disponibles para BNPL Consumer Credits. Se usó <code>consumers_behavior_bureau</code> (escala 0–1 = PD, NO es BVS 0–1000).',
+      'Cohortes <b>Mar-Abr 2026</b>: adopción >30d artificialmente baja por truncamiento temporal.',
+      'Rating en heatmap = INTERNAL_RATING de BT_MP_CREDITS_PROPOSAL_HIST (escala B-Z). Rating en créditos = CRD_RISK_ANALYSIS_RATING_ID (escala A-Z diferente).',
+      'Iniciativa OPF BNPL: <code>consumer-open-sea</code>. La iniciativa <code>consumer-short-loan-second-stage</code> tiene volumen negligible (665 usuarios en 12m).',
+      'BT_CRD_OM_APPLICATIONS y BT_MP_CREDITS_CREDIT_DETAIL no tienen partición → full scan. Costo elevado.',
+    ],
+  },
+
+  mlm: {
+    site: 'MLM', currency: 'MXN', flag: '🇲🇽',
+    badge: 'MXN · Sin OPF',
+    kpis: { total:'2.72M', adop30:'722K', pct30:'26.6%', noOrig:'1.63M', tasaProm:'24.5%' },
+    cohort: {
+      labels:['Abr-25','May-25','Jun-25','Jul-25','Ago-25','Sep-25','Oct-25','Nov-25','Dic-25','Ene-26','Feb-26','Mar-26','Abr-26'],
+      aprobados:[47991,174574,162400,188102,237489,256315,257066,235478,237372,230026,215283,265885,210115],
+      adop30:[11344,44480,38546,45429,58485,61336,63088,58077,55155,56061,61124,82983,46622],
+      adopGt30:[20947,77405,69470,78074,100571,109511,96623,74352,67813,51984,32807,13469,0],
+      noOrig:[24895,89376,85721,100611,122641,131286,144317,143631,150095,150904,141308,178782,163493],
+      tasa:[23.64,25.48,23.74,24.15,24.63,23.93,24.54,24.66,23.24,24.37,28.39,31.21,22.19],
+    },
+    pieFst:{ total:1082589, buckets:[682321,114807,85266,64887,135308], pct30:63 },
+    pieRec:{ total:1466396, buckets:[294436,237315,244561,260351,429733], pct30:20 },
+    heatmap: [
+      ['E','BRONZE',586,233,39.76],['E','GOLD',181,61,33.70],['E','PLATINUM',47,19,40.43],['E','SILVER',285,122,42.81],['E','Sin NISE',738,291,39.43],
+      ['F','BRONZE',1172,361,30.80],['F','GOLD',416,122,29.33],['F','PLATINUM',111,38,34.23],['F','SILVER',659,247,37.48],['F','Sin NISE',1735,598,34.47],
+      ['G','BRONZE',4942,1246,25.21],['G','GOLD',1919,531,27.67],['G','PLATINUM',557,125,22.44],['G','SILVER',2655,705,26.55],['G','Sin NISE',8915,2574,28.87],
+      ['H','BRONZE',12050,2911,24.16],['H','GOLD',4133,1038,25.11],['H','PLATINUM',1296,285,21.99],['H','SILVER',6553,1748,26.67],['H','Sin NISE',24305,6789,27.93],
+      ['I','BRONZE',24617,5947,24.16],['I','GOLD',12374,2624,21.21],['I','PLATINUM',5520,917,16.61],['I','SILVER',19780,4240,21.44],['I','Sin NISE',115040,27331,23.76],
+      ['J','BRONZE',15611,3880,24.85],['J','GOLD',5942,1179,19.84],['J','PLATINUM',2408,367,15.24],['J','SILVER',12354,2356,19.07],['J','Sin NISE',72083,11853,16.44],
+      ['SD','BRONZE',591873,195726,33.07],['SD','GOLD',194524,59887,30.79],['SD','PLATINUM',58811,13865,23.58],['SD','SILVER',308551,101474,32.89],['SD','Sin NISE',1383405,308539,22.30],
+    ],
+    heatmapRatings:['E','F','G','H','I','J','SD'],
+    heatmapLabels:{E:'',F:'',G:'',H:'',I:'',J:'Peor','SD':'Sin Dato'},
+    hmInsights:['<b>SD (Sin Dato)</b> es el segmento dominante en MLM (>2.5M usuarios). No tienen rating interno asignado — patrón muy diferente a Brasil donde H es el bulk.','Rating E con NISE SILVER: <b>42.8% adopción</b> (mejor segmento con volumen). Los ratings altos (E-F) son solo ~6K usuarios en MLM.'],
+    channels:[
+      {label:'services / on_line',vol:6173,tasa:70.52,type:'green'},
+      {label:'credit_card_component / on_line',vol:237068,tasa:66.05,type:'green'},
+      {label:'landing / on_line',vol:8066,tasa:42.38,type:'green'},
+      {label:'home_minicard_mp / off_line_remedy',vol:40969,tasa:37.49,type:'green'},
+      {label:'credit_card_component / off_line_retry',vol:37760,tasa:36.25,type:'green'},
+      {label:'push / on_line',vol:15477,tasa:33.84,type:'amber'},
+      {label:'on_boarding / on_line',vol:11108,tasa:33.17,type:'amber'},
+      {label:'drawer / on_line',vol:23812,tasa:31.05,type:'amber'},
+      {label:'main_widget / on_line',vol:167242,tasa:32.85,type:'amber'},
+      {label:'main_widget / off_line_retry',vol:279550,tasa:29.78,type:'amber'},
+      {label:'push / off_line_retry',vol:31813,tasa:29.67,type:'amber'},
+      {label:'on_boarding / off_line_retry',vol:9645,tasa:28.84,type:'amber'},
+      {label:'onboarding / on_line',vol:1610091,tasa:17.33,type:'red'},
+      {label:'main_widget / off_line_kyc',vol:68115,tasa:11.28,type:'red'},
+      {label:'drawer / off_line_kyc',vol:15885,tasa:11.25,type:'red'},
+      {label:'credit_card_component / off_line_kyc',vol:24222,tasa:10.07,type:'red'},
+      {label:'push / off_line_kyc',vol:16452,tasa:6.35,type:'red'},
+    ],
+    chInsights:['<b>credit_card_component | on_line</b> = 66% adopción (mejor canal meaningful, 237K usuarios). Mismo patrón que MLB pero tasa aún más alta.','<b>onboarding | on_line</b> tiene 1.6M usuarios (canal dominante en MLM) pero solo 17.3% de adopción — concentración de usuarios nuevos sin historial.'],
+    montoLabels:['< 100','100-200','200-300','300-500','500-700','700-900','> 900'],
+    montoVol:[87276,116887,143489,321633,182901,98698,140152],
+    montoTasa:[66.31,67.12,67.86,66.79,64.31,55.11,44.38],
+    montoInsight:'MLM tiene distribución de montos <b>muy diferente a Brasil</b>: el pico de volumen está en 300-500 MXN (322K usuarios) y las tasas son más uniformes entre 65-68% hasta 500 MXN. La caída es más gradual que en MLB.',
+    hasOPF: false,
+    caveats:[
+      'BNPL MLM = <code>CRD_PRODUCT_ID NOT IN (\'PER_CON_MLM_1\')</code>. Incluye MA_CON_MLM, CON_MLM_1, MICRO_MA_CON_MLM, MICRO_CON_MLM. Sin equivalente a Dinero Express (CON_MLB_DE) para MLM.',
+      'Open Finance (OPF) <b>no existe en MLM</b> — sección excluida del análisis.',
+      'Heatmap Rating×NISE usa <code>DM_MP_CRD_OPEN_DATA_DASHBOARD</code> (particionada) como proxy — incluye PL además de BNPL. El join directo via PROPOSAL_HIST supera el timeout de 10min.',
+      'Rating <b>SD (Sin Dato)</b> = usuarios sin rating interno asignado. Representa 2.5M+ usuarios en MLM (vs. MLB donde casi todos tienen rating). Indica menor historial crediticio en México.',
+      'Bureaus de crédito MLM: SAT/Belvo (no BVS/Serasa de Brasil). Scores externos de bureau para MLM no incluidos en este análisis.',
+    ],
+  }
+};
+
+// ═══════════════════════ STATE ═══════════════════════
+let site = 'mlb';
+let charts = {};
+const C = { blue:'#5c70fa', green:'#50d853', amber:'#ff9d47', red:'#fb5067', purple:'#b06efc' };
+
+Chart.defaults.color = '#83868d';
+Chart.defaults.font.family = "'Inter', sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.padding = 16;
+
+function fmt(n) {
+  if(n>=1e6) return (n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M';
+  if(n>=1e3) return (n/1e3).toFixed(0)+'K';
+  return n.toString();
+}
+function rateColor(r) {
+  if(r>=55) return {bg:'rgba(80,216,83,.25)',color:'#50d853'};
+  if(r>=45) return {bg:'rgba(80,216,83,.15)',color:'#50d853'};
+  if(r>=35) return {bg:'rgba(80,216,83,.08)',color:'#85e87a'};
+  if(r>=25) return {bg:'rgba(255,157,71,.15)',color:'#ff9d47'};
+  if(r>=15) return {bg:'rgba(255,157,71,.1)',color:'#ffb76e'};
+  return {bg:'rgba(251,80,103,.15)',color:'#fb5067'};
+}
+
+// ═══════════════════════ SWITCH SITE ═══════════════════════
+function switchSite(s) {
+  site = s;
+  const d = D[s];
+  document.getElementById('btn-mlb').classList.toggle('active', s==='mlb');
+  document.getElementById('btn-mlm').classList.toggle('active', s==='mlm');
+  document.getElementById('site-diff-badge').textContent = d.badge;
+  document.getElementById('footer-site').textContent = s.toUpperCase();
+
+  // OPF tab visibility
+  const opfBtn = document.getElementById('tab-opf-btn');
+  opfBtn.classList.toggle('hidden-tab', !d.hasOPF);
+  if(!d.hasOPF && currentTab===2) switchTab(0);
+
+  // MLM banners
+  document.getElementById('mlm-banner-funnel').style.display = s==='mlm'?'block':'none';
+  document.getElementById('mlm-banner-seg').style.display = s==='mlm'?'block':'none';
+
+  // Notes
+  updateNotes(d);
+
+  renderAll(d);
+}
+
+// ═══════════════════════ TAB SWITCHING ═══════════════════════
+let currentTab = 0;
+function switchTab(i) {
+  currentTab = i;
+  document.querySelectorAll('.tab-btn').forEach((b,j)=>b.classList.toggle('active',i===j));
+  document.querySelectorAll('.tab-panel').forEach((p,j)=>p.classList.toggle('active',i===j));
+  if(i===1) { setTimeout(()=>renderHeatmap(D[site]),50); }
+}
+
+// ═══════════════════════ RENDER ALL ═══════════════════════
+function renderAll(d) {
+  renderKPIs(d);
+  renderCohortCharts(d);
+  renderPieCharts(d);
+  renderHeatmap(d);
+  renderChannels(d);
+  renderMontoCharts(d);
+  renderQ6KPIs(d);
+}
+
+function renderKPIs(d) {
+  document.getElementById('kpi-grid').innerHTML = `
+    <div class="kpi-card blue"><div class="kpi-label">Aprobados BNPL (12m)</div><div class="kpi-value">${d.kpis.total}</div><div class="kpi-sub">usuarios únicos ${d.site}</div></div>
+    <div class="kpi-card green"><div class="kpi-label">Adoptados ≤30d</div><div class="kpi-value">${d.kpis.adop30}</div><div class="kpi-sub">${d.kpis.pct30} del universo</div><div class="kpi-delta pos">▲ ${d.kpis.pct30}</div></div>
+    <div class="kpi-card amber"><div class="kpi-label">Adoptados &gt;30d</div><div class="kpi-value">${d===D.mlb?'1.19M':'793K'}</div><div class="kpi-sub">${d===D.mlb?'27.2':'29.2'}% del universo</div></div>
+    <div class="kpi-card red"><div class="kpi-label">No originaron</div><div class="kpi-value">${d.kpis.noOrig}</div><div class="kpi-sub">${d===D.mlb?'43.9':'59.9'}% sin crédito</div></div>
+    <div class="kpi-card green"><div class="kpi-label">Tasa adopción promedio</div><div class="kpi-value">${d.kpis.tasaProm}</div><div class="kpi-sub">≤30d sobre aprobados</div></div>
+  `;
+}
+
+function renderCohortCharts(d) {
+  if(charts.cohort) {
+    charts.cohort.data.labels = d.cohort.labels;
+    charts.cohort.data.datasets[0].data = d.cohort.aprobados;
+    charts.cohort.data.datasets[1].data = d.cohort.tasa;
+    charts.cohort.update();
+    charts.stacked.data.labels = d.cohort.labels;
+    charts.stacked.data.datasets[0].data = d.cohort.adop30;
+    charts.stacked.data.datasets[1].data = d.cohort.adopGt30;
+    charts.stacked.data.datasets[2].data = d.cohort.noOrig;
+    charts.stacked.update();
+  } else {
+    charts.cohort = new Chart(document.getElementById('chartCohort'), {
+      type:'bar',
+      data:{ labels:d.cohort.labels, datasets:[
+        {label:'Aprobados BNPL',data:d.cohort.aprobados,backgroundColor:'rgba(92,112,250,.18)',borderColor:'rgba(92,112,250,.5)',borderWidth:1,borderRadius:4,yAxisID:'y'},
+        {label:'Tasa adopción ≤30d (%)',data:d.cohort.tasa,type:'line',borderColor:C.green,backgroundColor:'rgba(80,216,83,.08)',borderWidth:2.5,pointRadius:4,pointBackgroundColor:C.green,tension:.3,fill:true,yAxisID:'y2'}
+      ]},
+      options:{responsive:true,maintainAspectRatio:true,interaction:{mode:'index',intersect:false},
+        plugins:{legend:{position:'top'}},
+        scales:{y:{position:'left',grid:{color:'rgba(255,255,255,.05)'},ticks:{callback:v=>fmt(v)}},
+                y2:{position:'right',min:0,max:40,grid:{drawOnChartArea:false},ticks:{callback:v=>v+'%'}},
+                x:{grid:{color:'rgba(255,255,255,.03)'}}}}
+    });
+    charts.stacked = new Chart(document.getElementById('chartStacked'), {
+      type:'bar',
+      data:{ labels:d.cohort.labels, datasets:[
+        {label:'Adoptados ≤30d',data:d.cohort.adop30,backgroundColor:'rgba(80,216,83,.7)',borderRadius:2},
+        {label:'Adoptados >30d',data:d.cohort.adopGt30,backgroundColor:'rgba(255,157,71,.7)',borderRadius:2},
+        {label:'No originaron',data:d.cohort.noOrig,backgroundColor:'rgba(131,134,141,.35)',borderRadius:2},
+      ]},
+      options:{responsive:true,maintainAspectRatio:true,plugins:{legend:{position:'top'}},
+        scales:{x:{stacked:true,grid:{color:'rgba(255,255,255,.03)'}},
+                y:{stacked:true,grid:{color:'rgba(255,255,255,.05)'},ticks:{callback:v=>fmt(v)}}}}
+    });
+  }
+}
+
+function renderPieCharts(d) {
+  const nise = ['≤30d','31-60d','61-90d','91-120d','>120d'];
+  const fstColors = [C.green,'rgba(80,216,83,.5)','rgba(80,216,83,.3)','rgba(255,157,71,.4)','rgba(251,80,103,.4)'];
+  const recColors = [C.blue,'rgba(92,112,250,.6)','rgba(92,112,250,.4)','rgba(92,112,250,.25)','rgba(92,112,250,.12)'];
+
+  document.getElementById('pie-fst-sub').textContent = `${fmt(d.pieFst.total)} usuarios · ${d.pieFst.pct30}% adoptan en ≤30 días`;
+  document.getElementById('pie-rec-sub').textContent = `${fmt(d.pieRec.total)} usuarios`;
+  document.getElementById('pie-fst-text').innerHTML = `<b>${d.pieFst.pct30}% de los nuevos usuarios</b> originan dentro de 30 días. ${site==='mlb'?'El BNPL es un producto de adopción rápida para usuarios nuevos.':'Ligeramente menor que Brasil (70%) pero sigue siendo mayoría.'}`;
+  document.getElementById('pie-rec-text').innerHTML = `Usuarios recurrentes distribuyen más uniformemente. ${site==='mlb'?'30% en ≤30d, distribución uniforme hasta >120d.':'Solo 20% en ≤30d — recurrentes MLM adoptan mucho más lento que en MLB.'}`;
+
+  if(charts.pieFst) {
+    charts.pieFst.data.datasets[0].data = d.pieFst.buckets; charts.pieFst.update();
+    charts.pieRec.data.datasets[0].data = d.pieRec.buckets; charts.pieRec.update();
+  } else {
+    charts.pieFst = new Chart(document.getElementById('chartPieFst'),{type:'doughnut',data:{labels:nise,datasets:[{data:d.pieFst.buckets,backgroundColor:fstColors,borderWidth:0}]},options:{cutout:'65%',plugins:{legend:{position:'right'},tooltip:{callbacks:{label:ctx=>` ${ctx.label}: ${fmt(ctx.parsed)} (${Math.round(ctx.parsed/d.pieFst.total*100)}%)`}}}}});
+    charts.pieRec = new Chart(document.getElementById('chartPieRec'),{type:'doughnut',data:{labels:nise,datasets:[{data:d.pieRec.buckets,backgroundColor:recColors,borderWidth:0}]},options:{cutout:'65%',plugins:{legend:{position:'right'},tooltip:{callbacks:{label:ctx=>` ${ctx.label}: ${fmt(ctx.parsed)} (${Math.round(ctx.parsed/d.pieRec.total*100)}%)`}}}}});
+  }
+}
+
+function renderHeatmap(d) {
+  const niseOrder = ['BRONZE','SILVER','GOLD','PLATINUM','Sin NISE'];
+  const grid = document.getElementById('heatmapGrid');
+  grid.style.gridTemplateColumns = `70px repeat(5,1fr)`;
+  let html = '<div class="hm-header"></div>' + niseOrder.map(n=>`<div class="hm-header">${n}</div>`).join('');
+  d.heatmapRatings.forEach(r => {
+    html += `<div class="hm-rating">${r}<small>${d.heatmapLabels[r]||''}</small></div>`;
+    niseOrder.forEach(n => {
+      const row = d.heatmap.find(x=>x[0]===r&&x[1]===n);
+      if(row) {
+        const {bg,color} = rateColor(row[4]);
+        html += `<div class="hm-tile" style="background:${bg}" title="${r}/${n}: ${fmt(row[2])} usuarios · ${row[4]}%"><div class="rate" style="color:${color}">${row[4]}%</div><div class="users">${fmt(row[2])}</div></div>`;
+      } else {
+        html += `<div class="hm-tile" style="background:rgba(255,255,255,.02)"><div class="rate" style="color:#555">—</div></div>`;
+      }
+    });
+  });
+  grid.innerHTML = html;
+  document.getElementById('hm-insight1').innerHTML = d.hmInsights[0];
+  document.getElementById('hm-insight2').innerHTML = d.hmInsights[1];
+}
+
+function renderChannels(d) {
+  const colorMap = {green:C.green,amber:C.amber,red:C.red};
+  const maxTasa = Math.max(...d.channels.map(x=>x.tasa));
+  document.getElementById('channelBars').innerHTML = d.channels.map(ch=>`
+    <div class="ch-bar-row">
+      <div class="ch-label">${ch.label}</div>
+      <div class="ch-bar-bg"><div class="ch-bar-fill" style="width:${ch.tasa/maxTasa*100}%;background:${colorMap[ch.type]}"></div></div>
+      <div class="ch-pct" style="color:${colorMap[ch.type]}">${ch.tasa}%</div>
+      <div class="ch-vol">${fmt(ch.vol)}</div>
+    </div>`).join('');
+  document.getElementById('ch-insight1').innerHTML = d.chInsights[0];
+  document.getElementById('ch-insight2').innerHTML = d.chInsights[1];
+}
+
+function renderMontoCharts(d) {
+  document.getElementById('monto-sub').textContent = `Originaciones BNPL · bucket de monto en ${d.currency} · 12m ${d.site}`;
+  document.getElementById('monto-insight').innerHTML = d.montoInsight;
+  const tsColors = d.montoTasa.map(t=>t>65?'rgba(80,216,83,.7)':t>50?'rgba(255,157,71,.7)':'rgba(251,80,103,.7)');
+  if(charts.montoVol) {
+    charts.montoVol.data.labels = d.montoLabels;
+    charts.montoVol.data.datasets[0].data = d.montoVol;
+    charts.montoVol.update();
+    charts.montoTasa.data.labels = d.montoLabels;
+    charts.montoTasa.data.datasets[0].data = d.montoTasa;
+    charts.montoTasa.data.datasets[0].backgroundColor = tsColors;
+    charts.montoTasa.update();
+  } else {
+    charts.montoVol = new Chart(document.getElementById('chartMontoVol'),{type:'bar',data:{labels:d.montoLabels,datasets:[{label:'Usuarios',data:d.montoVol,backgroundColor:'rgba(92,112,250,.6)',borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{grid:{color:'rgba(255,255,255,.05)'},ticks:{callback:v=>fmt(v)}},x:{grid:{display:false}}}}});
+    charts.montoTasa = new Chart(document.getElementById('chartMontoTasa'),{type:'bar',data:{labels:d.montoLabels,datasets:[{label:'Tasa ≤30d',data:d.montoTasa,backgroundColor:tsColors,borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{max:100,grid:{color:'rgba(255,255,255,.05)'},ticks:{callback:v=>v+'%'}},x:{grid:{display:false}}}}});
+  }
+  // Segment A vs B (MLB only)
+  const segSection = document.getElementById('monto-seg-section');
+  segSection.style.display = d.hasOPF ? 'block' : 'none';
+  if(d.hasOPF && d.montoSegA) {
+    if(charts.montoSegVol) {
+      charts.montoSegVol.data.labels = d.montoLabels;
+      charts.montoSegVol.data.datasets[0].data = d.montoSegA.vol;
+      charts.montoSegVol.data.datasets[1].data = d.montoSegB.vol;
+      charts.montoSegVol.update();
+      charts.montoSegTasa.data.labels = d.montoLabels;
+      charts.montoSegTasa.data.datasets[0].data = d.montoSegA.tasa;
+      charts.montoSegTasa.data.datasets[1].data = d.montoSegB.tasa;
+      charts.montoSegTasa.update();
+    } else {
+      charts.montoSegVol = new Chart(document.getElementById('chartMontoSegVol'),{type:'bar',
+        data:{labels:d.montoLabels,datasets:[
+          {label:'A - Con OPF previo',data:d.montoSegA.vol,backgroundColor:'rgba(80,216,83,.7)',borderRadius:4},
+          {label:'B - Sin OPF previo',data:d.montoSegB.vol,backgroundColor:'rgba(92,112,250,.5)',borderRadius:4},
+        ]},
+        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top'}},
+          scales:{y:{grid:{color:'rgba(255,255,255,.05)'},ticks:{callback:v=>fmt(v)}},x:{grid:{display:false}}}}
+      });
+      charts.montoSegTasa = new Chart(document.getElementById('chartMontoSegTasa'),{type:'bar',
+        data:{labels:d.montoLabels,datasets:[
+          {label:'A - Con OPF previo',data:d.montoSegA.tasa,backgroundColor:'rgba(80,216,83,.7)',borderRadius:4},
+          {label:'B - Sin OPF previo',data:d.montoSegB.tasa,backgroundColor:'rgba(92,112,250,.5)',borderRadius:4},
+        ]},
+        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top'}},
+          scales:{y:{min:25,max:85,grid:{color:'rgba(255,255,255,.05)'},ticks:{callback:v=>v+'%'}},x:{grid:{display:false}}}}
+      });
+    }
+  }
+}
+
+function renderQ6KPIs(d) {
+  const el = document.getElementById('q6-kpis');
+  if(!el || !d.q6) return;
+  const q = d.q6;
+  el.innerHTML = `
+    <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(175px,1fr));margin-bottom:20px">
+      <div class="kpi-card blue"><div class="kpi-label">OPF consumer-open-sea (12m)</div><div class="kpi-value">${q.totalOpf.toLocaleString()}</div><div class="kpi-sub">usuarios con opt-in MLB</div></div>
+      <div class="kpi-card amber"><div class="kpi-label">Con rechazo previo (&lt;1d)</div><div class="kpi-value">${q.conRechazo.toLocaleString()}</div><div class="kpi-sub">${q.pctConRechazo}% de los OPF</div></div>
+      <div class="kpi-card red"><div class="kpi-label">Aprobados en 5 días</div><div class="kpi-value">${q.aprobados5d}</div><div class="kpi-sub">${q.tasaAprobacion}% de rechazados con OPF</div></div>
+      <div class="kpi-card green"><div class="kpi-label">Originaron BNPL</div><div class="kpi-value">${q.originaron}</div><div class="kpi-sub">${q.tasaAdopcion}% de los ${q.aprobados5d} aprobados</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;font-size:12px;text-align:center">
+      <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:8px;padding:10px"><div style="color:var(--text-secondary);margin-bottom:4px">≤72hs</div><div style="font-weight:700;color:var(--text-primary)">${q.aprobados72h}</div><div style="color:var(--text-disabled)">${q.tasaAprobacion72h}%</div></div>
+      <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:8px;padding:10px;outline:2px solid #e6a817"><div style="color:var(--text-secondary);margin-bottom:4px">≤5 días</div><div style="font-weight:700;color:var(--text-primary)">${q.aprobados5d}</div><div style="color:var(--text-disabled)">${q.tasaAprobacion}%</div></div>
+      <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:8px;padding:10px"><div style="color:var(--text-secondary);margin-bottom:4px">≤30 días</div><div style="font-weight:700;color:var(--text-primary)">${q.aprobados30d.toLocaleString()}</div><div style="color:var(--text-disabled)">2.9%</div></div>
+      <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:8px;padding:10px"><div style="color:var(--text-secondary);margin-bottom:4px">≤90 días</div><div style="font-weight:700;color:var(--text-primary)">${q.aprobados90d.toLocaleString()}</div><div style="color:var(--text-disabled)">6.8%</div></div>
+    </div>
+    <div class="insight" style="margin-bottom:16px">
+      <span class="insight-icon">🔍</span>
+      <span><b>Hallazgo clave:</b> El 83% de los opt-in OPF ocurren después de un rechazo — pero el pathway de re-evaluación inmediata es <b>prácticamente inexistente</b>: solo 94 usuarios fueron aprobados dentro de los 5 días en 12 meses (0.47% de los 19.8K rechazados con OPF). Ampliar la ventana no cambia la conclusión: a 72hs (84 usuarios) o a 5 días (94), la tasa se mantiene &lt;0.5%. El consentimiento OPF en BNPL no activa una re-evaluación automática.</span>
+    </div>`;
+}
+
+function updateNotes(d) {
+  const prodList = document.getElementById('notes-product-list');
+  if(d.site==='MLB') {
+    prodList.innerHTML = `
+      <li><code>CRD_CREDIT_TYPE = 'CONSUMER'</code> AND <code>CRD_CREDIT_SUBTYPE = 'CONSUMER'</code></li>
+      <li><code>CRD_PRODUCT_ID NOT IN ('PER_CON_MLB_1', 'CON_MLB_DE')</code> → excluye PL y Dinero Express</li>
+      <li><code>SIT_SITE_ID = 'MLB'</code> · Flujo: <code>FLOW_ID = 'open_market_consumer'</code></li>`;
+  } else {
+    prodList.innerHTML = `
+      <li><code>CRD_CREDIT_TYPE = 'CONSUMER'</code> AND <code>CRD_CREDIT_SUBTYPE = 'CONSUMER'</code></li>
+      <li><code>CRD_PRODUCT_ID NOT IN ('PER_CON_MLM_1')</code> → excluye solo PL. Incluye MA_CON_MLM, CON_MLM_1, MICRO_MA_CON_MLM, MICRO_CON_MLM</li>
+      <li><code>SIT_SITE_ID = 'MLM'</code> · Flujo: <code>FLOW_ID = 'open_market_consumer'</code></li>
+      <li>Open Finance (OPF) <b>no existe en MLM</b> — sección excluida</li>`;
+  }
+  document.getElementById('notes-opf-row').style.display = d.hasOPF?'list-item':'none';
+  document.getElementById('notes-od-row').style.display = d.hasOPF?'none':'list-item';
+  const cavsEl = document.getElementById('caveats-list');
+  cavsEl.innerHTML = d.caveats.map((c,i)=>`<div class="caveat-row"><span class="caveat-num">${i+1}</span><span>${c}</span></div>`).join('');
+}
+
+// ═══════════════════════ OPF CHARTS (MLB only, static) ═══════════════════════
+const opfData=[
+  {mes:'Abr-25',conOPF:46.11,sinOPF:30.79,usersOPF:681,usersSin:88663},
+  {mes:'May-25',conOPF:42.29,sinOPF:29.96,usersOPF:1634,usersSin:244108},
+  {mes:'Jun-25',conOPF:37.18,sinOPF:29.61,usersOPF:1412,usersSin:241721},
+  {mes:'Jul-25',conOPF:38.96,sinOPF:29.11,usersOPF:1096,usersSin:245823},
+  {mes:'Ago-25',conOPF:37.81,sinOPF:24.80,usersOPF:1116,usersSin:299822},
+  {mes:'Sep-25',conOPF:44.84,sinOPF:29.84,usersOPF:1947,usersSin:472021},
+  {mes:'Oct-25',conOPF:39.83,sinOPF:29.31,usersOPF:1750,usersSin:449929},
+  {mes:'Nov-25',conOPF:44.93,sinOPF:28.34,usersOPF:877,usersSin:411697},
+  {mes:'Dic-25',conOPF:50.20,sinOPF:26.03,usersOPF:767,usersSin:425218},
+  {mes:'Ene-26',conOPF:49.88,sinOPF:23.60,usersOPF:413,usersSin:442133},
+  {mes:'Feb-26',conOPF:49.21,sinOPF:25.67,usersOPF:380,usersSin:410305},
+  {mes:'Mar-26',conOPF:56.36,sinOPF:26.28,usersOPF:401,usersSin:443643},
+  {mes:'Abr-26',conOPF:45.93,sinOPF:21.11,usersOPF:442,usersSin:372282},
+];
+
+new Chart(document.getElementById('chartOPF'),{
+  type:'line',
+  data:{labels:opfData.map(d=>d.mes),datasets:[
+    {label:'Con OPF previo',data:opfData.map(d=>d.conOPF),borderColor:C.green,backgroundColor:'rgba(80,216,83,.08)',borderWidth:2.5,pointRadius:5,pointBackgroundColor:C.green,tension:.3,fill:true},
+    {label:'Sin OPF previo',data:opfData.map(d=>d.sinOPF),borderColor:C.blue,backgroundColor:'rgba(92,112,250,.06)',borderWidth:2,pointRadius:4,pointBackgroundColor:C.blue,tension:.3,fill:true,borderDash:[5,3]}
+  ]},
+  options:{responsive:true,maintainAspectRatio:true,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top'}},
+    scales:{y:{min:0,max:65,grid:{color:'rgba(255,255,255,.05)'},ticks:{callback:v=>v+'%'}},x:{grid:{color:'rgba(255,255,255,.03)'}}}}
+});
+
+const opfTbody=document.getElementById('opfTableBody');
+opfData.forEach(d=>{
+  const delta=(d.conOPF-d.sinOPF).toFixed(2);
+  const color=delta>20?'#50d853':delta>10?'#ff9d47':'#83868d';
+  opfTbody.innerHTML+=`<tr><td>${d.mes}</td><td>${d.usersOPF.toLocaleString()}</td><td><span style="color:#50d853;font-weight:700">${d.conOPF}%</span></td><td>${d.usersSin.toLocaleString()}</td><td><span style="color:#5c70fa">${d.sinOPF}%</span></td><td><span style="color:${color};font-weight:700">+${delta}pp</span></td></tr>`;
+});
+
+new Chart(document.getElementById('chartOPFTiming'),{
+  type:'bar',
+  data:{labels:['Día 0 (mismo día)','Día 1','Día 2','Día 3','Días 4-7'],datasets:[{label:'Usuarios con OPF',data:[12108,2655,61,31,170],backgroundColor:['rgba(80,216,83,.8)','rgba(80,216,83,.4)','rgba(255,157,71,.5)','rgba(255,157,71,.35)','rgba(131,134,141,.4)'],borderRadius:6}]},
+  options:{responsive:true,maintainAspectRatio:true,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>` ${ctx.parsed.y.toLocaleString()} usuarios (${Math.round(ctx.parsed.y/15025*100)}%)`}}},
+    scales:{y:{grid:{color:'rgba(255,255,255,.05)'},ticks:{callback:v=>v.toLocaleString()}},x:{grid:{display:false}}}}
+});
+
+// ═══════════════════════ INIT ═══════════════════════
+updateNotes(D.mlb);
+renderAll(D.mlb);
+</script>
+</body>
+</html>

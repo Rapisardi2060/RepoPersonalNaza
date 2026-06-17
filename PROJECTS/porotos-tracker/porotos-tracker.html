@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Porotos Tracker — Credits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- Chart.js para dashboard de responsables (Cambio #10) -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --brand-yellow:#ffe600;
+  --brand-blue:#5c70fa;
+  --bg-page:#181a1f;
+  --bg-card:#1f2228;
+  --bg-hover:#282c35;
+  --border:#30333b;
+  --text-primary:#f4f5f5;
+  --text-secondary:#83868d;
+  --text-disabled:#555860;
+  --r-8:8px;--r-12:12px;--r-16:16px;--r-20:20px;--r-full:9999px;
+  --positive:#50d853;--positive-bg:rgba(80,216,83,0.12);
+  --caution:#ff9d47;--caution-bg:rgba(255,157,71,0.12);
+  --negative:#fb5067;--negative-bg:rgba(251,80,103,0.12);
+  --info:#5c70fa;--info-bg:rgba(92,112,250,0.12);
+}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg-page);color:var(--text-primary);font-size:14px;min-height:100vh}
+
+nav{background:var(--brand-yellow);height:56px;display:flex;align-items:center;padding:0 24px;gap:16px;position:sticky;top:0;z-index:100}
+nav img{height:28px}
+.nav-title{font-size:16px;font-weight:700;color:#282834;flex:1}
+.btn-settings{background:rgba(0,0,0,0.1);border:none;border-radius:var(--r-8);width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:#282834;transition:background .15s}
+.btn-settings:hover{background:rgba(0,0,0,0.2)}
+.btn-export{background:rgba(0,0,0,0.12);border:1px solid rgba(0,0,0,0.18);border-radius:var(--r-full);padding:0 12px;height:30px;font-size:11px;font-weight:700;color:#282834;cursor:pointer;transition:background .15s;white-space:nowrap}
+.btn-export:hover{background:rgba(0,0,0,0.22)}
+
+.container{max-width:1400px;margin:0 auto;padding:24px}
+
+.tabs{display:flex;gap:8px;margin-bottom:20px}
+.tab{padding:8px 20px;border-radius:var(--r-full);border:1px solid var(--border);background:transparent;color:var(--text-secondary);font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
+.tab:hover{background:var(--bg-hover);color:var(--text-primary)}
+.tab.active{background:var(--brand-blue);border-color:var(--brand-blue);color:#fff}
+
+/* SUMMARY BAR */
+.summary-bar{display:flex;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.stat-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-16);padding:16px 20px;flex:1;min-width:160px}
+.stat-card h3{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-secondary);margin-bottom:12px}
+.stat-rows{display:flex;flex-direction:column;gap:6px}
+.stat-row{display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.stat-label{display:flex;align-items:center;gap:7px;color:var(--text-secondary)}
+.stat-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.stat-val{font-weight:700;color:var(--text-primary);white-space:nowrap}
+.stat-bar-wrap{margin-top:10px;height:4px;background:var(--border);border-radius:var(--r-full);overflow:hidden;display:flex;gap:1px}
+.stat-bar-seg{height:100%;border-radius:2px;transition:width .3s}
+.stat-card.npa-card{border-color:rgba(251,80,103,.35)}
+.stat-card.npa-card h3{color:var(--negative)}
+/* Cambio #2: NPA card clickable */
+.stat-card.npa-card.clickable{cursor:pointer;transition:all .2s}
+.stat-card.npa-card.clickable:hover{border-color:rgba(251,80,103,.65);background:rgba(251,80,103,.05)}
+
+/* TABLE — Cambio #5: columnas compactas */
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-20);overflow:hidden}
+.row-delete{background:transparent;border:none;color:var(--text-disabled);cursor:pointer;font-size:15px;font-weight:700;padding:2px 6px;transition:color .15s;line-height:1}
+.row-delete:hover{color:var(--negative)}
+.card-header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border)}
+.card-header h2{font-size:16px;font-weight:700;flex:1}
+.card-header-actions{display:flex;gap:8px;align-items:center}
+.btn-new{background:var(--brand-blue);color:#fff;border:none;border-radius:var(--r-12);padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;transition:opacity .2s}
+.btn-new:hover{opacity:.85}
+/* Cambio #1: botón analizar quarter */
+.btn-analyze-q{background:rgba(92,112,250,.15);border:1px solid rgba(92,112,250,.4);color:var(--info);border-radius:var(--r-12);padding:7px 13px;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
+.btn-analyze-q:hover{background:rgba(92,112,250,.28)}
+.btn-analyze-q:disabled{opacity:.5;cursor:not-allowed}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+/* Cambio #5: anchos de columna fijos */
+col.col-num{width:38px}
+col.col-del{width:36px}
+col.col-prio{width:60px}
+col.col-site{width:42px}
+col.col-seg{width:100px}
+col.col-poroto{width:130px}
+col.col-desc{/* auto, toma el espacio restante */}
+col.col-status{width:88px}
+col.col-check{width:88px}
+thead tr{background:#1a1d23}
+thead th{padding:8px 10px;text-align:left;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary);white-space:nowrap;overflow:hidden;position:relative}
+/* Cambio #11: resize handles en columnas */
+.resize-handle{position:absolute;right:0;top:0;height:100%;width:5px;cursor:col-resize;user-select:none;z-index:1;border-radius:2px}
+.resize-handle:hover,.resize-handle.active{background:var(--brand-blue);opacity:.5}
+tbody tr{border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s}
+tbody tr:hover{background:var(--bg-hover)}
+tbody tr:last-child{border-bottom:none}
+tbody tr.drag-over{border-top:2px solid var(--brand-blue);background:rgba(92,112,250,0.07)}
+td{padding:8px 10px;font-size:12px;vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drag-handle{color:var(--text-disabled);cursor:grab;margin-right:4px;font-size:14px;user-select:none}
+.drag-handle:active{cursor:grabbing}
+.comments-input{background:transparent;border:none;color:var(--text-secondary);font-size:12px;width:100%;min-width:80px;outline:none;font-family:inherit;padding:0}
+.comments-input:focus{color:var(--text-primary)}
+.comments-input::placeholder{color:var(--text-disabled)}
+
+.inline-select{background:var(--bg-page);border:1px solid var(--border);border-radius:var(--r-full);padding:3px 8px;font-size:11px;font-weight:600;cursor:pointer;color:var(--text-secondary);outline:none;width:100%}
+.inline-select:hover,.inline-select:focus{border-color:var(--brand-blue)}
+.inline-select.s-in{color:var(--positive);border-color:rgba(80,216,83,.4);background:var(--positive-bg)}
+.inline-select.s-out{color:var(--negative);border-color:rgba(251,80,103,.4);background:var(--negative-bg)}
+.inline-select.s-tradeoff{color:var(--caution);border-color:rgba(255,157,71,.4);background:var(--caution-bg)}
+.inline-select.c-ok{color:var(--positive);border-color:rgba(80,216,83,.4);background:var(--positive-bg)}
+.inline-select.c-falta{color:var(--caution);border-color:rgba(255,157,71,.4);background:var(--caution-bg)}
+
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:var(--r-full);font-size:10px;font-weight:600}
+.badge-alta{background:var(--negative-bg);color:var(--negative);border:1px solid rgba(251,80,103,.3)}
+.badge-media{background:var(--caution-bg);color:var(--caution);border:1px solid rgba(255,157,71,.3)}
+.badge-baja{background:var(--positive-bg);color:var(--positive);border:1px solid rgba(80,216,83,.3)}
+.badge-completo{background:var(--positive-bg);color:var(--positive);border:1px solid rgba(80,216,83,.25);font-size:10px;padding:2px 7px}
+.badge-superficial{background:var(--caution-bg);color:var(--caution);border:1px solid rgba(255,157,71,.25);font-size:10px;padding:2px 7px}
+.badge-incompleto{background:rgba(83,86,100,.15);color:var(--text-disabled);border:1px solid var(--border);font-size:10px;padding:2px 7px}
+.badge-npa{background:var(--negative-bg);color:var(--negative);border:1px solid rgba(251,80,103,.3);font-size:10px;padding:2px 7px;border-radius:var(--r-full);font-weight:700;display:inline-flex;align-items:center;gap:3px;margin-left:4px}
+.badge-npa-row{background:var(--negative-bg);color:var(--negative);border:1px solid rgba(251,80,103,.3);font-size:10px;padding:2px 6px;border-radius:var(--r-full);font-weight:700;display:inline-flex;align-items:center;gap:2px;margin-left:5px;vertical-align:middle}
+.resp-sel-neg{border-color:rgba(92,112,250,.35);color:var(--brand-blue)}
+.resp-sel-prod{border-color:rgba(80,216,83,.35);color:var(--positive)}
+.activity-panel{margin:16px 0;border:1px solid var(--border);border-radius:var(--r-12);overflow:hidden}
+.activity-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--bg-hover);cursor:pointer;font-size:12px;font-weight:600;color:var(--text-secondary);user-select:none}
+.activity-header:hover{color:var(--text-primary)}
+.activity-count{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-full);padding:1px 8px;font-size:11px;color:var(--text-secondary)}
+.activity-body{display:none;max-height:220px;overflow-y:auto;padding:8px 0}
+.activity-body.open{display:block}
+.activity-row{display:flex;align-items:baseline;gap:8px;padding:5px 16px;font-size:11px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.activity-row:last-child{border-bottom:none}
+.activity-user{font-weight:700;color:var(--brand-blue);white-space:nowrap;min-width:50px}
+.activity-ts{margin-left:auto;color:var(--text-disabled);white-space:nowrap;font-size:10px}
+
+/* OVERLAY / DRAWER */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.open{opacity:1;pointer-events:all}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:680px;max-width:95vw;background:var(--bg-card);border-left:1px solid var(--border);z-index:201;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.drawer.open{transform:translateX(0)}
+.drawer-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-shrink:0}
+.drawer-header h3{font-size:16px;font-weight:700;line-height:1.3;flex:1}
+.drawer-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.btn-icon{background:transparent;border:1px solid var(--border);border-radius:var(--r-8);width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-secondary);font-size:16px;transition:all .15s}
+.btn-icon:hover{background:var(--bg-hover);color:var(--text-primary)}
+.btn-save{background:var(--brand-blue);color:#fff;border:none;border-radius:var(--r-12);padding:8px 18px;font-size:13px;font-weight:600;cursor:pointer;transition:opacity .2s}
+.btn-save:hover{opacity:.85}
+.btn-export{background:transparent;border:1px solid var(--border);color:var(--text-secondary);border-radius:var(--r-12);padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
+.btn-export:hover{background:var(--bg-hover);color:var(--text-primary)}
+
+.ai-result-bar{padding:10px 24px;border-bottom:1px solid var(--border);font-size:12px;display:flex;align-items:flex-start;gap:10px;flex-shrink:0}
+.ai-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:var(--r-full);white-space:nowrap;flex-shrink:0;color:#000}
+.ai-feedback{color:var(--text-secondary);line-height:1.4}
+
+.progress-wrap{padding:12px 24px;border-bottom:1px solid var(--border);flex-shrink:0}
+.progress-label{font-size:11px;color:var(--text-secondary);margin-bottom:6px;display:flex;justify-content:space-between}
+.progress-track{height:4px;background:var(--border);border-radius:var(--r-full);overflow:hidden}
+.progress-fill{height:100%;background:var(--brand-blue);border-radius:var(--r-full);transition:width .3s}
+
+.drawer-body{flex:1;overflow-y:auto;padding:16px 24px}
+.drawer-body::-webkit-scrollbar{width:5px}
+.drawer-body::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* ACCORDION */
+.section{border:1px solid var(--border);border-radius:var(--r-12);margin-bottom:10px;overflow:hidden;transition:border-color .2s}
+.section.npa{border-color:rgba(251,80,103,.5)}
+.section.has-error{border-color:var(--negative)}
+.section-header{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;transition:background .15s}
+.section.npa .section-header{background:rgba(251,80,103,.08)}
+.section.has-error .section-header{background:rgba(251,80,103,.06)}
+.section-header:hover{background:var(--bg-hover)}
+.section.npa .section-header:hover{background:rgba(251,80,103,.14)}
+.section-title{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.section-num{width:22px;height:22px;border-radius:var(--r-full);background:var(--info-bg);color:var(--info);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.section.npa .section-num{background:rgba(251,80,103,.2);color:var(--negative)}
+.section.has-error .section-num{background:rgba(251,80,103,.2);color:var(--negative)}
+.section-chevron{color:var(--text-secondary);font-size:12px;transition:transform .2s}
+.section-chevron.open{transform:rotate(180deg)}
+.section-body{padding:16px;border-top:1px solid var(--border);display:none}
+.section-body.open{display:block}
+/* Cambio #6: badge obligatorio */
+.section-badge-required{font-size:9px;font-weight:700;padding:2px 6px;border-radius:var(--r-full);background:rgba(251,80,103,.15);color:var(--negative);border:1px solid rgba(251,80,103,.3);margin-left:6px;letter-spacing:.03em}
+
+/* FORM */
+label{display:block;font-size:11px;font-weight:600;color:var(--text-secondary);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
+input[type=text],input[type=date],textarea,select{width:100%;background:#13151a;border:1px solid var(--border);border-radius:var(--r-8);padding:9px 12px;color:var(--text-primary);font-family:inherit;font-size:13px;outline:none;transition:border-color .15s;resize:vertical}
+input[type=text]:focus,input[type=date]:focus,textarea:focus,select:focus{border-color:var(--brand-blue)}
+input.input-error,textarea.input-error{border-color:var(--negative)!important}
+textarea{min-height:72px}
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+/* Cambio #6: mensajes de validación */
+.validation-msg{font-size:11px;color:var(--negative);margin-top:5px;font-weight:600;padding:6px 10px;background:var(--negative-bg);border-radius:var(--r-8);border:1px solid rgba(251,80,103,.25);display:none}
+.validation-msg.show{display:block}
+
+/* CHECKBOXES */
+.checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.check-item{display:flex;align-items:center;gap:6px;background:#13151a;border:1px solid var(--border);border-radius:var(--r-8);padding:6px 10px;cursor:pointer;font-size:12px;transition:all .15s}
+.check-item input{accent-color:var(--brand-blue);width:13px;height:13px;cursor:pointer}
+.check-item:hover{border-color:var(--brand-blue)}
+.check-item:has(input:checked){border-color:var(--brand-blue);background:var(--info-bg)}
+
+/* Cambio #6 / #8: toggle field */
+.toggle-field{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;background:#13151a;border:1px solid var(--border);border-radius:var(--r-8);padding:8px 12px;transition:all .15s;margin-bottom:10px}
+.toggle-field:hover{border-color:var(--brand-blue)}
+.toggle-field input{accent-color:var(--brand-blue);width:13px;height:13px;cursor:pointer;flex-shrink:0}
+.toggle-field:has(input:checked){border-color:var(--brand-blue);background:var(--info-bg)}
+.toggle-field span{font-size:12px;font-weight:600;color:var(--text-secondary)}
+.toggle-field:has(input:checked) span{color:var(--text-primary)}
+
+/* RADIO */
+.radios{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.radio-item{display:flex;align-items:center;gap:6px;background:#13151a;border:1px solid var(--border);border-radius:var(--r-8);padding:6px 12px;cursor:pointer;font-size:12px;transition:all .15s}
+.radio-item input{accent-color:var(--brand-blue);cursor:pointer}
+.radio-item:has(input:checked){border-color:var(--brand-blue);background:var(--info-bg)}
+
+/* CONDITIONAL BLOCKS */
+.conditional-block{display:none;margin-top:12px;padding:12px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:var(--r-8)}
+.conditional-block.open{display:block}
+
+/* NPA CHECKBOX */
+.npa-wrap{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(251,80,103,.3)}
+.npa-toggle{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+.npa-toggle input{accent-color:var(--negative);width:14px;height:14px;cursor:pointer}
+.npa-toggle span{font-size:12px;font-weight:700;color:var(--negative)}
+
+/* EMPTY */
+.empty{text-align:center;padding:60px 24px;color:var(--text-secondary)}
+.empty-icon{font-size:40px;margin-bottom:12px}
+.empty h3{font-size:16px;font-weight:600;color:var(--text-primary);margin-bottom:6px}
+
+/* SETTINGS MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:300;display:none;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal-box{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-16);padding:24px;width:440px;max-width:95vw}
+.modal-box h3{font-size:16px;font-weight:700;margin-bottom:16px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.btn-secondary{background:transparent;border:1px solid var(--border);color:var(--text-secondary);border-radius:var(--r-8);padding:8px 16px;font-size:13px;cursor:pointer;transition:all .15s}
+.btn-secondary:hover{background:var(--bg-hover)}
+.btn-primary{background:var(--brand-blue);color:#fff;border:none;border-radius:var(--r-8);padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;transition:opacity .2s}
+.btn-primary:hover{opacity:.85}
+
+/* Cambio #2: NPA DRILL-DOWN MODAL */
+.npa-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:300;display:none;align-items:center;justify-content:center}
+.npa-modal-overlay.open{display:flex}
+.npa-modal-box{background:var(--bg-card);border:1px solid rgba(251,80,103,.4);border-radius:var(--r-16);padding:0;width:560px;max-width:95vw;max-height:80vh;display:flex;flex-direction:column}
+.npa-modal-header{padding:18px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.npa-modal-header h3{font-size:15px;font-weight:700;color:var(--negative)}
+.npa-modal-subtitle{font-size:12px;color:var(--text-secondary);margin-top:2px}
+.npa-modal-body{overflow-y:auto;padding:16px 24px;flex:1}
+.npa-modal-body::-webkit-scrollbar{width:5px}
+.npa-modal-body::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.npa-empty{text-align:center;padding:32px;color:var(--text-secondary);font-size:13px}
+.npa-poroto-item{padding:12px 14px;border:1px solid rgba(251,80,103,.25);border-radius:var(--r-8);margin-bottom:8px;cursor:pointer;transition:all .15s;background:rgba(251,80,103,.04);display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.npa-poroto-item:hover{background:rgba(251,80,103,.1);border-color:rgba(251,80,103,.5)}
+.npa-poroto-item:last-child{margin-bottom:0}
+.npa-poroto-name{font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:5px}
+.npa-poroto-meta{font-size:11px;color:var(--text-secondary);margin-bottom:6px}
+.npa-poroto-sections{display:flex;flex-wrap:wrap;gap:4px}
+.npa-section-tag{font-size:10px;font-weight:600;padding:2px 8px;border-radius:var(--r-full);background:var(--negative-bg);color:var(--negative);border:1px solid rgba(251,80,103,.3)}
+.npa-arrow{color:var(--text-disabled);font-size:14px;flex-shrink:0;align-self:center}
+
+/* ── Cambio #10: responsables ── */
+.resp-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:2px 7px;border-radius:var(--r-full);white-space:nowrap;max-width:120px;overflow:hidden;text-overflow:ellipsis}
+.resp-neg{background:rgba(92,112,250,.12);color:var(--brand-blue);border:1px solid rgba(92,112,250,.3)}
+.resp-prod{background:rgba(80,216,83,.12);color:var(--positive);border:1px solid rgba(80,216,83,.3)}
+col.col-rneg{width:100px}
+col.col-rprod{width:100px}
+/* Dashboard de responsables */
+.dashboard-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-20);margin-top:20px;overflow:hidden;display:none}
+.dashboard-card.open{display:block}
+.dashboard-header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border)}
+.dashboard-header h2{font-size:15px;font-weight:700}
+.dashboard-body{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dash-section h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary);margin-bottom:12px}
+.dash-table{width:100%;border-collapse:collapse}
+.dash-table th{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--text-disabled);padding:4px 8px;text-align:left;border-bottom:1px solid var(--border)}
+.dash-table td{padding:6px 8px;font-size:12px;border-bottom:1px solid rgba(255,255,255,.04)}
+.dash-table tr:last-child td{border-bottom:none}
+.dash-table tr.clickable:hover td{background:var(--bg-hover);cursor:pointer}
+.dash-name{font-weight:600;color:var(--text-primary)}
+.dash-mini-bar{height:6px;background:var(--border);border-radius:var(--r-full);overflow:hidden;display:flex;gap:1px;margin-top:4px;min-width:80px}
+.dash-mini-seg{height:100%;border-radius:1px}
+.filter-active-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:var(--r-full);background:var(--info-bg);color:var(--info);border:1px solid rgba(92,112,250,.3);margin-left:8px}
+.btn-clear-filter{background:transparent;border:none;color:var(--text-disabled);font-size:11px;cursor:pointer;text-decoration:underline;padding:0}
+.btn-clear-filter:hover{color:var(--text-primary)}
+.btn-dashboard{background:transparent;border:1px solid var(--border);color:var(--text-secondary);border-radius:var(--r-12);padding:7px 12px;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
+.btn-dashboard:hover{background:var(--bg-hover);color:var(--text-primary)}
+
+/* ── Cambio #9: tareas y @menciones ── */
+.tareas-panel{margin-top:20px;padding:16px;background:#13151a;border-radius:var(--r-12);border:1px solid var(--border)}
+.tareas-panel h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.tareas-panel h4 span{font-size:10px;font-weight:700;padding:1px 7px;border-radius:var(--r-full);background:var(--info-bg);color:var(--info);border:1px solid rgba(92,112,250,.3)}
+.tarea-input-wrap{position:relative;display:flex;gap:8px;margin-bottom:12px}
+.tarea-input{flex:1;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-8);padding:8px 12px;color:var(--text-primary);font-family:inherit;font-size:12px;outline:none;transition:border-color .15s}
+.tarea-input:focus{border-color:var(--brand-blue)}
+.tarea-input::placeholder{color:var(--text-disabled)}
+.btn-add-tarea{background:var(--brand-blue);color:#fff;border:none;border-radius:var(--r-8);padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:opacity .15s;flex-shrink:0}
+.btn-add-tarea:hover{opacity:.85}
+/* Dropdown autocomplete @mention */
+.mention-dropdown{position:absolute;top:calc(100% + 4px);left:0;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-8);min-width:180px;z-index:400;box-shadow:0 8px 24px rgba(0,0,0,.4);display:none}
+.mention-dropdown.open{display:block}
+.mention-option{padding:8px 12px;font-size:12px;cursor:pointer;transition:background .1s;display:flex;align-items:center;gap:8px}
+.mention-option:hover,.mention-option.active{background:var(--bg-hover)}
+.mention-avatar{width:22px;height:22px;border-radius:50%;background:var(--info-bg);color:var(--info);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+/* Lista de tareas */
+.tarea-list{display:flex;flex-direction:column;gap:6px}
+.tarea-item{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-8);transition:all .15s}
+.tarea-item.completada{opacity:.55}
+.tarea-item.completada .tarea-texto{text-decoration:line-through;color:var(--text-disabled)}
+.tarea-check{width:14px;height:14px;accent-color:var(--positive);cursor:pointer;flex-shrink:0;margin-top:1px}
+.tarea-content{flex:1;min-width:0}
+.tarea-texto{font-size:12px;color:var(--text-primary);line-height:1.4;word-break:break-word}
+.tarea-meta{font-size:10px;color:var(--text-disabled);margin-top:2px}
+.tarea-mention{color:var(--brand-blue);font-weight:700}
+.tarea-delete{background:transparent;border:none;color:var(--text-disabled);cursor:pointer;font-size:13px;padding:0 2px;flex-shrink:0;transition:color .1s}
+.tarea-delete:hover{color:var(--negative)}
+.tarea-empty{font-size:12px;color:var(--text-disabled);text-align:center;padding:12px}
+.slack-badge{font-size:9px;font-weight:700;padding:1px 6px;border-radius:var(--r-full);background:rgba(74,21,75,.4);color:#e879f9;border:1px solid rgba(232,121,249,.3);margin-left:4px}
+
+footer{text-align:center;padding:24px;color:var(--text-disabled);font-size:11px;margin-top:32px}
+footer img{height:18px;opacity:.4;filter:invert(1);vertical-align:middle;margin-right:8px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-8);padding:10px 20px;font-size:13px;z-index:500;opacity:0;transition:opacity .3s;pointer-events:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <img src="data:image/png;base64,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" alt="MercadoPago">
+  <span class="nav-title">Porotos Tracker — Credits</span>
+  <span id="grid-indicator" style="font-size:11px;font-weight:700;cursor:default"></span>
+  <span id="slack-indicator" style="font-size:11px;font-weight:700;cursor:default"></span>
+  <button class="btn-export" onclick="exportCSV()" title="Exportar CSV">⬇ CSV</button>
+  <button class="btn-export" onclick="exportJSON()" title="Exportar JSON">⬇ JSON</button>
+  <button class="btn-settings" onclick="openSettings()" title="Configurar API Key">⚙</button>
+</nav>
+
+<!-- Modal de configuración -->
+<div class="modal-overlay" id="settings-modal">
+  <div class="modal-box" style="width:520px">
+    <h3>Configuración</h3>
+    <!-- Usuario actual -->
+    <div class="field">
+      <label>Tu nombre (aparece como autor en tareas)</label>
+      <input type="text" id="cfg-current-user" placeholder="Ej: Nazareno">
+    </div>
+    <!-- Equipo para @menciones -->
+    <div class="field">
+      <label>Equipo (separado por comas, para @menciones)</label>
+      <input type="text" id="cfg-users" placeholder="Ej: Nazareno, Lucas, Valentina, Rodrigo">
+      <p style="font-size:11px;color:var(--text-secondary);margin-top:4px">Estos nombres aparecen en el autocomplete al escribir @</p>
+    </div>
+    <!-- Slack -->
+    <div class="field">
+      <label>Slack — Webhook URL o canal</label>
+      <input type="text" id="cfg-slack-webhook" placeholder="https://hooks.slack.com/services/... o #canal">
+      <p style="font-size:11px;color:var(--text-secondary);margin-top:4px">Pegá la Incoming Webhook URL del canal, o el nombre del canal (#porotos-tracker).</p>
+    </div>
+    <!-- Gemini API Key -->
+    <div class="field">
+      <label>Google AI Studio API Key (para análisis IA)</label>
+      <input type="password" id="api-key-input" placeholder="AIza...">
+      <p style="font-size:11px;color:var(--text-secondary);margin-top:4px"><a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--brand-blue)">Obtener key gratuita →</a></p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeSettingsModal()">Cancelar</button>
+      <button class="btn-primary" onclick="saveSettings()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cambio #2: Modal drill-down NPA -->
+<div class="npa-modal-overlay" id="npa-modal">
+  <div class="npa-modal-box">
+    <div class="npa-modal-header">
+      <div>
+        <h3>⚠ Porotos con Need Assessment</h3>
+        <div class="npa-modal-subtitle" id="npa-modal-subtitle"></div>
+      </div>
+      <button class="btn-icon" onclick="closeNPAModal()">✕</button>
+    </div>
+    <div class="npa-modal-body" id="npa-modal-body"></div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="tabs" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+    <div>
+      <button class="tab active" onclick="switchQuarter('Q1',this)">Q1 2026</button>
+      <button class="tab" onclick="switchQuarter('Q2',this)">Q2 2026</button>
+      <button class="tab" onclick="switchQuarter('Q3',this)">Q3 2026</button>
+      <button class="tab" onclick="switchQuarter('Q4',this)">Q4 2026</button>
+    </div>
+    <span style="color:var(--border)">│</span>
+    <div>
+      <button class="tab seg-tab active" onclick="switchSegmento('',this)">Todos</button>
+      <button class="tab seg-tab" onclick="switchSegmento('Individuals',this)">Individuals</button>
+      <button class="tab seg-tab" onclick="switchSegmento('Sellers',this)">Sellers</button>
+      <button class="tab seg-tab" onclick="switchSegmento('Cross',this)">Cross</button>
+    </div>
+  </div>
+
+  <div id="summary-bar" class="summary-bar"></div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2 id="table-title">Q1 2026 — Porotos</h2>
+      <div class="card-header-actions">
+        <button class="btn-dashboard" id="btn-dashboard" onclick="toggleDashboard()">📊 Dashboard</button>
+        <button class="btn-analyze-q" id="btn-analyze-q" onclick="analyzeQuarter()">▶ Analizar Quarter</button>
+        <button class="btn-new" onclick="newPoroto()">+ Nuevo Poroto</button>
+      </div>
+      <div id="filter-bar" style="display:none;padding:6px 20px;background:rgba(92,112,250,.07);border-bottom:1px solid var(--border);font-size:12px;align-items:center;gap:8px">
+        <span style="color:var(--text-secondary)">Filtrando por:</span>
+        <span id="filter-label" class="filter-active-badge"></span>
+        <button class="btn-clear-filter" onclick="clearFilter()">✕ limpiar filtro</button>
+      </div>
+    </div>
+    <table>
+      <!-- Cambios #5 y #10: colgroup con anchos fijos + columnas responsables -->
+      <colgroup>
+        <col class="col-num"><col class="col-prio"><col class="col-site">
+        <col class="col-seg"><col class="col-poroto">
+        <col class="col-desc"><col class="col-status"><col class="col-check">
+        <col class="col-rneg"><col class="col-rprod"><col class="col-del">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>#</th><th>Prioridad</th><th>Site</th><th>Segmento</th>
+          <th>Poroto</th><th>Descripción</th>
+          <th>Status</th><th>Check Prod.</th>
+          <th>Resp. Neg.</th><th>Resp. Prod.</th><th></th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Cambio #10: Dashboard de responsables (oculto por defecto) -->
+<div class="container" style="padding-top:0">
+  <div class="dashboard-card" id="dashboard-card">
+    <div class="dashboard-header">
+      <h2>📊 Dashboard por Responsable — <span id="dash-quarter-label"></span></h2>
+      <button class="btn-icon" onclick="toggleDashboard()">✕</button>
+    </div>
+    <div class="dashboard-body" id="dashboard-body"></div>
+  </div>
+</div>
+
+<footer>
+  <img src="data:image/png;base64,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" alt="">
+  Generado con html-builder · 2026-03-20
+</footer>
+
+<div class="overlay" id="overlay" onclick="tryClose()"></div>
+
+<!-- Drawer lateral -->
+<div class="drawer" id="drawer">
+  <div class="drawer-header">
+    <h3 id="drawer-title">Poroto</h3>
+    <div class="drawer-actions">
+      <!-- Cambio #1: se eliminó el botón "✦ Analizar IA" individual -->
+      <button class="btn-export" onclick="exportPorootoJSON()">↓ JSON</button>
+      <button class="btn-save" onclick="savePoroto()">Guardar</button>
+      <button class="btn-icon" onclick="tryClose()">✕</button>
+    </div>
+  </div>
+  <div id="ai-result-bar" class="ai-result-bar" style="display:none"></div>
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span id="prog-text">0 / 7 secciones completadas</span>
+      <span id="prog-pct">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'porotos_v3';
+const API_KEY_STORAGE = 'porotos_api_key';
+// Cambio #9/#10: nuevas claves de configuración
+const SLACK_KEY = 'porotos_slack_webhook';
+const USERS_KEY = 'porotos_users';
+const CURRENT_USER_KEY = 'porotos_current_user';
+const DEFAULT_TEAM = 'Sabri,Naza,Gonza,Juani,Loli,Nico,Jose,Flor,Igna,Sol,Cami';
+const PAISES = ['MLA','MLB','MLM','MLC'];
+const NPA_KEYS = ['bc','flujo','comp','datos','warnings'];
+const NPA_LABELS = {bc:'Business Case',flujo:'Flujo E2E',comp:'Compliance',datos:'Datos',warnings:'Comentarios'};
+
+// Filtro activo por responsable
+let activeFilter = null; // {tipo:'negocio'|'producto', nombre:'...'}
+
+const DEFAULT_DATA = {
+  Q1:[
+    {
+      id:'p1', prioridad:'Alta', site:'MLB', segmento:'Nuevo', producto:'Consumer Credits',
+      poroto:'Evaluación por CPF en QA Brasil',
+      descripcion:'Integrar el CPF como criterio de evaluación en el flujo de QA de Marketplace para Brasil.',
+      status:'IN', check_producto:'OK', comments:'',
+      responsable_negocio:'Nazareno', responsable_producto:'Lucas', tareas:[],
+      ai_rating:null, ai_feedback:null,
+      template:{
+        titulo:'Integrar evaluación por CPF en flujo QA Marketplace Brasil',
+        contexto:'El flujo de QA para Brasil no utiliza el CPF como criterio de evaluación, generando inconsistencias con la regulación local y afectando la tasa de aprobación.',
+        obj_objetivo:'Mejorar la tasa de aprobación en Brasil sin incrementar mora',
+        obj_kpi:'Tasa de aprobación QA',
+        obj_impacto:'+15K originaciones/mes, +$2M TPV mensual', obj_cadencia:'Mensual',
+        aplica_segmento_canal:true, alcance_segmento:'Nuevo, KYC', alcance_canal:'Home, Onboarding',
+        business_case:'Se estima un incremento de +15K originaciones/mes en MLB con un impacto de +$2M en TPV mensual.',
+        alcance_paises:['MLB'],
+        flujo:'1. Usuario accede al flujo de crédito desde Home\n2. Se valida el CPF contra bureau externo\n3. Se actualiza el score\n4. Se muestra oferta personalizada',
+        inclusion_activa:true, reglas_inclusion:'Usuarios con CPF activo y sin deudas en bureau',
+        exclusion_activa:true, reglas_exclusion:'Usuarios con CPF bloqueado o en watchlist',
+        compliance_activa:true, compliance_detalle:'Requiere aprobación de Data Privacy por uso de CPF. Killer: Si SLA bureau > 2s se descarta integración en tiempo real.',
+        datos_activo:true, datos_detalle:'CPF, historial de bureau (Serasa/Boa Vista), score interno ML',
+        datos_externo:true, datos_contrato:'En progreso', datos_eta:'2026-03-15', datos_comentarios:'Negociación en curso con Serasa',
+        comentarios_activo:true, comentarios_texto:'Riesgo de mora si CPF no captura deuda informal. Guardrail: cap del 5% antes de pausar rollout.',
+        npa_bc:false, npa_flujo:false, npa_comp:false, npa_datos:true, npa_warnings:false
+      }
+    },
+    {
+      id:'p2', prioridad:'Media', site:'MLA', segmento:'Recurrente', producto:'Consumer Credits',
+      poroto:'Nuevo flujo onboarding ML',
+      descripcion:'Rediseñar el flujo de onboarding para usuarios recurrentes en Argentina mejorando la conversión.',
+      status:'IN', check_producto:'Falta Data', comments:'',
+      responsable_negocio:'Valentina', responsable_producto:'Rodrigo', tareas:[],
+      ai_rating:null, ai_feedback:null,
+      template:{
+        titulo:'Rediseño flujo onboarding usuarios recurrentes MLA',
+        contexto:'El funnel de onboarding en Argentina tiene una tasa de abandono del 38% en el paso 2. Los usuarios recurrentes no deberían pasar por todos los pasos del flujo estándar.',
+        obj_objetivo:'Reducir el abandono en onboarding de recurrentes',
+        obj_kpi:'Tasa de conversión onboarding', obj_impacto:'+8K usuarios/mes, +$800K TPV', obj_cadencia:'Mensual',
+        aplica_segmento_canal:true, alcance_segmento:'Recurrente', alcance_canal:'Onboarding, Home',
+        business_case:'Recuperar ~8K usuarios/mes que abandonan el flujo. Impacto estimado de +$800K en TPV.',
+        alcance_paises:['MLA'],
+        flujo:'1. Detección automática de usuario recurrente\n2. Skip de pasos ya completados\n3. Oferta pre-aprobada directa\n4. Confirmación en 1 tap',
+        inclusion_activa:true, reglas_inclusion:'Usuarios con score > 650 y al menos 1 producto cancelado sin mora',
+        exclusion_activa:true, reglas_exclusion:'Usuarios en watchlist o con deuda activa',
+        compliance_activa:false, compliance_detalle:'',
+        datos_activo:true, datos_detalle:'Historial de productos, score, estado KYC (Datawarehouse interno)',
+        datos_externo:false, datos_contrato:'', datos_eta:'', datos_comentarios:'',
+        comentarios_activo:true, comentarios_texto:'Riesgo de que usuarios con identidad comprometida aprovechen el flujo simplificado. Guardrail: mantener validación de device fingerprint.',
+        npa_bc:true, npa_flujo:false, npa_comp:false, npa_datos:false, npa_warnings:false
+      }
+    },
+    {
+      id:'p3', prioridad:'Baja', site:'MLM', segmento:'KYC', producto:'Merchant Credits',
+      poroto:'Integración scoring externo merchants MLM',
+      descripcion:'Evaluar e integrar un proveedor de scoring externo para merchants en México como señal adicional.',
+      status:'Trade OFF', check_producto:'', comments:'',
+      responsable_negocio:'Nazareno', responsable_producto:'Rodrigo', tareas:[],
+      ai_rating:null, ai_feedback:null,
+      template:{
+        titulo:'Integración scoring externo para merchants en MLM',
+        contexto:'El scoring actual para merchants en México no incorpora datos de bureau comercial. Otros países ya tienen esta integración con mejora del 8% en aprobación.',
+        obj_objetivo:'Mejorar la calidad del scoring de merchants en MLM',
+        obj_kpi:'Tasa de aprobación merchant credits', obj_impacto:'+5K merchants activos, +$5M TPV', obj_cadencia:'Trimestral',
+        aplica_segmento_canal:true, alcance_segmento:'KYC, Risk Band', alcance_canal:'Backoffice, Campaña',
+        business_case:'Potencial de +5K merchants activos adicionales con línea de crédito. Impacto de +$5M en TPV.',
+        alcance_paises:['MLM'],
+        flujo:'1. Consulta al bureau comercial con RFC\n2. Combinación con score interno ML\n3. Recalibración del modelo\n4. Actualización de límites ofertados',
+        inclusion_activa:true, reglas_inclusion:'Merchants con RFC activo, giro comercial validado y sin deuda fiscal',
+        exclusion_activa:true, reglas_exclusion:'Merchants en lista negra SAT o con RFC bloqueado',
+        compliance_activa:true, compliance_detalle:'Requiere contrato firmado con bureau. Cumplimiento CNBV. Killer: Sin contrato o sin aprobación CNBV el proyecto no avanza.',
+        datos_activo:true, datos_detalle:'RFC, historial crediticio comercial, GMV merchant, deuda fiscal',
+        datos_externo:true, datos_contrato:'En progreso', datos_eta:'2026-04-30', datos_comentarios:'Pendiente firma con Círculo de Crédito Empresarial.',
+        comentarios_activo:false, comentarios_texto:'',
+        npa_bc:false, npa_flujo:false, npa_comp:true, npa_datos:true, npa_warnings:false
+      }
+    }
+  ],
+  Q2:[], Q3:[], Q4:[]
+};
+
+let currentQ='Q1', currentSegmento='', currentId=null, unsaved=false, data={};
+
+// ─── DATA OPS ─────────────────────────────────────────────────────────────────
+async function loadData(){
+  // 1. GRID.state (primary — persists across viewers)
+  if(window.GRID && window.GRID.state){
+    try{
+      const { state } = await window.GRID.state.get();
+      if(state){
+        // Nueva clave comprimida (porotos_gz)
+        if(state.porotos_gz){
+          try{
+            const json=await decompressData(state.porotos_gz);
+            data=JSON.parse(json);
+            Object.keys(data).forEach(q=>{data[q]=(data[q]||[]).map(migrate);});
+            setGridIndicator('ok');
+            return;
+          }catch(e){ console.warn('decompress failed, trying raw:',e); }
+        }
+        // Fallback: clave sin comprimir (datos previos)
+        if(state.porotos && Object.keys(state.porotos).length){
+          data=state.porotos;
+          Object.keys(data).forEach(q=>{data[q]=(data[q]||[]).map(migrate);});
+          setGridIndicator('ok');
+          return;
+        }
+      }
+    }catch(e){ console.warn('GRID.state.get failed:',e); setGridIndicator('error'); }
+  } else { setGridIndicator('off'); }
+  // 2. localStorage (fallback)
+  try{
+    const s=localStorage.getItem(STORAGE_KEY);
+    if(s){ data=JSON.parse(s); Object.keys(data).forEach(q=>{data[q]=(data[q]||[]).map(migrate);}); }
+    else data=JSON.parse(JSON.stringify(DEFAULT_DATA));
+  }catch(e){ data=JSON.parse(JSON.stringify(DEFAULT_DATA)); }
+}
+
+function migrate(p){
+  if(!p.status) p.status='';
+  if(!p.check_producto) p.check_producto='';
+  if(p.comments===undefined) p.comments='';
+  if(p.ai_rating===undefined) p.ai_rating=null;
+  if(p.ai_feedback===undefined) p.ai_feedback=null;
+  if(!p.template) p.template={};
+  const t=p.template;
+  if(!t.alcance_paises) t.alcance_paises=t.alcance_pais?[]:[];
+  if(t.obj_impacto===undefined) t.obj_impacto='';
+  if(!t.obj_cadencia) t.obj_cadencia='Mensual';
+  if(t.inclusion_activa===undefined) t.inclusion_activa=!!(t.reglas_inclusion);
+  if(t.exclusion_activa===undefined) t.exclusion_activa=!!(t.reglas_exclusion);
+  if(t.compliance_activa===undefined) t.compliance_activa=!!(t.compliance_killers||t.kyc_requerido);
+  if(!t.compliance_detalle) t.compliance_detalle=t.compliance_killers||'';
+  if(t.datos_activo===undefined) t.datos_activo=!!(t.datos_necesarios);
+  if(t.datos_externo===undefined) t.datos_externo=t.datos_contrato==='si'||t.datos_contrato==='en_progreso';
+  if(!t.datos_detalle) t.datos_detalle=t.datos_necesarios||'';
+  if(!t.datos_eta) t.datos_eta='';
+  if(!t.datos_comentarios) t.datos_comentarios='';
+  if(t.datos_contrato==='si') t.datos_contrato='Firmado';
+  else if(t.datos_contrato==='en_progreso') t.datos_contrato='En progreso';
+  if(!t.flujo && t.pasos) t.flujo=(t.pasos||[]).filter(Boolean).join('\n');
+  // Cambio #6: migrar aplica_segmento_canal (antes en P3, ahora toggle en P2)
+  if(t.aplica_segmento_canal===undefined) t.aplica_segmento_canal=!!(t.alcance_segmento||t.alcance_canal);
+  // Cambio #8: migrar comentarios_activo y comentarios_texto (reemplaza warnings)
+  if(t.comentarios_activo===undefined){
+    const hadWarnings=!!(t.riesgos_descripcion||(t.riesgos_impactos||[]).length);
+    t.comentarios_activo=hadWarnings;
+  }
+  if(t.comentarios_texto===undefined){
+    // Combinar riesgos_impactos y riesgos_descripcion como comentario migrado
+    const partes=[];
+    if((t.riesgos_impactos||[]).length) partes.push('Impactos: '+t.riesgos_impactos.join(', '));
+    if(t.riesgos_descripcion) partes.push(t.riesgos_descripcion);
+    t.comentarios_texto=partes.join('\n');
+  }
+  t.npa_ctx=false; t.npa_titulo=false;
+  NPA_KEYS.forEach(k=>{ if(t['npa_'+k]===undefined) t['npa_'+k]=false; });
+  // Cambio #10: responsables
+  if(!p.responsable_negocio) p.responsable_negocio='';
+  if(!p.responsable_producto) p.responsable_producto='';
+  // Cambio #9: tareas
+  if(!p.tareas) p.tareas=[];
+  // Activity log
+  if(!p.activity) p.activity=[];
+  return p;
+}
+
+// ─── ACTIVITY LOG ─────────────────────────────────────────────────────────────
+const FIELD_LABELS={
+  status:'Status', check_producto:'Check Producto',
+  responsable_negocio:'Resp. Negocio', responsable_producto:'Resp. Producto',
+  prioridad:'Prioridad', site:'Site', producto:'Producto',
+  poroto:'Nombre', descripcion:'Descripción', segmento:'Segmento'
+};
+function logActivity(p, action, field, from, to){
+  if(!p.activity) p.activity=[];
+  p.activity.unshift({
+    ts: new Date().toISOString(),
+    user: getCurrentUser(),
+    action, field, from:from||'', to:to||''
+  });
+  // Limitar a 50 entradas
+  if(p.activity.length>50) p.activity.length=50;
+}
+function fmtActivityTs(iso){
+  const d=new Date(iso);
+  return d.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
+}
+
+// ─── SETTINGS ─────────────────────────────────────────────────────────────────
+function openSettings(){
+  document.getElementById('settings-modal').classList.add('open');
+  // Usuario actual
+  document.getElementById('cfg-current-user').value=localStorage.getItem(CURRENT_USER_KEY)||'';
+  // Equipo
+  document.getElementById('cfg-users').value=localStorage.getItem(USERS_KEY)||'';
+  // Slack canal
+  document.getElementById('cfg-slack-webhook').value=localStorage.getItem(SLACK_KEY)||'';
+  // API Key
+  const k=localStorage.getItem(API_KEY_STORAGE)||'';
+  document.getElementById('api-key-input').value=k?'••••••••':'';
+  // GitHub token
+}
+function closeSettingsModal(){ document.getElementById('settings-modal').classList.remove('open'); }
+
+// ─── EXPORT ───────────────────────────────────────────────────────────────────
+function exportJSON(){
+  const ts=new Date().toISOString().slice(0,10);
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  _download(blob,`porotos-${ts}.json`);
+  showToast('JSON exportado ✓');
+}
+
+function exportCSV(){
+  const ts=new Date().toISOString().slice(0,10);
+  const headers=['Quarter','ID','Prioridad','Site','Segmento','Producto','Poroto','Descripcion',
+    'Status','Check Producto','Responsable Negocio','Responsable Producto',
+    'Rating Template','NPA Count','NPA BC','NPA Flujo','NPA Compliance','NPA Datos','NPA Warnings',
+    'Comentarios','Tareas Total','Tareas OK'];
+  const rows=[headers];
+  Object.entries(data).forEach(([q,porotos])=>{
+    (porotos||[]).forEach(p=>{
+      const t=p.template||{};
+      const npaCount=NPA_KEYS.filter(k=>t['npa_'+k]).length;
+      const tareasTotal=(p.tareas||[]).length;
+      const tareasOK=(p.tareas||[]).filter(x=>x.completada).length;
+      rows.push([
+        q, p.id||'', p.prioridad||'', p.site||'', p.segmento||'', p.producto||'',
+        p.poroto||'', p.descripcion||'',
+        p.status||'', p.check_producto||'',
+        p.responsable_negocio||'', p.responsable_producto||'',
+        p.ai_rating||heuristicRating(p)||'', npaCount,
+        t.npa_bc?'Sí':'No', t.npa_flujo?'Sí':'No', t.npa_comp?'Sí':'No',
+        t.npa_datos?'Sí':'No', t.npa_warnings?'Sí':'No',
+        p.comments||'', tareasTotal, tareasOK
+      ].map(v=>'"'+String(v).replace(/"/g,'""')+'"'));
+    });
+  });
+  const csv=rows.map(r=>r.join(',')).join('\n');
+  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
+  _download(blob,`porotos-${ts}.csv`);
+  showToast('CSV exportado ✓');
+}
+
+function _download(blob,filename){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+async function compressData(obj){
+  const ds=new CompressionStream('gzip');
+  const writer=ds.writable.getWriter();
+  writer.write(new TextEncoder().encode(JSON.stringify(obj)));
+  writer.close();
+  const buf=await new Response(ds.readable).arrayBuffer();
+  return btoa(String.fromCharCode(...new Uint8Array(buf)));
+}
+async function decompressData(b64){
+  const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+  const ds=new DecompressionStream('gzip');
+  const writer=ds.writable.getWriter();
+  writer.write(bytes);
+  writer.close();
+  return await new Response(ds.readable).text();
+}
+
+async function saveData(modifiedPoroto){
+  if(modifiedPoroto) modifiedPoroto._updated_at=new Date().toISOString();
+  // 1. GRID.state (primary — comprimido para evitar 413)
+  if(window.GRID && window.GRID.state){
+    try{
+      const gz=await compressData(data);
+      const { state } = await window.GRID.state.get();
+      const { porotos:_old, ...restState } = state||{};
+      await window.GRID.state.set({ ...restState, porotos_gz:gz });
+      setGridIndicator('ok');
+    }catch(e){ console.warn('GRID.state.set failed:',e); setGridIndicator('error'); }
+  }
+  // 2. localStorage (fallback)
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+}
+
+function setGridIndicator(state){
+  const el=document.getElementById('grid-indicator');
+  if(!el) return;
+  if(state==='ok') el.innerHTML='<span title="GRID.state conectado" style="color:var(--positive)">● GR</span>';
+  else if(state==='saving') el.innerHTML='<span title="Guardando en GRID…" style="color:var(--caution)">○ GR</span>';
+  else if(state==='error') el.innerHTML='<span title="Error GRID.state" style="color:var(--negative)">✕ GR</span>';
+  else el.innerHTML='<span title="Sin GRID.state (local)" style="color:var(--text-disabled)">— GR</span>';
+}
+function setSlackIndicator(state){
+  const el=document.getElementById('slack-indicator');
+  if(!el) return;
+  if(state==='ok') el.innerHTML='<span title="Slack conectado" style="color:var(--positive)">● SL</span>';
+  else if(state==='testing') el.innerHTML='<span title="Verificando Slack…" style="color:var(--caution)">○ SL</span>';
+  else if(state==='error') el.innerHTML='<span title="Error Slack — verificá el webhook" style="color:var(--negative)">✕ SL</span>';
+  else el.innerHTML='<span title="Sin webhook Slack" style="color:var(--text-disabled)">— SL</span>';
+}
+function saveSettings(){
+  // Usuario actual
+  const user=document.getElementById('cfg-current-user').value.trim();
+  if(user) localStorage.setItem(CURRENT_USER_KEY,user);
+  // Equipo
+  const users=document.getElementById('cfg-users').value.trim();
+  if(users) localStorage.setItem(USERS_KEY,users);
+  // Slack canal
+  const sw=document.getElementById('cfg-slack-webhook').value.trim();
+  if(sw) localStorage.setItem(SLACK_KEY,sw);
+  // API Key
+  const k=document.getElementById('api-key-input').value.trim();
+  if(k&&!k.startsWith('•')) localStorage.setItem(API_KEY_STORAGE,k);
+  closeSettingsModal(); showToast('Configuración guardada');
+  if(sw) testSlackWebhook(sw);
+}
+// Helpers de configuración
+function getCurrentUser(){ return localStorage.getItem(CURRENT_USER_KEY)||'Anónimo'; }
+function getTeamUsers(){
+  const s=localStorage.getItem(USERS_KEY)||DEFAULT_TEAM;
+  return s.split(',').map(u=>u.trim()).filter(Boolean);
+}
+
+// ─── TOAST ────────────────────────────────────────────────────────────────────
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.style.opacity='1';
+  clearTimeout(t._t); t._t=setTimeout(()=>t.style.opacity='0',2800);
+}
+
+// ─── SUMMARY BAR ──────────────────────────────────────────────────────────────
+function renderSummary(){
+  const rows=data[currentQ]||[];
+  const total=rows.length;
+  const bar=document.getElementById('summary-bar');
+  if(!total){ bar.innerHTML=''; return; }
+
+  const sc={IN:0,OUT:0,'Trade OFF':0,'':0};
+  const cc={OK:0,'Falta Data':0,'':0};
+  const tc={PROFUNDO:0,SUPERFICIAL:0,INSUFICIENTE:0,_none:0};
+  let npaTotal=0;
+
+  rows.forEach(p=>{
+    sc[p.status||'']=(sc[p.status||'']||0)+1;
+    cc[p.check_producto||'']=(cc[p.check_producto||'']||0)+1;
+    if(p.ai_rating) tc[p.ai_rating]=(tc[p.ai_rating]||0)+1;
+    else tc._none++;
+    if(hasAnyNPA(p)) npaTotal++;
+  });
+
+  bar.innerHTML=
+    statCard('Status',[
+      {l:'IN',v:sc.IN||0,c:'#50d853'},{l:'OUT',v:sc.OUT||0,c:'#fb5067'},
+      {l:'Trade OFF',v:sc['Trade OFF']||0,c:'#ff9d47'},{l:'Sin definir',v:sc['']||0,c:'#555860'}
+    ],total)+
+    statCard('Check Producto',[
+      {l:'OK',v:cc.OK||0,c:'#50d853'},{l:'Falta Data',v:cc['Falta Data']||0,c:'#ff9d47'},{l:'Sin revisar',v:cc['']||0,c:'#555860'}
+    ],total)+
+    statCard('Template (IA)',[
+      {l:'Profundo',v:tc.PROFUNDO,c:'#50d853'},{l:'Superficial',v:tc.SUPERFICIAL,c:'#ff9d47'},
+      {l:'Insuficiente',v:tc.INSUFICIENTE,c:'#fb5067'},{l:'Sin analizar',v:tc._none,c:'#555860'}
+    ],total)+
+    npaCard(npaTotal,total);
+}
+
+// Cambio #2: npaCard clickable
+function npaCard(count,total){
+  const pct=total?Math.round(count/total*100):0;
+  const width=total?count/total*100:0;
+  const clickable=count>0?'clickable':'';
+  const title=count>0?`onclick="openNPAModal()" title="Ver porotos con Need Assessment"`:'';
+  return `<div class="stat-card npa-card ${clickable}" ${title}>
+    <h3>⚠ Need Assessment</h3>
+    <div class="stat-rows">
+      <div class="stat-row">
+        <span class="stat-label"><span class="stat-dot" style="background:#fb5067"></span>Con NPA</span>
+        <span class="stat-val">${count} <span style="font-weight:400;color:var(--text-secondary)">(${pct}%)</span></span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label"><span class="stat-dot" style="background:#30333b"></span>Sin NPA</span>
+        <span class="stat-val">${total-count} <span style="font-weight:400;color:var(--text-secondary)">(${100-pct}%)</span></span>
+      </div>
+    </div>
+    <div class="stat-bar-wrap">
+      <div class="stat-bar-seg" style="width:${width}%;background:#fb5067"></div>
+      <div class="stat-bar-seg" style="width:${100-width}%;background:#30333b"></div>
+    </div>
+    ${count>0?`<div style="font-size:10px;color:var(--negative);margin-top:8px;font-weight:600">Clic para ver detalle →</div>`:''}
+  </div>`;
+}
+
+function statCard(title,items,total){
+  const rows=items.map(i=>`<div class="stat-row">
+    <span class="stat-label"><span class="stat-dot" style="background:${i.c}"></span>${i.l}</span>
+    <span class="stat-val">${i.v} <span style="font-weight:400;color:var(--text-secondary)">(${total?Math.round(i.v/total*100):0}%)</span></span>
+  </div>`).join('');
+  const bars=items.map(i=>`<div class="stat-bar-seg" style="width:${total?i.v/total*100:0}%;background:${i.c}"></div>`).join('');
+  return `<div class="stat-card"><h3>${title}</h3><div class="stat-rows">${rows}</div><div class="stat-bar-wrap">${bars}</div></div>`;
+}
+
+function hasAnyNPA(p){
+  const t=p.template||{};
+  return NPA_KEYS.some(k=>t['npa_'+k]);
+}
+
+function npaCount(p){
+  const t=p.template||{};
+  return NPA_KEYS.filter(k=>t['npa_'+k]).length;
+}
+
+// Cambio #2: modal drill-down NPA
+function openNPAModal(){
+  const rows=(data[currentQ]||[]).filter(p=>hasAnyNPA(p));
+  const subtitle=document.getElementById('npa-modal-subtitle');
+  const body=document.getElementById('npa-modal-body');
+  subtitle.textContent=`${rows.length} poroto${rows.length!==1?'s':''} con secciones pendientes en ${currentQ} 2026`;
+  if(!rows.length){
+    body.innerHTML='<div class="npa-empty">No hay porotos con Need Assessment en este quarter.</div>';
+  } else {
+    body.innerHTML=rows.map(p=>{
+      const t=p.template||{};
+      const seccionesNPA=NPA_KEYS.filter(k=>t['npa_'+k]).map(k=>`<span class="npa-section-tag">${NPA_LABELS[k]||k}</span>`).join('');
+      return `<div class="npa-poroto-item" onclick="openFromNPAModal('${p.id}')">
+        <div style="flex:1">
+          <div class="npa-poroto-name">${esc(p.poroto)}</div>
+          <div class="npa-poroto-meta">${esc(p.site||'—')} · ${esc(p.producto||'—')} · ${esc(p.prioridad||'—')}</div>
+          <div class="npa-poroto-sections">${seccionesNPA}</div>
+        </div>
+        <span class="npa-arrow">→</span>
+      </div>`;
+    }).join('');
+  }
+  document.getElementById('npa-modal').classList.add('open');
+}
+
+function closeNPAModal(){
+  document.getElementById('npa-modal').classList.remove('open');
+}
+
+function openFromNPAModal(id){
+  closeNPAModal();
+  openDrawer(id);
+}
+
+// ─── TABLE ────────────────────────────────────────────────────────────────────
+function initials(name){
+  return (name||'').split(' ').map(w=>w[0]||'').join('').toUpperCase().slice(0,2);
+}
+
+function render(){
+  document.getElementById('table-title').textContent=currentQ+' 2026 — Porotos'+(currentSegmento?' · '+currentSegmento:'');
+  const tbody=document.getElementById('tbody');
+  let rows=data[currentQ]||[];
+  // Filtro por segmento (Individuals/Sellers/Cross)
+  if(currentSegmento) rows=rows.filter(p=>p.segmento===currentSegmento);
+  // Filtro por responsable (Cambio #10)
+  if(activeFilter){
+    rows=rows.filter(p=>activeFilter.tipo==='negocio'
+      ?p.responsable_negocio===activeFilter.nombre
+      :p.responsable_producto===activeFilter.nombre);
+  }
+  const filterBar=document.getElementById('filter-bar');
+  if(activeFilter){
+    filterBar.style.display='flex';
+    document.getElementById('filter-label').textContent=(activeFilter.tipo==='negocio'?'Neg. ':'Prod. ')+activeFilter.nombre;
+  } else {
+    filterBar.style.display='none';
+  }
+  if(!rows.length){
+    tbody.innerHTML=`<tr><td colspan="12"><div class="empty"><div class="empty-icon">🫘</div><h3>Sin porotos en ${currentQ}</h3><p style="color:var(--text-disabled);margin-top:4px;font-size:13px">Hacé clic en "+ Nuevo Poroto" para agregar uno.</p></div></td></tr>`;
+    renderSummary(); return;
+  }
+  tbody.innerHTML=rows.map((p,idx)=>{
+    const pb=priorityBadge(p.prioridad);
+    // Cambio #5: descripción sin truncado artificial (la columna auto-overflow)
+    const desc=p.descripcion||'';
+    const sc=p.status==='IN'?'s-in':p.status==='OUT'?'s-out':p.status==='Trade OFF'?'s-tradeoff':'';
+    const cc=p.check_producto==='OK'?'c-ok':p.check_producto==='Falta Data'?'c-falta':'';
+    return `<tr draggable="true" ondragstart="dragStart(event,${idx})" ondragover="dragOver(event,${idx})" ondragleave="dragLeave(event)" ondrop="dragDrop(event,${idx})" ondragend="dragEnd(event)" onclick="openDrawer('${p.id}')">
+      <td onclick="event.stopPropagation()" style="white-space:nowrap;cursor:default"><span class="drag-handle">⠿</span><span style="color:var(--text-secondary);font-size:11px">${idx+1}</span></td>
+      <td>${pb}</td>
+      <td style="font-weight:600;font-size:11px">${esc(p.site)}</td>
+      <td onclick="event.stopPropagation()">
+        <select class="inline-select" data-id="${p.id}" data-field="segmento" onchange="updateInline(this)">
+          <option value="" ${!p.segmento?'selected':''}>—</option>
+          ${['Individuals','Sellers','Cross'].map(val=>`<option value="${val}" ${p.segmento===val?'selected':''}>${val}</option>`).join('')}
+        </select>
+      </td>
+      <td><span style="font-weight:600;color:var(--text-primary);font-size:12px">${esc(p.poroto)}</span>${hasAnyNPA(p)?`<br><span class="badge-npa-row">⚠ NPA (${npaCount(p)})</span>`:''}</td>
+      <td style="color:var(--text-secondary)">${esc(desc)}</td>
+      <td onclick="event.stopPropagation()">
+        <select class="inline-select ${sc}" data-id="${p.id}" data-field="status" onchange="updateInline(this)">
+          <option value="" ${!p.status?'selected':''}>—</option>
+          <option value="IN" ${p.status==='IN'?'selected':''}>IN</option>
+          <option value="OUT" ${p.status==='OUT'?'selected':''}>OUT</option>
+          <option value="Trade OFF" ${p.status==='Trade OFF'?'selected':''}>Trade OFF</option>
+        </select>
+      </td>
+      <td onclick="event.stopPropagation()">
+        <select class="inline-select ${cc}" data-id="${p.id}" data-field="check_producto" onchange="updateInline(this)">
+          <option value="" ${!p.check_producto?'selected':''}>—</option>
+          <option value="OK" ${p.check_producto==='OK'?'selected':''}>OK</option>
+          <option value="Falta Data" ${p.check_producto==='Falta Data'?'selected':''}>Falta Data</option>
+        </select>
+      </td>
+      <td onclick="event.stopPropagation()">
+        <select class="inline-select resp-sel-neg" data-id="${p.id}" data-field="responsable_negocio" onchange="updateInline(this)">
+          <option value="" ${!p.responsable_negocio?'selected':''}>— Neg —</option>
+          ${['Naza','Juani','Sol','Tomi','Igna','Nico'].map(n=>`<option value="${n}" ${p.responsable_negocio===n?'selected':''}>${n}</option>`).join('')}
+        </select>
+      </td>
+      <td onclick="event.stopPropagation()">
+        <select class="inline-select resp-sel-prod" data-id="${p.id}" data-field="responsable_producto" onchange="updateInline(this)">
+          <option value="" ${!p.responsable_producto?'selected':''}>— Prod —</option>
+          ${['Sabri','Gonza','Cami','Jose','Flor'].map(n=>`<option value="${n}" ${p.responsable_producto===n?'selected':''}>${n}</option>`).join('')}
+        </select>
+      </td>
+      <td onclick="event.stopPropagation()" style="text-align:center;overflow:visible"><button class="row-delete" onclick="event.stopPropagation();handleDeleteClick('${p.id}',this)">✕</button></td>
+    </tr>`;
+  }).join('');
+  renderSummary();
+}
+
+// ─── DRAG & DROP ──────────────────────────────────────────────────────────────
+let dragSrcIdx=null;
+function dragStart(e,idx){dragSrcIdx=idx;e.dataTransfer.effectAllowed='move';e.currentTarget.style.opacity='.4';}
+function dragOver(e,idx){e.preventDefault();e.currentTarget.classList.add('drag-over');}
+function dragLeave(e){e.currentTarget.classList.remove('drag-over');}
+function dragDrop(e,idx){
+  e.preventDefault();e.stopPropagation();
+  e.currentTarget.classList.remove('drag-over');
+  if(dragSrcIdx===null||dragSrcIdx===idx) return;
+  const rows=data[currentQ]||[];
+  const [moved]=rows.splice(dragSrcIdx,1);
+  rows.splice(idx,0,moved);
+  dragSrcIdx=null; (data[currentQ]||[]).forEach(p=>{p._updated_at=new Date().toISOString();}); saveData(); render();
+}
+function dragEnd(e){e.currentTarget.style.opacity='';dragSrcIdx=null;}
+
+function updateComment(input,id){
+  const row=(data[currentQ]||[]).find(x=>x.id===id);
+  if(!row) return;
+  row.comments=input.value; saveData(row);
+}
+
+function updateInline(sel){
+  const row=(data[currentQ]||[]).find(x=>x.id===sel.dataset.id);
+  if(!row) return;
+  const prev=row[sel.dataset.field];
+  row[sel.dataset.field]=sel.value;
+  logActivity(row,'cambio',sel.dataset.field,prev,sel.value);
+  saveData(row);
+  sel.className='inline-select';
+  const f=sel.dataset.field,val=sel.value;
+  if(f==='status'){if(val==='IN')sel.classList.add('s-in');else if(val==='OUT')sel.classList.add('s-out');else if(val==='Trade OFF')sel.classList.add('s-tradeoff');}
+  else if(f==='check_producto'){if(val==='OK')sel.classList.add('c-ok');else if(val==='Falta Data')sel.classList.add('c-falta');}
+  else if(f==='responsable_negocio'){sel.classList.add('resp-sel-neg');}
+  else if(f==='responsable_producto'){sel.classList.add('resp-sel-prod');}
+  renderSummary();
+}
+
+function priorityBadge(p){
+  const m={'Alta':'alta','Media':'media','Baja':'baja'};
+  return `<span class="badge badge-${m[p]||'media'}">${esc(p)}</span>`;
+}
+
+function heuristicRating(p){
+  const t=p.template||{};
+  const done=[t.titulo,t.contexto,t.obj_objetivo,t.business_case,
+    (t.alcance_paises||[]).length?'ok':null,
+    t.flujo||t.reglas_inclusion,t.datos_activo?t.datos_detalle:'ok'
+  ].filter(Boolean).length;
+  return done>=6?'PROFUNDO':done>=4?'SUPERFICIAL':'INSUFICIENTE';
+}
+
+function templateBadge(p){
+  const r=p.ai_rating||heuristicRating(p);
+  const isAI=!!p.ai_rating;
+  const pfx=isAI?'✦ ':'';
+  let badge;
+  if(r==='PROFUNDO') badge=`<span class="badge badge-completo">${pfx}Profundo</span>`;
+  else if(r==='SUPERFICIAL') badge=`<span class="badge badge-superficial">${pfx}Superficial</span>`;
+  else badge=`<span class="badge badge-incompleto">${pfx}Insuficiente</span>`;
+  const n=npaCount(p);
+  if(n>0) badge+=`<span class="badge-npa">⚠ ${n}</span>`;
+  return badge;
+}
+
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function switchQuarter(q,el){
+  currentQ=q;
+  document.querySelectorAll('.tab:not(.seg-tab)').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+function switchSegmento(seg,el){
+  currentSegmento=seg;
+  document.querySelectorAll('.seg-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+
+// ─── DRAWER ───────────────────────────────────────────────────────────────────
+function openDrawer(id){
+  const p=(data[currentQ]||[]).find(x=>x.id===id);
+  if(!p) return;
+  currentId=id; unsaved=false;
+  document.getElementById('drawer-title').textContent=p.poroto||'Sin título';
+  buildForm(p);
+  showAiResult(p);
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('drawer').classList.add('open');
+  updateProgress();
+}
+
+function tryClose(){
+  if(unsaved&&!confirm('¿Cerrar sin guardar los cambios?')) return;
+  closeDrawer();
+}
+function closeDrawer(){
+  document.getElementById('overlay').classList.remove('open');
+  document.getElementById('drawer').classList.remove('open');
+  currentId=null; unsaved=false;
+}
+
+var _pendingDelete=null;
+function handleDeleteClick(id,btn){
+  if(_pendingDelete===id){
+    _pendingDelete=null;
+    var rows=data[currentQ]||[];
+    var idx=-1;
+    for(var i=0;i<rows.length;i++){if(rows[i].id===id){idx=i;break;}}
+    if(idx===-1)return;
+    var name=rows[idx].poroto||'Sin título';
+    rows.splice(idx,1);
+    if(currentId===id)closeDrawer();
+    saveData();render();
+    showToast('"'+name+'" eliminado');
+  }else{
+    _pendingDelete=id;
+    btn.textContent='Seguro?';
+    btn.style.color='#fb5067';
+    btn.style.fontSize='10px';
+    btn.style.fontWeight='600';
+    setTimeout(function(){if(_pendingDelete===id){_pendingDelete=null;render();}},3000);
+  }
+}
+
+function newPoroto(){
+  const id='p'+Date.now();
+  const p={
+    id, prioridad:'Media', site:'', segmento:'', producto:'', poroto:'Nuevo Poroto',
+    descripcion:'', status:'', check_producto:'', comments:'',
+    responsable_negocio:'', responsable_producto:'', tareas:[], activity:[],
+    ai_rating:null, ai_feedback:null,
+    template:{
+      titulo:'', contexto:'', obj_objetivo:'', obj_kpi:'',
+      obj_impacto:'', obj_cadencia:'Mensual',
+      aplica_segmento_canal:false, alcance_segmento:'', alcance_canal:'',
+      business_case:'', alcance_paises:[],
+      flujo:'', inclusion_activa:false, reglas_inclusion:'',
+      exclusion_activa:false, reglas_exclusion:'',
+      compliance_activa:false, compliance_detalle:'',
+      datos_activo:false, datos_detalle:'', datos_externo:false,
+      datos_contrato:'', datos_eta:'', datos_comentarios:'',
+      comentarios_activo:false, comentarios_texto:'',
+      npa_bc:false, npa_flujo:false, npa_comp:false, npa_datos:false, npa_warnings:false
+    }
+  };
+  logActivity(p,'creación','—','','Poroto creado');
+  data[currentQ].push(p); saveData(p); render(); openDrawer(id);
+}
+
+// ─── FORM BUILDER ─────────────────────────────────────────────────────────────
+function buildForm(p){
+  const t=p.template||{};
+  const PRODUCTOS=['BNPL','TC','DP','PL','CONSIGNADO','CF','LS','DE'];
+  const html=`
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px;padding:16px;background:#13151a;border-radius:var(--r-12);border:1px solid var(--border)">
+    <div class="field"><label>Prioridad</label>
+      <select id="f-prioridad" onchange="markUnsaved()">${['Alta','Media','Baja'].map(val=>`<option ${p.prioridad===val?'selected':''}>${val}</option>`).join('')}</select></div>
+    <div class="field"><label>Site</label>
+      <input type="text" id="f-site" value="${esc(p.site)}" placeholder="MLB, MLA…" oninput="markUnsaved()"></div>
+    <div class="field"><label>Producto</label>
+      <select id="f-producto" onchange="markUnsaved()">
+        <option value="" ${!p.producto?'selected':''}>—</option>
+        ${PRODUCTOS.map(val=>`<option value="${val}" ${p.producto===val?'selected':''}>${val}</option>`).join('')}
+      </select></div>
+    <div class="field" style="grid-column:1/-1"><label>Nombre del Poroto</label>
+      <input type="text" id="f-poroto" value="${esc(p.poroto)}" oninput="markUnsaved();document.getElementById('drawer-title').textContent=this.value"></div>
+    <div class="field" style="grid-column:1/-1"><label>Descripción corta</label>
+      <input type="text" id="f-descripcion" value="${esc(p.descripcion)}" oninput="markUnsaved()"></div>
+    <div class="field"><label>Segmento</label>
+      <input type="text" id="f-segmento" value="${esc(p.segmento)}" placeholder="Nuevo, Recurrente…" oninput="markUnsaved()"></div>
+    <!-- Cambio #10: responsables con dropdowns fijos -->
+    <div class="field">
+      <label>Responsable Negocio</label>
+      <select id="f-resp-neg" onchange="markUnsaved()">
+        <option value="">— Sin asignar —</option>
+        ${['Naza','Juani','Sol','Tomi','Igna','Nico'].map(n=>`<option value="${n}" ${p.responsable_negocio===n?'selected':''}>${n}</option>`).join('')}
+      </select>
+    </div>
+    <div class="field">
+      <label>Responsable Producto</label>
+      <select id="f-resp-prod" onchange="markUnsaved()">
+        <option value="">— Sin asignar —</option>
+        ${['Sabri','Gonza','Cami','Jose','Flor'].map(n=>`<option value="${n}" ${p.responsable_producto===n?'selected':''}>${n}</option>`).join('')}
+      </select>
+    </div>
+  </div>
+
+  ${sec(1,'Título','titulo',false,`
+    <div class="field">
+      <label>Título claro y específico del pedido</label>
+      <textarea id="f-titulo" rows="2" placeholder="Un título preciso que defina exactamente qué se pide…" oninput="markUnsaved();updateProgress();clearFieldError('f-titulo','err-titulo')">${esc(t.titulo||'')}</textarea>
+      <div id="err-titulo" class="validation-msg">⚠ El título es obligatorio — completalo antes de guardar</div>
+    </div>
+  `,false)}
+
+  ${sec(2,'Contexto & Objetivo','ctx',false,`
+    <div class="field">
+      <label>¿Qué sucede hoy y por qué es relevante resolverlo?</label>
+      <textarea id="f-contexto" rows="4" oninput="markUnsaved();updateProgress();clearFieldError('f-contexto','err-ctx')">${esc(t.contexto||'')}</textarea>
+    </div>
+    <div class="field-row" style="margin-top:12px">
+      <div class="field">
+        <label>Objetivo</label>
+        <input type="text" id="f-obj_objetivo" value="${esc(t.obj_objetivo||'')}" oninput="markUnsaved();updateProgress();clearFieldError('f-obj_objetivo','err-ctx')">
+      </div>
+      <div class="field">
+        <label>KPI Principal</label>
+        <input type="text" id="f-obj_kpi" value="${esc(t.obj_kpi||'')}" oninput="markUnsaved()">
+      </div>
+    </div>
+    <div id="err-ctx" class="validation-msg" style="margin-top:8px">⚠ El contexto y el objetivo son obligatorios — completalos antes de guardar</div>
+    <div class="field" style="margin-top:14px">
+      <label class="toggle-field" style="margin-bottom:0">
+        <input type="checkbox" id="f-aplica_segmento_canal" ${t.aplica_segmento_canal?'checked':''} onchange="toggleCond('f-aplica_segmento_canal','segcanal-block');markUnsaved()">
+        <span>¿Aplica segmento / canal?</span>
+      </label>
+      <div class="conditional-block${t.aplica_segmento_canal?' open':''}" id="segcanal-block">
+        <div class="field-row">
+          <div class="field">
+            <label>Segmento objetivo</label>
+            <input type="text" id="f-alcance_segmento" value="${esc(t.alcance_segmento||'')}" placeholder="Ej: Nuevo, Recurrente KYC…" oninput="markUnsaved()">
+          </div>
+          <div class="field">
+            <label>Canal</label>
+            <input type="text" id="f-alcance_canal" value="${esc(t.alcance_canal||'')}" placeholder="Ej: Home, Onboarding, Push…" oninput="markUnsaved()">
+          </div>
+        </div>
+      </div>
+    </div>
+  `,false)}
+
+  ${sec(3,'Business Case & Alcance','bc',t.npa_bc,`
+    <div class="field-row">
+      <div class="field">
+        <label>Impacto esperado</label>
+        <input type="text" id="f-obj_impacto" value="${esc(t.obj_impacto||'')}" placeholder="+X originaciones, +$Y TPV…" oninput="markUnsaved()">
+      </div>
+      <div class="field">
+        <label>Cadencia de medición</label>
+        <select id="f-obj_cadencia" onchange="markUnsaved()">
+          ${['Diario','Mensual','Trimestral','Anual'].map(val=>`<option ${(t.obj_cadencia||'Mensual')===val?'selected':''}>${val}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <div class="field" style="margin-top:4px">
+      <label>Business case detallado</label>
+      <textarea id="f-business_case" rows="3" oninput="markUnsaved();updateProgress()">${esc(t.business_case||'')}</textarea>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label>Países</label>
+      <div class="checks">${PAISES.map(s=>`<label class="check-item"><input type="checkbox" data-group="alcance_paises" value="${s}" ${(t.alcance_paises||[]).includes(s)?'checked':''} onchange="markUnsaved();updateProgress()"> ${s}</label>`).join('')}</div>
+    </div>
+  `)}
+
+  ${sec(4,'Flujo End 2 End','flujo',t.npa_flujo,`
+    <div class="field">
+      <label>Experiencia / flujo esperado</label>
+      <textarea id="f-flujo" rows="5" placeholder="Describí los pasos principales del flujo…" oninput="markUnsaved();updateProgress()">${esc(t.flujo||'')}</textarea>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label class="check-item" style="display:inline-flex;margin-bottom:0">
+        <input type="checkbox" id="f-inclusion_activa" ${t.inclusion_activa?'checked':''} onchange="toggleCond('f-inclusion_activa','inclusion-block');markUnsaved()"> Tiene criterios de inclusión
+      </label>
+      <div class="conditional-block${t.inclusion_activa?' open':''}" id="inclusion-block">
+        <label>Criterios de inclusión</label>
+        <textarea id="f-reglas_inclusion" rows="2" oninput="markUnsaved()">${esc(t.reglas_inclusion||'')}</textarea>
+      </div>
+    </div>
+    <div class="field" style="margin-top:8px">
+      <label class="check-item" style="display:inline-flex;margin-bottom:0">
+        <input type="checkbox" id="f-exclusion_activa" ${t.exclusion_activa?'checked':''} onchange="toggleCond('f-exclusion_activa','exclusion-block');markUnsaved()"> Tiene criterios de exclusión
+      </label>
+      <div class="conditional-block${t.exclusion_activa?' open':''}" id="exclusion-block">
+        <label>Criterios de exclusión</label>
+        <textarea id="f-reglas_exclusion" rows="2" oninput="markUnsaved()">${esc(t.reglas_exclusion||'')}</textarea>
+      </div>
+    </div>
+  `)}
+
+  ${sec(5,'Compliance','comp',t.npa_comp,`
+    <div class="field">
+      <label class="check-item" style="display:inline-flex;margin-bottom:0">
+        <input type="checkbox" id="f-compliance_activa" ${t.compliance_activa?'checked':''} onchange="toggleCond('f-compliance_activa','compliance-block');markUnsaved()"> Tiene consideraciones de Compliance
+      </label>
+      <div class="conditional-block${t.compliance_activa?' open':''}" id="compliance-block">
+        <label>Detalle de consideraciones y killers</label>
+        <textarea id="f-compliance_detalle" rows="4" placeholder="Políticas, aprobaciones requeridas, condiciones que cancelan el desarrollo…" oninput="markUnsaved()">${esc(t.compliance_detalle||'')}</textarea>
+      </div>
+    </div>
+  `)}
+
+  ${sec(6,'Datos','datos',t.npa_datos,`
+    <div class="field">
+      <label class="check-item" style="display:inline-flex;margin-bottom:0">
+        <input type="checkbox" id="f-datos_activo" ${t.datos_activo?'checked':''} onchange="toggleDatos();markUnsaved()"> ¿Hay datos consumibles a aclarar?
+      </label>
+      <div class="conditional-block${t.datos_activo?' open':''}" id="datos-block">
+        <!-- Cambio #7: "Detalle de datos" primero, luego "Proveedor externo" -->
+        <div class="field">
+          <label>Detalle de datos necesarios</label>
+          <textarea id="f-datos_detalle" rows="3" placeholder="Qué datos se consumen, desde dónde…" oninput="markUnsaved();updateProgress()">${esc(t.datos_detalle||'')}</textarea>
+        </div>
+        <div class="field" style="margin-top:8px">
+          <label class="check-item" style="display:inline-flex;margin-bottom:0">
+            <input type="checkbox" id="f-datos_externo" ${t.datos_externo?'checked':''} onchange="toggleDatosExterno();markUnsaved()"> Proveedor externo
+          </label>
+        </div>
+        <div class="conditional-block${t.datos_externo?' open':''}" id="datos-contrato-block">
+          <div class="field">
+            <label>Estado del contrato</label>
+            <div class="radios">${['Firmado','En progreso'].map(val=>`<label class="radio-item"><input type="radio" name="datos_contrato" value="${val}" ${(t.datos_contrato||'')===val?'checked':''}> ${val}</label>`).join('')}</div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>ETA</label><input type="text" id="f-datos_eta" value="${esc(t.datos_eta||'')}" placeholder="Ej: 2026-04-30" oninput="markUnsaved()"></div>
+            <div class="field"><label>Comentarios</label><input type="text" id="f-datos_comentarios" value="${esc(t.datos_comentarios||'')}" placeholder="Notas sobre el contrato…" oninput="markUnsaved()"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `)}
+
+  ${buildTareasPanel(p)}
+
+  ${sec(7,'Comentarios Adicionales','warnings',t.npa_warnings,`
+    <div class="field">
+      <!-- Cambio #8: un solo toggle + textarea libre, sin checkboxes individuales -->
+      <label class="toggle-field" style="margin-bottom:0">
+        <input type="checkbox" id="f-comentarios_activo" ${t.comentarios_activo?'checked':''} onchange="toggleCond('f-comentarios_activo','comentarios-block');markUnsaved()">
+        <span>¿Tiene comentarios adicionales?</span>
+      </label>
+      <div class="conditional-block${t.comentarios_activo?' open':''}" id="comentarios-block">
+        <label>Comentarios, riesgos o guardrails</label>
+        <textarea id="f-comentarios_texto" rows="4" placeholder="Riesgos, advertencias, guardrails, notas para Producto/IT…" oninput="markUnsaved();updateProgress()">${esc(t.comentarios_texto||'')}</textarea>
+      </div>
+    </div>
+  `)}
+  ${buildActivityPanel(p)}
+  `;
+  document.getElementById('drawer-body').innerHTML=html;
+}
+
+// Constructor de sección con soporte opcional de NPA
+// showNPA=false para P1 y P2 (cambio #6: obligatorios, sin NPA)
+function sec(num,title,key,npaActive,content,showNPA=true){
+  const npaWrap=showNPA?`
+    <div class="npa-wrap">
+      <label class="npa-toggle">
+        <input type="checkbox" id="npa-${key}" ${npaActive?'checked':''} onchange="toggleNPA('${key}')">
+        <span>⚠ Need Product Assessment</span>
+      </label>
+    </div>`:'';
+  const reqBadge=!showNPA?`<span class="section-badge-required">OBLIGATORIO</span>`:'';
+  return `<div class="section${npaActive?' npa':''}" id="sec-${key}">
+    <div class="section-header" onclick="toggleSec('${key}')">
+      <div class="section-title">
+        <span class="section-num">${num}</span>${title}
+        ${npaActive?`<span style="font-size:10px;color:var(--negative);font-weight:700;margin-left:6px">⚠ NPA</span>`:''}
+        ${reqBadge}
+      </div>
+      <span class="section-chevron open" id="chev-${key}">▼</span>
+    </div>
+    <div class="section-body open" id="body-${key}">
+      ${content}
+      ${npaWrap}
+    </div>
+  </div>`;
+}
+
+function toggleSec(key){
+  document.getElementById('body-'+key).classList.toggle('open');
+  document.getElementById('chev-'+key).classList.toggle('open');
+}
+
+function toggleNPA(key){
+  const cb=document.getElementById('npa-'+key);
+  const secEl=document.getElementById('sec-'+key);
+  if(secEl) secEl.classList.toggle('npa',cb.checked);
+  const title=secEl.querySelector('.section-title');
+  const existing=title.querySelector('.npa-label-inline');
+  if(cb.checked&&!existing){
+    const span=document.createElement('span');
+    span.className='npa-label-inline';
+    span.style.cssText='font-size:10px;color:var(--negative);font-weight:700;margin-left:6px';
+    span.textContent='⚠ NPA';
+    title.appendChild(span);
+  } else if(!cb.checked&&existing){
+    existing.remove();
+  }
+  markUnsaved();
+}
+
+function toggleCond(checkId,targetId){
+  const cb=document.getElementById(checkId);
+  const el=document.getElementById(targetId);
+  if(el) el.classList.toggle('open',cb&&cb.checked);
+}
+
+function toggleDatos(){
+  const activo=document.getElementById('f-datos_activo');
+  const block=document.getElementById('datos-block');
+  if(block) block.classList.toggle('open',activo&&activo.checked);
+  if(activo&&activo.checked) toggleDatosExterno();
+  else {
+    const cb=document.getElementById('datos-contrato-block');
+    if(cb) cb.classList.remove('open');
+  }
+}
+
+function toggleDatosExterno(){
+  const externo=document.getElementById('f-datos_externo');
+  const block=document.getElementById('datos-contrato-block');
+  if(block) block.classList.toggle('open',externo&&externo.checked);
+}
+
+// Cambio #6: limpiar error visual al escribir
+function clearFieldError(fieldId,errId){
+  const field=document.getElementById(fieldId);
+  const err=document.getElementById(errId);
+  if(field&&field.value.trim()) field.classList.remove('input-error');
+  // Solo ocultar el mensaje si TODOS los campos del grupo tienen valor
+  if(errId==='err-ctx'){
+    const ctx=document.getElementById('f-contexto');
+    const obj=document.getElementById('f-obj_objetivo');
+    if(ctx&&ctx.value.trim()&&obj&&obj.value.trim()&&err) err.classList.remove('show');
+  } else if(err&&field&&field.value.trim()){
+    err.classList.remove('show');
+    const sec=document.getElementById('sec-'+fieldId.replace('f-','').replace(/_.*$/,''));
+    if(sec) sec.classList.remove('has-error');
+  }
+}
+
+// ─── SAVE ─────────────────────────────────────────────────────────────────────
+function savePoroto(){
+  if(!currentId) return;
+  const p=(data[currentQ]||[]).find(x=>x.id===currentId);
+  if(!p) return;
+
+  // Cambio #6: validación obligatoria P1 y P2
+  const tituloVal=(document.getElementById('f-titulo')?.value||'').trim();
+  const contextoVal=(document.getElementById('f-contexto')?.value||'').trim();
+  const objVal=(document.getElementById('f-obj_objetivo')?.value||'').trim();
+
+  let hasError=false;
+
+  const errTitulo=document.getElementById('err-titulo');
+  const secTitulo=document.getElementById('sec-titulo');
+  if(!tituloVal){
+    document.getElementById('f-titulo')?.classList.add('input-error');
+    if(errTitulo) errTitulo.classList.add('show');
+    if(secTitulo) secTitulo.classList.add('has-error');
+    // Expandir sección si está cerrada
+    if(!document.getElementById('body-titulo')?.classList.contains('open')) toggleSec('titulo');
+    hasError=true;
+  } else {
+    document.getElementById('f-titulo')?.classList.remove('input-error');
+    if(errTitulo) errTitulo.classList.remove('show');
+    if(secTitulo) secTitulo.classList.remove('has-error');
+  }
+
+  const errCtx=document.getElementById('err-ctx');
+  const secCtx=document.getElementById('sec-ctx');
+  if(!contextoVal||!objVal){
+    if(!contextoVal) document.getElementById('f-contexto')?.classList.add('input-error');
+    if(!objVal) document.getElementById('f-obj_objetivo')?.classList.add('input-error');
+    if(errCtx) errCtx.classList.add('show');
+    if(secCtx) secCtx.classList.add('has-error');
+    if(!document.getElementById('body-ctx')?.classList.contains('open')) toggleSec('ctx');
+    hasError=true;
+  } else {
+    document.getElementById('f-contexto')?.classList.remove('input-error');
+    document.getElementById('f-obj_objetivo')?.classList.remove('input-error');
+    if(errCtx) errCtx.classList.remove('show');
+    if(secCtx) secCtx.classList.remove('has-error');
+  }
+
+  if(hasError){
+    showToast('⚠ Completá los campos obligatorios antes de guardar');
+    return;
+  }
+
+  // Guardar metadata
+  p.prioridad=v('f-prioridad'); p.site=v('f-site'); p.producto=v('f-producto');
+  p.poroto=v('f-poroto'); p.descripcion=v('f-descripcion'); p.segmento=v('f-segmento');
+  // Cambio #10: responsables
+  p.responsable_negocio=v('f-resp-neg');
+  p.responsable_producto=v('f-resp-prod');
+
+  const t={};
+  // Campos de texto
+  ['titulo','contexto','obj_objetivo','obj_kpi','obj_impacto','obj_cadencia',
+   'business_case','alcance_segmento','alcance_canal',
+   'flujo','reglas_inclusion','reglas_exclusion',
+   'compliance_detalle','datos_detalle','datos_eta','datos_comentarios',
+   'comentarios_texto'
+  ].forEach(f=>{ const el=document.getElementById('f-'+f); if(el) t[f]=el.value; });
+
+  // Grupos de checkboxes
+  t.alcance_paises=[...document.querySelectorAll('[data-group="alcance_paises"]:checked')].map(x=>x.value);
+
+  // Checkboxes booleanos
+  ['inclusion_activa','exclusion_activa','compliance_activa',
+   'datos_activo','datos_externo','aplica_segmento_canal','comentarios_activo'
+  ].forEach(f=>{
+    const el=document.getElementById('f-'+f); t[f]=el?el.checked:false;
+  });
+
+  // Radio de contrato
+  const radio=document.querySelector('input[name="datos_contrato"]:checked');
+  t.datos_contrato=radio?radio.value:'';
+
+  // Flags NPA (solo secciones P3-P7)
+  NPA_KEYS.forEach(k=>{
+    const el=document.getElementById('npa-'+k);
+    t['npa_'+k]=el?el.checked:false;
+  });
+
+  // Detectar campos de metadata que cambiaron
+  const metaFields=['prioridad','site','producto','poroto','descripcion','segmento','responsable_negocio','responsable_producto'];
+  metaFields.forEach(f=>{
+    const newVal=f==='responsable_negocio'?v('f-resp-neg'):f==='responsable_producto'?v('f-resp-prod'):v('f-'+f);
+    if(newVal!==undefined && newVal!==(p[f]||'')) logActivity(p,'cambio',f,p[f]||'',newVal);
+  });
+  p.template=t;
+  saveData(p); unsaved=false; render();
+
+  const btn=document.querySelector('.btn-save');
+  btn.textContent='✓ Guardado'; btn.style.background='var(--positive)';
+  setTimeout(()=>{btn.textContent='Guardar';btn.style.background='';},1500);
+}
+
+function exportPorootoJSON(){
+  if(!currentId) return;
+  const p=(data[currentQ]||[]).find(x=>x.id===currentId);
+  if(!p) return;
+  const blob=new Blob([JSON.stringify(p,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='poroto-'+p.id+'.json'; a.click();
+}
+
+// ─── PROGRESS ─────────────────────────────────────────────────────────────────
+function calcProgress(t){
+  const checks=[
+    t.titulo, t.contexto, t.obj_objetivo, t.business_case,
+    (t.alcance_paises||[]).length?'ok':null,
+    t.flujo||t.reglas_inclusion,
+    t.datos_activo?t.datos_detalle:'ok'
+  ];
+  return Math.round(checks.filter(Boolean).length/7*100);
+}
+
+function updateProgress(){
+  const live={
+    titulo:v('f-titulo'), contexto:v('f-contexto'), obj_objetivo:v('f-obj_objetivo'),
+    business_case:v('f-business_case'),
+    alcance_paises:[...document.querySelectorAll('[data-group="alcance_paises"]:checked')].map(x=>x.value),
+    flujo:v('f-flujo'), reglas_inclusion:v('f-reglas_inclusion'),
+    datos_activo:!!(document.getElementById('f-datos_activo')?.checked),
+    datos_detalle:v('f-datos_detalle')
+  };
+  const pct=calcProgress(live);
+  document.getElementById('prog-text').textContent=Math.round(pct/100*7)+' / 7 secciones completadas';
+  document.getElementById('prog-pct').textContent=pct+'%';
+  document.getElementById('prog-fill').style.width=pct+'%';
+}
+
+function v(id){const el=document.getElementById(id);return el?el.value.trim():'';}
+function markUnsaved(){unsaved=true;}
+
+// ─── AI ANALYSIS — Cambio #1: análisis batch por quarter ──────────────────────
+
+// Analiza un poroto individual (sin tocar UI del botón)
+async function analyzeSingle(p){
+  const apiKey=localStorage.getItem(API_KEY_STORAGE);
+  if(!apiKey) return false;
+  const t=p.template||{};
+  const prompt=`Sos un analista senior de créditos de Mercado Pago. Analizá la profundidad y completitud del siguiente template de pedido de negocio (poroto), que será usado por Producto e IT para dimensionar y desarrollar la iniciativa.
+
+Nombre: ${p.poroto}
+Título formal: ${t.titulo||'(vacío)'}
+Contexto: ${t.contexto||'(vacío)'}
+Objetivo: ${t.obj_objetivo||'(vacío)'} — KPI: ${t.obj_kpi||'—'}, Impacto: ${t.obj_impacto||'—'}, Cadencia: ${t.obj_cadencia||'—'}
+Business Case: ${t.business_case||'(vacío)'}
+Países: ${(t.alcance_paises||[]).join(', ')||'—'}${t.aplica_segmento_canal?', Segmento: '+(t.alcance_segmento||'—')+', Canal: '+(t.alcance_canal||'—'):''}
+Flujo End 2 End: ${t.flujo||'(vacío)'}
+Inclusión: ${t.inclusion_activa?(t.reglas_inclusion||'(sin detalle)'):'No aplica'}
+Exclusión: ${t.exclusion_activa?(t.reglas_exclusion||'(sin detalle)'):'No aplica'}
+Compliance: ${t.compliance_activa?(t.compliance_detalle||'(sin detalle)'):'No aplica'}
+Datos: ${t.datos_activo?(t.datos_detalle||'(sin detalle)'):'No aplica'}${t.datos_externo?' [Proveedor externo, contrato: '+(t.datos_contrato||'?')+']':''}
+Comentarios adicionales: ${t.comentarios_activo?(t.comentarios_texto||'(sin detalle)'):'No aplica'}
+
+Criterios:
+- PROFUNDO: Contexto claro, objetivo medible con KPI e impacto, business case con números, flujo detallado, datos identificados. Producto e IT pueden arrancar sin consultas adicionales.
+- SUPERFICIAL: Hay información pero falta profundidad en alguna dimensión clave.
+- INSUFICIENTE: Faltan secciones clave que impiden dimensionar el pedido.
+
+Respondé ÚNICAMENTE con este JSON (sin texto adicional):
+{"rating":"PROFUNDO","motivo":"Una o dos oraciones breves explicando el rating."}`;
+
+  try{
+    const res=await fetch('https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+apiKey},
+      body:JSON.stringify({model:'gemini-2.0-flash',max_tokens:200,messages:[{role:'user',content:prompt}]})
+    });
+    if(!res.ok){const err=await res.json().catch(()=>({}));throw new Error(err.error?.message||`HTTP ${res.status}`);}
+    const json=await res.json();
+    const text=json.choices?.[0]?.message?.content||'';
+    const match=text.match(/\{[\s\S]*\}/);
+    const parsed=match?JSON.parse(match[0]):{};
+    if(parsed.rating){ p.ai_rating=parsed.rating; p.ai_feedback=parsed.motivo||''; return true; }
+    return false;
+  }catch(e){
+    console.error('Error analizando poroto '+p.id+':',e.message);
+    return false;
+  }
+}
+
+// Analiza todos los porotos del quarter activo en batch
+async function analyzeQuarter(){
+  const apiKey=localStorage.getItem(API_KEY_STORAGE);
+  if(!apiKey){if(!confirm('No hay API Key configurada. ¿Configurar ahora?'))return;openSettings();return;}
+  const rows=data[currentQ]||[];
+  if(!rows.length){showToast('No hay porotos en '+currentQ);return;}
+
+  const btn=document.getElementById('btn-analyze-q');
+  btn.disabled=true;
+  let ok=0, err=0;
+
+  for(let i=0;i<rows.length;i++){
+    btn.textContent=`⏳ ${i+1}/${rows.length}…`;
+    const result=await analyzeSingle(rows[i]);
+    if(result) ok++; else err++;
+    // Pausa entre requests para evitar rate limiting
+    if(i<rows.length-1) await new Promise(r=>setTimeout(r,600));
+  }
+
+  rows.forEach(p=>{ if(p.ai_rating) p._updated_at=new Date().toISOString(); });
+  saveData(); render();
+
+  // Si hay un drawer abierto, actualizar su result bar
+  if(currentId){
+    const openP=(data[currentQ]||[]).find(x=>x.id===currentId);
+    if(openP) showAiResult(openP);
+  }
+
+  btn.disabled=false;
+  btn.textContent='▶ Analizar Quarter';
+  showToast(`✓ ${ok} analizado${ok!==1?'s':''}${err>0?' · '+err+' error(es)':''}`);
+}
+
+function showAiResult(p){
+  const bar=document.getElementById('ai-result-bar');
+  if(!bar) return;
+  if(!p||!p.ai_rating){bar.style.display='none';return;}
+  const colors={PROFUNDO:'#50d853',SUPERFICIAL:'#ff9d47',INSUFICIENTE:'#fb5067'};
+  const bgs={PROFUNDO:'rgba(80,216,83,0.08)',SUPERFICIAL:'rgba(255,157,71,0.08)',INSUFICIENTE:'rgba(251,80,103,0.08)'};
+  bar.style.display='flex'; bar.style.background=bgs[p.ai_rating]||'transparent';
+  bar.innerHTML=`<span class="ai-badge" style="background:${colors[p.ai_rating]}">${p.ai_rating}</span><span class="ai-feedback">${esc(p.ai_feedback||'')}</span>`;
+}
+
+// ─── FILTRO POR RESPONSABLE ───────────────────────────────────────────────────
+function filterByResponsable(tipo, nombre){
+  activeFilter={tipo,nombre};
+  render();
+}
+function clearFilter(){
+  activeFilter=null;
+  render();
+}
+
+// ─── DASHBOARD (Cambio #10) ───────────────────────────────────────────────────
+let dashCharts=[];
+function toggleDashboard(){
+  const card=document.getElementById('dashboard-card');
+  const isOpen=card.classList.contains('open');
+  if(isOpen){ card.classList.remove('open'); return; }
+  card.classList.add('open');
+  renderDashboard();
+}
+
+function renderDashboard(){
+  // Destruir charts anteriores para evitar memory leaks
+  dashCharts.forEach(c=>c.destroy());
+  dashCharts=[];
+  const rows=data[currentQ]||[];
+  document.getElementById('dash-quarter-label').textContent=currentQ+' 2026';
+  const STATUS_COLORS={'IN':'#50d853','OUT':'#fb5067','Trade OFF':'#ff9d47','':'#555860'};
+  const STATUS_LABELS=['IN','OUT','Trade OFF','Sin definir'];
+
+  // Agrupar por responsable negocio y producto
+  function buildStats(field){
+    const map={};
+    rows.forEach(p=>{
+      const nombre=(p[field]||'').trim()||'Sin asignar';
+      if(!map[nombre]) map[nombre]={nombre,total:0,IN:0,OUT:0,'Trade OFF':0,'':0};
+      map[nombre].total++;
+      map[nombre][p.status||'']=(map[nombre][p.status||'']||0)+1;
+    });
+    return Object.values(map).sort((a,b)=>b.total-a.total);
+  }
+
+  const negStats=buildStats('responsable_negocio');
+  const prodStats=buildStats('responsable_producto');
+
+  function renderSection(stats,field,label,canvasId){
+    if(!stats.length) return `<div class="dash-section"><h4>${label}</h4><p style="font-size:12px;color:var(--text-disabled)">Sin datos aún</p></div>`;
+    const rows=stats.map(s=>{
+      const bars=STATUS_LABELS.map(st=>{
+        const val=st===''?s['']:s[st]||0;
+        const pct=s.total?val/s.total*100:0;
+        return `<div class="dash-mini-seg" style="width:${pct}%;background:${STATUS_COLORS[st]}"></div>`;
+      }).join('');
+      const tipo=field==='responsable_negocio'?'negocio':'producto';
+      return `<tr class="clickable" onclick="filterByResponsable('${tipo}','${s.nombre}');toggleDashboard()">
+        <td><div class="dash-name">${esc(s.nombre)}</div><div class="dash-mini-bar">${bars}</div></td>
+        <td style="text-align:center;color:var(--text-secondary)">${s.total}</td>
+        <td style="text-align:center;color:#50d853">${s.IN||0}</td>
+        <td style="text-align:center;color:#fb5067">${s.OUT||0}</td>
+        <td style="text-align:center;color:#ff9d47">${s['Trade OFF']||0}</td>
+      </tr>`;
+    }).join('');
+    return `<div class="dash-section">
+      <h4>${label}</h4>
+      <table class="dash-table">
+        <thead><tr><th>Responsable</th><th>Total</th><th style="color:#50d853">IN</th><th style="color:#fb5067">OUT</th><th style="color:#ff9d47">Trade</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <p style="font-size:10px;color:var(--text-disabled);margin-top:8px">Clic en una fila para filtrar la tabla →</p>
+    </div>`;
+  }
+
+  document.getElementById('dashboard-body').innerHTML=
+    renderSection(negStats,'responsable_negocio','Responsable Negocio','chart-neg')+
+    renderSection(prodStats,'responsable_producto','Responsable Producto','chart-prod');
+}
+
+// ─── ACTIVITY PANEL ───────────────────────────────────────────────────────────
+function buildActivityPanel(p){
+  const entries=(p.activity||[]);
+  const rows=entries.length
+    ? entries.map(e=>{
+        const label=FIELD_LABELS[e.field]||e.field;
+        const detail=e.action==='creación'
+          ? `<span style="color:var(--positive)">Poroto creado</span>`
+          : `<span style="color:var(--text-secondary)">${esc(label)}:</span> `
+            +(e.from?`<span style="color:var(--text-disabled);text-decoration:line-through">${esc(e.from||'—')}</span> → `:'')
+            +`<span style="color:var(--text-primary)">${esc(e.to||'—')}</span>`;
+        return `<div class="activity-row">
+          <span class="activity-user">${esc(e.user)}</span>
+          ${detail}
+          <span class="activity-ts">${fmtActivityTs(e.ts)}</span>
+        </div>`;
+      }).join('')
+    : `<div style="color:var(--text-disabled);font-size:12px;padding:8px 0">Sin actividad registrada</div>`;
+  return `<div class="activity-panel">
+    <div class="activity-header" onclick="this.nextElementSibling.classList.toggle('open')">
+      <span>🕐 Historial de cambios</span>
+      <span class="activity-count">${entries.length}</span>
+    </div>
+    <div class="activity-body">${rows}</div>
+  </div>`;
+}
+
+// ─── TAREAS Y @MENCIONES (Cambio #9) ─────────────────────────────────────────
+function buildTareasPanel(p){
+  const tareas=p.tareas||[];
+  const pendientes=tareas.filter(t=>!t.completada).length;
+  const lista=tareas.length
+    ? tareas.map(t=>`
+      <div class="tarea-item${t.completada?' completada':''}" id="tarea-${t.id}">
+        <input type="checkbox" class="tarea-check" ${t.completada?'checked':''} onchange="toggleTarea('${p.id}','${t.id}',this.checked)">
+        <div class="tarea-content">
+          <div class="tarea-texto">${formatMenciones(esc(t.texto))}</div>
+          <div class="tarea-meta">${esc(t.creado_por)} · ${esc(t.fecha)}${t.slackSent?'<span class="slack-badge">Slack ✓</span>':''}</div>
+        </div>
+        <button class="tarea-delete" onclick="deleteTarea('${p.id}','${t.id}')" title="Eliminar tarea">✕</button>
+      </div>`).join('')
+    : '<div class="tarea-empty">Sin tareas. Usá @nombre para asignar a alguien del equipo.</div>';
+
+  return `<div class="tareas-panel">
+    <h4>Tareas <span>${pendientes} pendiente${pendientes!==1?'s':''}</span></h4>
+    <div class="tarea-input-wrap" id="tarea-wrap-${p.id}">
+      <input class="tarea-input" id="tarea-input-${p.id}"
+        placeholder="Nueva tarea… Usá @nombre para asignar"
+        oninput="handleMentionInput(this,'${p.id}')"
+        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();addTarea('${p.id}')}"
+        autocomplete="off">
+      <div class="mention-dropdown" id="mention-dropdown-${p.id}"></div>
+      <button class="btn-add-tarea" onclick="addTarea('${p.id}')">+ Agregar</button>
+    </div>
+    <div class="tarea-list" id="tarea-list-${p.id}">${lista}</div>
+  </div>`;
+}
+
+// Resalta @menciones en texto ya escapado
+function formatMenciones(text){
+  return text.replace(/@(\w[\w\s]*?)(?=\s|$|,|\.)/g,'<span class="tarea-mention">@$1</span>');
+}
+
+// Autocomplete al escribir @
+function handleMentionInput(input,pid){
+  const val=input.value;
+  const atIdx=val.lastIndexOf('@');
+  const dropdown=document.getElementById('mention-dropdown-'+pid);
+  if(atIdx===-1||atIdx<val.length-20){ dropdown.classList.remove('open'); return; }
+  const query=val.slice(atIdx+1).toLowerCase();
+  const users=getTeamUsers().filter(u=>u.toLowerCase().startsWith(query)&&u.length>0);
+  if(!users.length){ dropdown.classList.remove('open'); return; }
+  dropdown.innerHTML=users.map((u,i)=>`
+    <div class="mention-option${i===0?' active':''}" onclick="insertMention('${pid}','${u}')">
+      <span class="mention-avatar">${initials(u)}</span>${esc(u)}
+    </div>`).join('');
+  dropdown.classList.add('open');
+}
+
+function insertMention(pid,user){
+  const input=document.getElementById('tarea-input-'+pid);
+  const val=input.value;
+  const atIdx=val.lastIndexOf('@');
+  input.value=val.slice(0,atIdx)+'@'+user+' ';
+  input.focus();
+  document.getElementById('mention-dropdown-'+pid).classList.remove('open');
+}
+
+function addTarea(pid){
+  const input=document.getElementById('tarea-input-'+pid);
+  const texto=(input.value||'').trim();
+  if(!texto) return;
+  const p=(data[currentQ]||[]).find(x=>x.id===pid);
+  if(!p) return;
+  if(!p.tareas) p.tareas=[];
+
+  // Extraer menciones (@usuario) del texto
+  const menciones=[...texto.matchAll(/@([\w][^@,.\s]*(?:\s+[\w][^@,.\s]*)?)/g)].map(m=>m[1].trim());
+
+  const tarea={
+    id:'t'+Date.now(),
+    texto,
+    asignado_a:menciones[0]||null,
+    creado_por:getCurrentUser(),
+    fecha:new Date().toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'}),
+    completada:false,
+    slackSent:false
+  };
+
+  p.tareas.push(tarea);
+  input.value='';
+  document.getElementById('mention-dropdown-'+pid).classList.remove('open');
+
+  // Enviar notificación Slack si hay menciones
+  if(menciones.length>0){
+    sendSlackNotification(p, tarea, menciones).then(sent=>{
+      if(sent){ tarea.slackSent=true; saveData(p); }
+    });
+  }
+
+  saveData(p);
+  // Re-renderizar solo la lista de tareas (sin cerrar el drawer)
+  const listEl=document.getElementById('tarea-list-'+pid);
+  if(listEl) listEl.outerHTML=`<div class="tarea-list" id="tarea-list-${pid}">${buildTareaItems(p)}</div>`;
+  // Actualizar contador
+  const header=document.querySelector(`#tarea-list-${pid}`)?.closest('.tareas-panel')?.querySelector('h4 span');
+  if(header){ const pend=p.tareas.filter(t=>!t.completada).length; header.textContent=pend+' pendiente'+(pend!==1?'s':''); }
+  render();
+  showToast(menciones.length?`Tarea asignada a @${menciones[0]}`:'Tarea agregada');
+}
+
+function buildTareaItems(p){
+  const tareas=p.tareas||[];
+  if(!tareas.length) return '<div class="tarea-empty">Sin tareas. Usá @nombre para asignar a alguien del equipo.</div>';
+  return tareas.map(t=>`
+    <div class="tarea-item${t.completada?' completada':''}" id="tarea-${t.id}">
+      <input type="checkbox" class="tarea-check" ${t.completada?'checked':''} onchange="toggleTarea('${p.id}','${t.id}',this.checked)">
+      <div class="tarea-content">
+        <div class="tarea-texto">${formatMenciones(esc(t.texto))}</div>
+        <div class="tarea-meta">${esc(t.creado_por)} · ${esc(t.fecha)}${t.slackSent?'<span class="slack-badge">Slack ✓</span>':''}</div>
+      </div>
+      <button class="tarea-delete" onclick="deleteTarea('${p.id}','${t.id}')" title="Eliminar tarea">✕</button>
+    </div>`).join('');
+}
+
+function toggleTarea(pid,tid,checked){
+  const p=(data[currentQ]||[]).find(x=>x.id===pid);
+  if(!p) return;
+  const t=(p.tareas||[]).find(x=>x.id===tid);
+  if(t){ t.completada=checked; saveData(p); }
+  const item=document.getElementById('tarea-'+tid);
+  if(item) item.classList.toggle('completada',checked);
+  const texto=item?.querySelector('.tarea-texto');
+  if(texto) texto.style.textDecoration=checked?'line-through':'';
+}
+
+function deleteTarea(pid,tid){
+  const p=(data[currentQ]||[]).find(x=>x.id===pid);
+  if(!p) return;
+  p.tareas=(p.tareas||[]).filter(t=>t.id!==tid);
+  saveData(p);
+  document.getElementById('tarea-'+tid)?.remove();
+}
+
+// ─── SLACK HELPERS ───────────────────────────────────────────────────────────
+function isWebhookUrl(s){ return s&&s.startsWith('https://hooks.slack.com'); }
+
+function postViaForm(webhookUrl, payload){
+  const iid='slack-iframe-'+Date.now();
+  const iframe=document.createElement('iframe');
+  iframe.name=iid; iframe.style.display='none';
+  document.body.appendChild(iframe);
+  const form=document.createElement('form');
+  form.method='POST'; form.action=webhookUrl; form.target=iid;
+  const inp=document.createElement('input');
+  inp.type='hidden'; inp.name='payload'; inp.value=JSON.stringify(payload);
+  form.appendChild(inp); document.body.appendChild(form);
+  form.submit();
+  setTimeout(()=>{ document.body.removeChild(form); document.body.removeChild(iframe); },3000);
+}
+
+// ─── SLACK TEST & INDICATOR ───────────────────────────────────────────────────
+async function testSlackWebhook(target){
+  setSlackIndicator('testing');
+  try{
+    if(isWebhookUrl(target)){
+      postViaForm(target,{text:'✅ *Porotos Tracker* — conexión verificada correctamente.'});
+      setSlackIndicator('ok');
+    } else {
+      const r=await fetch('/api/v1/engine/run/json',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({slack_to:[target],slack_message:'✅ *Porotos Tracker* — conexión verificada correctamente.'})
+      });
+      const json=await r.json();
+      setSlackIndicator(json.ok?'ok':'error');
+    }
+  }catch(e){ setSlackIndicator('error'); }
+}
+
+// ─── SLACK NOTIFICATION (Cambio #9) ──────────────────────────────────────────
+async function sendSlackNotification(poroto, tarea, menciones){
+  const target=localStorage.getItem(SLACK_KEY);
+  if(!target) return false;
+  const asignados='@'+menciones.join(', @');
+  const texto=`📌 *Nueva tarea asignada* en Porotos Tracker\n*Poroto:* ${poroto.poroto}\n*Quarter:* ${currentQ} 2026\n*Asignado a:* ${asignados}\n*Asignado por:* ${getCurrentUser()}\n*Tarea:* ${tarea.texto}`;
+  try{
+    if(isWebhookUrl(target)){
+      postViaForm(target,{text:texto});
+      return true;
+    } else {
+      const r=await fetch('/api/v1/engine/run/json',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({slack_to:[target],slack_message:texto})
+      });
+      const json=await r.json();
+      return json.ok;
+    }
+  }catch(e){
+    console.error('Slack notification error:',e);
+    return false;
+  }
+}
+
+// ─── COLUMN RESIZE (Cambio #11) ────────────────────────────────────────────────
+function initColumnResize(){
+  const table=document.querySelector('table');
+  if(!table) return;
+  const ths=table.querySelectorAll('thead th');
+  const cols=table.querySelectorAll('col');
+  ths.forEach((th,i)=>{
+    const handle=document.createElement('div');
+    handle.className='resize-handle';
+    th.appendChild(handle);
+    let startX,startW;
+    handle.addEventListener('mousedown',e=>{
+      e.stopPropagation();
+      handle.classList.add('active');
+      startX=e.pageX;
+      startW=th.offsetWidth;
+      function onMove(e){
+        const w=Math.max(30,startW+(e.pageX-startX));
+        if(cols[i]) cols[i].style.width=w+'px';
+      }
+      function onUp(){
+        handle.classList.remove('active');
+        document.removeEventListener('mousemove',onMove);
+        document.removeEventListener('mouseup',onUp);
+      }
+      document.addEventListener('mousemove',onMove);
+      document.addEventListener('mouseup',onUp);
+    });
+  });
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+async function init(){
+  await loadData(); render(); initColumnResize();
+  // Usuarios por defecto si no hay configuración previa
+  if(!localStorage.getItem(USERS_KEY)) localStorage.setItem(USERS_KEY, DEFAULT_TEAM);
+  // Indicador Slack
+  const slackUrl=localStorage.getItem(SLACK_KEY);
+  setSlackIndicator(slackUrl?'ok':'off');
+}
+init();
+</script>
+</body>
+</html>

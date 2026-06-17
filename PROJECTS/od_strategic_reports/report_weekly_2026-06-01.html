@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OD Sellers — Reporte Estratégico Semanal | 01–07 Jun 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue: #009EE3;
+    --indigo: #434ce4;
+    --yellow: #ffe600;
+    --dark: #1a1a2e;
+    --dark2: #16213e;
+    --gray: #6b7280;
+    --light: #f8fafc;
+    --card-bg: #ffffff;
+    --border: #e5e7eb;
+    --text: #111827;
+    --text-secondary: #4b5563;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--light); color: var(--text); line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--dark);
+    display: flex; align-items: center; gap: 0;
+    padding: 0 24px; height: 52px;
+    border-bottom: 2px solid var(--yellow);
+    overflow-x: auto;
+  }
+  nav a {
+    color: #cbd5e1; text-decoration: none; font-size: 13px; font-weight: 500;
+    padding: 0 18px; height: 52px; display: flex; align-items: center;
+    border-bottom: 3px solid transparent; white-space: nowrap; transition: all .2s;
+  }
+  nav a:hover, nav a.active { color: #fff; border-bottom-color: var(--yellow); }
+  nav .nav-brand { color: var(--yellow); font-weight: 700; font-size: 14px; margin-right: 16px; white-space: nowrap; }
+
+  /* COVER */
+  .cover {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 60%, #0f3460 100%);
+    padding: 72px 48px 60px;
+    text-align: center;
+  }
+  .cover .eyebrow {
+    display: inline-block; background: var(--yellow); color: var(--dark);
+    font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    padding: 4px 14px; border-radius: 20px; margin-bottom: 24px;
+  }
+  .cover h1 { color: #fff; font-size: clamp(28px, 4vw, 44px); font-weight: 800; line-height: 1.2; margin-bottom: 12px; }
+  .cover .subtitle { color: #94a3b8; font-size: 15px; font-weight: 400; }
+  .cover .meta { margin-top: 20px; display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+  .cover .meta-item { color: #64748b; font-size: 13px; }
+  .cover .meta-item span { color: #cbd5e1; font-weight: 600; }
+
+  /* SITUATION LINE */
+  .situation-line {
+    background: var(--yellow); padding: 18px 48px;
+    text-align: center; font-size: 16px; font-weight: 600; color: var(--dark);
+    letter-spacing: 0.01em;
+  }
+
+  /* SECTIONS */
+  .section { padding: 56px 48px; max-width: 1200px; margin: 0 auto; }
+  .section-header { margin-bottom: 36px; }
+  .section-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+  .section-title { font-size: clamp(22px, 3vw, 32px); font-weight: 800; color: var(--dark); line-height: 1.25; }
+  .section-subtitle { font-size: 14px; color: var(--text-secondary); margin-top: 6px; }
+
+  hr.section-divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* COUNTRY HEADER */
+  .country-header {
+    background: var(--dark); border-radius: 12px;
+    padding: 32px 36px; margin-bottom: 32px;
+    display: flex; align-items: flex-start; gap: 20px;
+  }
+  .country-flag { font-size: 48px; flex-shrink: 0; }
+  .country-info { flex: 1; }
+  .country-name { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--yellow); margin-bottom: 6px; }
+  .country-headline { font-size: clamp(18px, 2.5vw, 26px); font-weight: 700; color: #fff; line-height: 1.3; }
+  .country-context { font-size: 13px; color: #94a3b8; margin-top: 8px; }
+
+  /* KPI GRID */
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 32px; }
+  .kpi-card {
+    background: var(--card-bg); border-radius: 10px; padding: 24px;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.07); border: 1px solid var(--border);
+    transition: transform .2s;
+  }
+  .kpi-card:hover { transform: translateY(-2px); }
+  .kpi-label { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray); margin-bottom: 10px; }
+  .kpi-value { font-size: clamp(24px, 3vw, 34px); font-weight: 800; color: var(--dark); line-height: 1; }
+  .kpi-unit { font-size: 14px; font-weight: 500; color: var(--gray); margin-left: 4px; }
+  .kpi-changes { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+  .kpi-change { font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 4px; }
+  .kpi-change .label { color: var(--gray); }
+  .up { color: #16a34a; }
+  .down { color: #dc2626; }
+  .neutral { color: var(--gray); }
+  .kpi-rolling { font-size: 11px; color: var(--gray); margin-top: 8px; border-top: 1px solid var(--border); padding-top: 8px; }
+
+  /* CHART */
+  .chart-card {
+    background: var(--card-bg); border-radius: 10px; padding: 28px;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.07); border: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .chart-title { font-size: 13px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+  .chart-subtitle { font-size: 12px; color: var(--gray); margin-bottom: 20px; }
+  .chart-wrap { position: relative; height: 280px; }
+
+  /* INSIGHT BOX */
+  .insight-box {
+    background: linear-gradient(135deg, var(--dark) 0%, #0f3460 100%);
+    border-radius: 10px; padding: 24px 28px;
+    border-left: 4px solid var(--yellow);
+  }
+  .insight-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--yellow); margin-bottom: 10px; }
+  .insight-text { font-size: 14px; color: #e2e8f0; line-height: 1.7; }
+  .insight-text strong { color: #fff; }
+
+  /* TAKEAWAYS */
+  .takeaways-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 24px; }
+  .takeaway-card {
+    background: var(--card-bg); border-radius: 10px; padding: 24px;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.07); border: 1px solid var(--border);
+    border-top: 3px solid var(--blue);
+  }
+  .takeaway-num { font-size: 11px; font-weight: 700; color: var(--blue); letter-spacing: 1px; margin-bottom: 8px; }
+  .takeaway-title { font-size: 15px; font-weight: 700; color: var(--dark); line-height: 1.35; margin-bottom: 8px; }
+  .takeaway-body { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); color: #64748b; text-align: center;
+    padding: 28px 48px; font-size: 12px; line-height: 1.8;
+  }
+  footer span { color: #94a3b8; }
+
+  /* PRODUCT BREAKDOWN */
+  .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+  .product-chip {
+    background: var(--light); border-radius: 8px; padding: 14px 16px;
+    border: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px;
+  }
+  .product-chip .p-label { font-size: 11px; font-weight: 700; color: var(--blue); letter-spacing: 1px; }
+  .product-chip .p-amount { font-size: 15px; font-weight: 700; color: var(--dark); }
+  .product-chip .p-change { font-size: 12px; font-weight: 500; }
+
+  @media (max-width: 768px) {
+    .section { padding: 36px 20px; }
+    .cover { padding: 48px 20px 40px; }
+    .situation-line { padding: 16px 20px; font-size: 14px; }
+    .kpi-grid { grid-template-columns: 1fr; }
+    .takeaways-grid { grid-template-columns: 1fr; }
+    .product-grid { grid-template-columns: 1fr; }
+    .country-header { flex-direction: column; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">OD Sellers</span>
+  <a href="#overview">Overview</a>
+  <a href="#mlb">🇧🇷 Brasil MLB</a>
+  <a href="#mlm">🇲🇽 México MLM</a>
+  <a href="#mlc">🇨🇱 Chile MLC</a>
+</nav>
+
+<div class="cover">
+  <div class="eyebrow">Open Data Sellers — Reporte Semanal</div>
+  <h1>Originaciones OD Sellers<br>crecen en los tres países</h1>
+  <div class="subtitle">Análisis estratégico C-Level — Semana 01–07 Jun 2026</div>
+  <div class="meta">
+    <div class="meta-item">Período: <span>01 Jun – 07 Jun 2026</span></div>
+    <div class="meta-item">Comparación: <span>25 May – 31 May 2026</span></div>
+    <div class="meta-item">Referencia: <span>Rolling avg 8 semanas</span></div>
+    <div class="meta-item">Audiencia: <span>C-Level / Dirección</span></div>
+  </div>
+</div>
+
+<div class="situation-line">
+  MLB sube +28.8% en amount OD y +18.5% en usuarios WoW, superando el rolling avg; MLM crece +15.8% sobre baseline histórico; MLC alcanza su máximo relativo con +14.9% sobre rolling avg.
+</div>
+
+<div id="overview" class="section">
+  <div class="section-header">
+    <div class="section-label">Executive Overview</div>
+    <div class="section-title">Los tres países superan su baseline histórico esta semana</div>
+    <div class="section-subtitle">Comparación semana anterior + rolling avg 8 períodos anteriores</div>
+  </div>
+
+  <div class="takeaways-grid">
+    <div class="takeaway-card">
+      <div class="takeaway-num">TAKEAWAY 01</div>
+      <div class="takeaway-title">MLB: +28.8% amount WoW, +2.5% sobre rolling avg — DE lidera el crecimiento</div>
+      <div class="takeaway-body">OD Amount sube a BRL 115MM desde BRL 89MM la semana anterior. Vs rolling avg de BRL 112MM, el incremento es de +2.5%, confirmando que la semana 25–31 May fue baja, no que esta es un outlier alto. DE aporta BRL 74MM (+27% WoW, +10.3% vs rolling). CF crece +33.7% WoW pero sigue –9.1% bajo su rolling avg.</div>
+    </div>
+    <div class="takeaway-card" style="border-top-color: var(--indigo);">
+      <div class="takeaway-num">TAKEAWAY 02</div>
+      <div class="takeaway-title">MLM: +15.8% sobre rolling avg en amount — LS triplica usuarios con +223%</div>
+      <div class="takeaway-body">OD Amount MXN 65MM vs rolling avg MXN 56MM (+15.8%). Usuarios +23% sobre baseline. Línea Seller escala de 556 a 1,801 usuarios (+223%) y de MXN 4.1MM a MXN 10.5MM (+155%) — impulsa ticket promedio MXN 5,338 vs rolling MXN 5,667 (–5.8%): más usuarios a menor ticket unitario.</div>
+    </div>
+    <div class="takeaway-card" style="border-top-color: var(--yellow);">
+      <div class="takeaway-num">TAKEAWAY 03</div>
+      <div class="takeaway-title">MLC: Penetración OD sube a 23.4% (+4.81pp sobre rolling) — DE traccionando</div>
+      <div class="takeaway-body">OD Amount CLP 1,181MM vs rolling avg CLP 1,028MM (+14.9%). Penetración OD/BAU sube de 18.56% rolling a 23.37% actual (+4.81pp). DE aporta CLP 1,029MM (+16.6% WoW, +24.3% vs rolling). CF cae –23.9% bajo rolling avg — concentración creciente en DE.</div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- MLB -->
+<div id="mlb" class="section">
+  <div class="country-header">
+    <div class="country-flag">🇧🇷</div>
+    <div class="country-info">
+      <div class="country-name">Brasil — MLB — BRL</div>
+      <div class="country-headline">BRL 115MM en OD Amount: +28.8% WoW y +2.5% sobre rolling avg de 8 semanas</div>
+      <div class="country-context">DE lidera con BRL 74MM (+27% WoW). CF crece WoW pero sigue bajo su promedio histórico (–9.1% vs rolling).</div>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">OD Amount Total</div>
+      <div class="kpi-value">115.02<span class="kpi-unit">MM BRL</span></div>
+      <div class="kpi-changes">
+        <div class="kpi-change"><span class="up">▲ +28.8%</span> <span class="label">vs semana anterior (BRL 89.3MM)</span></div>
+      </div>
+      <div class="kpi-rolling">Rolling avg 8s: BRL 112.16MM → curr <strong class="up">+2.5%</strong> sobre baseline</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">OD Users / Penetración</div>
+      <div class="kpi-value">187,166<span class="kpi-unit">users</span></div>
+      <div class="kpi-changes">
+        <div class="kpi-change"><span class="up">▲ +18.5%</span> <span class="label">vs semana anterior (157,946)</span></div>
+        <div class="kpi-change"><span class="up">53.49%</span> <span class="label">penetración OD/BAU (+7.91pp WoW)</span></div>
+      </div>
+      <div class="kpi-rolling">Rolling avg usuarios: 184,252 → curr <strong class="up">+1.6%</strong> | Rolling penetración: 50.53%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Ticket Promedio</div>
+      <div class="kpi-value">615<span class="kpi-unit">BRL</span></div>
+      <div class="kpi-changes">
+        <div class="kpi-change"><span class="up">▲ +8.8%</span> <span class="label">vs semana anterior (BRL 565)</span></div>
+      </div>
+      <div class="kpi-rolling">Rolling avg ticket: BRL 609 → curr <strong class="up">+1.0%</strong> sobre baseline</div>
+    </div>
+  </div>
+
+  <div class="product-grid">
+    <div class="product-chip">
+      <div class="p-label">CF — Crédito Fijo</div>
+      <div class="p-amount">BRL 39.44MM</div>
+      <div class="p-change up">+33.7% WoW | 45,059 users (+26.2%)</div>
+      <div class="p-change down" style="font-size:11px;">vs rolling: –9.1% amount</div>
+    </div>
+    <div class="product-chip">
+      <div class="p-label">DE — Dinero Express</div>
+      <div class="p-amount">BRL 74.22MM</div>
+      <div class="p-change up">+27.0% WoW | 149,829 users (+18.6%)</div>
+      <div class="p-change up" style="font-size:11px;">vs rolling: +10.3% amount</div>
+    </div>
+    <div class="product-chip">
+      <div class="p-label">LS — Línea Seller</div>
+      <div class="p-amount">BRL 1.36MM</div>
+      <div class="p-change down">–0.7% WoW | 4,257 users (–3.5%)</div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Distribución OD Amount por producto — MLB</div>
+    <div class="chart-subtitle">BRL MM | Período actual vs semana anterior. Rolling avg como referencia.</div>
+    <div class="chart-wrap">
+      <canvas id="chartMlb"></canvas>
+    </div>
+  </div>
+
+  <div class="insight-box">
+    <div class="insight-label">Insight Estratégico — So What</div>
+    <div class="insight-text">
+      <strong>BRL 115MM OD Amount (+28.8% WoW) queda +2.5% sobre rolling avg de 8 semanas:</strong> la semana anterior (BRL 89MM) fue el outlier bajo, no esta semana el outlier alto. <strong>DE concentra el 64.5% del amount total</strong> y crece +10.3% sobre su baseline histórico — señal positiva real, no recuperación. CF sube fuerte WoW (+33.7%) pero sigue –9.1% bajo su rolling avg: requiere monitoreo sostenido para confirmar tendencia.
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- MLM -->
+<div id="mlm" class="section">
+  <div class="country-header">
+    <div class="country-flag">🇲🇽</div>
+    <div class="country-info">
+      <div class="country-name">México — MLM — MXN</div>
+      <div class="country-headline">MXN 65MM OD Amount: +6.3% WoW y +15.8% sobre rolling avg — expansión de usuarios lidera sobre ticket</div>
+      <div class="country-context">Línea Seller escala +223% en usuarios. DE y CF bajan WoW pero LS compensa con volumen. Ticket promedio –5.8% bajo rolling avg por dilución de mix.</div>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">OD Amount Total</div>
+      <div class="kpi-value">65.05<span class="kpi-unit">MM MXN</span></div>
+      <div class="kpi-changes">
+        <div class="kpi-change"><span class="up">▲ +6.3%</span> <span class="label">vs semana anterior (MXN 61.2MM)</span></div>
+      </div>
+      <div class="kpi-rolling">Rolling avg 8s: MXN 56.17MM → curr <strong class="up">+15.8%</strong> sobre baseline</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">OD Users / Penetración</div>
+      <div class="kpi-value">12,186<span class="kpi-unit">users</span></div>
+      <div class="kpi-changes">
+        <div class="kpi-change"><span class="up">▲ +2.0%</span> <span class="label">vs semana anterior (11,943)</span></div>
+        <div class="kpi-change"><span class="neutral">17.59%</span> <span class="label">penetración OD/BAU (+0.07pp WoW)</span></div>
+      </div>
+      <div class="kpi-rolling">Rolling avg usuarios: 9,911 → curr <strong class="up">+23.0%</strong> | Rolling penetración: 14.27%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Ticket Promedio</div>
+      <div class="kpi-value">5,338<span class="kpi-unit">MXN</span></div>
+      <div class="kpi-changes">
+        <div class="kpi-change"><span class="up">▲ +4.1%</span> <span class="label">vs semana anterior (MXN 5,126)</span></div>
+      </div>
+      <div class="kpi-rolling">Rolling avg ticket: MXN 5,667 → curr <strong class="down">–5.8%</strong> bajo baseline (dilución por LS)</div>
+    </div>
+  </div>
+
+  <div class="product-grid">
+    <div class="product-chip">
+      <div class="p-label">CF — Crédito Fijo</div>
+      <div class="p-amount">MXN 12.16MM</div>
+      <div class="p-change down">–10.2% WoW | 945 users (–8.7%)</div>
+      <div class="p-change down" style="font-size:11px;">vs rolling: –17.6% amount</div>
+    </div>
+    <div class="product-chip">
+      <div class="p-label">DE — Dinero Express</div>
+      <div class="p-amount">MXN 42.39MM</div>
+      <div class="p-change down">–2.7% WoW | 9,885 users (–6.9%)</div>
+      <div class="p-change up" style="font-size:11px;">vs rolling: +10.0% amount</div>
+    </div>
+    <div class="product-chip">
+      <div class="p-label">LS — Línea Seller</div>
+      <div class="p-amount">MXN 10.51MM</div>
+      <div class="p-change up">+155.1% WoW | 1,801 users (+223.3%)</div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">OD Users vs OD Amount — MLM</div>
+    <div class="chart-subtitle">Barras: OD users (eje izq.) | Línea: OD amount MXN MM (eje der.) | Actual vs semana anterior con rolling avg</div>
+    <div class="chart-wrap">
+      <canvas id="chartMlm"></canvas>
+    </div>
+  </div>
+
+  <div class="insight-box">
+    <div class="insight-label">Insight Estratégico — So What</div>
+    <div class="insight-text">
+      <strong>OD Users MLM +23% sobre rolling avg y OD Amount +15.8% sobre baseline</strong> — ambas métricas confirman expansión real, no recuperación. <strong>LS escala de forma acelerada</strong> (MXN 10.5MM, +155% WoW): incorporar en el seguimiento de cohort para medir retención. CF cae –17.6% bajo rolling avg; DE sube +10% sobre baseline — la mezcla migra hacia productos de ticket más alto en amount pero LS diluye el ticket promedio del total: monitorear si la penetración de LS sobre BAU continúa la semana siguiente.
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- MLC -->
+<div id="mlc" class="section">
+  <div class="country-header">
+    <div class="country-flag">🇨🇱</div>
+    <div class="country-info">
+      <div class="country-name">Chile — MLC — CLP</div>
+      <div class="country-headline">CLP 1,181MM OD Amount: +12.7% WoW y +14.9% sobre rolling avg — penetración OD supera 23% por primera vez en el período</div>
+      <div class="country-context">DE concentra el 87% del amount total (+24.3% sobre rolling). CF cae –23.9% bajo baseline histórico — concentración de mix creciente.</div>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">OD Amount Total</div>
+      <div class="kpi-value">1,181<span class="kpi-unit">MM CLP</span></div>
+      <div class="kpi-changes">
+        <div class="kpi-change"><span class="up">▲ +12.7%</span> <span class="label">vs semana anterior (CLP 1,049MM)</span></div>
+      </div>
+      <div class="kpi-rolling">Rolling avg 8s: CLP 1,027.85MM → curr <strong class="up">+14.9%</strong> sobre baseline</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">OD Users / Penetración</div>
+      <div class="kpi-value">1,841<span class="kpi-unit">users</span></div>
+      <div class="kpi-changes">
+        <div class="kpi-change"><span class="up">▲ +14.2%</span> <span class="label">vs semana anterior (1,612)</span></div>
+        <div class="kpi-change"><span class="up">23.37%</span> <span class="label">penetración OD/BAU (+1.09pp WoW)</span></div>
+      </div>
+      <div class="kpi-rolling">Rolling avg usuarios: 1,563 → curr <strong class="up">+17.8%</strong> | Rolling penetración: 18.56%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Ticket Promedio</div>
+      <div class="kpi-value">641,711<span class="kpi-unit">CLP</span></div>
+      <div class="kpi-changes">
+        <div class="kpi-change"><span class="down">▼ –1.4%</span> <span class="label">vs semana anterior (CLP 650,521)</span></div>
+      </div>
+      <div class="kpi-rolling">Rolling avg ticket: CLP 657,614 → curr <strong class="down">–2.4%</strong> bajo baseline (leve)</div>
+    </div>
+  </div>
+
+  <div class="product-grid">
+    <div class="product-chip">
+      <div class="p-label">CF — Crédito Fijo</div>
+      <div class="p-amount">CLP 152.15MM</div>
+      <div class="p-change down">–8.1% WoW | 135 users (–3.6%)</div>
+      <div class="p-change down" style="font-size:11px;">vs rolling: –23.9% amount</div>
+    </div>
+    <div class="product-chip">
+      <div class="p-label">DE — Dinero Express</div>
+      <div class="p-amount">CLP 1,029.24MM</div>
+      <div class="p-change up">+16.6% WoW | 1,728 users (+16.1%)</div>
+      <div class="p-change up" style="font-size:11px;">vs rolling: +24.3% amount</div>
+    </div>
+    <div class="product-chip">
+      <div class="p-label">LS — Línea Seller</div>
+      <div class="p-amount">CLP 0MM</div>
+      <div class="p-change neutral">Sin actividad esta semana</div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Distribución OD Amount CF vs DE — MLC</div>
+    <div class="chart-subtitle">CLP MM | Stacked CF + DE. Período actual vs semana anterior. Rolling avg como referencia.</div>
+    <div class="chart-wrap">
+      <canvas id="chartMlc"></canvas>
+    </div>
+  </div>
+
+  <div class="insight-box">
+    <div class="insight-label">Insight Estratégico — So What</div>
+    <div class="insight-text">
+      <strong>MLC: OD Amount +14.9% sobre rolling avg y penetración OD +4.81pp sobre baseline</strong> — expansión real, no recuperación. <strong>DE concentra CLP 1,029MM (87% del total) y crece +24.3% sobre rolling:</strong> el producto es el motor del país. CF cae a CLP 152MM, –23.9% bajo baseline histórico — si la tendencia continúa, analizar si hay restricción de oferta o desplazamiento voluntario hacia DE. Ticket promedio –2.4% vs rolling es marginal; no indica deterioro de calidad de originación.
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div><span>Fuente:</span> BT_MP_CREDITS_CREDIT_DETAIL | <span>Período:</span> Semana 01/06–07/06/2026 | <span>Comparación:</span> 25/05–31/05/2026 | <span>Rolling avg:</span> 8 semanas anteriores</div>
+  <div style="margin-top:6px;"><span>Generado:</span> 2026-06-08 | <span>Análisis automático:</span> OD Strategic Reports — Claude CLI</div>
+</footer>
+
+<script>
+Chart.register(ChartDataLabels);
+
+// MLB Chart — Stacked CF + DE + LS
+(function() {
+  const ctx = document.getElementById('chartMlb').getContext('2d');
+  const labels = ['Sem Ant (25–31 May)', 'Semana Actual (01–07 Jun)'];
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [
+        {
+          label: 'CF',
+          data: [29.49, 39.44],
+          backgroundColor: ['rgba(67,76,228,0.4)', 'rgba(67,76,228,0.9)'],
+          borderRadius: 4,
+          stack: 'stacked'
+        },
+        {
+          label: 'DE',
+          data: [58.44, 74.22],
+          backgroundColor: ['rgba(0,158,227,0.4)', 'rgba(0,158,227,0.9)'],
+          borderRadius: 4,
+          stack: 'stacked'
+        },
+        {
+          label: 'LS',
+          data: [1.37, 1.36],
+          backgroundColor: ['rgba(255,230,0,0.5)', 'rgba(255,230,0,0.9)'],
+          borderRadius: 4,
+          stack: 'stacked'
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top', labels: { font: { family: 'Inter', size: 12 }, boxWidth: 14 } },
+        datalabels: {
+          color: '#fff',
+          font: { family: 'Inter', size: 11, weight: '600' },
+          formatter: (v) => v > 2 ? v.toFixed(1) + 'MM' : '',
+          anchor: 'center', align: 'center'
+        },
+        tooltip: {
+          callbacks: { label: (c) => ` ${c.dataset.label}: BRL ${c.raw}MM` }
+        },
+        annotation: {}
+      },
+      scales: {
+        x: { stacked: true, grid: { display: false }, ticks: { font: { family: 'Inter', size: 12 } } },
+        y: {
+          stacked: true,
+          title: { display: true, text: 'BRL MM', font: { family: 'Inter', size: 11 } },
+          ticks: { font: { family: 'Inter', size: 11 }, callback: (v) => v + 'MM' }
+        }
+      }
+    }
+  });
+
+  // Rolling avg line annotation manual
+  const rolling = 112.16;
+  const chartEl = document.getElementById('chartMlb');
+  chartEl.parentElement.insertAdjacentHTML('beforeend',
+    '<div style="margin-top:8px;font-size:11px;color:#6b7280;">&#9135; Rolling avg 8s: BRL 112.16MM (línea de referencia)</div>');
+})();
+
+// MLM Chart — Barras users + línea amount
+(function() {
+  const ctx = document.getElementById('chartMlm').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Sem Ant (25–31 May)', 'Semana Actual (01–07 Jun)', 'Rolling Avg 8s'],
+      datasets: [
+        {
+          label: 'OD Users',
+          data: [11943, 12186, 9911],
+          backgroundColor: ['rgba(0,158,227,0.4)', 'rgba(0,158,227,0.9)', 'rgba(107,114,128,0.35)'],
+          borderRadius: 4,
+          yAxisID: 'yUsers',
+          order: 2
+        },
+        {
+          label: 'OD Amount (MXN MM)',
+          data: [61.22, 65.05, 56.17],
+          type: 'line',
+          borderColor: '#ffe600',
+          backgroundColor: 'rgba(255,230,0,0.15)',
+          borderWidth: 2.5,
+          pointBackgroundColor: ['rgba(255,230,0,0.5)', '#ffe600', 'rgba(107,114,128,0.5)'],
+          pointRadius: [5, 8, 5],
+          fill: false,
+          tension: 0.3,
+          yAxisID: 'yAmount',
+          order: 1,
+          datalabels: { anchor: 'end', align: 'top', color: '#1a1a2e', font: { size: 11, weight: '700' }, formatter: (v) => v + 'MM' }
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top', labels: { font: { family: 'Inter', size: 12 }, boxWidth: 14 } },
+        datalabels: {
+          color: '#fff',
+          font: { family: 'Inter', size: 11, weight: '600' },
+          formatter: (v, ctx) => ctx.datasetIndex === 0 ? v.toLocaleString('es-MX') : null,
+          anchor: 'center', align: 'center'
+        },
+        tooltip: {}
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { family: 'Inter', size: 11 } } },
+        yUsers: {
+          position: 'left',
+          title: { display: true, text: 'OD Users', font: { family: 'Inter', size: 11 } },
+          ticks: { font: { family: 'Inter', size: 11 } }
+        },
+        yAmount: {
+          position: 'right',
+          title: { display: true, text: 'MXN MM', font: { family: 'Inter', size: 11 } },
+          grid: { drawOnChartArea: false },
+          ticks: { font: { family: 'Inter', size: 11 }, callback: (v) => v + 'MM' }
+        }
+      }
+    }
+  });
+})();
+
+// MLC Chart — Stacked CF + DE
+(function() {
+  const ctx = document.getElementById('chartMlc').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Sem Ant (25–31 May)', 'Semana Actual (01–07 Jun)', 'Rolling Avg 8s'],
+      datasets: [
+        {
+          label: 'CF',
+          data: [165.56, 152.15, 199.94],
+          backgroundColor: ['rgba(67,76,228,0.4)', 'rgba(67,76,228,0.9)', 'rgba(67,76,228,0.3)'],
+          borderRadius: 4,
+          stack: 'stacked'
+        },
+        {
+          label: 'DE',
+          data: [883.08, 1029.24, 827.91],
+          backgroundColor: ['rgba(0,158,227,0.4)', 'rgba(0,158,227,0.9)', 'rgba(0,158,227,0.3)'],
+          borderRadius: 4,
+          stack: 'stacked'
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top', labels: { font: { family: 'Inter', size: 12 }, boxWidth: 14 } },
+        datalabels: {
+          color: '#fff',
+          font: { family: 'Inter', size: 11, weight: '600' },
+          formatter: (v) => v > 50 ? Math.round(v) + 'MM' : '',
+          anchor: 'center', align: 'center'
+        },
+        tooltip: {
+          callbacks: { label: (c) => ` ${c.dataset.label}: CLP ${c.raw.toLocaleString('es-CL')}MM` }
+        }
+      },
+      scales: {
+        x: { stacked: true, grid: { display: false }, ticks: { font: { family: 'Inter', size: 11 } } },
+        y: {
+          stacked: true,
+          title: { display: true, text: 'CLP MM', font: { family: 'Inter', size: 11 } },
+          ticks: { font: { family: 'Inter', size: 11 }, callback: (v) => v + 'MM' }
+        }
+      }
+    }
+  });
+})();
+
+// Active nav on scroll
+(function() {
+  const sections = ['overview','mlb','mlm','mlc'];
+  const links = document.querySelectorAll('nav a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= 80) current = id;
+    });
+    links.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+})();
+</script>
+</body>
+</html>

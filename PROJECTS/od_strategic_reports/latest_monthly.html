@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Data Sellers Strategic Report | March 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+            color: #1a1a2e;
+            line-height: 1.6;
+        }
+        
+        .nav {
+            position: sticky;
+            top: 0;
+            background: #1a1a2e;
+            padding: 1rem 2rem;
+            display: flex;
+            gap: 2rem;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        
+        .nav a:hover {
+            color: #ffe600;
+        }
+        
+        .cover {
+            background: #1a1a2e;
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .eyebrow {
+            background: #ffe600;
+            color: #1a1a2e;
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cover h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+        
+        .cover .meta {
+            font-size: 1.1rem;
+            color: #a0a0b0;
+            font-weight: 400;
+        }
+        
+        .situation {
+            background: #ffe600;
+            padding: 2rem 2rem;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1a1a2e;
+            line-height: 1.5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        .section {
+            margin-bottom: 4rem;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid #009EE3;
+        }
+        
+        .section-header .flag {
+            font-size: 3rem;
+        }
+        
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            flex: 1;
+        }
+        
+        .overview-takeaways {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .takeaway-card {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            border-left: 4px solid #009EE3;
+        }
+        
+        .takeaway-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 0.8rem;
+        }
+        
+        .takeaway-card p {
+            font-size: 0.95rem;
+            color: #4a4a5a;
+            line-height: 1.5;
+        }
+        
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .kpi-card {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid #434ce4;
+        }
+        
+        .kpi-label {
+            font-size: 0.85rem;
+            color: #6a6a7a;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .kpi-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+        
+        .kpi-change {
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+        
+        .positive {
+            color: #00b894;
+        }
+        
+        .negative {
+            color: #d63031;
+        }
+        
+        .neutral {
+            color: #6a6a7a;
+        }
+        
+        .chart-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            position: relative;
+            height: 450px;
+        }
+        
+        .insight-box {
+            background: linear-gradient(135deg, #434ce4 0%, #009EE3 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(67, 76, 228, 0.3);
+        }
+        
+        .insight-box h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .insight-box p {
+            font-size: 1rem;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+        
+        hr {
+            border: none;
+            border-top: 2px solid #e0e0e0;
+            margin: 3rem 0;
+        }
+        
+        .footer {
+            background: #1a1a2e;
+            color: #a0a0b0;
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .cover h1 {
+                font-size: 2rem;
+            }
+            
+            .situation {
+                font-size: 1.1rem;
+                padding: 1.5rem;
+            }
+            
+            .nav {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            
+            .kpis, .overview-takeaways {
+                grid-template-columns: 1fr;
+            }
+            
+            .chart-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="nav">
+    <a href="#overview">Overview</a>
+    <a href="#mlb">🇧🇷 Brasil MLB</a>
+    <a href="#mlm">🇲🇽 México MLM</a>
+    <a href="#mlc">🇨🇱 Chile MLC</a>
+</nav>
+
+<div class="cover">
+    <div class="eyebrow">STRATEGIC REPORT</div>
+    <h1>Open Data Sellers</h1>
+    <div class="meta">March 2026 | C-Level Executive Brief</div>
+</div>
+
+<div class="situation">
+    Open Data crece 15% en volumen consolidado pero enfrenta dilución de penetración en Chile y Brasil
+</div>
+
+<div class="container">
+
+    <section id="overview" class="section">
+        <h2 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 2rem;">La expansión de volumen esconde pérdida de participación en dos mercados clave</h2>
+        
+        <div class="overview-takeaways">
+            <div class="takeaway-card">
+                <h3>Brasil lidera en volumen absoluto pero retrocede en penetración</h3>
+                <p>BRL 479MM (+16% MoM, +36% YoY) con 663K usuarios, pero penetración OD/BAU cae a 55% vs 62% hace un año. El crecimiento es extensivo, no intensivo.</p>
+            </div>
+            
+            <div class="takeaway-card">
+                <h3>México duplica valor de ticket y acelera adopción interanual</h3>
+                <p>MXN 227MM (+12% MoM, +141% YoY) con ticket de $7,713 (+99% YoY). Penetración sube a 14% vs 13% previo, único mercado que gana share en usuarios OD.</p>
+            </div>
+            
+            <div class="takeaway-card">
+                <h3>Chile multiplica volumen 8x YoY pero pierde 14pp de penetración</h3>
+                <p>CLP 3,908MM (+9% MoM, +793% YoY) pero penetración colapsa de 36% a 22%. CF cae -45% en amount. Crecimiento BAU diluye adopción OD.</p>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <section id="mlb" class="section">
+        <div class="section-header">
+            <span class="flag">🇧🇷</span>
+            <h2>Brasil mantiene liderazgo en volumen pero pierde intensidad de adopción</h2>
+        </div>
+        
+        <div class="kpis">
+            <div class="kpi-card">
+                <div class="kpi-label">OD Amount</div>
+                <div class="kpi-value">BRL 479MM</div>
+                <div class="kpi-change">
+                    <span class="positive">+15.9% vs Feb 2026</span>
+                    <span class="positive">+36.1% vs March 2025</span>
+                </div>
+            </div>
+            
+            <div class="kpi-card">
+                <div class="kpi-label">Penetración OD/BAU</div>
+                <div class="kpi-value">54.85%</div>
+                <div class="kpi-change">
+                    <span class="negative">-1.01pp vs Feb 2026</span>
+                    <span class="negative">-7.17pp vs March 2025</span>
+                </div>
+            </div>
+            
+            <div class="kpi-card">
+                <div class="kpi-label">Ticket Promedio</div>
+                <div class="kpi-value">BRL 722</div>
+                <div class="kpi-change">
+                    <span class="positive">+7.8% vs Feb 2026</span>
+                    <span class="positive">+24.1% vs March 2025</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <canvas id="chartMLB"></canvas>
+        </div>
+        
+        <div class="insight-box">
+            <h3>💡 Implicancia Estratégica</h3>
+            <p>Brasil crece en amount pero está perdiendo share de usuarios OD dentro de la base BAU. El ticket sube más por inflación y mix que por adopción. CF acelera (+30% usuarios, +20% amount) pero DE se enfría (+4% usuarios). Prioridad: detener erosión de penetración antes que maximizar volumen. Revisar fricción en onboarding DE y efectividad de incentivos para reactivar usuarios BAU que no adoptan OD.</p>
+        </div>
+    </section>
+
+    <hr>
+
+    <section id="mlm" class="section">
+        <div class="section-header">
+            <span class="flag">🇲🇽</span>
+            <h2>México es el único mercado que gana penetración mientras duplica valor de ticket</h2>
+        </div>
+        
+        <div class="kpis">
+            <div class="kpi-card">
+                <div class="kpi-label">OD Amount</div>
+                <div class="kpi-value">MXN 227MM</div>
+                <div class="kpi-change">
+                    <span class="positive">+12.2% vs Feb 2026</span>
+                    <span class="positive">+140.5% vs March 2025</span>
+                </div>
+            </div>
+            
+            <div class="kpi-card">
+                <div class="kpi-label">Penetración OD/BAU</div>
+                <div class="kpi-value">14.09%</div>
+                <div class="kpi-change">
+                    <span class="positive">+0.91pp vs Feb 2026</span>
+                    <span class="negative">-9.08pp vs March 2025</span>
+                </div>
+            </div>
+            
+            <div class="kpi-card">
+                <div class="kpi-label">Ticket Promedio</div>
+                <div class="kpi-value">MXN 7,713</div>
+                <div class="kpi-change">
+                    <span class="negative">-3.4% vs Feb 2026</span>
+                    <span class="positive">+98.7% vs March 2025</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <canvas id="chartMLM"></canvas>
+        </div>
+        
+        <div class="insight-box">
+            <h3>💡 Implicancia Estratégica</h3>
+            <p>México es el modelo de crecimiento balanceado: penetración sube +0.91pp MoM mientras el ticket se duplica YoY (+99%). Base BAU crece +99% interanual y OD captura +21% más usuarios. DE lidera con +16% usuarios y +16% amount. Estrategia replicable: monetizar sellers existentes mientras expandes base elegible. Riesgo: ticket baja -3.4% MoM por mix, vigilar no diluir ARPU en próximos trimestres.</p>
+        </div>
+    </section>
+
+    <hr>
+
+    <section id="mlc" class="section">
+        <div class="section-header">
+            <span class="flag">🇨🇱</span>
+            <h2>Chile multiplica volumen por 8 pero colapso de CF y dilución BAU frenan penetración</h2>
+        </div>
+        
+        <div class="kpis">
+            <div class="kpi-card">
+                <div class="kpi-label">OD Amount</div>
+                <div class="kpi-value">CLP 3,908MM</div>
+                <div class="kpi-change">
+                    <span class="positive">+9.2% vs Feb 2026</span>
+                    <span class="positive">+792.5% vs March 2025</span>
+                </div>
+            </div>
+            
+            <div class="kpi-card">
+                <div class="kpi-label">Penetración OD/BAU</div>
+                <div class="kpi-value">21.61%</div>
+                <div class="kpi-change">
+                    <span class="negative">-8.45pp vs Feb 2026</span>
+                    <span class="negative">-14.03pp vs March 2025</span>
+                </div>
+            </div>
+            
+            <div class="kpi-card">
+                <div class="kpi-label">Ticket Promedio</div>
+                <div class="kpi-value">CLP 681K</div>
+                <div class="kpi-change">
+                    <span class="positive">+4.4% vs Feb 2026</span>
+                    <span class="positive">+127.6% vs March 2025</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <canvas id="chartMLC"></canvas>
+        </div>
+        
+        <div class="insight-box">
+            <h3>💡 Implicancia Estratégica</h3>
+            <p>Chile enfrenta crisis de penetración: BAU crece +547% interanual pero OD solo captura +292% usuarios. Penetración cae de 36% a 22% en 12 meses. CF colapsa -45% en amount (-37% usuarios), eliminando segmento premium. DE sostiene con +19% amount pero no compensa. Diagnóstico: expansión BAU descontrolada sin infraestructura OD. Acción inmediata: pausar growth BAU hasta cerrar brecha de activación OD o aceptar permanentemente penetración sub-25%.</p>
+        </div>
+    </section>
+
+</div>
+
+<div class="footer">
+    Fuente: BT_MP_CREDITS_CREDIT_DETAIL | March 2026 | Generado: 2026-04-06 | Análisis automático
+</div>
+
+<script>
+    Chart.register(ChartDataLabels);
+    Chart.defaults.font.family = "'Inter', sans-serif";
+    Chart.defaults.font.size = 13;
+    Chart.defaults.color = '#4a4a5a';
+
+    // MLB Chart - Stacked Area (CF + DE + LS)
+    const ctxMLB = document.getElementById('chartMLB').getContext('2d');
+    new Chart(ctxMLB, {
+        type: 'bar',
+        data: {
+            labels: ['Feb 2026', 'March 2026'],
+            datasets: [
+                {
+                    label: 'CF Amount',
+                    data: [146.36, 175.44],
+                    backgroundColor: 'rgba(67, 76, 228, 0.9)',
+                    borderColor: 'rgba(67, 76, 228, 1)',
+                    borderWidth: 2
+                },
+                {
+                    label: 'DE Amount',
+                    data: [262.97, 298.45],
+                    backgroundColor: 'rgba(0, 158, 227, 0.9)',
+                    borderColor: 'rgba(0, 158, 227, 1)',
+                    borderWidth: 2
+                },
+                {
+                    label: 'LS Amount',
+                    data: [4.09, 5.23],
+                    backgroundColor: 'rgba(255, 230, 0, 0.9)',
+                    borderColor: 'rgba(255, 230, 0, 1)',
+                    borderWidth: 2
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'CF acelera mientras DE se desacelera en Brasil',
+                    font: { size: 16, weight: 'bold' },
+                    color: '#1a1a2e',
+                    padding: { bottom: 20 }
+                },
+                legend: {
+                    position: 'bottom',
+                    labels: { padding: 15, font: { size: 12, weight: '600' } }
+                },
+                datalabels: {
+                    color: 'white',
+                    font: { size: 11, weight: 'bold' },
+                    formatter: (value) => `${value.toFixed(0)}MM`
+                }
+            },
+            scales: {
+                x: {
+                    stacked: true,
+                    grid: { display: false }
+                },
+                y: {
+                    stacked: true,
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Amount (BRL MM)',
+                        font: { size: 13, weight: '600' }
+                    },
+                    ticks: {
+                        callback: (value) => `${value}MM`
+                    }
+                }
+            }
+        }
+    });
+
+    // MLM Chart - Dual Axis (Users bar + Amount line)
+    const ctxMLM = document.getElementById('chartMLM').getContext('2d');
+    new Chart(ctxMLM, {
+        type: 'bar',
+        data: {
+            labels: ['March 2025', 'Feb 2026', 'March 2026'],
+            datasets: [
+                {
+                    label: 'OD Users',
+                    data: [24290, 25317, 29406],
+                    backgroundColor: ['rgba(67, 76, 228, 0.4)', 'rgba(67, 76, 228, 0.6)', 'rgba(67, 76, 228, 0.9)'],
+                    borderColor: 'rgba(67, 76, 228, 1)',
+                    borderWidth: 2,
+                    yAxisID: 'y'
+                },
+                {
+                    label: 'OD Amount (MXN MM)',
+                    data: [94.29, 202.06, 226.81],
+                    type: 'line',
+                    borderColor: 'rgba(0, 158, 227, 1)',
+                    backgroundColor: 'rgba(0, 158, 227, 0.1)',
+                    borderWidth: 3,
+                    pointRadius: 6,
+                    pointBackgroundColor: 'rgba(0, 158, 227, 1)',
+                    yAxisID: 'y1',
+                    tension: 0.3
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'México: usuarios crecen +21% YoY, amount +141% YoY (ticket x2)',
+                    font: { size: 16, weight: 'bold' },
+                    color: '#1a1a2e',
+                    padding: { bottom: 20 }
+                },
+                legend: {
+                    position: 'bottom',
+                    labels: { padding: 15, font: { size: 12, weight: '600' } }
+                },
+                datalabels: {
+                    display: (context) => context.datasetIndex === 0,
+                    color: '#1a1a2e',
+                    anchor: 'end',
+                    align: 'top',
+                    font: { size: 11, weight: 'bold' },
+                    formatter: (value) => `${(value/1000).toFixed(1)}K`
+                }
+            },
+            scales: {
+                y: {
+                    type: 'linear',
+                    position: 'left',
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'OD Users',
+                        font: { size: 13, weight: '600' }
+                    },
+                    ticks: {
+                        callback: (value) => `${(value/1000).toFixed(0)}K`
+                    }
+                },
+                y1: {
+                    type: 'linear',
+                    position: 'right',
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Amount (MXN MM)',
+                        font: { size: 13, weight: '600' }
+                    },
+                    grid: { drawOnChartArea: false },
+                    ticks: {
+                        callback: (value) => `${value}MM`
+                    }
+                }
+            }
+        }
+    });
+
+    // MLC Chart - Stacked Area (CF + DE)
+    const ctxMLC = document.getElementById('chartMLC').getContext('2d');
+    new Chart(ctxMLC, {
+        type: 'bar',
+        data: {
+            labels: ['Feb 2026', 'March 2026'],
+            datasets: [
+                {
+                    label: 'CF Amount',
+                    data: [525.48, 287.52],
+                    backgroundColor: 'rgba(214, 48, 49, 0.9)',
+                    borderColor: 'rgba(214, 48, 49, 1)',
+                    borderWidth: 2
+                },
+                {
+                    label: 'DE Amount',
+                    data: [3052.93, 3620.71],
+                    backgroundColor: 'rgba(0, 158, 227, 0.9)',
+                    borderColor: 'rgba(0, 158, 227, 1)',
+                    borderWidth: 2
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Chile: CF colapsa -45%, DE sostiene pero no compensa',
+                    font: { size: 16, weight: 'bold' },
+                    color: '#1a1a2e',
+                    padding: { bottom: 20 }
+                },
+                legend: {
+                    position: 'bottom',
+                    labels: { padding: 15, font: { size: 12, weight: '600' } }
+                },
+                datalabels: {
+                    color: 'white',
+                    font: { size: 11, weight: 'bold' },
+                    formatter: (value) => `${value.toFixed(0)}MM`
+                }
+            },
+            scales: {
+                x: {
+                    stacked: true,
+                    grid: { display: false }
+                },
+                y: {
+                    stacked: true,
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Amount (CLP MM)',
+                        font: { size: 13, weight: '600' }
+                    },
+                    ticks: {
+                        callback: (value) => `${value}MM`
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

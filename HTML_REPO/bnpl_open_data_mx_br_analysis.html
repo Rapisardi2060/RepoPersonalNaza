@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BNPL Open Data — México vs Brasil | Análisis Comparativo</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --mp-blue: #009EE3;
+    --mp-blue-dark: #007FBF;
+    --mp-green: #00A650;
+    --mp-yellow: #FFE600;
+    --mp-yellow-dark: #F0B429;
+    --mp-dark: #1A1A2E;
+    --mp-grey: #F5F5F5;
+    --mp-text: #2D2D2D;
+    --mp-text-light: #666;
+    --br-color: #009EE3;
+    --mx-color: #00A650;
+    --br-light: rgba(0,158,227,0.12);
+    --mx-light: rgba(0,166,80,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #F0F2F5;
+    color: var(--mp-text);
+    line-height: 1.5;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #003087 0%, #005EB8 50%, var(--mp-blue) 100%);
+    color: white;
+    padding: 40px 48px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 30%;
+    width: 200px; height: 200px;
+    background: rgba(255,230,0,0.08);
+    border-radius: 50%;
+  }
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,230,0,0.15);
+    border: 1px solid rgba(255,230,0,0.3);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--mp-yellow);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .header h1 span { color: var(--mp-yellow); }
+  .header p {
+    font-size: 15px;
+    opacity: 0.8;
+    max-width: 600px;
+  }
+  .header-meta {
+    margin-top: 20px;
+    display: flex;
+    gap: 24px;
+    font-size: 12px;
+    opacity: 0.7;
+  }
+  .header-meta span { display: flex; align-items: center; gap: 6px; }
+
+  /* ALERT BANNER */
+  .alert-banner {
+    background: linear-gradient(135deg, #1A1A2E, #16213E);
+    border-left: 4px solid var(--mp-yellow);
+    color: white;
+    padding: 18px 48px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .alert-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .alert-banner strong { color: var(--mp-yellow); }
+  .alert-banner p { font-size: 14px; line-height: 1.6; }
+
+  /* MAIN CONTENT */
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px 24px;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 32px;
+  }
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--mp-text-light);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #E0E0E0;
+  }
+
+  /* KPI GRID */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .kpi-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    position: relative;
+    overflow: hidden;
+    border-top: 3px solid transparent;
+    transition: transform 0.2s;
+  }
+  .kpi-card:hover { transform: translateY(-2px); }
+  .kpi-card.br { border-top-color: var(--br-color); }
+  .kpi-card.mx { border-top-color: var(--mx-color); }
+  .kpi-card.neutral { border-top-color: var(--mp-yellow-dark); }
+
+  .kpi-flag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .kpi-card.br .kpi-flag { color: var(--br-color); }
+  .kpi-card.mx .kpi-flag { color: var(--mx-color); }
+  .kpi-card.neutral .kpi-flag { color: var(--mp-yellow-dark); }
+
+  .kpi-value {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .kpi-card.br .kpi-value { color: var(--br-color); }
+  .kpi-card.mx .kpi-value { color: var(--mx-color); }
+  .kpi-card.neutral .kpi-value { color: var(--mp-yellow-dark); }
+
+  .kpi-label {
+    font-size: 12px;
+    color: var(--mp-text-light);
+    font-weight: 500;
+  }
+  .kpi-trend {
+    position: absolute;
+    top: 16px; right: 16px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 12px;
+  }
+  .trend-up { background: rgba(0,166,80,0.1); color: var(--mp-green); }
+  .trend-down { background: rgba(220,50,50,0.1); color: #DC3232; }
+  .trend-neutral { background: rgba(0,158,227,0.1); color: var(--mp-blue); }
+
+  /* CHARTS */
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
+
+  .chart-card {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .chart-card.full-width {
+    grid-column: 1 / -1;
+  }
+  .chart-header {
+    margin-bottom: 20px;
+  }
+  .chart-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--mp-text);
+    margin-bottom: 4px;
+  }
+  .chart-subtitle {
+    font-size: 12px;
+    color: var(--mp-text-light);
+  }
+  .chart-container {
+    position: relative;
+    height: 280px;
+  }
+  .chart-legend {
+    display: flex;
+    gap: 20px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--mp-text-light);
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* TABLES */
+  .table-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+  .table-card-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid #F0F0F0;
+  }
+  .table-card-title {
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .table-card-subtitle {
+    font-size: 12px;
+    color: var(--mp-text-light);
+    margin-top: 2px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  thead th {
+    background: #FAFAFA;
+    padding: 12px 24px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--mp-text-light);
+    border-bottom: 1px solid #EBEBEB;
+  }
+  tbody td {
+    padding: 14px 24px;
+    font-size: 13px;
+    border-bottom: 1px solid #F5F5F5;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #FAFBFF; }
+
+  .flag-br { color: var(--br-color); font-weight: 700; }
+  .flag-mx { color: var(--mx-color); font-weight: 700; }
+
+  .pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .pill-blue { background: var(--br-light); color: var(--br-color); }
+  .pill-green { background: var(--mx-light); color: var(--mx-color); }
+  .pill-gold { background: rgba(240,180,41,0.12); color: var(--mp-yellow-dark); }
+  .pill-grey { background: #F0F0F0; color: #888; }
+
+  /* INSIGHTS */
+  .insights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .insight-card {
+    background: white;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    border-left: 3px solid transparent;
+  }
+  .insight-card.insight-blue { border-left-color: var(--br-color); }
+  .insight-card.insight-green { border-left-color: var(--mx-color); }
+  .insight-card.insight-yellow { border-left-color: var(--mp-yellow-dark); }
+  .insight-card.insight-purple { border-left-color: #7B61FF; }
+
+  .insight-number {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+  .insight-card.insight-blue .insight-number { background: var(--br-light); color: var(--br-color); }
+  .insight-card.insight-green .insight-number { background: var(--mx-light); color: var(--mx-color); }
+  .insight-card.insight-yellow .insight-number { background: rgba(240,180,41,0.12); color: var(--mp-yellow-dark); }
+  .insight-card.insight-purple .insight-number { background: rgba(123,97,255,0.1); color: #7B61FF; }
+
+  .insight-text strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--mp-text);
+  }
+  .insight-text p {
+    font-size: 12px;
+    color: var(--mp-text-light);
+    line-height: 1.5;
+  }
+
+  /* NISE VISUAL */
+  .nise-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding: 24px;
+  }
+  @media (max-width: 800px) { .nise-grid { grid-template-columns: repeat(2,1fr); } }
+
+  .nise-tier {
+    border-radius: 12px;
+    padding: 20px 16px;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: transform 0.2s;
+  }
+  .nise-tier:hover { transform: scale(1.03); }
+  .nise-bronze { background: #FDF6F0; border-color: #CD7F32; }
+  .nise-silver { background: #F5F5F5; border-color: #A8A8A8; }
+  .nise-gold { background: #FFFBF0; border-color: #FFD700; }
+  .nise-platinum { background: #F0F4FF; border-color: #8B9EC0; }
+
+  .nise-name {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .nise-bronze .nise-name { color: #8B5E3C; }
+  .nise-silver .nise-name { color: #696969; }
+  .nise-gold .nise-name { color: #B8860B; }
+  .nise-platinum .nise-name { color: #4A5568; }
+
+  .nise-amount {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .nise-bronze .nise-amount { color: #CD7F32; }
+  .nise-silver .nise-amount { color: #909090; }
+  .nise-gold .nise-amount { color: #DAA520; }
+  .nise-platinum .nise-amount { color: #5A6EA1; }
+
+  .nise-label { font-size: 10px; color: var(--mp-text-light); margin-bottom: 12px; }
+  .nise-users {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--mp-text);
+    margin-bottom: 2px;
+  }
+  .nise-users-label { font-size: 10px; color: var(--mp-text-light); }
+  .nise-bar-container {
+    margin-top: 12px;
+    background: rgba(0,0,0,0.08);
+    border-radius: 4px;
+    height: 6px;
+    overflow: hidden;
+  }
+  .nise-bar { height: 100%; border-radius: 4px; }
+  .nise-bronze .nise-bar { background: #CD7F32; width: 25%; }
+  .nise-silver .nise-bar { background: #A8A8A8; width: 46%; }
+  .nise-gold .nise-bar { background: #FFD700; width: 21%; }
+  .nise-platinum .nise-bar { background: #8B9EC0; width: 8%; }
+
+  /* RATING TABLE */
+  .rating-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    color: white;
+  }
+  .r-d { background: #DC143C; }
+  .r-e { background: #FF6347; }
+  .r-f { background: #FF8C00; }
+  .r-g { background: #F4A40A; }
+  .r-h { background: #32CD32; }
+  .r-i { background: #20B2AA; }
+  .r-j { background: #4169E1; }
+  .r-z { background: linear-gradient(135deg, var(--br-color), var(--mp-blue-dark)); }
+
+  .approval-bar-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .approval-bar-bg {
+    flex: 1;
+    background: #F0F0F0;
+    border-radius: 4px;
+    height: 8px;
+    overflow: hidden;
+    max-width: 120px;
+  }
+  .approval-bar-fill { height: 100%; border-radius: 4px; }
+
+  .vol-chip {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #F0F0F0;
+    color: #666;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--mp-dark);
+    color: rgba(255,255,255,0.5);
+    padding: 24px 48px;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer strong { color: rgba(255,255,255,0.8); }
+
+  /* DIVIDER */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 800px) { .two-col { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-badge">📊 Créditos — Open Data Analytics</div>
+  <h1>BNPL <span>Open Data</span> — México vs Brasil</h1>
+  <p>Análisis comparativo de evaluaciones de crédito bajo la modalidad Open Data / Open Finance para el producto BNPL Consumer.</p>
+  <div class="header-meta">
+    <span>📅 6 de abril, 2026</span>
+    <span>📦 Fuente: BigQuery WHOWNER</span>
+    <span>⏱ Período: Oct-2025 → Abr-2026</span>
+    <span>🔒 Uso interno</span>
+  </div>
+</div>
+
+<!-- ALERT BANNER -->
+<div class="alert-banner">
+  <div class="alert-icon">⚡</div>
+  <div>
+    <p><strong>Hito estructural:</strong> Brasil migró a evaluación <strong>100% Open Data (Rating Z)</strong> en enero 2026. Desde entonces, todas las evaluaciones BNPL en MLB se procesan exclusivamente con datos externos (Open Finance / Serasa / BVS). México mantiene su stack completo de ratings internos (D→J) más el canal Open Data (Z).</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- KPIs PRINCIPALES -->
+  <div class="section-title">KPIs Clave — Últimos datos disponibles (Mar-2026)</div>
+  <div class="kpi-grid">
+    <div class="kpi-card br">
+      <div class="kpi-flag">🇧🇷 Brasil</div>
+      <div class="kpi-value">54.2%</div>
+      <div class="kpi-label">Approval Rate Open Data</div>
+      <div class="kpi-trend trend-up">↑ +20pp en 6m</div>
+    </div>
+    <div class="kpi-card mx">
+      <div class="kpi-flag">🇲🇽 México</div>
+      <div class="kpi-value">74.3%</div>
+      <div class="kpi-label">Approval Rate Open Data</div>
+      <div class="kpi-trend trend-neutral">→ Estable</div>
+    </div>
+    <div class="kpi-card br">
+      <div class="kpi-flag">🇧🇷 Brasil — TNA 12 cuotas</div>
+      <div class="kpi-value">49.3%</div>
+      <div class="kpi-label">TNA promedio BNPL aprobado</div>
+      <div class="kpi-trend trend-neutral">−15pp vs MX</div>
+    </div>
+    <div class="kpi-card mx">
+      <div class="kpi-flag">🇲🇽 México — TNA 12 cuotas</div>
+      <div class="kpi-value">64.5%</div>
+      <div class="kpi-label">TNA promedio BNPL aprobado</div>
+      <div class="kpi-trend trend-neutral">+15pp vs BR</div>
+    </div>
+    <div class="kpi-card br">
+      <div class="kpi-flag">🇧🇷 Brasil — Monto aprobado</div>
+      <div class="kpi-value">$291</div>
+      <div class="kpi-label">USD promedio por propuesta BNPL</div>
+      <div class="kpi-trend trend-up">+8% vs MX</div>
+    </div>
+    <div class="kpi-card mx">
+      <div class="kpi-flag">🇲🇽 México — Monto aprobado</div>
+      <div class="kpi-value">$269</div>
+      <div class="kpi-label">USD promedio por propuesta BNPL</div>
+      <div class="kpi-trend trend-neutral">MXN 5,440</div>
+    </div>
+    <div class="kpi-card neutral">
+      <div class="kpi-flag">🇧🇷 Brasil — Volumen</div>
+      <div class="kpi-value">43M</div>
+      <div class="kpi-label">Evaluaciones BNPL (últimos 3 meses)</div>
+      <div class="kpi-trend trend-up">3× vs México</div>
+    </div>
+    <div class="kpi-card neutral">
+      <div class="kpi-flag">🇲🇽 México — Volumen</div>
+      <div class="kpi-value">17M</div>
+      <div class="kpi-label">Evaluaciones BNPL (últimos 3 meses)</div>
+      <div class="kpi-trend trend-neutral">Múltiples ratings</div>
+    </div>
+  </div>
+
+  <!-- GRÁFICOS PRINCIPALES -->
+  <div class="section-title">Evolución Temporal — Approval Rate Open Data (Rating Z)</div>
+  <div class="charts-grid">
+    <div class="chart-card full-width">
+      <div class="chart-header">
+        <div class="chart-title">Tasa de Aprobación Open Data — Brasil vs México (Oct-2025 → Mar-2026)</div>
+        <div class="chart-subtitle">Filtrado por Rating Z (evaluaciones basadas exclusivamente en datos externos / bureau externo)</div>
+      </div>
+      <div class="chart-container">
+        <canvas id="approvalChart"></canvas>
+      </div>
+      <div class="chart-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--br-color)"></div> Brasil (MLB) — Rating Z</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--mx-color)"></div> México (MLM) — Rating Z</div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-header">
+        <div class="chart-title">TNA Promedio BNPL por Cuotas</div>
+        <div class="chart-subtitle">Producto: CONSUMER / SUBPRODUCT: BNPL — Últimos 90 días</div>
+      </div>
+      <div class="chart-container">
+        <canvas id="tnaChart"></canvas>
+      </div>
+      <div class="chart-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--br-color)"></div> Brasil</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--mx-color)"></div> México</div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-header">
+        <div class="chart-title">Adopción Post-Aprobación — Rating Z Brasil</div>
+        <div class="chart-subtitle">% usuarios que usaron el crédito aprobado / evolución mensual</div>
+      </div>
+      <div class="chart-container">
+        <canvas id="adoptionChart"></canvas>
+      </div>
+      <div class="chart-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--br-color)"></div> Brasil Adoption Rate</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--mx-color)"></div> México Adoption Rate</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NISE BRASIL -->
+  <div class="section-title">Distribución NISE — Brasil (últimos 90 días)</div>
+  <div class="table-card" style="margin-bottom:32px">
+    <div class="table-card-header">
+      <div class="table-card-title">Segmentación por Nivel Socioeconómico (NISE) — Propuestas BNPL Brasil</div>
+      <div class="table-card-subtitle">Monto promedio de aprobación en USD y distribución de usuarios originados</div>
+    </div>
+    <div class="nise-grid">
+      <div class="nise-tier nise-bronze">
+        <div class="nise-name">🥉 Bronze</div>
+        <div class="nise-amount">$84.98</div>
+        <div class="nise-label">monto promedio USD</div>
+        <div class="nise-users">92,945</div>
+        <div class="nise-users-label">usuarios originados BNPL</div>
+        <div class="nise-bar-container"><div class="nise-bar"></div></div>
+      </div>
+      <div class="nise-tier nise-silver">
+        <div class="nise-name">🥈 Silver</div>
+        <div class="nise-amount">$179.81</div>
+        <div class="nise-label">monto promedio USD</div>
+        <div class="nise-users">168,017</div>
+        <div class="nise-users-label">usuarios originados BNPL</div>
+        <div class="nise-bar-container"><div class="nise-bar"></div></div>
+      </div>
+      <div class="nise-tier nise-gold">
+        <div class="nise-name">🥇 Gold</div>
+        <div class="nise-amount">$391.96</div>
+        <div class="nise-label">monto promedio USD</div>
+        <div class="nise-users">75,694</div>
+        <div class="nise-users-label">usuarios originados BNPL</div>
+        <div class="nise-bar-container"><div class="nise-bar"></div></div>
+      </div>
+      <div class="nise-tier nise-platinum">
+        <div class="nise-name">💎 Platinum</div>
+        <div class="nise-amount">$1,294.72</div>
+        <div class="nise-label">monto promedio USD</div>
+        <div class="nise-users">28,966</div>
+        <div class="nise-users-label">usuarios originados BNPL</div>
+        <div class="nise-bar-container"><div class="nise-bar"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLA COMPARATIVA TNA -->
+  <div class="section-title">TNA Detallado — Comparativa por Cuotas</div>
+  <div class="table-card" style="margin-bottom:32px">
+    <div class="table-card-header">
+      <div class="table-card-title">Tasa Nominal Anual promedio por plan de cuotas (BNPL CONSUMER)</div>
+      <div class="table-card-subtitle">Fuente: LK_CRD_PROPOSAL_OPT_INST JOIN LK_MP_CREDITS_PRODUCT_DEF | Últimos 90 días | N=3.9M Brasil, 1.3M México</div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Cuotas</th>
+          <th>🇧🇷 Brasil (TNA)</th>
+          <th>🇲🇽 México (TNA)</th>
+          <th>Diferencial</th>
+          <th>Interpretación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1 cuota</strong></td>
+          <td class="flag-br">207.91%</td>
+          <td class="flag-mx">169.22%</td>
+          <td><span class="pill pill-blue">BR +38.7pp</span></td>
+          <td style="font-size:12px;color:#666">Brasil más agresivo en corto plazo</td>
+        </tr>
+        <tr>
+          <td><strong>3 cuotas</strong></td>
+          <td class="flag-br">207.91%</td>
+          <td class="flag-mx">169.35%</td>
+          <td><span class="pill pill-blue">BR +38.6pp</span></td>
+          <td style="font-size:12px;color:#666">Mismo diferencial — pricing uniforme</td>
+        </tr>
+        <tr>
+          <td><strong>6 cuotas</strong></td>
+          <td class="flag-br">137.83%</td>
+          <td class="flag-mx">109.41%</td>
+          <td><span class="pill pill-blue">BR +28.4pp</span></td>
+          <td style="font-size:12px;color:#666">Diferencial se reduce con plazo</td>
+        </tr>
+        <tr>
+          <td><strong>12 cuotas</strong></td>
+          <td class="flag-br">49.28%</td>
+          <td class="flag-mx">64.51%</td>
+          <td><span class="pill pill-green">MX +15.2pp</span></td>
+          <td style="font-size:12px;color:#666">Se invierte: México cobra más a largo plazo</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- RATING MÉXICO -->
+  <div class="section-title">Desglose por Rating — México (todos los ratings, últimos 6 meses)</div>
+  <div class="table-card" style="margin-bottom:32px">
+    <div class="table-card-header">
+      <div class="table-card-title">Performance por Rating — México (MLM) BNPL</div>
+      <div class="table-card-subtitle">Rating Z = Open Data (Bureau externo) | Ratings D→J = modelos internos ML | Promedio mensual últimos 6 meses</div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Rating</th>
+          <th>Tipo</th>
+          <th>Approval Rate</th>
+          <th>Adoption Rate</th>
+          <th>Volumen mensual</th>
+          <th>Benchmark vs Open Data</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="rating-badge r-d">D</span></td>
+          <td style="font-size:12px;color:#666">Riesgo más alto</td>
+          <td>
+            <div class="approval-bar-cell">
+              <span style="font-weight:700;min-width:36px">52%</span>
+              <div class="approval-bar-bg"><div class="approval-bar-fill" style="width:52%;background:#DC143C"></div></div>
+            </div>
+          </td>
+          <td>23%</td>
+          <td><span class="vol-chip">186K</span></td>
+          <td><span class="pill pill-blue">−22pp vs Z</span></td>
+        </tr>
+        <tr>
+          <td><span class="rating-badge r-e">E</span></td>
+          <td style="font-size:12px;color:#666"></td>
+          <td>
+            <div class="approval-bar-cell">
+              <span style="font-weight:700;min-width:36px">64%</span>
+              <div class="approval-bar-bg"><div class="approval-bar-fill" style="width:64%;background:#FF6347"></div></div>
+            </div>
+          </td>
+          <td>26%</td>
+          <td><span class="vol-chip">88K</span></td>
+          <td><span class="pill pill-blue">−10pp vs Z</span></td>
+        </tr>
+        <tr style="background:#FFFEF5">
+          <td><span class="rating-badge r-f">F</span></td>
+          <td style="font-size:12px;color:#666">Alta aprobación interna</td>
+          <td>
+            <div class="approval-bar-cell">
+              <span style="font-weight:700;min-width:36px">69%</span>
+              <div class="approval-bar-bg"><div class="approval-bar-fill" style="width:69%;background:#FF8C00"></div></div>
+            </div>
+          </td>
+          <td>28%</td>
+          <td><span class="vol-chip">587K</span></td>
+          <td><span class="pill pill-blue">−5pp vs Z</span></td>
+        </tr>
+        <tr>
+          <td><span class="rating-badge r-g">G</span></td>
+          <td style="font-size:12px;color:#666"></td>
+          <td>
+            <div class="approval-bar-cell">
+              <span style="font-weight:700;min-width:36px">55%</span>
+              <div class="approval-bar-bg"><div class="approval-bar-fill" style="width:55%;background:#F4A40A"></div></div>
+            </div>
+          </td>
+          <td>23%</td>
+          <td><span class="vol-chip">202K</span></td>
+          <td><span class="pill pill-blue">−19pp vs Z</span></td>
+        </tr>
+        <tr style="background:#FAFFFD">
+          <td><span class="rating-badge r-h">H</span></td>
+          <td style="font-size:12px;color:#666">Mayor volumen</td>
+          <td>
+            <div class="approval-bar-cell">
+              <span style="font-weight:700;min-width:36px">61%</span>
+              <div class="approval-bar-bg"><div class="approval-bar-fill" style="width:61%;background:#32CD32"></div></div>
+            </div>
+          </td>
+          <td>24%</td>
+          <td><span class="vol-chip" style="background:#E8F8EF;color:#007A3A">1.5M ★</span></td>
+          <td><span class="pill pill-blue">−13pp vs Z</span></td>
+        </tr>
+        <tr>
+          <td><span class="rating-badge r-i">I</span></td>
+          <td style="font-size:12px;color:#666"></td>
+          <td>
+            <div class="approval-bar-cell">
+              <span style="font-weight:700;min-width:36px">61%</span>
+              <div class="approval-bar-bg"><div class="approval-bar-fill" style="width:61%;background:#20B2AA"></div></div>
+            </div>
+          </td>
+          <td>16%</td>
+          <td><span class="vol-chip">336K</span></td>
+          <td><span class="pill pill-blue">−13pp vs Z</span></td>
+        </tr>
+        <tr>
+          <td><span class="rating-badge r-j">J</span></td>
+          <td style="font-size:12px;color:#666"></td>
+          <td>
+            <div class="approval-bar-cell">
+              <span style="font-weight:700;min-width:36px">47%</span>
+              <div class="approval-bar-bg"><div class="approval-bar-fill" style="width:47%;background:#4169E1"></div></div>
+            </div>
+          </td>
+          <td>12%</td>
+          <td><span class="vol-chip">673K</span></td>
+          <td><span class="pill pill-blue">−27pp vs Z</span></td>
+        </tr>
+        <tr style="background:#F0F8FF">
+          <td><span class="rating-badge r-z">Z</span></td>
+          <td style="font-size:12px;font-weight:700;color:var(--br-color)">Open Data ★</td>
+          <td>
+            <div class="approval-bar-cell">
+              <span style="font-weight:800;min-width:36px;color:var(--br-color)">74%</span>
+              <div class="approval-bar-bg"><div class="approval-bar-fill" style="width:74%;background:var(--br-color)"></div></div>
+            </div>
+          </td>
+          <td>12%</td>
+          <td><span class="vol-chip" style="background:rgba(0,158,227,0.12);color:var(--br-color)">1.1M</span></td>
+          <td><span class="pill pill-blue" style="font-weight:800">MEJOR RATING ✓</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TABLA COMPARATIVA RESUMEN -->
+  <div class="section-title">Tabla Comparativa Ejecutiva</div>
+  <div class="table-card" style="margin-bottom:32px">
+    <div class="table-card-header">
+      <div class="table-card-title">Resumen comparativo — BNPL Open Data MX vs BR</div>
+      <div class="table-card-subtitle">Datos Mar-2026 salvo indicación</div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Dimensión</th>
+          <th>🇧🇷 Brasil (MLB)</th>
+          <th>🇲🇽 México (MLM)</th>
+          <th>Ventaja</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Approval Rate Open Data</strong></td>
+          <td class="flag-br">54.17%</td>
+          <td class="flag-mx">74.34%</td>
+          <td><span class="pill pill-green">🇲🇽 +20pp</span></td>
+        </tr>
+        <tr>
+          <td><strong>Tendencia Approval Rate</strong></td>
+          <td class="flag-br">↑ +20pp en 6 meses</td>
+          <td class="flag-mx">→ Estable ~74%</td>
+          <td><span class="pill pill-blue">🇧🇷 mayor momentum</span></td>
+        </tr>
+        <tr>
+          <td><strong>TNA 1-3 cuotas</strong></td>
+          <td class="flag-br">207.91%</td>
+          <td class="flag-mx">169.22%</td>
+          <td><span class="pill pill-green">🇲🇽 más competitivo</span></td>
+        </tr>
+        <tr>
+          <td><strong>TNA 12 cuotas</strong></td>
+          <td class="flag-br">49.28%</td>
+          <td class="flag-mx">64.51%</td>
+          <td><span class="pill pill-blue">🇧🇷 más competitivo</span></td>
+        </tr>
+        <tr>
+          <td><strong>Monto promedio aprobado</strong></td>
+          <td class="flag-br">USD $291</td>
+          <td class="flag-mx">USD $269</td>
+          <td><span class="pill pill-blue">🇧🇷 +$22 USD</span></td>
+        </tr>
+        <tr>
+          <td><strong>Volumen evaluaciones (3m)</strong></td>
+          <td class="flag-br">43M</td>
+          <td class="flag-mx">17M</td>
+          <td><span class="pill pill-blue">🇧🇷 3× más</span></td>
+        </tr>
+        <tr>
+          <td><strong>Adoption rate post-aprobación</strong></td>
+          <td class="flag-br">18% (↑ desde 7%)</td>
+          <td class="flag-mx">12% (estable)</td>
+          <td><span class="pill pill-blue">🇧🇷 mejorando</span></td>
+        </tr>
+        <tr>
+          <td><strong>Cobertura modelo Open Data</strong></td>
+          <td class="flag-br">100% (sólo Z)</td>
+          <td class="flag-mx">~26% (Z en mix D-Z)</td>
+          <td><span class="pill pill-blue">🇧🇷 full OD</span></td>
+        </tr>
+        <tr>
+          <td><strong>NISE dominante (BR)</strong></td>
+          <td class="flag-br">SILVER (46%)</td>
+          <td class="flag-mx">GOLD/SILVER (mayor ingreso)</td>
+          <td><span class="pill pill-green">🇲🇽 perfil más premium</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- INSIGHTS -->
+  <div class="section-title">Insights y Conclusiones</div>
+  <div class="insights-grid">
+    <div class="insight-card insight-yellow">
+      <div class="insight-number">1</div>
+      <div class="insight-text">
+        <strong>Migración estructural Brasil completada</strong>
+        <p>Brasil abandonó completamente el scoring interno para BNPL Consumer en enero 2026. Es el primer mercado en implementar 100% Open Finance para evaluación de crédito de consumo en la región.</p>
+      </div>
+    </div>
+    <div class="insight-card insight-green">
+      <div class="insight-number">2</div>
+      <div class="insight-text">
+        <strong>México: Open Data = mejor predictor</strong>
+        <p>Rating Z (Open Data) tiene el MAYOR approval rate de todo el portafolio mexicano (74%), superando incluso a rating F (69%). Esto valida la calidad predictiva del dato de bureau externo en México.</p>
+      </div>
+    </div>
+    <div class="insight-card insight-blue">
+      <div class="insight-number">3</div>
+      <div class="insight-text">
+        <strong>Gap de aprobación se está cerrando</strong>
+        <p>Brasil pasó de 34% a 54% en 6 meses (+20pp). Si la tendencia continúa a este ritmo (~3.5pp/mes), alcanzaría a México en ~6 meses. La curva de aprendizaje del modelo Open Data está funcionando.</p>
+      </div>
+    </div>
+    <div class="insight-card insight-purple">
+      <div class="insight-number">4</div>
+      <div class="insight-text">
+        <strong>Estrategia de pricing invertida</strong>
+        <p>Brasil cobra más en cuotas cortas (+38pp) pero menos en largo plazo (-15pp en 12 cuotas). Sugiere estrategia de captura rápida en short-term y retención a largo plazo. México es más consistente en el pricing.</p>
+      </div>
+    </div>
+    <div class="insight-card insight-yellow">
+      <div class="insight-number">5</div>
+      <div class="insight-text">
+        <strong>NISE Brasil: concentración SILVER-BRONZE</strong>
+        <p>65% de las originaciones BNPL en Brasil provienen de segmentos SILVER + BRONZE. El ticket de PLATINUM es 15× el de BRONZE ($1,295 vs $85), señalando una segmentación muy pronunciada del producto.</p>
+      </div>
+    </div>
+    <div class="insight-card insight-green">
+      <div class="insight-number">6</div>
+      <div class="insight-text">
+        <strong>Adoption rate Brasil en recuperación</strong>
+        <p>La adopción post-aprobación creció de 7% (oct-25) a 18% (mar-26). Junto con la mejora del approval rate, sugiere que el producto está ganando tracción tanto en oferta como en demanda efectiva.</p>
+      </div>
+    </div>
+    <div class="insight-card insight-blue">
+      <div class="insight-number">7</div>
+      <div class="insight-text">
+        <strong>Volumen Brasil 3× mayor pese a menor approval</strong>
+        <p>Con 43M evaluaciones vs 17M de México en 3 meses, Brasil tiene un embudo masivamente más grande. Incluso con menor tasa de aprobación, origina más créditos en términos absolutos.</p>
+      </div>
+    </div>
+    <div class="insight-card insight-purple">
+      <div class="insight-number">8</div>
+      <div class="insight-text">
+        <strong>Rating H = el motor de México</strong>
+        <p>El rating H es el de mayor volumen (1.5M evaluaciones/mes) con 61% de aprobación. Concentra el grueso del portafolio interno mexicano y tiene la mayor adoption rate (24%), superando incluso al Z (12%).</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div>
+    <strong>BNPL Open Data — México vs Brasil</strong><br>
+    Generado el 6 de abril de 2026 | Datos: BigQuery meli-bi-data.WHOWNER
+  </div>
+  <div style="text-align:right">
+    Fuentes: DM_CRD_KPASX_DASH_APPROVAL_RATE_DRILLS · LK_CRD_PROPOSAL_OPT_INST<br>
+    BT_MP_CRD_AVG_OFFER · BT_CRD_CONSUMER_PROPOSAL_MKT_CUST_LIST · LK_MP_CREDITS_PRODUCT_DEF
+  </div>
+</div>
+
+<script>
+// APPROVAL RATE CHART
+const approvalCtx = document.getElementById('approvalChart').getContext('2d');
+new Chart(approvalCtx, {
+  type: 'line',
+  data: {
+    labels: ['Oct-25', 'Nov-25', 'Dic-25', 'Ene-26', 'Feb-26', 'Mar-26'],
+    datasets: [
+      {
+        label: 'Brasil (MLB)',
+        data: [33.89, 41.28, 47.14, 50.31, 48.46, 54.17],
+        borderColor: '#009EE3',
+        backgroundColor: 'rgba(0,158,227,0.08)',
+        borderWidth: 3,
+        pointBackgroundColor: '#009EE3',
+        pointRadius: 5,
+        pointHoverRadius: 7,
+        fill: true,
+        tension: 0.4
+      },
+      {
+        label: 'México (MLM)',
+        data: [75.46, 74.39, 72.50, 74.49, 72.05, 74.34],
+        borderColor: '#00A650',
+        backgroundColor: 'rgba(0,166,80,0.08)',
+        borderWidth: 3,
+        pointBackgroundColor: '#00A650',
+        pointRadius: 5,
+        pointHoverRadius: 7,
+        fill: true,
+        tension: 0.4
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => `${ctx.dataset.label}: ${ctx.raw}%`
+        }
+      }
+    },
+    scales: {
+      y: {
+        min: 20, max: 90,
+        ticks: {
+          callback: v => v + '%',
+          font: { size: 11 }
+        },
+        grid: { color: '#F0F0F0' }
+      },
+      x: { ticks: { font: { size: 11 } }, grid: { display: false } }
+    }
+  }
+});
+
+// TNA CHART
+const tnaCtx = document.getElementById('tnaChart').getContext('2d');
+new Chart(tnaCtx, {
+  type: 'bar',
+  data: {
+    labels: ['1 cuota', '3 cuotas', '6 cuotas', '12 cuotas'],
+    datasets: [
+      {
+        label: 'Brasil',
+        data: [207.91, 207.91, 137.83, 49.28],
+        backgroundColor: 'rgba(0,158,227,0.75)',
+        borderColor: '#009EE3',
+        borderWidth: 1,
+        borderRadius: 6
+      },
+      {
+        label: 'México',
+        data: [169.22, 169.35, 109.41, 64.51],
+        backgroundColor: 'rgba(0,166,80,0.75)',
+        borderColor: '#00A650',
+        borderWidth: 1,
+        borderRadius: 6
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => `${ctx.dataset.label}: ${ctx.raw}% TNA`
+        }
+      }
+    },
+    scales: {
+      y: {
+        ticks: {
+          callback: v => v + '%',
+          font: { size: 11 }
+        },
+        grid: { color: '#F0F0F0' }
+      },
+      x: { ticks: { font: { size: 11 } }, grid: { display: false } }
+    }
+  }
+});
+
+// ADOPTION CHART
+const adoptionCtx = document.getElementById('adoptionChart').getContext('2d');
+new Chart(adoptionCtx, {
+  type: 'line',
+  data: {
+    labels: ['Oct-25', 'Nov-25', 'Dic-25', 'Ene-26', 'Feb-26', 'Mar-26'],
+    datasets: [
+      {
+        label: 'Brasil',
+        data: [6.88, 7.14, 10.44, 15.95, 16.86, 17.94],
+        borderColor: '#009EE3',
+        backgroundColor: 'rgba(0,158,227,0.08)',
+        borderWidth: 3,
+        pointBackgroundColor: '#009EE3',
+        pointRadius: 5,
+        fill: true,
+        tension: 0.4
+      },
+      {
+        label: 'México',
+        data: [13.22, 12.65, 11.16, 10.83, 11.87, 13.62],
+        borderColor: '#00A650',
+        backgroundColor: 'rgba(0,166,80,0.08)',
+        borderWidth: 3,
+        pointBackgroundColor: '#00A650',
+        pointRadius: 5,
+        fill: true,
+        tension: 0.4,
+        borderDash: [5,5]
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => `${ctx.dataset.label}: ${ctx.raw}%`
+        }
+      }
+    },
+    scales: {
+      y: {
+        min: 0, max: 25,
+        ticks: {
+          callback: v => v + '%',
+          font: { size: 11 }
+        },
+        grid: { color: '#F0F0F0' }
+      },
+      x: { ticks: { font: { size: 11 } }, grid: { display: false } }
+    }
+  }
+});
+</script>
+</body>
+</html>

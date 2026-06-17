@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Impacto a Largo Plazo — OD BNPL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --brand-yellow: #FFE600;
+  --brand-blue: #009EE3;
+  --brand-green: #00A650;
+  --brand-red: #E53E3E;
+  --brand-purple: #7C3AED;
+  --brand-orange: #FF6B00;
+  --text-primary: #1A1A2E;
+  --text-secondary: #5A5A7A;
+  --text-muted: #9898B8;
+  --bg-page: #F5F5F5;
+  --bg-card: #FFFFFF;
+  --border: #E2E8F0;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ── NAVBAR ── */
+.navbar {
+  background: var(--brand-yellow);
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  gap: 16px;
+}
+.navbar-logo {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+.navbar-sep { width: 1px; height: 24px; background: rgba(0,0,0,0.15); }
+.navbar-title { font-weight: 700; font-size: 13px; color: var(--text-primary); }
+.navbar-sub { font-size: 11px; color: rgba(26,26,46,0.55); font-weight: 400; }
+.navbar-badge {
+  margin-left: auto;
+  background: rgba(0,0,0,0.10);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* ── MAIN ── */
+.main {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 28px 24px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  padding: 24px;
+}
+.card-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 20px;
+}
+
+/* ── INPUTS ── */
+.inputs-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+.input-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 6px;
+}
+.ncu-display {
+  font-size: 52px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+  margin-bottom: 12px;
+  letter-spacing: -1px;
+}
+.ncu-display span { font-size: 16px; font-weight: 500; color: var(--text-muted); letter-spacing: 0; }
+input[type=range] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  background: #E2E8F0;
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px; height: 20px;
+  background: var(--text-primary);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+.ncu-manual {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.ncu-manual label { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+input[type=number].ncu-input {
+  padding: 8px 12px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  color: var(--text-primary);
+  width: 160px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+input[type=number].ncu-input:focus { border-color: var(--text-primary); }
+
+/* ── TOGGLE GROUP ── */
+.toggle-group {
+  display: flex;
+  gap: 3px;
+  background: #F1F5F9;
+  border-radius: 8px;
+  padding: 3px;
+  width: fit-content;
+}
+.toggle-btn {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text-secondary);
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.toggle-btn.active {
+  background: var(--text-primary);
+  color: var(--brand-yellow);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+.toggle-block { margin-bottom: 18px; }
+
+/* ── SWITCH ── */
+.switch-row { display: flex; align-items: center; gap: 12px; }
+.switch {
+  width: 44px; height: 24px;
+  background: #CBD5E0;
+  border-radius: 12px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+.switch.on { background: var(--brand-green); }
+.switch-knob {
+  width: 20px; height: 20px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px; left: 2px;
+  transition: left 0.2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+}
+.switch.on .switch-knob { left: 22px; }
+.switch-text strong { font-size: 13px; font-weight: 600; display: block; }
+.switch-text span { font-size: 11px; color: var(--text-muted); }
+
+/* ── KPI GRID ── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.kpi-card {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 18px 20px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+}
+.kpi-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 8px;
+}
+.kpi-value {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 4px;
+  letter-spacing: -0.5px;
+}
+.kpi-sub { font-size: 11px; color: var(--text-muted); }
+.kpi-card.green .kpi-value { color: var(--brand-green); }
+.kpi-card.blue .kpi-value  { color: var(--brand-blue); }
+.kpi-card.purple .kpi-value { color: var(--brand-purple); }
+.kpi-card.dark .kpi-value  { color: var(--text-primary); }
+.kpi-card.green { border-top: 3px solid var(--brand-green); }
+.kpi-card.blue  { border-top: 3px solid var(--brand-blue); }
+.kpi-card.purple { border-top: 3px solid var(--brand-purple); }
+.kpi-card.dark  { border-top: 3px solid var(--text-primary); }
+
+/* ── TABLE ── */
+.impact-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.impact-table th {
+  background: #F8FAFC;
+  padding: 10px 14px;
+  text-align: right;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap;
+}
+.impact-table th:first-child { text-align: left; }
+.impact-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid #F1F5F9;
+  text-align: right;
+}
+.impact-table td:first-child { text-align: left; }
+.impact-table tr:last-child td { border-bottom: none; }
+.impact-table tr.hl td {
+  background: #FFFBEB;
+}
+.impact-table tr:hover td { background: #F8FAFC; }
+.impact-table tr.hl:hover td { background: #FFF6C0; }
+.th-horizon { text-align: left !important; }
+.td-h { font-weight: 800; font-size: 15px; color: var(--text-secondary); }
+.td-count { font-weight: 500; color: var(--text-secondary); }
+.td-green { font-weight: 700; color: var(--brand-green); }
+.td-blue  { font-weight: 600; color: var(--brand-blue); }
+.td-purple { font-weight: 600; color: var(--brand-purple); }
+.td-bold  { font-weight: 800; color: var(--text-primary); }
+.col-pl { /* shown/hidden via JS */ }
+.note { font-size: 11px; color: var(--text-muted); margin-top: 10px; padding: 0 2px; line-height: 1.5; }
+
+/* ── CHART ── */
+.chart-wrap { position: relative; height: 400px; }
+
+/* ── COLLAPSIBLE ── */
+.collapsible-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.15s;
+  width: 100%;
+}
+.collapsible-btn:hover { background: #F8FAFC; border-color: var(--text-secondary); }
+.collapsible-content { margin-top: 18px; }
+.assump-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.assump-item { padding: 14px; background: #F8FAFC; border-radius: 8px; border: 1px solid var(--border); }
+.assump-key { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 5px; }
+.assump-val { font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 3px; }
+.assump-note { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+
+/* ── GRID STATUS ── */
+.grid-indicator {
+  position: fixed;
+  bottom: 16px; right: 16px;
+  font-size: 11px; font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 12px;
+  box-shadow: var(--shadow-sm);
+  z-index: 200;
+}
+.grid-indicator.ok { color: var(--brand-green); border-color: var(--brand-green); }
+
+/* ── SECTION HEADER ── */
+.section-header { margin-bottom: 20px; }
+.section-tag { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.section-title { font-size: 20px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.3px; }
+.section-sub { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+
+/* ── TYPE BADGE ── */
+.type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #F1F5F9;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  margin-top: 12px;
+}
+.type-badge .dot { width: 7px; height: 7px; border-radius: 50%; }
+
+@media (max-width: 900px) {
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .inputs-grid { grid-template-columns: 1fr; }
+  .assump-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+  .assump-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-logo">MP</div>
+  <div class="navbar-sep"></div>
+  <div>
+    <div class="navbar-title">Calculadora de Impacto a Largo Plazo — OD BNPL</div>
+    <div class="navbar-sub">Proyección de originaciones y cartera por horizonte temporal</div>
+  </div>
+  <div class="navbar-badge">v1 · Jun-2026</div>
+</nav>
+
+<div class="main">
+
+  <!-- ── SECCIÓN: INPUTS ── -->
+  <div class="card">
+    <div class="section-header">
+      <div class="section-tag">Entrada</div>
+      <div class="section-title">¿Cuántos NCU incrementales?</div>
+      <div class="section-sub">Ingresá el número de Nuevos Usuarios de Crédito (NCU) y configurá el modelo para ver el impacto proyectado.</div>
+    </div>
+
+    <div class="inputs-grid">
+
+      <!-- NCU INPUT -->
+      <div>
+        <div class="input-label">NCU Incrementales</div>
+        <div class="ncu-display" id="ncuDisplay">10,000 <span>NCUs</span></div>
+        <input type="range" id="ncuSlider" min="1000" max="500000" step="1000" value="10000">
+        <div class="slider-labels">
+          <span>1K</span><span>100K</span><span>250K</span><span>500K</span>
+        </div>
+        <div class="ncu-manual">
+          <label>O escribí el valor:</label>
+          <input type="number" class="ncu-input" id="ncuInput" value="10000" min="0" max="5000000">
+        </div>
+      </div>
+
+      <!-- TOGGLES -->
+      <div>
+        <div class="toggle-block">
+          <div class="input-label">País</div>
+          <div class="toggle-group">
+            <button class="toggle-btn active" id="btnMLB" onclick="setCountry('MLB')">MLB · Brasil</button>
+            <button class="toggle-btn" id="btnMLM" onclick="setCountry('MLM')">MLM · México</button>
+          </div>
+        </div>
+
+        <div class="toggle-block">
+          <div class="input-label">Tipo de NCU</div>
+          <div class="toggle-group">
+            <button class="toggle-btn active" id="btnOnetime" onclick="setCohortType('onetime')">Cohort único</button>
+            <button class="toggle-btn" id="btnMonthly" onclick="setCohortType('monthly')">Inc. mensual</button>
+          </div>
+          <div id="typeExplain" style="font-size:11px;color:var(--text-muted);margin-top:8px;max-width:340px;line-height:1.5">
+            <strong>Cohort único:</strong> todos los NCU entran en el mes 1 (impacto de campaña).
+          </div>
+        </div>
+
+        <div class="switch-row">
+          <div class="switch on" id="switchPL" onclick="togglePL()"><div class="switch-knob"></div></div>
+          <div class="switch-text">
+            <strong>Incluir PL cross-sell</strong>
+            <span>Proyecta también el impacto en Personal Loan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── KPIs a M12 ── -->
+  <div class="kpi-grid">
+    <div class="kpi-card green">
+      <div class="kpi-label">Orig. BNPL Acum. — M12</div>
+      <div class="kpi-value" id="kpi1">–</div>
+      <div class="kpi-sub" id="kpi1sub">USD originado acumulado</div>
+    </div>
+    <div class="kpi-card blue">
+      <div class="kpi-label">Cartera BNPL Est. — M12</div>
+      <div class="kpi-value" id="kpi2">–</div>
+      <div class="kpi-sub">saldo activo estimado</div>
+    </div>
+    <div class="kpi-card purple" id="kpiPLCard">
+      <div class="kpi-label">PL Cross-sell Acum. — M12</div>
+      <div class="kpi-value" id="kpi3">–</div>
+      <div class="kpi-sub">USD originado PL</div>
+    </div>
+    <div class="kpi-card dark">
+      <div class="kpi-label">Impacto Total — M12</div>
+      <div class="kpi-value" id="kpi4">–</div>
+      <div class="kpi-sub">cartera total estimada</div>
+    </div>
+  </div>
+
+  <!-- ── TABLA DE HORIZONTES ── -->
+  <div class="card">
+    <div class="section-header">
+      <div class="section-tag">Proyección</div>
+      <div class="section-title">Originaciones y Cartera por Horizonte</div>
+    </div>
+    <table class="impact-table">
+      <thead>
+        <tr>
+          <th class="th-horizon">Horizonte</th>
+          <th>Orig. BNPL<br><span style="font-weight:500;text-transform:none;letter-spacing:0">(unidades)</span></th>
+          <th>Orig. BNPL<br><span style="font-weight:500;text-transform:none;letter-spacing:0">(USD acum.)</span></th>
+          <th>Cartera BNPL<br><span style="font-weight:500;text-transform:none;letter-spacing:0">(USD est.)</span></th>
+          <th class="col-pl">PL Cross-sell<br><span style="font-weight:500;text-transform:none;letter-spacing:0">(USD acum.)</span></th>
+          <th class="col-pl">Cartera PL<br><span style="font-weight:500;text-transform:none;letter-spacing:0">(USD est.)</span></th>
+          <th>Orig. Total<br><span style="font-weight:500;text-transform:none;letter-spacing:0">(USD acum.)</span></th>
+          <th>Cartera Total<br><span style="font-weight:500;text-transform:none;letter-spacing:0">(USD est.)</span></th>
+        </tr>
+      </thead>
+      <tbody id="horizonsBody"></tbody>
+    </table>
+    <div class="note">
+      * <strong>Cartera estimada</strong> = saldo activo aproximado asumiendo amortización lineal: BNPL duración prom. 3 meses · PL duración prom. 12 meses. Métrica orientativa, no contable.<br>
+      ** <strong>Cohort único</strong>: todos los NCU entran en M1. <strong>Inc. mensual</strong>: NCU usuarios adicionales por mes durante el horizonte completo.
+    </div>
+  </div>
+
+  <!-- ── CHART ── -->
+  <div class="card">
+    <div class="section-header">
+      <div class="section-tag">Evolución</div>
+      <div class="section-title">Proyección Mensual M1–M36</div>
+      <div class="section-sub" id="chartSub">Originaciones acumuladas y cartera estimada por mes</div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="mainChart"></canvas>
+    </div>
+  </div>
+
+  <!-- ── SUPUESTOS ── -->
+  <div class="card">
+    <button class="collapsible-btn" onclick="toggleAssump()">
+      <span id="assumpArrow">▶</span> Ver supuestos del modelo
+    </button>
+    <div class="collapsible-content" id="assumpContent" style="display:none">
+      <div class="assump-grid" id="assumpGrid"></div>
+      <div class="note" style="margin-top:16px">
+        <strong>Recurrencia BNPL (MLB):</strong> curva observada de BQ sobre cohortes maduras (M0-M24) + extrapolación logarítmica conservadora (M25-M36). Factor MLM = MLB × 0.828 (calibrado con M12 observado BQ).<br>
+        <strong>PL cross-sell:</strong> curva de penetración MLB observada de BQ (cohortes Apr-24 a Mar-25). Curva MLM: M12 y M24 observados, interpolación logarítmica.<br>
+        <strong>Cartera:</strong> proxy de saldo activo con amortización lineal. No incluye defaults, prepagos ni refinanciaciones.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- GRID STATUS INDICATOR -->
+<div class="grid-indicator" id="gridIndicator">○ GR</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// PARÁMETROS (calibrados en BQ)
+// ═══════════════════════════════════════════════
+
+// MLB CC Recurrence [age 0..35]: mensual originations per user at cohort age
+// M0-M24: observado / M25-M35: extrapolación logarítmica conservadora
+var MLB_REC = [
+  1.797, 0.767, 0.713, 0.703, 0.658, 0.601, 0.576, 0.548, 0.511, 0.473,
+  0.449, 0.422, 0.412, 0.378, 0.351, 0.336, 0.323, 0.303, 0.271, 0.264,
+  0.251, 0.246, 0.226, 0.220, 0.213, 0.209, 0.198, 0.193, 0.185, 0.178,
+  0.171, 0.162, 0.155, 0.147, 0.140, 0.131
+];
+
+// MLM CC Recurrence: MLB × factor calibrado con M12 observado (10.27 vs 12.4 MLB = 0.8282)
+var MLM_REC_FACTOR = 10.27 / 12.4;
+var MLM_REC = MLB_REC.map(function(v){ return parseFloat((v * MLM_REC_FACTOR).toFixed(4)); });
+
+// MLB PL Penetration [month 0..35]: cumulative % of CC originators who adopted PL
+// M0-M24: observado BQ (cohortes Apr-24 a Mar-25)
+var MLB_PL_PEN = [
+  0, 0.0447,0.0607,0.0748,0.0872,0.0980,0.1070,0.1143,0.1210,0.1277,
+  0.1332,0.1381,0.1402,0.1422,0.1440,0.1457,0.1472,0.1486,0.1499,0.1511,
+  0.1522,0.1532,0.1541,0.1549,0.1557,
+  0.1562,0.1567,0.1572,0.1577,0.1582,0.1587,0.1592,0.1597,0.1602,0.1607,0.1612
+];
+
+// MLM PL Penetration: M12=12.81%, M24=23.23% (observados BQ)
+// M1-M12: forma MLB escalada a M12=12.81%; M13-M24: lineal; M25-M35: extrapolación suave
+var MLM_PL_PEN = [0];
+(function(){
+  var s = 0.1281 / 0.1402;
+  for (var i=1; i<=12; i++) MLM_PL_PEN.push(parseFloat((MLB_PL_PEN[i]*s).toFixed(4)));
+  for (var i=13; i<=24; i++) MLM_PL_PEN.push(parseFloat((0.1281+(i-12)*(0.2323-0.1281)/12).toFixed(4)));
+  for (var i=25; i<=35; i++) MLM_PL_PEN.push(parseFloat((0.2323+(i-24)*0.005).toFixed(4)));
+})();
+
+// ── Tickets empíricos por edad de cohorte (BQ query Jun-2026, 1% sample MLB) ──
+// BNPL: CRD_CREDIT_AMOUNT_USD promedio por mes desde primer crédito OD
+// M0 = primer crédito OD; crece $18→$23 a medida que el usuario madura
+var MLB_BNPL_TICKET = [
+  18.34,14.61,16.03,17.59,18.20,19.03,19.39,19.71,20.30,20.81,
+  20.68,21.05,22.15,22.11,22.32,21.83,21.90,22.76,22.32,23.06,
+  23.14,22.78,23.42,23.05,23.56,23.82,23.80,24.05,23.94,23.26,
+  22.57,23.32,24.38,24.29,22.73,23.01
+];
+// PL: M0 anomalous ($189 = spike de primer crédito OD de gran monto) → usar M1
+// Crece de ~$42 en M2-M3 hasta ~$74-77 en M24+
+var MLB_PL_TICKET = [
+  51.60,51.60,41.64,41.81,47.67,47.71,49.97,50.89,49.82,51.85,
+  57.93,57.21,58.67,60.82,59.06,61.15,64.36,61.76,64.62,65.65,
+  70.51,72.23,73.59,73.94,74.61,74.55,77.00,72.01,77.38,71.28,
+  74.61,72.11,70.08,77.16,76.73,73.01
+];
+// MLM: sin query empírica propia → escalar forma MLB por ratio de tickets conocidos
+// BNPL: MLB avg M0-M35 ≈ $21.41, MLM avg ≈ $34.12 → factor 1.594
+// PL:   MLB M12 = $58.67,         MLM M12 = $34.03 → factor 0.580
+var MLB_BNPL_AVG = 21.41;
+var MLM_BNPL_TICKET = MLB_BNPL_TICKET.map(function(t){ return parseFloat((t * 34.12 / MLB_BNPL_AVG).toFixed(2)); });
+var MLM_PL_TICKET   = MLB_PL_TICKET.map(function(t){ return parseFloat((t * 34.03 / 58.67).toFixed(2)); });
+
+// ── PL_VALUE con ticket variable por edad (corrige subestimación en M0-M18 y M24+) ──
+// Método: aplicar ajuste de ticket por incremento marginal de PL_VALUE,
+// luego re-anclar a M12 para preservar calibración BQ.
+function buildPLValueEmpirical(pl_pen, credits_m12, pl_ticket_by_age) {
+  var t12 = pl_ticket_by_age[Math.min(12, pl_ticket_by_age.length-1)];
+  var anchor = pl_pen[12] * credits_m12 * t12; // $ BQ-calibrado a M12
+  // Step 1: curva base con ticket fijo M12 (misma lógica que antes)
+  var raw = [0];
+  for (var a = 1; a < pl_pen.length; a++) {
+    var w = 0;
+    for (var e = 1; e <= a; e++) w += (pl_pen[e] - pl_pen[e-1]) * (a - e + 1);
+    raw.push(w);
+  }
+  var base_scale = raw[12] > 0 ? anchor / raw[12] : 1;
+  // Step 2: ajustar cada incremento marginal por ratio ticket[h]/ticket[12]
+  // Esto refleja que el ticket crece con la madurez del usuario PL
+  var adj = [0];
+  for (var h = 1; h < raw.length; h++) {
+    var d_base = (raw[h] - raw[h-1]) * base_scale;
+    var t_ratio = pl_ticket_by_age[Math.min(h, pl_ticket_by_age.length-1)] / t12;
+    adj.push(adj[adj.length-1] + d_base * t_ratio);
+  }
+  // Step 3: re-anclar a M12 para mantener calibración BQ
+  var reanchor = adj[12] > 0 ? anchor / adj[12] : 1;
+  return adj.map(function(v){ return parseFloat((v * reanchor).toFixed(4)); });
+}
+
+var MLB_PL_VAL = buildPLValueEmpirical(MLB_PL_PEN, 4.83, MLB_PL_TICKET);
+var MLM_PL_VAL = buildPLValueEmpirical(MLM_PL_PEN, 5.19, MLM_PL_TICKET);
+
+var PARAMS = {
+  MLB: {
+    label: 'Brasil (MLB)',
+    BNPL_TICKET: MLB_BNPL_TICKET, // empírico M0-M35
+    PL_TICKET: MLB_PL_TICKET,     // empírico M0-M35
+    PL_CREDITS_M12: 4.83,
+    BNPL_DURATION: 3,
+    PL_DURATION: 12,
+    REC: MLB_REC,
+    PL_PEN: MLB_PL_PEN,
+    PL_VALUE: MLB_PL_VAL
+  },
+  MLM: {
+    label: 'Mexico (MLM)',
+    BNPL_TICKET: MLM_BNPL_TICKET, // escalado desde MLB
+    PL_TICKET: MLM_PL_TICKET,     // escalado desde MLB
+    PL_CREDITS_M12: 5.19,
+    BNPL_DURATION: 3,
+    PL_DURATION: 12,
+    REC: MLM_REC,
+    PL_PEN: MLM_PL_PEN,
+    PL_VALUE: MLM_PL_VAL
+  }
+};
+
+// ═══════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════
+var S = {
+  ncu: 10000,
+  country: 'MLB',
+  includePL: true,
+  cohortType: 'onetime',
+  assumpOpen: false
+};
+
+// ═══════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════
+function rec(p, age) { return p.REC[Math.min(age, p.REC.length-1)]; }
+function plpen(p, m)  { return p.PL_PEN[Math.min(Math.max(0,m), p.PL_PEN.length-1)]; }
+
+// bticket: ticket BNPL empírico por edad de cohorte
+function bticket(p, age) { return p.BNPL_TICKET[Math.min(age, p.BNPL_TICKET.length-1)]; }
+
+// plv: PL_VALUE calibrado con ticket variable, en $ por NCU a esa edad de cohorte
+function plv(p, age) {
+  if (age <= 0) return 0;
+  var idx = Math.min(age, p.PL_VALUE.length - 1);
+  return p.PL_VALUE[idx];
+}
+
+// ═══════════════════════════════════════════════
+// MODEL CORE
+// ═══════════════════════════════════════════════
+function computeH(ncu, H, p, inclPL, cohortType) {
+  var D = p.BNPL_DURATION; // 3 months
+  var bnplCount = 0, bnplUSD = 0, bnplPort = 0;
+  var plUSD = 0, plPort = 0;
+
+  if (cohortType === 'onetime') {
+    // ── Cohort único: NCU usuarios entran en M1 ──
+
+    // Cumulative BNPL: ticket variable por edad (empírico BQ)
+    var bnplValue = 0;
+    for (var a=0; a<H; a++) {
+      var r = rec(p, a);
+      bnplCount += r;
+      bnplValue += r * bticket(p, a);
+    }
+    bnplCount = ncu * bnplCount;
+    bnplUSD   = ncu * bnplValue;
+
+    // BNPL Portfolio: últimos D meses × saldo prom (amort. lineal), ticket variable
+    var portValue = 0;
+    for (var j=0; j<Math.min(H, D); j++) {
+      portValue += rec(p, H-1-j) * bticket(p, H-1-j) * (D-j) / D;
+    }
+    bnplPort = ncu * portValue;
+
+    if (inclPL) {
+      // PL originaciones: curva calibrada PL_VALUE (misma metodología que simulador original)
+      // plv(p, H) = $ cross-sell acumulado por NCU a la edad H de cohorte
+      plUSD = ncu * plv(p, H);
+
+      // PL Cartera: origenes en los últimos PL_DURATION meses × 50% (amortización lineal)
+      // = PL_VALUE[H] - PL_VALUE[max(0, H - PL_DURATION)]
+      var plRecentUSD = plv(p, H) - plv(p, Math.max(0, H - p.PL_DURATION));
+      plPort = ncu * plRecentUSD * 0.5;
+    }
+
+  } else {
+    // ── Incremento mensual: NCU usuarios ADICIONALES entran cada mes ──
+
+    // Cumulative BNPL (mensual): ticket variable por edad (empírico BQ)
+    var bnplValue2 = 0;
+    for (var c=1; c<=H; c++) {
+      for (var a2=0; a2<=(H-c); a2++) {
+        var r2 = rec(p, a2);
+        bnplCount += r2;
+        bnplValue2 += r2 * bticket(p, a2);
+      }
+    }
+    bnplCount = ncu * bnplCount;
+    bnplUSD   = ncu * bnplValue2;
+
+    // BNPL Portfolio (mensual): últimos D meses × ticket variable
+    var portTotal = 0;
+    for (var j2=0; j2<Math.min(H, D); j2++) {
+      var m = H - j2;
+      var monthValue = 0;
+      for (var c2=1; c2<=m; c2++) monthValue += rec(p, m-c2) * bticket(p, m-c2);
+      portTotal += monthValue * (D-j2) / D;
+    }
+    bnplPort = ncu * portTotal;
+
+    if (inclPL) {
+      // PL originaciones (incremento mensual): cada cohorte mensual usa plv() a su edad
+      // Suma sobre H cohortes, cada una con su propio valor PL acumulado
+      var plCumTotal = 0;
+      var plPortTotal = 0;
+      for (var c3=1; c3<=H; c3++) {
+        var age3 = H - c3;
+        var val3 = plv(p, age3);
+        plCumTotal += val3;
+        // Cartera: solo origenes en los últimos PL_DURATION meses de cada cohorte
+        var recentVal3 = val3 - plv(p, Math.max(0, age3 - p.PL_DURATION));
+        plPortTotal += recentVal3 * 0.5;
+      }
+      plUSD = ncu * plCumTotal;
+      plPort = ncu * plPortTotal;
+    }
+  }
+
+  return {
+    bnplCount: Math.round(bnplCount),
+    bnplUSD:   Math.round(bnplUSD),
+    bnplPort:  Math.round(bnplPort),
+    plUSD:     Math.round(plUSD),
+    plPort:    Math.round(plPort),
+    totalUSD:  Math.round(bnplUSD + plUSD),
+    totalPort: Math.round(bnplPort + plPort)
+  };
+}
+
+// ═══════════════════════════════════════════════
+// FORMATTERS
+// ═══════════════════════════════════════════════
+function fmtUSD(v) {
+  if (v >= 1e9) return '$' + (v/1e9).toFixed(2) + 'B';
+  if (v >= 1e6) return '$' + (v/1e6).toFixed(2) + 'M';
+  if (v >= 1e3) return '$' + (v/1e3).toFixed(0) + 'K';
+  return '$' + Math.round(v);
+}
+function fmtN(v) { return v.toLocaleString('es-AR'); }
+function fmtCount(v) {
+  if (v >= 1e6) return (v/1e6).toFixed(2) + 'M';
+  if (v >= 1e3) return (v/1e3).toFixed(1) + 'K';
+  return '' + v;
+}
+
+// ═══════════════════════════════════════════════
+// CHART SETUP
+// ═══════════════════════════════════════════════
+var chartLabels = [];
+for (var mi=1; mi<=36; mi++) chartLabels.push('M'+mi);
+
+var mainChart = new Chart(document.getElementById('mainChart'), {
+  type: 'line',
+  data: {
+    labels: chartLabels,
+    datasets: [
+      {
+        label: 'Orig. BNPL acum. ($)',
+        data: [],
+        borderColor: '#00A650',
+        backgroundColor: 'rgba(0,166,80,0.07)',
+        fill: true,
+        tension: 0.35,
+        borderWidth: 3,
+        pointRadius: 3,
+        pointHoverRadius: 6
+      },
+      {
+        label: 'Cartera BNPL est. ($)',
+        data: [],
+        borderColor: '#009EE3',
+        backgroundColor: 'transparent',
+        fill: false,
+        tension: 0.35,
+        borderWidth: 2,
+        pointRadius: 2,
+        borderDash: [7,4],
+        pointHoverRadius: 5
+      },
+      {
+        label: 'PL Cross-sell acum. ($)',
+        data: [],
+        borderColor: '#7C3AED',
+        backgroundColor: 'transparent',
+        fill: false,
+        tension: 0.35,
+        borderWidth: 2,
+        pointRadius: 2,
+        borderDash: [4,3],
+        pointHoverRadius: 5
+      },
+      {
+        label: 'Cartera Total est. ($)',
+        data: [],
+        borderColor: '#1A1A2E',
+        backgroundColor: 'rgba(26,26,46,0.04)',
+        fill: false,
+        tension: 0.35,
+        borderWidth: 2.5,
+        pointRadius: 3,
+        borderDash: [10,5],
+        pointHoverRadius: 6
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    scales: {
+      x: {
+        grid: { color: 'rgba(0,0,0,0.04)', drawBorder: false },
+        title: { display: true, text: 'Meses desde inicio del cohort', font: { size: 11 }, color: '#9898B8' },
+        ticks: {
+          callback: function(v, i) {
+            var horizons = [3,6,9,12,24,36];
+            return horizons.indexOf(i+1) >= 0 ? 'M'+(i+1) : '';
+          },
+          color: '#5A5A7A',
+          font: { size: 11, weight: '600' }
+        }
+      },
+      y: {
+        grid: { color: 'rgba(0,0,0,0.04)', drawBorder: false },
+        ticks: {
+          callback: function(v) { return fmtUSD(v); },
+          color: '#9898B8',
+          font: { size: 11 }
+        },
+        title: { display: true, text: 'USD', font: { size: 11 }, color: '#9898B8' }
+      }
+    },
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: { padding: 20, boxWidth: 14, font: { size: 12 } }
+      },
+      tooltip: {
+        backgroundColor: 'rgba(26,26,46,0.92)',
+        padding: 12,
+        callbacks: {
+          label: function(ctx) {
+            return '  ' + ctx.dataset.label + ': ' + fmtUSD(ctx.parsed.y);
+          }
+        }
+      }
+    }
+  }
+});
+
+// ═══════════════════════════════════════════════
+// UPDATE
+// ═══════════════════════════════════════════════
+var HORIZONS = [3, 6, 9, 12, 24, 36];
+
+function update() {
+  var p   = PARAMS[S.country];
+  var ncu = S.ncu;
+  var incl = S.includePL;
+  var type = S.cohortType;
+
+  // ── KPIs at M12 ──
+  var h12 = computeH(ncu, 12, p, incl, type);
+  document.getElementById('kpi1').textContent = fmtUSD(h12.bnplUSD);
+  document.getElementById('kpi2').textContent = fmtUSD(h12.bnplPort);
+  document.getElementById('kpi3').textContent = incl ? fmtUSD(h12.plUSD) : '—';
+  document.getElementById('kpi4').textContent = fmtUSD(h12.totalPort);
+  document.getElementById('kpiPLCard').style.opacity = incl ? '1' : '0.4';
+
+  // ── Table ──
+  var cols = document.querySelectorAll('.col-pl');
+  cols.forEach(function(el){ el.style.display = incl ? '' : 'none'; });
+
+  var rows = '';
+  HORIZONS.forEach(function(H) {
+    var r = computeH(ncu, H, p, incl, type);
+    var hl = H === 12 ? ' class="hl"' : '';
+    rows += '<tr' + hl + '>';
+    rows += '<td><span class="td-h">M' + H + '</span></td>';
+    rows += '<td class="td-count">' + fmtCount(r.bnplCount) + '</td>';
+    rows += '<td class="td-green">' + fmtUSD(r.bnplUSD) + '</td>';
+    rows += '<td class="td-blue">'  + fmtUSD(r.bnplPort) + '</td>';
+    rows += '<td class="col-pl td-purple">' + (incl ? fmtUSD(r.plUSD) : '—') + '</td>';
+    rows += '<td class="col-pl td-purple">' + (incl ? fmtUSD(r.plPort) : '—') + '</td>';
+    rows += '<td class="td-green">' + fmtUSD(r.totalUSD) + '</td>';
+    rows += '<td class="td-bold">'  + fmtUSD(r.totalPort) + '</td>';
+    rows += '</tr>';
+  });
+  document.getElementById('horizonsBody').innerHTML = rows;
+
+  // ── Chart M1-M36 ──
+  var d0=[], d1=[], d2=[], d3=[];
+  for (var m=1; m<=36; m++) {
+    var r2 = computeH(ncu, m, p, incl, type);
+    d0.push(r2.bnplUSD);
+    d1.push(r2.bnplPort);
+    d2.push(incl ? r2.plUSD  : null);
+    d3.push(r2.totalPort);
+  }
+  mainChart.data.datasets[0].data = d0;
+  mainChart.data.datasets[1].data = d1;
+  mainChart.data.datasets[2].data = d2;
+  mainChart.data.datasets[3].data = d3;
+  mainChart.data.datasets[2].hidden = !incl;
+  mainChart.update('none');
+
+  // ── Assumptions ──
+  updateAssump(p);
+
+  // ── Save GRID state ──
+  gridSave();
+}
+
+function updateAssump(p) {
+  var type = S.cohortType;
+  var typeLabel = type === 'onetime'
+    ? 'Cohort único (todos los NCU entran en M1)'
+    : 'Incremento mensual (NCU nuevos por mes)';
+  var items = [
+    ['País', p.label, ''],
+    ['Tipo de NCU', typeLabel, ''],
+    ['Ticket BNPL (avg)', 'USD ' + p.CC_TICKET, 'BT_MP_CREDITS_CREDIT_DETAIL — observado BQ'],
+    ['Ticket PL (avg)', 'USD ' + p.PL_TICKET, S.country==='MLB' ? 'observado BQ' : 'calibrado MLM'],
+    ['Recurrencia BNPL M12', p.REC[12].toFixed(3) + 'x / mes', 'tasa mensual de orig. a edad 12 meses'],
+    ['Recurrencia BNPL M36', p.REC[35].toFixed(3) + 'x / mes', 'extrapolación logarítmica conservadora'],
+    ['PL penetración M12', (plpen(p,12)*100).toFixed(2) + '%', '% de orig. BNPL que tomaron PL (acum.)'],
+    ['PL penetración M24', (plpen(p,24)*100).toFixed(2) + '%', S.country==='MLM' ? 'observado BQ MLM' : 'observado BQ MLB'],
+    ['Duración prom. BNPL', p.BNPL_DURATION + ' meses', 'supuesto para cartera estimada'],
+    ['Duración prom. PL',   p.PL_DURATION   + ' meses', 'supuesto para cartera estimada'],
+    ['Ticket BNPL M0/M12/M35', '$' + p.BNPL_TICKET[0].toFixed(2) + ' / $' + p.BNPL_TICKET[12].toFixed(2) + ' / $' + p.BNPL_TICKET[35].toFixed(2), 'evolución empírica BQ por edad de cohorte'],
+    ['Ticket PL M6/M12/M24', '$' + p.PL_TICKET[6].toFixed(2) + ' / $' + p.PL_TICKET[12].toFixed(2) + ' / $' + p.PL_TICKET[24].toFixed(2), 'empírico BQ; crece con madurez del usuario PL']
+  ];
+  var html = '';
+  items.forEach(function(it) {
+    html += '<div class="assump-item">';
+    html += '<div class="assump-key">' + it[0] + '</div>';
+    html += '<div class="assump-val">' + it[1] + '</div>';
+    if (it[2]) html += '<div class="assump-note">' + it[2] + '</div>';
+    html += '</div>';
+  });
+  document.getElementById('assumpGrid').innerHTML = html;
+}
+
+// ═══════════════════════════════════════════════
+// CONTROLS
+// ═══════════════════════════════════════════════
+function setNCU(v) {
+  S.ncu = Math.max(0, Math.min(parseInt(v)||0, 5000000));
+  document.getElementById('ncuDisplay').innerHTML = fmtN(S.ncu) + ' <span>NCUs</span>';
+  document.getElementById('ncuSlider').value = Math.min(S.ncu, 500000);
+  document.getElementById('ncuInput').value  = S.ncu;
+  update();
+}
+
+document.getElementById('ncuSlider').addEventListener('input', function() { setNCU(this.value); });
+document.getElementById('ncuInput').addEventListener('input',  function() { setNCU(this.value); });
+
+function setCountry(c) {
+  S.country = c;
+  document.getElementById('btnMLB').classList.toggle('active', c==='MLB');
+  document.getElementById('btnMLM').classList.toggle('active', c==='MLM');
+  update();
+}
+
+function setCohortType(t) {
+  S.cohortType = t;
+  document.getElementById('btnOnetime').classList.toggle('active', t==='onetime');
+  document.getElementById('btnMonthly').classList.toggle('active', t==='monthly');
+  var explain = document.getElementById('typeExplain');
+  explain.innerHTML = t === 'onetime'
+    ? '<strong>Cohort único:</strong> todos los NCU entran en el mes 1 (impacto de campaña, mejora puntual de adoption rate).'
+    : '<strong>Inc. mensual:</strong> NCU usuarios adicionales se suman cada mes (ej: mejora permanente de adopción que genera X NCUs/mes extra).';
+  update();
+}
+
+function togglePL() {
+  S.includePL = !S.includePL;
+  var sw = document.getElementById('switchPL');
+  sw.classList.toggle('on', S.includePL);
+  update();
+}
+
+function toggleAssump() {
+  S.assumpOpen = !S.assumpOpen;
+  document.getElementById('assumpContent').style.display = S.assumpOpen ? 'block' : 'none';
+  document.getElementById('assumpArrow').textContent = S.assumpOpen ? '▼' : '▶';
+}
+
+// ═══════════════════════════════════════════════
+// GRID STATE
+// ═══════════════════════════════════════════════
+var GRID_KEY = 'od-impact-calc-v1';
+var gridReady = false;
+
+function gridSave() {
+  if (!gridReady) return;
+  try {
+    window.GRID.state.set(GRID_KEY, {
+      ncu: S.ncu,
+      country: S.country,
+      includePL: S.includePL,
+      cohortType: S.cohortType,
+      ts: Date.now()
+    });
+  } catch(e) {}
+}
+
+function gridLoad() {
+  if (!window.GRID || !window.GRID.state) return;
+  try {
+    var saved = window.GRID.state.get(GRID_KEY);
+    if (!saved) return;
+    if (saved.ncu)       S.ncu = saved.ncu;
+    if (saved.country)   S.country = saved.country;
+    if (saved.includePL !== undefined) S.includePL = saved.includePL;
+    if (saved.cohortType) S.cohortType = saved.cohortType;
+    // sync UI
+    setNCU(S.ncu);
+    setCountry(S.country);
+    setCohortType(S.cohortType);
+    document.getElementById('switchPL').classList.toggle('on', S.includePL);
+    update();
+  } catch(e) {}
+}
+
+function initGrid() {
+  var el = document.getElementById('gridIndicator');
+  if (window.GRID && window.GRID.state) {
+    gridReady = true;
+    el.textContent = '● GR';
+    el.classList.add('ok');
+    gridLoad();
+  } else {
+    setTimeout(function() {
+      if (window.GRID && window.GRID.state) {
+        gridReady = true;
+        el.textContent = '● GR';
+        el.classList.add('ok');
+        gridLoad();
+      }
+    }, 2500);
+  }
+}
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+window.addEventListener('load', function() {
+  initGrid();
+  update();
+});
+</script>
+</body>
+</html>

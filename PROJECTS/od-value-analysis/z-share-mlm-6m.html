@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Z Share BNPL MLM — Últimos 6 meses</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #fafafa; --card: #ffffff;
+    --text: #1a1a1a; --text-sec: #6b7280;
+    --border: #e5e7eb; --z: #1f8923;
+  }
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 32px; }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 20px; font-weight: 700; margin: 0 0 4px; }
+  .sub { color: var(--text-sec); font-size: 13px; margin-bottom: 24px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+  .chart-box { height: 380px; position: relative; }
+  table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 13px; }
+  th, td { padding: 8px 12px; text-align: right; border-bottom: 1px solid var(--border); }
+  th:first-child, td:first-child { text-align: left; }
+  th { background: #f9fafb; font-weight: 600; color: var(--text-sec); }
+  .pct { color: var(--z); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Share de Z — BNPL OD MLM</h1>
+  <div class="sub">Últimos 6 meses · Productos Mar Abierto: MA_CON_MLM + MICRO_MA_CON_MLM</div>
+
+  <div class="card">
+    <div class="chart-box"><canvas id="chart"></canvas></div>
+    <table>
+      <thead>
+        <tr><th>Mes</th><th>CHA</th><th>Z</th><th>Sin Clas</th><th>Total</th><th>Z / OD-clas</th><th>Z / Total</th></tr>
+      </thead>
+      <tbody id="tbl"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const data = [
+  { mes: 'Oct-25', cha: 13123, z: 82128,  sc: 2825052 },
+  { mes: 'Nov-25', cha: 22949, z: 148769, sc: 3039875 },
+  { mes: 'Dic-25', cha: 28672, z: 187696, sc: 2699229 },
+  { mes: 'Ene-26', cha: 34943, z: 226224, sc: 2454232 },
+  { mes: 'Feb-26', cha: 44740, z: 283895, sc: 2359600 },
+  { mes: 'Mar-26', cha: 65672, z: 414676, sc: 2527903 },
+];
+
+const labels = data.map(d => d.mes);
+const zOdClas = data.map(d => +(d.z / (d.cha + d.z) * 100).toFixed(1));
+const zTotal  = data.map(d => +(d.z / (d.cha + d.z + d.sc) * 100).toFixed(1));
+
+new Chart(document.getElementById('chart'), {
+  type: 'line',
+  data: {
+    labels,
+    datasets: [
+      { label: 'Z / OD-clasificados (CHA+Z)', data: zOdClas, borderColor: '#1f8923', backgroundColor: 'rgba(31,137,35,0.12)', borderWidth: 3, fill: false, tension: 0.25, pointRadius: 5, pointBackgroundColor: '#1f8923' },
+      { label: 'Z / Total (incl. Sin Clasif)', data: zTotal,  borderColor: '#9ca3af', backgroundColor: 'rgba(156,163,175,0.1)',  borderWidth: 2, borderDash: [6,4], fill: false, tension: 0.25, pointRadius: 4, pointBackgroundColor: '#9ca3af' }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: {
+      y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' }, grid: { color: '#f0f0f0' } },
+      x: { grid: { display: false } }
+    },
+    plugins: {
+      legend: { position: 'bottom', labels: { boxWidth: 14, font: { size: 12 } } },
+      tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y + '%' } }
+    }
+  }
+});
+
+const fmt = n => n.toLocaleString('es-MX');
+document.getElementById('tbl').innerHTML = data.map((d,i) => {
+  const total = d.cha + d.z + d.sc;
+  return `<tr>
+    <td>${d.mes}</td>
+    <td>${fmt(d.cha)}</td>
+    <td>${fmt(d.z)}</td>
+    <td>${fmt(d.sc)}</td>
+    <td>${fmt(total)}</td>
+    <td class="pct">${zOdClas[i]}%</td>
+    <td class="pct">${zTotal[i]}%</td>
+  </tr>`;
+}).join('');
+</script>
+</body>
+</html>

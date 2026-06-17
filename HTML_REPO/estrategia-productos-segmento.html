@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estrategia de Productos por Segmento de Usuario</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand-yellow: #ffe600;
+    --brand-blue:   #434ce4;
+    --text-primary:   #282834;
+    --text-secondary: #646587;
+    --text-disabled:  #9c9ebf;
+    --text-inverse:   #ffffff;
+    --bg-primary:   #ffffff;
+    --bg-secondary: #f4f5f9;
+    --border-primary: #d0d4e6;
+    --positive-loud: #1f8923; --positive-quiet: #defade;
+    --negative-loud: #9e0015; --negative-quiet: #ffe5e9;
+    --neutral-loud: #646587; --neutral-quiet: #e7e9f3;
+    --info-loud: #434ce4; --info-quiet: #e9f1ff;
+    --caution-loud: #d74009; --caution-quiet: #ffedc7;
+    --shadow-low: 0 2px 4px 0 rgba(40,40,52,0.1);
+    --shadow-high: 0 8px 12px 0 rgba(40,40,52,0.12);
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --r-8: 8px; --r-12: 12px; --r-16: 16px; --r-20: 20px; --r-full: 9999px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+
+  /* ── Navbar ── */
+  nav {
+    background: var(--brand-yellow);
+    height: 56px;
+    display: flex;
+    align-items: center;
+    padding: 0 32px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(40,40,52,0.12);
+  }
+  nav img { height: 28px; }
+
+  /* ── Page ── */
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 32px 64px;
+  }
+
+  /* ── Header ── */
+  .page-header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .page-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  .page-header p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+
+  /* ── Product legend ── */
+  .legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+  }
+  .legend-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-right: 4px;
+  }
+  .product-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: var(--r-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1.5px solid;
+  }
+  .pill-1 { background: #ede9ff; color: #4a00b5; border-color: #c4b4ff; }
+  .pill-2 { background: #e9f1ff; color: #1c3dc8; border-color: #b0c9ff; }
+  .pill-3 { background: #e0f7e9; color: #145a1e; border-color: #95dba8; }
+  .pill-4 { background: #fff0e6; color: #8a3000; border-color: #ffb580; }
+  .hierarchy-arrow {
+    color: var(--text-disabled);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-1 { background: #7c4dff; }
+  .dot-2 { background: #3483fa; }
+  .dot-3 { background: #00a650; }
+  .dot-4 { background: #ff7733; }
+
+  /* ── Matrix Table ── */
+  .table-wrap {
+    background: var(--bg-primary);
+    border-radius: var(--r-20);
+    overflow: hidden;
+    box-shadow: var(--shadow-high);
+    border: 1.5px solid var(--border-primary);
+    margin-bottom: 36px;
+  }
+
+  .matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  /* ── Column group headers (user segments) ── */
+  .matrix-table thead tr.row-users th {
+    padding: 16px 12px 12px;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border-primary);
+    vertical-align: middle;
+  }
+  .matrix-table thead tr.row-users th.th-product {
+    background: var(--bg-secondary);
+    border-right: 2px solid var(--border-primary);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-secondary);
+    width: 200px;
+    min-width: 160px;
+  }
+  .matrix-table thead tr.row-users th.th-user {
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border-primary);
+  }
+  .matrix-table thead tr.row-users th.th-user:last-child {
+    border-right: none;
+  }
+  .user-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .user-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    margin-bottom: 2px;
+  }
+  .icon-unid { background: var(--neutral-quiet); }
+  .icon-z    { background: #fff7cc; }
+  .icon-cha  { background: var(--positive-quiet); }
+  .user-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .user-desc {
+    font-size: 0.68rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  /* ── Sub-headers (Actual / Futuro) ── */
+  .matrix-table thead tr.row-states th {
+    padding: 8px 10px;
+    text-align: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: 2px solid var(--border-primary);
+  }
+  .matrix-table thead tr.row-states th.th-product-sub {
+    background: var(--bg-secondary);
+    border-right: 2px solid var(--border-primary);
+    color: var(--text-disabled);
+  }
+  .matrix-table thead tr.row-states th.state-actual {
+    background: var(--neutral-quiet);
+    color: var(--text-secondary);
+    border-right: 1px dashed var(--border-primary);
+  }
+  .matrix-table thead tr.row-states th.state-futuro {
+    background: var(--info-loud);
+    color: #fff;
+    border-right: 1px solid var(--border-primary);
+  }
+  .matrix-table thead tr.row-states th.state-futuro:last-child {
+    border-right: none;
+  }
+
+  /* ── Product rows ── */
+  .matrix-table tbody tr {
+    border-bottom: 1px solid var(--bg-secondary);
+  }
+  .matrix-table tbody tr:last-child {
+    border-bottom: none;
+  }
+  .matrix-table tbody tr:hover td {
+    filter: brightness(0.97);
+  }
+
+  /* Product name cell */
+  td.product-cell {
+    padding: 16px 20px;
+    background: var(--bg-secondary);
+    border-right: 2px solid var(--border-primary);
+    vertical-align: middle;
+  }
+  .product-cell-inner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .product-cell-inner .dot {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+  }
+  .product-cell-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+
+  /* Status cells */
+  td.status-cell {
+    padding: 14px 10px;
+    text-align: center;
+    vertical-align: middle;
+    border-right: 1px solid #eef0f8;
+  }
+  td.status-cell:last-child {
+    border-right: none;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: var(--r-full);
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .status-pill.enabled {
+    background: var(--positive-quiet);
+    color: var(--positive-loud);
+  }
+  .status-pill.disabled {
+    background: var(--bg-secondary);
+    color: var(--text-disabled);
+  }
+  .status-pill.new-product {
+    background: var(--info-quiet);
+    color: var(--info-loud);
+    border: 1.5px solid #b0c9ff;
+    position: relative;
+  }
+  .new-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--info-loud);
+    flex-shrink: 0;
+  }
+  .new-badge-inline {
+    font-size: 0.55rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: var(--info-loud);
+    color: #fff;
+    padding: 1px 5px;
+    border-radius: var(--r-full);
+    margin-left: 2px;
+  }
+
+  /* Separator between user groups */
+  td.group-sep {
+    border-right: 2px solid var(--border-primary) !important;
+  }
+  th.group-sep-h {
+    border-right: 2px solid var(--border-primary) !important;
+  }
+
+  /* ── Summary bar ── */
+  .summary-bar {
+    background: var(--bg-primary);
+    border: 1.5px solid var(--border-primary);
+    border-radius: var(--r-20);
+    padding: 24px 32px;
+    box-shadow: var(--shadow-low);
+    display: flex;
+    gap: 32px;
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+  .summary-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+  .summary-item {
+    flex: 1;
+    min-width: 180px;
+    padding-left: 16px;
+    border-left: 3px solid var(--border-primary);
+  }
+  .summary-item:first-child { border-left: none; padding-left: 0; }
+  .summary-item.highlight { border-left-color: var(--info-loud); }
+  .summary-item .change-count {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--info-loud);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .summary-item .change-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+  .summary-item .change-label strong { color: var(--text-primary); }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-primary);
+    font-size: 0.72rem;
+    color: var(--text-disabled);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  footer img { height: 18px; opacity: 0.5; }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <img src="data:image/png;base64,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" alt="MercadoPago">
+</nav>
+
+<!-- Page -->
+<main class="page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <h1>Estrategia de Productos por Segmento de Usuario</h1>
+    <p>Expansi&oacute;n de acceso: Estado Actual vs Futuro</p>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <span class="legend-label">Jerarqu&iacute;a de productos:</span>
+    <span class="product-pill pill-1"><span class="dot dot-1"></span>TC Full</span>
+    <span class="hierarchy-arrow">›</span>
+    <span class="product-pill pill-2"><span class="dot dot-2"></span>TC Full + OPF</span>
+    <span class="hierarchy-arrow">›</span>
+    <span class="product-pill pill-3"><span class="dot dot-3"></span>MTC + OPF</span>
+    <span class="hierarchy-arrow">›</span>
+    <span class="product-pill pill-4"><span class="dot dot-4"></span>MTC</span>
+  </div>
+
+  <!-- Matrix Table -->
+  <div class="table-wrap">
+    <table class="matrix-table">
+      <thead>
+        <!-- Row 1: user segment headers -->
+        <tr class="row-users">
+          <th class="th-product">Producto</th>
+
+          <!-- Unidentified -->
+          <th class="th-user" colspan="2">
+            <div class="user-header">
+              <div class="user-icon icon-unid">❓</div>
+              <div class="user-name">Unidentified</div>
+              <div class="user-desc">Sin historial conocido</div>
+            </div>
+          </th>
+
+          <!-- Segmento Z -->
+          <th class="th-user" colspan="2">
+            <div class="user-header">
+              <div class="user-icon icon-z">⭐</div>
+              <div class="user-name">Segmento Z</div>
+              <div class="user-desc">Poco conocido — info limitada</div>
+            </div>
+          </th>
+
+          <!-- CHA -->
+          <th class="th-user" colspan="2" style="border-right:none">
+            <div class="user-header">
+              <div class="user-icon icon-cha">✅</div>
+              <div class="user-name">CHA</div>
+              <div class="user-desc">Conocido — historial completo</div>
+            </div>
+          </th>
+        </tr>
+
+        <!-- Row 2: Actual / Futuro sub-headers -->
+        <tr class="row-states">
+          <th class="th-product-sub">Estado</th>
+
+          <th class="state-actual">Hoy</th>
+          <th class="state-futuro group-sep-h">Objetivo</th>
+
+          <th class="state-actual">Hoy</th>
+          <th class="state-futuro group-sep-h">Objetivo</th>
+
+          <th class="state-actual">Hoy</th>
+          <th class="state-futuro" style="border-right:none">Objetivo</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <!-- TC Full -->
+        <tr>
+          <td class="product-cell">
+            <div class="product-cell-inner">
+              <span class="dot dot-1"></span>
+              <span class="product-cell-name">TC Full</span>
+            </div>
+          </td>
+          <!-- Unidentified -->
+          <td class="status-cell"><span class="status-pill enabled">✓ Habilitado</span></td>
+          <td class="status-cell group-sep"><span class="status-pill enabled">✓ Habilitado</span></td>
+          <!-- Seg Z -->
+          <td class="status-cell"><span class="status-pill enabled">✓ Habilitado</span></td>
+          <td class="status-cell group-sep"><span class="status-pill enabled">✓ Habilitado</span></td>
+          <!-- CHA -->
+          <td class="status-cell"><span class="status-pill enabled">✓ Habilitado</span></td>
+          <td class="status-cell"><span class="status-pill enabled">✓ Habilitado</span></td>
+        </tr>
+
+        <!-- TC Full con OPF -->
+        <tr>
+          <td class="product-cell">
+            <div class="product-cell-inner">
+              <span class="dot dot-2"></span>
+              <span class="product-cell-name">TC Full con OPF</span>
+            </div>
+          </td>
+          <!-- Unidentified -->
+          <td class="status-cell"><span class="status-pill disabled">✗ No disponible</span></td>
+          <td class="status-cell group-sep"><span class="status-pill new-product"><span class="new-dot"></span>✓ Habilitado<span class="new-badge-inline">Nuevo</span></span></td>
+          <!-- Seg Z -->
+          <td class="status-cell"><span class="status-pill enabled">✓ Habilitado</span></td>
+          <td class="status-cell group-sep"><span class="status-pill enabled">✓ Habilitado</span></td>
+          <!-- CHA -->
+          <td class="status-cell"><span class="status-pill enabled">✓ Habilitado</span></td>
+          <td class="status-cell"><span class="status-pill enabled">✓ Habilitado</span></td>
+        </tr>
+
+        <!-- MTC con OPF -->
+        <tr>
+          <td class="product-cell">
+            <div class="product-cell-inner">
+              <span class="dot dot-3"></span>
+              <span class="product-cell-name">MTC con OPF</span>
+            </div>
+          </td>
+          <!-- Unidentified -->
+          <td class="status-cell"><span class="status-pill disabled">✗ No disponible</span></td>
+          <td class="status-cell group-sep"><span class="status-pill new-product"><span class="new-dot"></span>✓ Habilitado<span class="new-badge-inline">Nuevo</span></span></td>
+          <!-- Seg Z -->
+          <td class="status-cell"><span class="status-pill enabled">✓ Habilitado</span></td>
+          <td class="status-cell group-sep"><span class="status-pill enabled">✓ Habilitado</span></td>
+          <!-- CHA -->
+          <td class="status-cell"><span class="status-pill enabled">✓ Habilitado</span></td>
+          <td class="status-cell"><span class="status-pill enabled">✓ Habilitado</span></td>
+        </tr>
+
+        <!-- MTC -->
+        <tr>
+          <td class="product-cell">
+            <div class="product-cell-inner">
+              <span class="dot dot-4"></span>
+              <span class="product-cell-name">MTC</span>
+            </div>
+          </td>
+          <!-- Unidentified -->
+          <td class="status-cell"><span class="status-pill disabled">✗ No disponible</span></td>
+          <td class="status-cell group-sep"><span class="status-pill new-product"><span class="new-dot"></span>✓ Habilitado<span class="new-badge-inline">Nuevo</span></span></td>
+          <!-- Seg Z -->
+          <td class="status-cell"><span class="status-pill disabled">✗ No disponible</span></td>
+          <td class="status-cell group-sep"><span class="status-pill new-product"><span class="new-dot"></span>✓ Habilitado<span class="new-badge-inline">Nuevo</span></span></td>
+          <!-- CHA -->
+          <td class="status-cell"><span class="status-pill enabled">✓ Habilitado</span></td>
+          <td class="status-cell"><span class="status-pill enabled">✓ Habilitado</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Summary bar -->
+  <div class="summary-bar">
+    <div class="summary-item">
+      <div class="summary-title">Impacto del cambio</div>
+      <div style="font-size:0.85rem;color:var(--text-secondary);line-height:1.6">
+        La expansi&oacute;n democratiza el acceso al portfolio completo, permitiendo que segmentos con menos informaci&oacute;n accedan a m&aacute;s productos.
+      </div>
+    </div>
+    <div class="summary-item highlight">
+      <div class="summary-title">Unidentified</div>
+      <div class="change-count">+3</div>
+      <div class="change-label">productos nuevos<br><strong>TC Full + OPF · MTC + OPF · MTC</strong></div>
+    </div>
+    <div class="summary-item highlight">
+      <div class="summary-title">Segmento Z</div>
+      <div class="change-count">+1</div>
+      <div class="change-label">producto nuevo<br><strong>MTC</strong> &mdash; equiparado a CHA actual</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-title">CHA</div>
+      <div class="change-count" style="color:var(--neutral-loud)">= 0</div>
+      <div class="change-label">sin modificaciones<br><strong>Mantiene acceso completo</strong></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Footer -->
+<footer>
+  <img src="data:image/png;base64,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" alt="MercadoPago">
+  <span>Generado con html-builder &middot; 2026-04-07</span>
+</footer>
+
+</body>
+</html>

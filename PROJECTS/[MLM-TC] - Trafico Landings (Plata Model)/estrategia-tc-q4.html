@@ -1,0 +1,821 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TC México — Open Data</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@900&display=swap');
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Inter','Helvetica Neue',Arial,sans-serif; background:#111; overflow:hidden; width:100vw; height:100vh; user-select:none; }
+.deck { width:100%; height:100%; position:relative; }
+.slide { position:absolute; inset:0; padding:36px 54px; display:none; flex-direction:column; overflow:hidden; }
+.slide.active { display:flex; }
+.dark { background:#1F1F1F; color:#fff; }
+.gold { background:#FFD700; color:#1F1F1F; }
+
+/* NAV */
+.nav-dots { position:fixed; right:18px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:8px; z-index:300; }
+.dot { width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,0.2); cursor:pointer; transition:all .2s; }
+.dot.active { background:#FFD700; transform:scale(1.5); }
+.dot.ld { background:rgba(0,0,0,0.2); }
+.dot.ld.active { background:#1F1F1F; }
+.nav-btns { position:fixed; bottom:22px; right:22px; display:flex; gap:6px; z-index:300; }
+.nav-btn { width:36px; height:36px; border-radius:50%; border:1px solid rgba(255,255,255,0.14); background:rgba(0,0,0,0.25); color:#fff; cursor:pointer; font-size:18px; display:flex; align-items:center; justify-content:center; transition:background .2s; }
+.nav-btn:hover { background:rgba(255,255,255,0.2); }
+.slide-num { position:fixed; bottom:30px; left:54px; color:rgba(255,255,255,0.22); font-size:11px; letter-spacing:2px; z-index:300; font-weight:600; }
+
+/* COVER */
+.wave  { position:absolute; right:-100px; bottom:-100px; width:660px; height:560px; background:linear-gradient(135deg,#FFD700,#FFB800,#FF9500); border-radius:58% 42% 48% 52%/42% 58% 42% 58%; opacity:.92; z-index:0; pointer-events:none; }
+.wave2 { position:absolute; right:-50px; bottom:-50px; width:480px; height:400px; background:rgba(255,215,0,.14); border-radius:42% 58% 58% 42%/58% 42% 58% 42%; z-index:0; pointer-events:none; }
+.deco  { position:absolute; border-radius:50%; pointer-events:none; }
+.mp-row { display:flex; align-items:center; gap:10px; }
+.mp-lbl { font-size:15px; font-weight:700; color:rgba(255,255,255,.82); }
+.mp-lbl-d { font-size:13px; font-weight:700; color:#1F1F1F; }
+
+/* ====== S1: LOGO TILES ====== */
+.mosaic { display:flex; flex-wrap:wrap; gap:10px; align-items:center; align-content:center; justify-content:center; }
+.tile { width:100px; height:90px; border-radius:18px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; color:#fff; flex-shrink:0; overflow:hidden; }
+.tile-lbl { font-size:10px; font-weight:700; color:rgba(255,255,255,.65); letter-spacing:.5px; }
+.tm { font-size:17px; font-weight:900; line-height:1; letter-spacing:.5px; text-align:center; }
+.ts { font-size:9px; font-weight:700; letter-spacing:1px; text-transform:uppercase; opacity:.5; }
+.t-bbva   { background:linear-gradient(145deg,#003899,#0052CC); }
+.t-citi   { background:linear-gradient(145deg,#003D6E,#0057A8); }
+.t-san    { background:linear-gradient(145deg,#B80000,#E00000); }
+.t-hsbc   { background:linear-gradient(145deg,#990011,#CC0011); }
+.t-ban    { background:linear-gradient(145deg,#8B0018,#B01525); }
+.t-nu     { background:linear-gradient(145deg,#5B05B5,#8A1CF7); }
+.t-rev    { background:linear-gradient(145deg,#050505,#1A1A1A); border:1px solid rgba(255,255,255,.1); }
+.t-klar   { background:linear-gradient(145deg,#3B0764,#6B21A8); }
+.t-fond   { background:linear-gradient(145deg,#1A1640,#2E2A7A); }
+.t-stori  { background:linear-gradient(145deg,#5B0570,#8B21A8); }
+.t-rappi  { background:linear-gradient(145deg,#C02800,#EF4400); }
+.t-kueski { background:linear-gradient(145deg,#003B8C,#005BC4); }
+.t-clip   { background:linear-gradient(145deg,#047857,#059669); }
+.t-con    { background:linear-gradient(145deg,#0E3A7C,#1565C0); }
+
+/* Plata — featured below the mosaic */
+.plata-hero-wrap {
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:10px;
+  padding-top:12px; border-top:1px solid rgba(255,255,255,.1);
+  flex:0 0 auto; margin-top:0;
+}
+.plata-hero {
+  width:520px; height:160px; border-radius:36px;
+  background:linear-gradient(145deg,#060606,#141414,#1C1C1C);
+  border:2.5px solid #A8A8A8;
+  box-shadow:0 0 0 8px rgba(180,180,180,.07), 0 0 56px rgba(180,180,180,.2);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+}
+.plata-mark {
+  font-size:40px; font-weight:900; letter-spacing:5px;
+  background:linear-gradient(180deg,#F0F0F0 0%,#888 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  line-height:1;
+}
+.plata-sub { font-size:10px; font-weight:700; letter-spacing:2px; color:rgba(160,160,160,.5); text-transform:uppercase; }
+.slide-foot { font-size:18px; font-weight:800; color:rgba(255,255,255,.85); }
+.foot-accent { color:#FFD700; }
+
+/* ====== S2: MODELO CARDS ====== */
+.model3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; flex:0 0 auto; max-height:68%; }
+.mcard {
+  background:#282828; border-radius:14px;
+  padding:18px 20px; border-top:4px solid #FFD700;
+  display:flex; flex-direction:column; justify-content:space-between;
+}
+.mc-title { font-size:24px; font-weight:900; color:#FFD700; line-height:1.15; }
+.mc-body  { font-size:15px; color:rgba(255,255,255,.7); line-height:1.55; }
+.mc-stat  {
+  padding-top:12px; border-top:1px solid rgba(255,255,255,.08);
+  display:flex; flex-direction:column; gap:2px;
+}
+.mc-num  { font-size:56px; font-weight:900; color:#fff; line-height:1; letter-spacing:-2px; }
+.mc-lbl  { font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:rgba(255,255,255,.3); }
+
+/* ====== S3: STATS 3×2 ====== */
+.stat6 { display:grid; grid-template-columns:1fr 1fr 1fr; grid-template-rows:1fr 1fr; gap:14px; flex:1; }
+.sbox { background:#282828; border-radius:14px; padding:22px 20px; border-top:4px solid #FFD700; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+.sbox-warn { border-top-color:#EF4444; }
+.snum { font-size:72px; font-weight:900; color:#FFD700; line-height:1; letter-spacing:-3px; flex-shrink:0; }
+.snum-sm { font-size:62px; letter-spacing:-2px; }
+.stit { font-size:17px; font-weight:800; color:#FFD700; text-transform:uppercase; letter-spacing:.3px; margin:8px 0 6px; line-height:1.2; }
+.sdesc { font-size:16px; color:rgba(255,255,255,.58); line-height:1.4; }
+.sdesc strong { color:rgba(255,255,255,.85); }
+
+/* ====== S4: GAPS ====== */
+.lbl   { font-size:11px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:#FFD700; margin-bottom:10px; display:block; }
+.lbl-g { color:rgba(255,255,255,.4); }
+.sh    { font-size:38px; font-weight:900; letter-spacing:-.3px; line-height:1.1; margin-bottom:16px; }
+.pipe  { margin:0 12px; font-weight:300; color:rgba(255,255,255,.18); }
+.ins   { font-weight:400; opacity:.45; font-size:24px; }
+.gap-list { display:flex; flex-direction:column; justify-content:space-between; flex:1; max-width:820px; width:100%; margin:0 auto; }
+.gap-row { display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.07); }
+.gap-row:last-child { border-bottom:none; }
+.gap-name { font-size:20px; font-weight:800; color:#fff; }
+.gap-sub  { font-size:13px; color:rgba(255,255,255,.4); margin-top:3px; }
+.gbadge   { display:inline-flex; align-items:center; gap:6px; padding:9px 22px; border-radius:20px; font-size:16px; font-weight:700; white-space:nowrap; flex-shrink:0; background:#2A2A2A; color:#fff; border:1px solid rgba(255,255,255,.15); }
+.gb-live    { border-color:rgba(110,231,183,.4); color:#6EE7B7; }
+.gb-ongoing { border-color:rgba(255,215,0,.3); color:rgba(255,215,0,.85); }
+.gb-qa      { }
+.gb-q3      { }
+.gb-q4      { }
+.gb-eval    { }
+
+/* ====== S5: HUB & SPOKE ====== */
+.hub-wrap {
+  flex:1; position:relative;
+  display:flex; align-items:center; justify-content:center;
+}
+.hub-svg {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible;
+}
+/* Center circle */
+.hub-center {
+  position:absolute; left:50%; top:50%;
+  transform:translate(-50%,-50%);
+  width:200px; height:200px; border-radius:50%;
+  background:#FFD700;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; gap:6px; z-index:2;
+  box-shadow:0 0 0 10px rgba(255,215,0,.12), 0 0 56px rgba(255,215,0,.22);
+}
+.hub-center-title { font-size:22px; font-weight:900; color:#1F1F1F; line-height:1.15; }
+.hub-center-sub   { font-size:13px; font-weight:700; color:rgba(0,0,0,.45); text-transform:uppercase; letter-spacing:1px; }
+/* Satellite circles */
+.sat {
+  position:absolute;
+  width:168px; height:168px; border-radius:50%;
+  background:#282828; border:2px solid rgba(255,255,255,.14);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; gap:5px; z-index:2; padding:14px;
+}
+.sat-top    { left:50%; top:50%; transform:translate(-50%,-50%) translateY(-250px); }
+.sat-left   { left:50%; top:50%; transform:translate(-50%,-50%) translateX(-430px); }
+.sat-right  { left:50%; top:50%; transform:translate(-50%,-50%) translateX(+430px); }
+.sat-bottom { left:50%; top:50%; transform:translate(-50%,-50%) translateY(+250px); }
+.sat-title  { font-size:20px; font-weight:900; color:#FFD700; line-height:1.1; }
+.sat-sub    { font-size:14px; color:rgba(255,255,255,.6); line-height:1.35; }
+.hub-foot { padding-top:14px; border-top:1px solid rgba(255,215,0,.25); font-size:17px; font-weight:800; color:#FFD700; }
+
+/* CLOSING */
+.cl-title { font-size:72px; font-weight:900; line-height:1.0; letter-spacing:-2px; color:#1F1F1F; margin-bottom:20px; }
+.cl-fade  { color:rgba(0,0,0,.28); }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- ===== S0: COVER ===== -->
+<section class="slide dark active" id="s0">
+  <div class="wave"></div><div class="wave2"></div>
+  <div class="deco" style="width:300px;height:300px;top:-100px;left:-80px;border:1px solid rgba(255,255,255,0.04)"></div>
+  <div style="position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;flex:1">
+    <div style="font-size:11px;font-weight:700;letter-spacing:3px;color:#FFD700;text-transform:uppercase;margin-bottom:18px">MX · Tarjeta de Crédito · Open Data</div>
+    <h1 style="font-size:68px;font-weight:900;line-height:1.0;letter-spacing:-2px;max-width:52%">TC México<br>Open Data</h1>
+    <p style="font-size:16px;color:rgba(255,255,255,.48);margin-top:16px;max-width:44%;line-height:1.5">Landings públicas de evaluación crediticia · TC/BNPL</p>
+  </div>
+  <div style="position:relative;z-index:2">
+    <div class="mp-row">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAPeElEQVR4nO2aB1xUV/bHf/fNADPMUIaOCojSBkRQsCSouLEbSyysxo0mJpYVsW1izKorMdFkd7PJWhCNboym2GKJa0nsElssSBEVEGSkDr3MMDNMeff/eQ9FUdShuMnn8+f7+cC8zyvnnXvevefce84F2mmnnXbaaaeddtr5/wl5UYJDQhbYa2EKYkCDCCFyUHiAUDeAuFNABlBCQOy5eyloFUAoKK0gBEpQogRBHqX0Ngty0yjUp91N3Fz9uzaAv/9iG4FYN4yCDgQwAKBBIAyjt7eH3tkJBpk9jBIJjLa2YC0twQqFoBYW9UoYDGCMRjB6PYQ1NRDW1sKiqhqWJaWwrKoGqIkFyE2AJrAEZwV19NitW/Hq39wAnfouEkt1hihQTCKEDmKtxFa13l7QeHlC6+kJnZsrqFDYOgWNRoiUxRDn5cH6Xi6sFfcg0Gh1IPQUCN2tsrLam//rv7Utlo8W4Bs8p4uAESwEoVNZsbV9TXA3qAL8ofH2AmUEeJEQluWNIE3PgF1aGphaTSUovmEp1mamxuU0Wx6agTx0vi+oaTkFpmg7ewkre/eCKiAAVPhiG/00iMkEm/QMyK5cgzhHYSCEfs8ImFU3E9dnmy0DZhAWNstaY7R4HwQf1HbtalUWOYDv5r8nxHn5cEr4BZLMLANAN1Kd9fKMjM9UrTaAPDimP2XwrcHRwat08CuoCQpsE4UFOh3v5LhfYmJhshZD7+gAo1TaKrmSuzlw/flnWBWXKEyUvJGZEnehpQYg8pC5sSDM8oqXegtKBg9qE4dml5wC++vJEBcWAUIBBFJrEAIYq1QAy/IGqO3aBapAOdR+vqAM0/z3mExwPnMWDucuGAF8lJ4ct4qPtk3diybw8ZlnZSGhWwX2NlO6+HZAfo4SNQEBKPSXQ+PpAV7jZiLJykaHg4cglogwbExfTB/SHf7eLmCYelkmE4vCogpcTS/CvjM3kXIuBXUMg6rwMFSGhcEksTb7XVwYtUtOha2yELZ5+airqNqrtVdPvZewXfdcA3hFvikSV0kP2XT1HLxu4zwESxicOpuCwz8l4uKv6SBSCSr9/KHy8oDWwxMGe7umlVCp+O5oVVoGy7JS2NzJxqiZo/D3Ga80NPpZGAwm7PjpOrZ8l4Dyu/m8z+F6hM7dDXonZ37IcL2D0RsgVKtgVVIKK6USttnZEOUVws5VhjeiIuAfGYbF722GTlFwzKAmY7Oy1tc93QBRUYKATJddDn6dJ363dQG8pfUTlQdUVqlx7EQSzl5Ix7WkbGhqamGykULTqRN07u58iOIaLs7Ng1VpKYiFEGApqK0U8etmY2A3D7SEzKwi7DiegvOX0lGiKIRRXR/2CWFAKcsfW8ts0LlrB0SG+2DQgCDIAzqB3O+pyZV6zJ61DjVZih9d7ZyiEhJWGps0gDxk7qcWzg4ffL1rGXo6Wj1TKUop7uYU49r1bJy7lo07OUpo9EY4u8rQI8gTQ/v64ci1HOzffwE7tsxD985OTzz/1eHr2H8iFRVFZXB2c8DcyREYHhHwXINUVKhQXaOFRlsHWxsxHGQ2kEierW9ieR3ejFoFtqLy49spG1Y8YQB5aMxgwpBjq3d9yLzm64DWsnHfZcRtOITd2xaim2fjxp9LysHC2B3Q5ikhtreBm4cL8u8WwlCrRefeQfj+n1Mhs5OgrfkqrRSfT/uYJSY65FZq3OmGC4GBsZby0JiMxTsu07Zg98lUGtj/A3rhZsET1z7ddobKwxfSviNX0n2HLlOj0cSfNxiM9Nt9F2i3iMU0ZGgsvZWlpC+CmVvPU3no3PSwsFkPx7c8dO6C8OEf0kp9vTKtIT2nmAb1W0KPXM5udF6t1tFx87+i8tAYOuev26lGU9fk87l5pfSlUR/TwIjF9OiFdNrWZKsNVD5wGQ0ImTuXazsXZAmlJCbqL5Nhb9H8mPs4V1MUoCyFsqAERcpK3FUUY9Pui4h4bRXuXLmJlSvfQPwn0yAWWzb5vEcnJxzb+S785F54d/5GrN1zEW1JF4kQI2ImcoeLeD/qHzLvD0JL4eljCZ+ho7j1c3pdnQHvfvIDEn6+BlZvaDjvH+aHL5ZPgndnF7PkmFgWi1fvxc/7zyFy8mDEvz+mwau3ljsqA8b8YTH3koGc8/v7xKU727yrcV0+I7OAJl7PovkF5S2Ws3lHApX3nE+HR2+h2jp9m+k3bMHX3DBYzVAgQksYrP/+HHLzStFWcGHJz7cDevboio4dWh5VZr4+AJs2zEF+SiYGTFkDZXnr8iBc+L2TVQRnZ1tuBPQj8pCYgprgbh0kWVn1CxQHOwT09MOrEQEY3i8Azk7cjb89OYoSTJ6zEVoji2/j/4wQX3ezny0vV2HvqVQcPXsTirS7MKhqYbS1g6CmOo8zgDZv6hSR2qcrrErKIFHkwPpuTn3mRaeDtJMrBg/pieiJfdGpFV+yLeBmopOjNyFPUYx//OMdjO7/9ElTobISG/dfwekzqajMzuMzkLqOHcC1s7ZrVwi1GnT6bqeWcGEpb8pkqP39GkugLERFSkizsmGbmgarsjI4+XfG25P6YerocAgErY8YLaFOb8CM97cj8XwaZr8bhQWvRzRcq62tw5c/XsH+w1dQkXEPJpGIX77Xco3u0hmslajhXmlGJjx27AIJCInRF40fa1EdGvLMF4sKi2CXegP2SckQ21hj/txXMbyvH5bF/QRFjhKBgZ74JGYERCJLZGUXQSaTwt1N1uoGK+6VwMXZDtbWD6e6LEux7F8/4uDO0xg06RXMGBOOz787h8QziWANJn7RVB0SArWfD6ig6chml5QC9wMHDdyav6S8f4RzyZDBZinEDQvZ5ctwPHcRAsrCu6ccvXr74eSldKhzlaB6A4xGI4hQCO+B4di8aCTc7B5avrnsO52G9fFH8MOmOU/4oy07f8Gaz/bxCyJtx47gPmJNcBBMYvFz5bocPwGHCxeLhRQotVbcczZXIa5blUVG8umFkOJcHNo0i4/PK94eiD6T/43xI3pi8bQBEDAMYg8kYdSseERHj0KushKvhnVGLx/XZhlgwivdUFCtxcg3vsDOjdHw8XZpFCEcZVIsX7oNFS/1AZecNRcuwwyQMm5lniIuKOTz8M1BqFLDx6dDw+SE+937+TR88NZAvvEcK8f1gMjJHuevZMIAAaLXHcM7n/6I5jJ/XC9Mnf0qJry1BtdSGid+xw/vCVFHV1hWVJotz6K6GuKCIs7RJTOU4hoohX1iYrOU0np64PL5ND7EcBQVV/Fj9XHOxU3H1sWjsHpSOC6vnYbrGYXYcyL1mbJVKm2TRnhn4Ti8NSceR8+kNZwvKatBXXkVtB07mK277Goi7+TB4rpQYMEcZE30c4dfr6CyT2+zk5LV3YNRdvM2Isd8BJmnO6oUhTh5cDlELny1q4FHp69cd/OTe+LA8WT8cUj3p8o+cj4d3xy4jANx78DK0qKREbjU2XvvbcE3L3eDzM4aF3+5gfLQUN7Tm5suk125Wq8bIzjEcDl0CiRzZSmX4yfNEnK/Zch//Y9QTJiAW95+MJpYpNzKe+5jFaXVuHVDgdc/2o/zN7hx+CSTR/RAaIg3hr0dB42mUQYLiyb2gaSjCy6U1mE3ZMiYNg3Fw4earbbziVNg6uq4emTS7eR1d+4Hc7qG+2+Xksr/mQ0hvOUr+vZBVY9QLFm1B0mpCv5SSkY+9PqGzFMDS2YNwbH9f0XU2L6Y+9EefLHrUpOiP5k7DF18OmHQtLWortE0nFfX6qAprURl73BwhZk6F7P9N2zTbvJh/D5r+SZw/7jkgMZkkQEQb65weW/6NOg6mD+meEFGI9yOHIV9UgoYsQisRouDPyyFr8/Tp6yXc8owfcqnSDgUiy8PXUdBcRXil4xtGDZcvH9twVYU5JZg0cyhICYj1mw5jkInVxSOe61Z2WluUuf19TYwdXrO5d2TCPW+iYmbDY+kxKJHAswR7thkbY17099slnUfwCVFuUyw46VfESwh+OZfb8HBwQZ7j6dg2Mt+sJE2jtHygcsQ+954RI3ogdGzN0JsJ8Wef05tmGkWKqsweMTfoPb1hdHWBip/P36i05zGW5aVofPWbRDU1vckSun49JQNB7jjhvns7eT4o6B0J3cs0GjgtXUbrBX13bk5GG1sUNvFGwUTxiFVA/Qb+jcERy7FiiX/wZWrdxrdW1qpAalRQ6Or4xu8d90MKBVKjJ2/lXd2HJsPJ/EfIn/KJBSNGVU/ZW9G48X5BfDauv1h44EfHjSeo5GkwMBoKbUklwDCzyi4oqdy5AhUhfVES7GorIJAq4Fdahq8c7Kw68toeHk6885t9MJtKLqahr+smIoZ43rz9xeV1mDQqA/ByGxBjRTVbm4oHjm8RSUzrgrlfugIPzzroRmWVNg3JWVt1YN7yOMPBfaI9mEpOU9AGqZsKnkAikaPalZ15nE4Jdz/exh2N9IgcZGhtqIGGnd3VPYKh/31JEi1tZC4OUNVUoFSeSDK+0dwfbVFVSiBVgu3w0d5p9cARZlJiP6ZiXHpjfRCE/gHL/BnBKZTADo+OgUu7xeBipf7PnWBYW6PsCopgd7REXonx4eKcEWVGhWMttKW7zGglF+wuRw7wcf7htNACUtMQzKTNj4R4sjTZPE9gSUHCSGNysF6JyeU9Y9ATfduL3wzhLlwxuO+tuO583yJ7FEopXdYIRnz+JdveBbP2ffDiLRfg2DC49e4mmBleBi/AuMc32+BUK3mi6CyxERYNLEWoBRHrSD406Nj/nGIOS8KDI2JopRuACFPxEWuQMmXswP8oQ7wb3V9/3lwXVuakQGb9ExI7mSDsKYnb6KoBqGxt5Od1gMr68PJUyDmvtgndJ6zBWgsBZ1JQJpO6nNpJ1cXaL08ofHw4AumBgdZi2r8vDiW5b+sSFkEcW4+rHNz+Q1TvHNsAkop5+63UwYrMpI2FJr1DjQTv+4x3gKCpQD9Ewh5buaBc5h6JwcY7Oz53mG0sQVrIQQrFjXsWOCUYLQ6MAYjhKoH2+SqYFlWzm92eD60jlKyh7KC1Rk31mY0pz0ELSQwcJEDtdS/DeDNB/OG/zmUpoOQby1Y439SUzeVtEQEaQs97ofNCaB0KED6gKDlObBnQusoCLeWPQmW2Zeeuu5hYuD3slXWh9teI6a9IUAPAEGgtBsF6UIIXJvxPkpBSwhFDkDSKOhNECZJLRJeac2myP/pXuHHiYyMFRZWKV2F1NKFwCShDCNi2XofwjBUS1hWx1KiMTHGYlshLeFWak8Iaaeddtppp5122mkHbcb/AeLsyeODKKuqAAAAAElFTkSuQmCC" width="40" height="40" style="border-radius:8px;object-fit:contain" alt="mercado pago">
+      <span class="mp-lbl">mercado pago</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== S1: MERCADO MX + OBJETIVOS ===== -->
+<section class="slide dark" id="s1">
+<style>
+  /* mosaic: 7 columnas sin fondo */
+  #s1 .mosaic { display:grid!important; grid-template-columns:repeat(7,1fr)!important; gap:7px!important; align-content:start!important; flex:0 0 auto!important; }
+  #s1 .tile { width:auto!important; height:58px!important; border-radius:8px!important; background:transparent!important; border:none!important; box-shadow:none!important; padding:2px 4px!important; }
+  #s1 .tm { font-size:12px!important; letter-spacing:.3px!important; }
+  #s1 .tile-lbl { font-size:7px!important; color:rgba(255,255,255,.55)!important; }
+  /* Plata grande */
+  #s1 .plata-hero-wrap { gap:10px!important; padding-top:10px!important; }
+  #s1 .plata-hero { width:432px!important; height:132px!important; border-radius:31px!important; }
+  #s1 .plata-sub { font-size:16px!important; letter-spacing:2px!important; }
+  #s1 .slide-foot { font-size:19px!important; font-weight:800!important; }
+</style>
+  <div style="display:flex;gap:0;flex:1;overflow:hidden">
+
+    <!-- LEFT: Mercado MX -->
+    <div style="flex:0 0 42%;display:flex;flex-direction:column;padding-right:26px;border-right:1px solid rgba(255,255,255,.07)">
+      <h2 style="font-size:19px;font-weight:900;letter-spacing:-.3px;line-height:1.15;margin-bottom:10px">
+        México: <span style="color:#FFD700">mercado extremadamente competitivo.</span>
+      </h2>
+      <div style="height:22%;min-height:100px;flex-shrink:0"></div>
+      <div class="mosaic" style="flex:1.2;align-content:center;max-height:52%;gap:6px">
+
+    <div class="tile t-bbva">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAALVBMVEUAKI////+Ak8efrtWgrtUgQ52/yePf5PEQNpZAXquQoc5geLnv8vhQa7JvhsBsZPkvAAAA70lEQVRIie2WwRKDIAxEWSiiov7/5zZCx2oSpuRgT+agM5o3G5IVccAw+86YB8DBO0N4uMGS7yh9tgEvZ6roAf4NrNkIpGU0ARsapmwAMQG6RAPwQENCB+Ker0voQCgANOerQBWgiJ3ALpBo2VC+Rg0oAtNUrl0AbQ0I9SYlFCB/qtclFCBVAXqnSUggH+0pa+EelMAhUOedfgH51P9xkQbhwO6674S9NAgHShXHgBUJBkSWISUYUExxSpASV0A2cuMevAJB9vHUZQlok8rMIBdgDRSOhadna6ukjniAmwDzj918dDAfTmgrCd1Bm9sb/rYFUu3WefEAAAAASUVORK5CYII=" width="52" height="52" style="object-fit:contain;border-radius:6px" alt="BBVA">
+      <span class="tile-lbl">BBVA</span>
+    </div>
+    <div class="tile t-citi">
+      <img src="data:image/png;base64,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" width="52" height="52" style="object-fit:contain;border-radius:6px" alt="Citi">
+      <span class="tile-lbl">Citi</span>
+    </div>
+    <div class="tile t-san">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAG1BMVEVHcEztAADsAADsAADsAADsAADrAADsAADsAACIeufNAAAACHRSTlMA42i7lUUTKkCEjOAAAAQvSURBVHic7VvJYusgDCw7///FtZPYgWERgmJdqtt7tmE0Gkks6c/Pv/3bogUvDMA42fl11KLzBxWNKAAdY5QUgTcHAMkYhGP+qAQpsCcASQpUlKUgvAFEKwVAx49JUXADkKoF9gIgpcMvACEdmihMQQJABWEAMqloEwBRYl2QAVACAHQKQEKHLgMgoEOvMgQCOswBxOcpyEUg0BJCDkBAhwYoeLwlOKDgcR1CHjyxNAGhIQXbdegw10AF21uCwTAjBZtbgisXPxYQ7E1FU5KMOty6OnttBFBnUA63pqKu6cw/p8PPVEjBc6l4hRtdfEyHV+/Bku+Rgl061C0Xn9Lhl2qk4KGWYJouIgWbdJjkG+rwmVQ0bReLVNwShNRN1OEjqZgCwK5XtIQdADIvKR3uoCDfC6LOgIIdKsiVRulwQyKE/gygww3lEISGJAO+HTIkfAQdbhABKh1bQl4PN4gAk72/OtueiBUnMwp2NGXcDnd1+Ect0TubbIaokp8+V3r9Ts9rqzKiAy498IP8ubJuAYN3RhWRplZf+DwqM4nB2duZTGpIAdESPjzwp2/2fmoXgCq5aODM7nXv/I3QYbFAvTDo4UhoXODlTmIqYs2vUsCAoCsewBvw1PYfpxDoQDj0/mVwKoKrr/xxkampUVpooNf9t0CHPQBHRvTcb32KSu/vAqokJhCaJLSDhwfh/ZbQEcF7tEabbKo3lvWum4oUgHqbKs45csOu1zsYwlJVc6hISGJ+suSnzwcAlEcMXeWehncBnZYwAgAP0wj/I+tgCCXaGNCz5uccDNEiRMhDX2DJL3TIBfCF3K2dlfcbFNjWg5ZdFYlKgPt9Qod3hRvzJ94yGGVsNBXpjLpNM99HCuotYSgL36ZYBJSpWLQElgRO0xU3qPd7OnQ8Rl+QB1PgbXgXUOwVPSsCL2EzIhBpHQYeoyennIhFUoeaR8DpEQ8w1RIMfzyOBE5DHSIFzOHUD/ODsiVwBwBjAyBTkQuAG4KiJTBVh6PxARSpyB8hA8BU7WmwNFmKgWEWopeBDpdkyC4cn69SYxV/NDe8HEkNdDgxwj2Snwth/8SCORDeOg5ZRsGEjLJxZhwwfwPgzeQUBakOp0vRpaUZD9KlyTSA24sZGet1AN84TmXyV4eTGshInEBgFwHkJzUzY9wDzNUB4uBrwO6WMFUJi3OiCQR6QUGVcyr+OJ80nuiG9Z+fBjaVdpI70/rtJ1tNYUoCnbPS+klxfyhuBPqnxZ5HguLTVp4QLilB8za3Y3f6nDhYFgHD9zbFlUnHo/HpFef27LqwIwcdDYAy3JvkYJc2HGB26lffepAGwphXdjkNenHrefiuF3/y7t18LNZujnMiuNFQZtn13HxwepSKQ/Fu1x/j+gOGMUqV6Xf+nznc/iPSCRgHH87pxI5/BvG/QP63OfsFTu/Qe2kPbEUAAAAASUVORK5CYII=" width="52" height="52" style="object-fit:contain;border-radius:6px" alt="Santander">
+      <span class="tile-lbl">Santander</span>
+    </div>
+    <div class="tile t-hsbc">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAe1BMVEX////sNCPsLhvsMSD71tP+9/b+8fDuRzjwb2T72dbtRDXwZFj+9PPsKxb83dr0i4L2oZrtPCvwXE/4uLL0h37vVkjuSz3zgnn97Or1lo784t/1m5PvUkTwal/tQDD0kIjyfHL6zsr5x8Pydmz3sKrsJgz3qqT5v7rrHADdvTQVAAAENklEQVR4nO2Y13riMBCFpRF2aLZDCQaHkpC27/+EK4OLyoxcyM3uN+caNL/OHMmShGCxWCwWi8VisVgsFovFYv0DimeTcUqjX6m/P+Sr+dNwzY+H59+oX6xPy0yBGiqQ13SVxY/XnybTZZwlSg4TrD7FbK6yR+vv1wDTWEQZDCOA80aUAMlh+ej8ZQkgdBeGENzqlwBKZY8ksTiBvAOIOPvqT3CvXwJIBZfxBOk6kTWAEJnsSwDnq6gBpEq2Y5NYTEEaAL2TWM2/ApBqbBJ1/qQJoJPYKwcw/xEmgPbgMsaD9JRIG6BfEuFpUw9RAWgPtsPXQrGAesQGoE8X4OmnGaMGGJPEe/5cAN2FjiSq+bUdpAEYnsTb+kMAujyA+cYYpQUouzDEg+IFjEFNABFtAzmAp6s5jAGgPRjwXZgtwBzVAtAekLsy7H7scQwA7UHeN4nFGqxhbQCx3BJdgN3VHsgCKHPQj2DW5g8F0F1Ak+jVdwCkTPJ9n/lb/mMAYr9Fvgvt/kMCKOiRxHQH7sgegBB+EmH37v3KBdBd6PRg4s4fB4i3ThJ9/zEA7cFbeC2kL159FEATWElE6yMAXTvSxMkfDWDvB5j/OEA4ienanz8FYCbR3P87AXQOqCROdsj8SQAh8soD2M3wH6AA2oO3Aq+Pzj8AUCURjlj/AwASPrAdaXbE69MAek/UBHBE+x8CQHPw/oL6HwTQBCpQnwaQyYdLQPkfBhD7HF1/nQDS2w9y+tAdAhCz0PUvAKBgY/92/0F1IAiQLlbfYwAUvLprcZ+PyIDeOJSkCUgAtXr294L4bfAqSBdJOdg3tbFQAArQv1BdIAGqg6Miu0AAKDjgv49y9LBFART1xqkSwgMcQMlPAljs3zAPCIDm4kJ7QHwLAgsnxo57OID14dJN7QtAN+xOgCQRBbjlz7QV6wJ2HsBRW+kueIctBMC8uFQTQ4xFTkSq890qyt3jHgJQHL2w6NZ6HvhnwhWZP8MDd0fyAVJ3/oQH3qlYdfh/19K5/nkA+MFJt9f1wAHoNf8bgb0fuABO/iwPbALnZgQ965fHPdMDBwD1vyoh7S7Yd0MsppTsI68FUJAHl7JI8moetqzb8WrjVgnJ3JEsgOrhiiRYveIAoY8m7sGlyYEJUNAHp8aDNgfGC8l50PxLLZsuGADFKeB/PdWWoH0jor8/tOJL1YUWwNv/cILmY9u8kp0H+l+pepRrAArs4oYQQP1AXb8TSvzi1O3BfUeqATryh3hQvZQOzV+rexIrgOD6cwiSQ9QAjMhfq2X5IHUH6JE/y4OoAgD5QH1NcEjUDcB7uOkgUOXTqAawHw7HKJOJBuiZP7MLl1gDwNj8tYqzr2nUO38GgcxEeh6z/j0dppPjFwzXn8v78eH5l1p+bteLMTodfqW+VjRWv1SfxWKxWCwWi8VisVgsFuv/1l/tvz+iIszZZwAAAABJRU5ErkJggg==" width="52" height="52" style="object-fit:contain;border-radius:6px" alt="HSBC">
+      <span class="tile-lbl">HSBC</span>
+    </div>
+    <div class="tile t-ban">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABPklEQVQ4jcXTTyumYRQG8N/7zMPUMNGUEpOJRpI/CxtbTRayls2sfASy8yHslC9gM7KRFGVBNpJIyXLeMim9FEbkzzwWz3nz9mZHzanT3em+7uvc13Xuu5BlmbdE8qbT70FQOEn6K+tuDGMQ39GMT8hwh0uc4AAb2CwTFDCFCXzFR6S4wA2aUId/eMI9rrFeJmjDVqyVsYYiRtH6ioKHsgfn+IXTKsBuZO0rhzOsp1HcYAaL+IEhtGA7rlzCFX7jTzQ8xnaZoA796EB91IfYQ5fcwDQIlrEaPkjRi58YQQ9qgvQIZ+hDA74F/jO+BFEpxax8dNVRlLuehN4PaI8cxyTmkuhaHSXsV9SPVfu36ERtgukAX+MhADuhl5fZC92X8pHP42+KhTBrLKQMBKBY0e0MjfIXuIIlMfLCf/+NzxoZVSwU2/o2AAAAAElFTkSuQmCC" width="52" height="52" style="object-fit:contain;border-radius:6px" alt="Banorte">
+      <span class="tile-lbl">Banorte</span>
+    </div>
+    <div class="tile t-nu">
+      <img src="data:image/png;base64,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" width="52" height="52" style="object-fit:contain;border-radius:6px" alt="Nu">
+      <span class="tile-lbl">Nu</span>
+    </div>
+    <div class="tile t-rev">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAYFBMVEX///8AAAD5+fl4eHhKSkrm5uYrKyuysrJQUFCBgYG1tbXJyckaGhr8/PxAQEDy8vLU1NSKioqYmJhFRUUNDQ1XV1fb29tcXFwwMDCmpqYiIiI5OTnAwMBra2sWFhafn5/lc+kGAAACtklEQVR4nO2Z25KCMAyGqZxlkYMKioLv/5a7XuzMtim2JSmd2cl/Xbffpk1I/kYRi8VisVgsFovFMqlJbdU0tYf9D92U2emRzN29PZADxMJFU9KnQQHeitvAAOLWER7EFgAhTlVgADHdAwMI0RMdw2YA0YUGEHlogOUZGECcm8AAogwNsFDUxDa30ivOdCHw8X1cR50vKsCF9LNg1CEHUSAqBtYabgrAtDNAVKkx2PcMfvRSAF74P1lLMi4/yQAxevu8lGT8j5QQjNhqqBais+kHg5yLJ2yLqAIkph808hk8ht0BrtL6GzYN0AD7RyD0ESiX8Lz7JbzL66/UaWgESOT16ELkCpDLywV6PnAESJVKLLB30BEgfSj7Z9j93QCqQtmfoCGxB6jT8kvdf0KfwBpAXeVHSXl/VXd/BwDflK4AtLoeGIiiLV8BqBYbgB6//yoAOG6NCh+jmQNARmKTIABIhmMEAMUFQABcaOyJzQAL1f4bAa50A9EWgFtPkX/bAUr8B2A7QDbePZvVv98CWIqn09jlLWHwPwLU0Dqayff+BAB7L7LKYwkQPeEheDEj1jsi1YogmITdAOoEEBA0QA4A0aC2wFT+tC0AGEKE+CKtQUaAaI9c/AjQaK7BrgC6ikz3XGUDoA7jgj4XTZMRHEdi2tdbE4AmF8le7KwAoqdnj948nJYgBGh31A2ggdeA4q3IHgBa9FQziS2ALhfpSrKVQTEDgpksF60ABtgeeXs911s0FcxFqpJs6RF1IARoi9QNoBkBAdojdQKIWvXBTojjrgCa9ojmu2jvE8L2iKQk2wOksD3y6JLpBHNxIchFF6+4ByEo8NfABcBLLjq55cCtJxhV3N4LjgDgsfO7IWyPsCXZ8e04he0RclSp+6T4o8TUbbWFqtHH0M5isVgsFovFYv0jfQM8zCSuK3YXmgAAAABJRU5ErkJggg==" width="52" height="52" style="object-fit:contain;border-radius:6px" alt="Revolut">
+      <span class="tile-lbl">Revolut</span>
+    </div>
+    <div class="tile t-klar">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAP1BMVEVHcEwcHBwcHBwcHBweHh4cHBwdHR0cHBwcHBwcHBz///8AAACoqKixsbEUFBTt7e3R0dFUVFR3d3eVlZU4ODiqHSH9AAAACnRSTlMA96f/D8lYkjznG2lvFgAABGBJREFUeJzFW9l2qzAMJGyG0NKmvf//rbfBECRjrMUinpc+xAdNZY3kRa4qDdqhd3XXjWPzh3Hsutr1Q6v6lNx277omxM3/6Vx/MYvBjQfjAUY3XGa9poxvqC/g0DqudQ9nOxfDcdpJdHZuGMiJj2O0oaA1b0ShVTgfosuMBWHoxeAyzA+3fPt/WUo9Dwb/vmdQq8y3GcEXYlREQm9n/oleat/K/S8IYzFTfDF0EvuG079jZJtvTdR3xI0ZilfZ5zK4zj6TwYX2/xjQ9i+Jvx1kJF6gPwxCjeb554hkRjLOv3EksnL7DvtNcy6FiwNww2kgstf9uTgJg+Fd9psmvkZKZqBpB3NYamA0HyUVOH3eN3wmPjx93Hd8JQZGJiGtAPDlBIHpF9i/N3Pig0clpFMgi8D0gPYfKfvHhEhEIIfAPEP7P8lYOcYhkQI4BKYvYP+XsB8mA0qCDALTN7D/TdkPXUDlQJoAEgDDPnYBmYNIAtMPFOCcDMAV0AXkKoAigAXwj2MfCoGughQBJIAHYwKe2HMBvQwhCMgEsGFPh/TYNAEkgFSqDsAOQYKAWAAbtjBkrANSBLAABPabmj0DKQJYACwBvsCegRQBlQBWDEwNpAggAVAVKIRjpeEkASSAD6F9n45Za/EzAmoBrHjmItZm5ISAXgAremYInBDIEYCH4xSicwJYAAr7S0FiDYwSyBLACu5+MEYACYBdgQK0zP1QhECuADwG5o78SCBbAB4980jiQAALQBeBTzjmljgkgPcAGVNQMw+FQgJIADku6HQEkACyoqBjnopgAkgAK5R5YNQQQALIdMHIS4SYwCNiX52KNAT2APyGvngXgY/d/tcE1aBzgZwAwDzP2S6QB+GORyBIwZbkBYUKXliEN8OITJ4KnREQJ6JgyjNdoMiEK7bsj1zA25djAuJi5LHnHegCeU2q5eXY29+ne25gXApdcHPyBcnB1+AUVe6CXr4kW/5RbAf8Iq1Jg3xRej/kPOgCaU1q5cvy2AmB3gWKjUlkntEhtYhAp9iaxZwMXSCqSU6xOY3twdUu6HO356/fQVmWJOQ2+4Bi+x2WZX5NGg2OaLYBKhc4i0MqD7QyYdekweKYbiWgqkk2B5UrA1iWmTVpO6jMPapdh8hd8LoxMCGAXPDDcoHdcf1CALqAVZP24/r8C4uFgbQsg8vL7CsbPwiUZUZChneX+ZdWHoAAXZPQvV3+tV0winYBvrk0uLhchgEC1Ml1cHdrcHXbBGU5XZPCPg6Dy+tlHCCQrkmHJgqD6/tG4IJjP5NFA0ODy3IqIUdaeSxaOIKVyXlNivbRWDSxPDPyjlP78aa64m087+hk8zhtdC7dylW+ma14O1/5hsbyLZ3lm1rLt/WWb2wu3tpdvrm9Kt7eX5V/4FD+iUf5Ry7ln/lUho3O6tdepZ96VcUfu1Xln/tVxR885lAwMr9QKPvo9YnCz34XlH34vHIo+vTbI/r4fcX1j99fLOye//8H3uvauGm46QsAAAAASUVORK5CYII=" width="52" height="52" style="object-fit:contain;border-radius:6px" alt="Klar">
+      <span class="tile-lbl">Klar</span>
+    </div>
+    <div class="tile t-stori">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAY1BMVEUAvHAgPEAAwXIhNz4hMz0QkV8XbVIhLzwhMT0JoGUgOj8hLDwUh1seQEIcS0YAsmwZXEwYZE4dQ0MErWsjIjkiJzoMmmMcT0cUdlUcR0UKqGgNlWEcVEgAuG8iJDkAxnQSflhkuT0bAAABMklEQVR4nO3YW3aCMBRGYQjRQJCbVO2FFuc/yrYDOIcHE85yufcE8umDiX9REBERET17jdqQ/fz5rVa6HFxuwBBKJQ8AAAAAALID3NUbA24xO8DJrcNYaecnAbj3j17q3OrnpwEcfRTTj08F2PiUAAAAAAAAQFl5sXYHQAzTSe7z4fO3ANHPyoslxYNsA+C/sr/6dECd/d2tA+IZAAAALw+Iqy2gDPMOAO2/YVyS3DgqoOykYohl1V8Hue8UAmUfmJfq70IOYj/5F5I+/0KiA6w3omJ+9ZkOAAAA5gDXGP8SrovpWu6Ko/oFpNkH7qNczVoOAAAAAAAA/BcrsbAHwHeT2Ng8fP4mIBxW27X8ZLyWB+uVrLMGmO+EAAAAALADYLq0Sj47QN0H0ly4RERERLb9AnqXK6LbeTpqAAAAAElFTkSuQmCC" width="52" height="52" style="object-fit:contain;border-radius:6px" alt="Stori">
+      <span class="tile-lbl">Stori</span>
+    </div>
+    <div class="tile t-rappi">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAKlBMVEVHcEz/c3b/cXX/cXX/cnb/cXX////4aWrrXVvcTUb8w8P+5OT8goX7n6DsMJMCAAAABXRSTlMAJdSeaQSrujkAAAOeSURBVHic7ZuLcqsgEIZjIl1EeP/XPdwly9VosnNm+KfNtEL4P3ZXxTY8Hm9alvX1fLIv6fl8rcvyqGtZv+adUKw1hOX1fXenVxHhF7MPeq65/8+m7/QiC38keEvD8sPwBz0XyvkbJTEg8U/qYKXxZ2ylKwAnXwZECTCySVjo/BlbKCvAaKWsACNdBaQZMDkgzYDJAeE5YPR6kJaALgJ6AFp/xibABJgAE2ACTIAJMAEmwASYABNgAvyHAPLDthsAgEkhdi2l9M9Zo1KmUQiZN94DINX+F7QLNFkpkkZ1IhLjAPJwcC7JPEGhxnGCUQAp/rCOIDQbbwHAMwzztEEAWWxUY5UwBpDP0M+TAdQbh4IwAFC3MATNxoEgDAAUw3+EutWmzgPIDLrt31ZOADgvCEAK/JZ6hIck8HRwZeAIiDRzUDrBzhIkMQU7fBtApXG7bu8Q4uA6mzjCCMCd0+5aqsSF7KfahRnPXcmzaySOANwy6boELvIMQH3VPz8t8uvAV0OAS7AEIL8JkF+dC1fCUyEQ53rnbgWA4s2top2xM70Lt6fSveBEHaptO9O7YFYCGD8VxaY13rvgVbkbDo4puAHgo72LVpXb8VBid+uvCcZ6l53KAK01yDGjLWqkd9m/viDpjqm2RN1KrPlXAaC8Dj0G5Nu7msCNFWp9SQaNm/EuNyzeuHyIfJ01AKCDIIs35F1AZm8Fle4SGovTKgAYAtA3cTSovreX7Y2kQlHTz5HavrU4bkXAEHC9LFPukVQ/dyqGU5+ngiXdpRkCWGt53gSwb+fAzZdRzzxCWNn3QY+gnYJIcMLdEmyOoGvfezCxAwQCzcAzny07GOwNgddHETAl4MrgiEGw495j4+HVU6SHObgIdJ7PmhEAHAIHEUii2ZY0hgqIGbiUAhSC6JMrOwZDFdAGiCmwgxVcfa2XKCAWwLUIsIPgPQrRgRca/cF+ATQBAAXBRgHc8Nybhh/ib0mzn/7FImQJgEdIh08VDidt9/yBwlIMC9n3GXoA8J6GTNUW1o/+YASYn0fJgoWXsv+Ihv5IlTGwOMH4YimY/4pvugWA+UQk40WPwweOTlnbdYCD4ogtoO/Q+o7a1Yf/L8gd8JFRhpMAvdmdm/0HAPdrAkyACTABJgD9B5vJAcg/3E7+8X7yDQ7kWzzIN7nQb/Mh3+hEv9WLfLMb/XY/+g2P5Fs+6Te9/p4Ab/t90G98pt/6/SDf/G4Rfr79/x98G1DnWCwUQQAAAABJRU5ErkJggg==" width="52" height="52" style="object-fit:contain;border-radius:6px" alt="Rappi">
+      <span class="tile-lbl">Rappi</span>
+    </div>
+    <div class="tile t-kueski">
+      <img src="data:image/png;base64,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" width="52" height="52" style="object-fit:contain;border-radius:6px" alt="Kueski">
+      <span class="tile-lbl">Kueski</span>
+    </div>
+    <div class="tile t-clip">
+      <img src="data:image/png;base64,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" width="52" height="52" style="object-fit:contain;border-radius:6px" alt="Clip">
+      <span class="tile-lbl">Clip</span>
+    </div>
+    <div class="tile t-con">
+      <img src="data:image/png;base64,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" width="52" height="52" style="object-fit:contain;border-radius:6px" alt="Conekta">
+      <span class="tile-lbl">Conekta</span>
+    </div>
+
+  </div>
+            <div style="height:10%;min-height:50px;flex-shrink:0"></div>
+<div class="plata-hero-wrap">
+    <div class="plata-hero" style="background:transparent;border:none;box-shadow:none;gap:10px">
+      <div style="font-family:'Outfit','Arial Black',Arial,sans-serif;font-weight:900;font-size:52px;letter-spacing:6px;color:#f05000;text-transform:uppercase;line-height:1">PLATA</div>
+      <span class="plata-sub">tarjeta de crédito · méxico</span>
+    </div>
+    <div class="slide-foot">En tarjeta, <span class="foot-accent">el caso de Plata destaca.</span></div>
+  </div>
+    </div>
+
+    <!-- RIGHT: Objetivos -->
+    <div style="flex:1;display:flex;flex-direction:column;padding-left:28px;justify-content:center">
+      <span class="lbl lbl-g" style="margin-bottom:8px">Agenda</span>
+      <div style="font-size:30px;font-weight:900;letter-spacing:-.3px;line-height:1.1;margin-bottom:14px">Objetivos de la reunión</div>
+      <div style="display:flex;flex-direction:column;gap:11px">
+
+        <div style="display:flex;align-items:flex-start;gap:16px;background:#242424;border-radius:12px;padding:14px 20px;border-left:3px solid #FFD700">
+          <div style="font-size:28px;font-weight:900;color:#FFD700;min-width:36px;line-height:1.05">01</div>
+          <div>
+            <div style="font-size:17px;font-weight:800;color:#fff;margin-bottom:3px">Entender qué hace Plata</div>
+            <div style="font-size:15px;color:rgba(255,255,255,.5);line-height:1.45">A nivel general y específicamente en materia de lead generation.</div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:flex-start;gap:16px;background:#242424;border-radius:12px;padding:14px 20px;border-left:3px solid #FFD700">
+          <div style="font-size:28px;font-weight:900;color:#FFD700;min-width:36px;line-height:1.05">02</div>
+          <div>
+            <div style="font-size:17px;font-weight:800;color:#fff;margin-bottom:3px">Definir dónde queremos jugar y dónde no</div>
+            <div style="font-size:15px;color:rgba(255,255,255,.5);line-height:1.45">En el marco del contexto competitivo local y la necesidad de cerrar gaps con Plata.</div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:flex-start;gap:16px;background:#242424;border-radius:12px;padding:14px 20px;border-left:3px solid #FFD700">
+          <div style="font-size:28px;font-weight:900;color:#FFD700;min-width:36px;line-height:1.05">03</div>
+          <div>
+            <div style="font-size:17px;font-weight:800;color:#fff;margin-bottom:3px">Validar que contamos con lo necesario para ganar en donde juguemos</div>
+            <div style="font-size:15px;color:rgba(255,255,255,.5);line-height:1.45">Asegurarnos de tener capabilities y budget necesarios para ejecutar</div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:flex-start;gap:16px;background:#242424;border-radius:12px;padding:14px 20px;border-left:3px solid #FFD700">
+          <div style="font-size:28px;font-weight:900;color:#FFD700;min-width:36px;line-height:1.05">04</div>
+          <div>
+            <div style="font-size:17px;font-weight:800;color:#fff;margin-bottom:3px">Acordar armado de un plan táctico - estratégico de comunicación a Mar Abierto</div>
+            <div style="font-size:15px;color:rgba(255,255,255,.5);line-height:1.45">en consonancia con las dependencias a nivel producto y la madurez de modelos y políticas de riesgo</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===== S2: PLATA MODELO ===== -->
+<section class="slide dark" id="s2">
+  <div style="font-size:38px;font-weight:900;color:#FFD700;letter-spacing:-.3px;margin-bottom:14px;line-height:1">Plata — Modelo de negocio</div>
+  <div class="model3" style="max-height:none;flex:1;gap:8px">
+
+    <div class="mcard">
+      <div class="mc-title">Onboarding<br>Personalizado</div>
+      <div class="mc-body" style="font-size:14px">Embajadores in-situ entregan la tarjeta en <strong style="color:#fff">24hs</strong>.
+        <ul style="margin:7px 0 0 16px;padding:0;list-style:disc;color:rgba(255,255,255,.68)">
+          <li style="margin-bottom:4px;font-size:13px">Reducción de fraude a cero</li>
+          <li style="margin-bottom:4px;font-size:13px">Activación in situ de la app</li>
+          <li style="font-size:13px">Enseña a usar distintos features</li>
+        </ul>
+      </div>
+      <div class="mc-stat">
+        <div class="mc-num" style="font-size:46px">92%</div>
+        <div class="mc-lbl">tasa de activación · vs 50–60% industria</div>
+      </div>
+    </div>
+
+    <div class="mcard" style="border-top-color:rgba(200,200,200,.3)">
+      <div class="mc-title" style="color:rgba(255,255,255,.85)">Tarjeta<br>Colateralizada</div>
+      <div class="mc-body" style="font-size:14px">Acceso sin historial previo. 6 meses de buen comportamiento → <strong style="color:#fff">upgrade convencional</strong>.</div>
+      <div class="mc-stat">
+        <div class="mc-num" style="font-size:46px">$500</div>
+        <div class="mc-lbl">MXN fondeo inicial · sin historial previo</div>
+      </div>
+    </div>
+
+    <div class="mcard">
+      <div class="mc-title">60 Días<br>de Gracia</div>
+      <div class="mc-body" style="font-size:14px">Sin intereses desde el día 1. Alta percepción de valor en el ingreso.</div>
+      <div class="mc-stat">
+        <div class="mc-num" style="font-size:46px">0%</div>
+        <div class="mc-lbl">interés en los primeros 60 días</div>
+      </div>
+    </div>
+
+    <div class="mcard" style="border-top-color:rgba(200,200,200,.3)">
+      <div class="mc-title" style="color:rgba(255,255,255,.85)">Sin Anualidad<br><span style="font-size:15px;color:rgba(255,215,0,.65);font-weight:700">(con caducidad)</span></div>
+      <div class="mc-body" style="font-size:14px">Tasas revolving, punitorios por mora y diferimiento <strong style="color:#fff">bastante elevadas</strong> vs MP y competidores tradicionales.</div>
+      <div class="mc-stat">
+        <div style="font-size:13px;font-weight:700;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:1px;padding-top:10px">Modelo de monetización alternativo</div>
+      </div>
+    </div>
+
+    <div class="mcard">
+      <div class="mc-title">Personal<br>Loan</div>
+      <div class="mc-body" style="font-size:14px">Producto complementario a la TC. Solo una fracción menor de su cartera total.</div>
+      <div class="mc-stat">
+        <div class="mc-num" style="font-size:46px">10%</div>
+        <div class="mc-lbl">de su cartera · producto secundario</div>
+      </div>
+    </div>
+
+    <div class="mcard" style="border-top-color:rgba(200,200,200,.3)">
+      <div class="mc-title" style="color:rgba(255,255,255,.85)">Licencia<br>Bancaria</div>
+      <div class="mc-body" style="font-size:14px">Obtenida recientemente. Se espera que incrementen su stack de productos y diversifiquen su profit pool.</div>
+      <div class="mc-stat">
+        <div style="font-size:13px;font-weight:700;color:#FFD700;padding-top:10px">→ Expansión hacia más productos financieros</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.28);border-radius:10px;padding:11px 22px;display:flex;align-items:center;gap:18px;flex-shrink:0;margin-top:8px">
+    <span style="font-size:13px;font-weight:700;color:#F87171;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;flex-shrink:0">⚠ Lo que no dicen</span>
+    <span style="font-size:14px;color:rgba(255,255,255,.68);line-height:1.4">Cashbacks ficticios · Cobros inesperados · Fricción real con usuarios</span>
+  </div>
+</section>
+
+<!-- ===== S3: PLATA DATOS ===== -->
+<section class="slide dark" id="s3">
+  <div style="font-size:38px;font-weight:900;color:#FFD700;letter-spacing:-.3px;margin-bottom:14px;line-height:1">Plata — Métricas clave</div>
+  <div class="stat6">
+
+    <div class="sbox">
+      <div class="snum">+3.5M</div>
+      <div class="stit">Clientes TC Activa</div>
+      <div class="sdesc">Con tarjeta de crédito <strong>activa</strong> en su cartera.</div>
+    </div>
+
+    <div class="sbox" style="border-top-color:rgba(200,200,200,.28)">
+      <div class="snum" style="color:rgba(220,220,220,.9)">+200K</div>
+      <div class="stit" style="color:rgba(200,200,200,.75)">Tarjetas/mes</div>
+      <div class="sdesc">Emitidas a Mar Abierto.<br>Ritmo sostenido de originación.</div>
+    </div>
+
+    <div class="sbox">
+      <div class="snum snum-sm">8%</div>
+      <div class="stit">Aprobación</div>
+      <div style="font-size:16px;font-weight:700;color:#fff;margin-top:6px">Tasa de aprobación</div>
+    </div>
+
+    <div class="sbox" style="border-top-color:rgba(200,200,200,.28)">
+      <div class="snum snum-sm" style="color:rgba(220,220,220,.9)">+2.5M</div>
+      <div class="stit" style="color:rgba(200,200,200,.75)">Solicitudes/mes TC</div>
+      <div class="sdesc">Aplicaciones mensuales entrantes a evaluación TC.</div>
+    </div>
+
+    <div class="sbox">
+      <div class="snum snum-sm">~12%</div>
+      <div class="stit">No Bancarizados</div>
+      <div class="sdesc">En cartera, creciendo QaQ.<br>Segmento validado también por nosotros.</div>
+    </div>
+
+    <div class="sbox" style="border-top-color:rgba(200,200,200,.28)">
+      <div class="snum snum-sm" style="color:rgba(220,220,220,.9)">30%</div>
+      <div class="stit" style="color:rgba(200,200,200,.75)">Cartera Affluent</div>
+      <div class="sdesc">Segmento de mayor poder adquisitivo en su base.</div>
+    </div>
+
+  </div>
+  <div style="font-size:11px;color:rgba(255,255,255,.18);font-style:italic;margin-top:10px">Fuente: análisis founders/inversores Plata · Mayo 2026</div>
+</section>
+
+
+<!-- ===== S_GAPS_MACRO: GAPS VS PLATA ===== -->
+<section class="slide dark" id="s_gaps_macro">
+  <span class="lbl lbl-g" style="margin-bottom:10px">Brecha competitiva</span>
+  <div class="sh" style="font-size:40px;margin-bottom:0">Gaps vs Plata</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;flex:1;align-items:flex-start;padding-top:22px">
+
+    <div style="background:#242424;border-radius:16px;padding:24px 26px;border-top:4px solid #6EE7B7;display:flex;flex-direction:column;gap:12px;margin-top:0;aspect-ratio:1/1">
+      <div style="font-size:13px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#6EE7B7">01</div>
+      <div style="font-size:28px;font-weight:900;color:#fff;line-height:1.15">Capabilities</div>
+      <div style="flex:1;font-size:17px;color:rgba(255,255,255,.58);line-height:1.6">SRT en landings públicas, evaluación por CURP, Credolab SDK, Modelos Z — toda la infraestructura de evaluación a Mar Abierto.</div>
+      <div style="padding-top:10px;border-top:1px solid rgba(255,255,255,.08)">
+        <div style="font-size:18px;font-weight:800;color:#6EE7B7">Se resuelven casi por completo en 2026</div>
+      </div>
+    </div>
+
+    <div style="background:#242424;border-radius:16px;padding:24px 26px;border-top:4px solid #FFD700;display:flex;flex-direction:column;gap:12px;margin-top:80px;aspect-ratio:1/1">
+      <div style="font-size:13px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#FFD700">02</div>
+      <div style="font-size:28px;font-weight:900;color:#fff;line-height:1.15">Políticas y Modelos de Riesgo</div>
+      <div style="flex:1;font-size:17px;color:rgba(255,255,255,.58);line-height:1.6">Calibración para usuarios Z y Mar Abierto, evaluación de no bancarizados, políticas específicas por segmento y producto.</div>
+      <div style="padding-top:10px;border-top:1px solid rgba(255,255,255,.08)">
+        <div style="font-size:18px;font-weight:800;color:#FFD700">On Going</div>
+      </div>
+    </div>
+
+    <div style="background:#242424;border-radius:16px;padding:24px 26px;border-top:4px solid #60A5FA;display:flex;flex-direction:column;gap:12px;margin-top:160px;aspect-ratio:1/1">
+      <div style="font-size:13px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#60A5FA">03</div>
+      <div style="font-size:25px;font-weight:900;color:#fff;line-height:1.2">Lead generation a Mar Abierto para evaluación crediticia</div>
+      <div style="flex:1;font-size:17px;color:rgba(255,255,255,.58);line-height:1.6">Estrategia de canales, mensajes y timing para adquisición externa. Muy vinculada al avance de los puntos 1 y 2.</div>
+      <div style="padding-top:10px;border-top:1px solid rgba(255,255,255,.08)">
+        <div style="font-size:18px;font-weight:800;color:#60A5FA">Vinculada a puntos 1 y 2</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== S4: GAPS CAPABILITIES + ROADMAP ===== -->
+<section class="slide dark" id="s4">
+
+  <!-- MITAD SUPERIOR: Capabilities -->
+  <div style="flex:0 0 46%;display:flex;flex-direction:column;overflow:visible;min-height:0">
+    <span class="lbl lbl-g" style="margin-bottom:5px">Capabilities · Roadmap 2026</span>
+    <div style="font-size:30px;font-weight:900;letter-spacing:-.3px;color:#FFD700;line-height:1.1;background:rgba(255,255,255,.08);padding:9px 54px;margin:0 -54px 12px -54px;flex-shrink:0">Gaps a nivel capabilities</div>
+
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:space-around;min-height:0">
+
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.07)">
+        <div><div style="font-size:16px;font-weight:800;color:#fff">SRT TC</div><div style="font-size:12px;color:rgba(255,255,255,.4);margin-top:2px">Ya live en MP</div></div>
+        <span class="gbadge gb-live" style="font-size:13px;padding:5px 14px">✅ Live</span>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.07)">
+        <div><div style="font-size:16px;font-weight:800;color:#fff">Credolab SDK</div><div style="font-size:12px;color:rgba(255,255,255,.4);margin-top:2px">Nu y Plata usan digital footprint y GeoLocalización · En exploración MP</div></div>
+        <span class="gbadge gb-ongoing" style="font-size:13px;padding:5px 14px">🔄 On going</span>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.07)">
+        <div><div style="font-size:16px;font-weight:800;color:#fff">SRT TC — Quick Access Marketplace</div><div style="font-size:12px;color:rgba(255,255,255,.4);margin-top:2px">En QA actualmente</div></div>
+        <span class="gbadge" style="font-size:13px;padding:5px 14px">Q2 / Q3</span>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.07)">
+        <div><div style="font-size:16px;font-weight:800;color:#fff">SRT TC — Onboarding MP</div><div style="font-size:12px;color:rgba(255,255,255,.4);margin-top:2px">Never users primero · meli users dep. KYC</div></div>
+        <span class="gbadge" style="font-size:13px;padding:5px 14px">Q3 2026</span>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.07)">
+        <div><div style="font-size:16px;font-weight:800;color:#fff">Evaluación TC/BNPL por CURP</div><div style="font-size:12px;color:rgba(255,255,255,.4);margin-top:2px">Landing pública Q3/Q4 · Marketplace Q4 dep. KYC</div></div>
+        <span class="gbadge" style="font-size:13px;padding:5px 14px">Q3 / Q4</span>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 0">
+        <div><div style="font-size:16px;font-weight:800;color:#fff">Modelos Z</div><div style="font-size:12px;color:rgba(255,255,255,.4);margin-top:2px">Usuarios sin historial crediticio</div></div>
+        <span class="gbadge" style="font-size:13px;padding:5px 14px">Q3 2026</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SEPARADOR -->
+  <div style="flex-shrink:0;height:1px;background:rgba(255,255,255,.14);margin:32px 0 24px"></div>
+  <!-- MITAD INFERIOR: Pipeline -->
+  <div style="flex:1;display:flex;flex-direction:column;overflow:visible;min-height:0">
+
+    <div style="font-size:30px;font-weight:900;letter-spacing:-.3px;color:#FFD700;line-height:1.1;background:rgba(255,255,255,.08);padding:9px 54px;margin:0 -54px 12px -54px;flex-shrink:0">Pipeline de testeos · políticas y modelos de riesgo</div>
+
+    <!-- TABLA PIPELINE — HTML table para colspan confiable -->
+    <table style="width:100%;table-layout:fixed;border-collapse:separate;border-spacing:3px 3px;flex-shrink:0">
+      <colgroup>
+        <col style="width:110px">
+        <col style="width:72px">
+        <col><col><col><col><col><col><col><col><col>
+      </colgroup>
+      <!-- Header meses -->
+      <tr>
+        <td></td><td></td>
+        <td style="text-align:center;font-size:9px;font-weight:700;color:rgba(255,255,255,.3);text-transform:uppercase;padding:2px 0">Abr</td>
+        <td style="text-align:center;font-size:9px;font-weight:700;color:rgba(255,255,255,.3);text-transform:uppercase;padding:2px 0">May</td>
+        <td style="text-align:center;font-size:9px;font-weight:700;color:rgba(255,255,255,.3);text-transform:uppercase;padding:2px 0">Jun</td>
+        <td style="text-align:center;font-size:9px;font-weight:700;color:rgba(255,255,255,.3);text-transform:uppercase;padding:2px 0">Jul</td>
+        <td style="text-align:center;font-size:9px;font-weight:700;color:rgba(255,255,255,.3);text-transform:uppercase;padding:2px 0">Ago</td>
+        <td style="text-align:center;font-size:9px;font-weight:700;color:rgba(255,255,255,.3);text-transform:uppercase;padding:2px 0">Sep</td>
+        <td style="text-align:center;font-size:9px;font-weight:700;color:rgba(255,255,255,.3);text-transform:uppercase;padding:2px 0">Oct</td>
+        <td style="text-align:center;font-size:9px;font-weight:700;color:rgba(255,255,255,.3);text-transform:uppercase;padding:2px 0">Nov</td>
+        <td style="text-align:center;font-size:9px;font-weight:700;color:rgba(255,255,255,.3);text-transform:uppercase;padding:2px 0">Dic</td>
+      </tr>
+      <!-- Sección: Fuera del ecosistema -->
+      <tr>
+        <td colspan="11" style="padding:3px 0 2px">
+          <div style="background:rgba(255,215,0,.06);border-left:2px solid rgba(255,215,0,.4);padding:2px 8px;border-radius:3px">
+            <span style="font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,215,0,.65)">Fuera del ecosistema</span>
+          </div>
+        </td>
+      </tr>
+      <!-- Fila Zs -->
+      <tr style="height:42px">
+        <td style="font-size:10px;font-weight:700;color:rgba(255,255,255,.4);vertical-align:middle;padding:0 4px"></td>
+        <td style="font-size:10px;font-weight:700;color:rgba(255,255,255,.4);vertical-align:middle;padding:0 4px">Zs</td>
+        <td colspan="3" style="padding:0 2px">
+          <div style="background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.3);border-radius:6px;padding:5px 8px;text-align:center">
+            <div style="font-size:10px;font-weight:800;color:#FFD700">Test Z MP · 20K</div>
+          </div>
+        </td>
+        <td colspan="2" style="padding:0 2px">
+          <div style="background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.3);border-radius:6px;padding:5px 8px;text-align:center">
+            <div style="font-size:10px;font-weight:800;color:#FFD700">Test Z ML · 20K</div>
+          </div>
+        </td>
+        <td colspan="2"></td>
+        <td style="padding:0 2px">
+          <div style="background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.3);border-radius:6px;padding:4px 5px;text-align:center">
+            <div style="font-size:9px;font-weight:800;color:#FFD700;line-height:1.3">Full 20K<br><span style="color:rgba(255,255,255,.38);font-size:8px">bancarizados</span></div>
+          </div>
+        </td>
+        <td style="padding:0 2px">
+          <div style="background:rgba(255,185,50,.1);border:1px solid rgba(255,185,50,.25);border-radius:6px;padding:4px 5px;text-align:center">
+            <div style="font-size:9px;font-weight:800;color:#FCD34D;line-height:1.3">Micro 20K<br><span style="color:rgba(255,255,255,.38);font-size:8px">no bancarizados</span></div>
+          </div>
+        </td>
+      </tr>
+      <!-- Sección: Dentro del ecosistema -->
+      <tr>
+        <td colspan="11" style="padding:3px 0 2px">
+          <div style="background:rgba(96,165,250,.06);border-left:2px solid rgba(96,165,250,.4);padding:2px 8px;border-radius:3px">
+            <span style="font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:rgba(96,165,250,.65)">Dentro del ecosistema</span>
+          </div>
+        </td>
+      </tr>
+      <!-- Fila Navigation last 12m -->
+      <tr style="height:42px">
+        <td></td>
+        <td style="font-size:9px;font-weight:700;color:rgba(255,255,255,.4);vertical-align:middle;padding:0 4px;line-height:1.3">Navigation<br>last 12m</td>
+        <td colspan="5"></td>
+        <td colspan="2" style="padding:0 2px">
+          <div style="background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.3);border-radius:6px;padding:5px 8px;text-align:center">
+            <div style="font-size:10px;font-weight:800;color:#FFD700;line-height:1.2">Test 30K<br><span style="font-size:8px;color:rgba(255,255,255,.38)">only nav CC</span></div>
+          </div>
+        </td>
+        <td colspan="2" style="padding:0 2px">
+          <div style="background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.3);border-radius:6px;padding:5px 8px;text-align:center">
+            <div style="font-size:10px;font-weight:800;color:#FFD700">Full 15K</div>
+          </div>
+        </td>
+      </tr>
+      <!-- Fila Only buyers -->
+      <tr style="height:42px">
+        <td></td>
+        <td style="font-size:9px;font-weight:700;color:rgba(255,255,255,.4);vertical-align:middle;padding:0 4px;line-height:1.3">Only buyers<br>(not engaged)</td>
+        <td colspan="3"></td>
+        <td colspan="2" style="padding:0 2px">
+          <div style="background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.25);border-radius:6px;padding:5px 8px;text-align:center">
+            <div style="font-size:10px;font-weight:800;color:#60A5FA">Test TC · Express</div>
+          </div>
+        </td>
+        <td colspan="2" style="padding:0 2px">
+          <div style="background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.3);border-radius:6px;padding:5px 8px;text-align:center">
+            <div style="font-size:10px;font-weight:800;color:#FFD700">Test 30K</div>
+          </div>
+        </td>
+        <td colspan="2"></td>
+      </tr>
+    </table>
+
+    <!-- Leyenda -->
+    <div style="display:flex;align-items:center;gap:14px;padding-top:6px;border-top:1px solid rgba(255,255,255,.06);margin-top:4px;flex-shrink:0">
+      <span style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.22)">Tipo TC</span>
+      <div style="display:flex;align-items:center;gap:5px">
+        <div style="width:18px;height:9px;background:rgba(255,215,0,.18);border:1px solid rgba(255,215,0,.38);border-radius:2px"></div>
+        <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.45)">Full</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:5px">
+        <div style="width:18px;height:9px;background:rgba(255,185,50,.14);border:1px solid rgba(255,185,50,.32);border-radius:2px"></div>
+        <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.45)">Micro</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:5px">
+        <div style="width:18px;height:9px;background:rgba(96,165,250,.14);border:1px solid rgba(96,165,250,.32);border-radius:2px"></div>
+        <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.45)">Express</span>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ===== S_PLATA_COM: CARATULA SECCIÓN ===== -->
+<section class="slide dark" id="s_plata_com">
+  <div class="wave"></div><div class="wave2"></div>
+  <div style="position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;flex:1">
+    <div style="font-size:11px;font-weight:700;letter-spacing:3px;color:#FFD700;text-transform:uppercase;margin-bottom:24px">Contexto competitivo · Plata</div>
+    <h2 style="font-size:62px;font-weight:900;line-height:1.08;letter-spacing:-2px;max-width:72%;color:#fff">
+      ¿Qué hace Plata en materia de<br>
+      <span style="color:#FFD700">comunicación a Mar Abierto</span><br>
+      para evaluación crediticia?
+    </h2>
+  </div>
+</section>
+
+<!-- ===== S5: HUB & SPOKE — Estrategia de canal Plata ===== -->
+<section class="slide dark" id="s5">
+  <div style="font-size:32px;font-weight:900;color:#FFD700;letter-spacing:-.3px;margin-bottom:12px;line-height:1.1">Canales Plata <span style="color:rgba(255,255,255,.3)">·</span> +2,5M leads / solicitudes mensuales</div>
+
+  <div class="hub-wrap">
+    <svg class="hub-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <ellipse cx="50" cy="50" rx="15.2" ry="28.9" fill="none" stroke="rgba(255,215,0,.14)" stroke-width="0.4" stroke-dasharray="2.5,2.5"/>
+      <line x1="50" y1="50" x2="50" y2="21"  stroke="rgba(180,180,180,.22)" stroke-width="0.35"/>
+      <line x1="50" y1="50" x2="64" y2="41"  stroke="rgba(180,180,180,.22)" stroke-width="0.35"/>
+      <line x1="50" y1="50" x2="59" y2="73"  stroke="rgba(180,180,180,.22)" stroke-width="0.35"/>
+      <line x1="50" y1="50" x2="41" y2="73"  stroke="rgba(180,180,180,.22)" stroke-width="0.35"/>
+      <line x1="50" y1="50" x2="36" y2="41"  stroke="rgba(180,180,180,.22)" stroke-width="0.35"/>
+    </svg>
+
+    <div class="hub-center">
+      <div class="hub-center-title">Landing<br>Pública</div>
+      <div class="hub-center-sub">destino central</div>
+    </div>
+
+    <!-- TOP (0°): Redes Sociales — R=275px -->
+    <div class="sat" style="left:50%;top:50%;transform:translate(-50%,-50%) translate(0px,-275px);width:180px;height:180px">
+      <div class="sat-title">Redes<br>Sociales</div>
+      <div class="sat-sub">IG · TikTok<br>YouTube</div>
+    </div>
+
+    <!-- TOP-RIGHT (72°): TV Abierta -->
+    <div class="sat" style="left:50%;top:50%;transform:translate(-50%,-50%) translate(261px,-85px);width:180px;height:180px">
+      <div class="sat-title">TV Abierta</div>
+      <div class="sat-sub">TelevisaUnivision<br><span style="color:#FFD700;font-weight:700">Media for Equity</span><br>~$0 cash</div>
+    </div>
+
+    <!-- BOTTOM-RIGHT (144°): Referidos -->
+    <div class="sat" style="left:50%;top:50%;transform:translate(-50%,-50%) translate(162px,223px);width:180px;height:180px">
+      <div class="sat-title">Referidos</div>
+      <div class="sat-sub">$100–600 MXN referidor<br>$300 MXN referido<br>Req: $500 en 3 meses</div>
+    </div>
+
+    <!-- BOTTOM-LEFT (216°): Influencers -->
+    <div class="sat" style="left:50%;top:50%;transform:translate(-50%,-50%) translate(-162px,223px);width:180px;height:180px">
+      <div class="sat-title">Influencers</div>
+      <div class="sat-sub">Creadores de<br>contenido</div>
+    </div>
+
+    <!-- TOP-LEFT (288°): POM -->
+    <div class="sat" style="left:50%;top:50%;transform:translate(-50%,-50%) translate(-261px,-85px);width:180px;height:180px">
+      <div class="sat-title">POM</div>
+      <div class="sat-sub">Paid Online<br>Media</div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ===== S_MAP: MAPA DE CANALES ===== -->
+<section class="slide dark" id="s_map">
+  <span class="lbl" style="margin-bottom:6px">Canales · Importancia relativa</span>
+  <div style="font-size:34px;font-weight:900;letter-spacing:-.3px;color:#fff;margin-bottom:5px;line-height:1.1">Mapa de canales de adquisición</div>
+  <div style="font-size:13px;color:rgba(255,255,255,.38);margin-bottom:14px">Basado en evidencia directa, inferencias razonables e hipótesis fundamentadas.</div>
+  <div style="display:grid;grid-template-columns:200px 1fr 88px 120px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:2px"><div style="font-size:10px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.32);text-transform:uppercase">Canal</div><div style="font-size:10px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.32);text-transform:uppercase;padding-left:8px">Importancia relativa</div><div style="font-size:10px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.32);text-transform:uppercase;text-align:center">Score</div><div style="font-size:10px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.32);text-transform:uppercase;text-align:center">Evidencia</div></div>
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly"><div style="display:grid;grid-template-columns:200px 1fr 88px 120px;align-items:center;border-bottom:1px solid rgba(255,255,255,.05);padding:4px 0"><div style="font-size:14px;font-weight:600;color:#fff;display:flex;align-items:center;gap:8px"><span style="font-size:16px">🎵</span>TikTok Ads</div><div style="padding:0 18px 0 8px"><div style="height:11px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden"><div style="height:100%;width:90%;border-radius:6px;background:linear-gradient(90deg,#4338CA,#818CF8)"></div></div></div><div style="text-align:center;font-size:13px;letter-spacing:1px"><span style="color:#FFD700">★★★★★</span></div><div style="text-align:center"><span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:10px;letter-spacing:.8px;background:rgba(59,130,246,.13);border:1px solid rgba(59,130,246,.38);color:#60A5FA">CONFIRMADO</span></div></div><div style="display:grid;grid-template-columns:200px 1fr 88px 120px;align-items:center;border-bottom:1px solid rgba(255,255,255,.05);padding:4px 0"><div style="font-size:14px;font-weight:600;color:#fff;display:flex;align-items:center;gap:8px"><span style="font-size:16px">📺</span>TelevisaUnivision</div><div style="padding:0 18px 0 8px"><div style="height:11px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden"><div style="height:100%;width:85%;border-radius:6px;background:linear-gradient(90deg,#4338CA,#818CF8)"></div></div></div><div style="text-align:center;font-size:13px;letter-spacing:1px"><span style="color:#FFD700">★★★★★</span></div><div style="text-align:center"><span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:10px;letter-spacing:.8px;background:rgba(59,130,246,.13);border:1px solid rgba(59,130,246,.38);color:#60A5FA">CONFIRMADO</span></div></div><div style="display:grid;grid-template-columns:200px 1fr 88px 120px;align-items:center;border-bottom:1px solid rgba(255,255,255,.05);padding:4px 0"><div style="font-size:14px;font-weight:600;color:#fff;display:flex;align-items:center;gap:8px"><span style="font-size:16px">👥</span>Referidos</div><div style="padding:0 18px 0 8px"><div style="height:11px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden"><div style="height:100%;width:82%;border-radius:6px;background:linear-gradient(90deg,#4338CA,#818CF8)"></div></div></div><div style="text-align:center;font-size:13px;letter-spacing:1px"><span style="color:#FFD700">★★★★★</span></div><div style="text-align:center"><span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:10px;letter-spacing:.8px;background:rgba(59,130,246,.13);border:1px solid rgba(59,130,246,.38);color:#60A5FA">CONFIRMADO</span></div></div><div style="display:grid;grid-template-columns:200px 1fr 88px 120px;align-items:center;border-bottom:1px solid rgba(255,255,255,.05);padding:4px 0"><div style="font-size:14px;font-weight:600;color:#fff;display:flex;align-items:center;gap:8px"><span style="font-size:16px">⊞</span>Meta Ads</div><div style="padding:0 18px 0 8px"><div style="height:11px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden"><div style="height:100%;width:68%;border-radius:6px;background:linear-gradient(90deg,#059669,#34D399)"></div></div></div><div style="text-align:center;font-size:13px;letter-spacing:1px"><span style="color:#FFD700">★★★★★</span></div><div style="text-align:center"><span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:10px;letter-spacing:.8px;background:rgba(59,130,246,.13);border:1px solid rgba(59,130,246,.38);color:#60A5FA">CONFIRMADO</span></div></div><div style="display:grid;grid-template-columns:200px 1fr 88px 120px;align-items:center;border-bottom:1px solid rgba(255,255,255,.05);padding:4px 0"><div style="font-size:14px;font-weight:600;color:#fff;display:flex;align-items:center;gap:8px"><span style="font-size:16px">📱</span>ASO (App Stores)</div><div style="padding:0 18px 0 8px"><div style="height:11px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden"><div style="height:100%;width:65%;border-radius:6px;background:linear-gradient(90deg,#059669,#34D399)"></div></div></div><div style="text-align:center;font-size:13px;letter-spacing:1px"><span style="color:#FFD700">★★★★★</span></div><div style="text-align:center"><span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:10px;letter-spacing:.8px;background:rgba(59,130,246,.13);border:1px solid rgba(59,130,246,.38);color:#60A5FA">CONFIRMADO</span></div></div><div style="display:grid;grid-template-columns:200px 1fr 88px 120px;align-items:center;border-bottom:1px solid rgba(255,255,255,.05);padding:4px 0"><div style="font-size:14px;font-weight:600;color:#fff;display:flex;align-items:center;gap:8px"><span style="font-size:16px">📰</span>PR / Earned Media</div><div style="padding:0 18px 0 8px"><div style="height:11px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden"><div style="height:100%;width:62%;border-radius:6px;background:linear-gradient(90deg,#059669,#34D399)"></div></div></div><div style="text-align:center;font-size:13px;letter-spacing:1px"><span style="color:#FFD700">★★★★★</span></div><div style="text-align:center"><span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:10px;letter-spacing:.8px;background:rgba(59,130,246,.13);border:1px solid rgba(59,130,246,.38);color:#60A5FA">CONFIRMADO</span></div></div><div style="display:grid;grid-template-columns:200px 1fr 88px 120px;align-items:center;border-bottom:1px solid rgba(255,255,255,.05);padding:4px 0"><div style="font-size:14px;font-weight:600;color:#fff;display:flex;align-items:center;gap:8px"><span style="font-size:16px">🔍</span>Google Search Ads</div><div style="padding:0 18px 0 8px"><div style="height:11px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden"><div style="height:100%;width:52%;border-radius:6px;background:linear-gradient(90deg,#F59E0B,#EF4444)"></div></div></div><div style="text-align:center;font-size:13px;letter-spacing:1px"><span style="color:#FFD700">★★★★</span><span style="color:rgba(255,255,255,.13)">★</span></div><div style="text-align:center"><span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:10px;letter-spacing:.8px;background:rgba(245,158,11,.13);border:1px solid rgba(245,158,11,.38);color:#FBBF24">INFERIDO</span></div></div><div style="display:grid;grid-template-columns:200px 1fr 88px 120px;align-items:center;border-bottom:1px solid rgba(255,255,255,.05);padding:4px 0"><div style="font-size:14px;font-weight:600;color:#fff;display:flex;align-items:center;gap:8px"><span style="font-size:16px">▶</span>YouTube (orgánico)</div><div style="padding:0 18px 0 8px"><div style="height:11px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden"><div style="height:100%;width:50%;border-radius:6px;background:linear-gradient(90deg,#F59E0B,#EF4444)"></div></div></div><div style="text-align:center;font-size:13px;letter-spacing:1px"><span style="color:#FFD700">★★★★</span><span style="color:rgba(255,255,255,.13)">★</span></div><div style="text-align:center"><span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:10px;letter-spacing:.8px;background:rgba(107,114,128,.13);border:1px solid rgba(107,114,128,.38);color:#9CA3AF">PARCIAL</span></div></div><div style="display:grid;grid-template-columns:200px 1fr 88px 120px;align-items:center;border-bottom:1px solid rgba(255,255,255,.05);padding:4px 0"><div style="font-size:14px;font-weight:600;color:#fff;display:flex;align-items:center;gap:8px"><span style="font-size:16px">💰</span>Comparadores financieros</div><div style="padding:0 18px 0 8px"><div style="height:11px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden"><div style="height:100%;width:47%;border-radius:6px;background:linear-gradient(90deg,#F59E0B,#EF4444)"></div></div></div><div style="text-align:center;font-size:13px;letter-spacing:1px"><span style="color:#FFD700">★★★★</span><span style="color:rgba(255,255,255,.13)">★</span></div><div style="text-align:center"><span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:10px;letter-spacing:.8px;background:rgba(59,130,246,.13);border:1px solid rgba(59,130,246,.38);color:#60A5FA">CONFIRMADO</span></div></div><div style="display:grid;grid-template-columns:200px 1fr 88px 120px;align-items:center;border-bottom:1px solid rgba(255,255,255,.05);padding:4px 0"><div style="font-size:14px;font-weight:600;color:#fff;display:flex;align-items:center;gap:8px"><span style="font-size:16px">🎙</span>CEO PR & Podcasts</div><div style="padding:0 18px 0 8px"><div style="height:11px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden"><div style="height:100%;width:44%;border-radius:6px;background:linear-gradient(90deg,#F59E0B,#EF4444)"></div></div></div><div style="text-align:center;font-size:13px;letter-spacing:1px"><span style="color:#FFD700">★★★★</span><span style="color:rgba(255,255,255,.13)">★</span></div><div style="text-align:center"><span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:10px;letter-spacing:.8px;background:rgba(59,130,246,.13);border:1px solid rgba(59,130,246,.38);color:#60A5FA">CONFIRMADO</span></div></div>
+  </div>
+</section>
+
+
+
+
+<!-- ===== S_COMP: ANÁLISIS COMPETITIVO ===== -->
+<section class="slide dark" id="s_comp">
+  <span class="lbl" style="margin-bottom:4px">Análisis Competitivo</span>
+  <div style="font-size:28px;font-weight:900;letter-spacing:-.3px;margin-bottom:10px;line-height:1.1">Plata vs. el mercado <span style="color:#60A5FA">neobancario</span> mexicano</div>
+  <div style="flex:1;display:flex;flex-direction:column">
+    <div style="background:#1A1F33;border-radius:10px;padding:10px 14px 4px;border:1px solid rgba(255,255,255,.08);flex:1;display:flex;flex-direction:column">
+      <div style="display:grid;grid-template-columns:170px 125px 135px repeat(4,1fr);align-items:end;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:0"><div style="font-size:10px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.32);text-transform:uppercase;padding:0 6px">CANAL</div><div style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px;height:74px;background:rgba(255,215,0,.1);border-radius:6px"><div style="font-family:'Outfit','Arial Black',Arial,sans-serif;font-weight:900;font-size:18px;letter-spacing:2px;color:#f05000;text-transform:uppercase;line-height:1;height:30px;display:flex;align-items:center;margin-bottom:3px">PLATA</div><div style="font-size:9px;font-weight:700;letter-spacing:1.3px;color:#FFD700;text-transform:uppercase">PLATA ⭐</div></div><div style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px;height:74px;background:rgba(255,255,255,.04);border-radius:6px"><img src="data:image/png;base64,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" width="30" height="30" style="border-radius:6px;object-fit:contain;margin-bottom:3px" alt="MERCADO PAGO"><div style="font-size:9px;font-weight:700;letter-spacing:1.3px;color:rgba(255,255,255,.85);text-transform:uppercase">MERCADO PAGO</div><div style="font-size:9px;color:rgba(255,255,255,.35);font-weight:500;margin-top:1px">vs Plata</div></div><div style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px;height:74px;background:transparent;border-radius:6px"><img src="data:image/png;base64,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" width="30" height="30" style="border-radius:6px;object-fit:contain;margin-bottom:3px" alt="NU MÉXICO"><div style="font-size:9px;font-weight:700;letter-spacing:1.3px;color:rgba(255,255,255,.35);text-transform:uppercase">NU MÉXICO</div></div><div style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px;height:74px;background:transparent;border-radius:6px"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAP1BMVEVHcEwcHBwcHBwcHBweHh4cHBwdHR0cHBwcHBwcHBz///8AAACoqKixsbEUFBTt7e3R0dFUVFR3d3eVlZU4ODiqHSH9AAAACnRSTlMA96f/D8lYkjznG2lvFgAABGBJREFUeJzFW9l2qzAMJGyG0NKmvf//rbfBECRjrMUinpc+xAdNZY3kRa4qDdqhd3XXjWPzh3Hsutr1Q6v6lNx277omxM3/6Vx/MYvBjQfjAUY3XGa9poxvqC/g0DqudQ9nOxfDcdpJdHZuGMiJj2O0oaA1b0ShVTgfosuMBWHoxeAyzA+3fPt/WUo9Dwb/vmdQq8y3GcEXYlREQm9n/oleat/K/S8IYzFTfDF0EvuG079jZJtvTdR3xI0ZilfZ5zK4zj6TwYX2/xjQ9i+Jvx1kJF6gPwxCjeb554hkRjLOv3EksnL7DvtNcy6FiwNww2kgstf9uTgJg+Fd9psmvkZKZqBpB3NYamA0HyUVOH3eN3wmPjx93Hd8JQZGJiGtAPDlBIHpF9i/N3Pig0clpFMgi8D0gPYfKfvHhEhEIIfAPEP7P8lYOcYhkQI4BKYvYP+XsB8mA0qCDALTN7D/TdkPXUDlQJoAEgDDPnYBmYNIAtMPFOCcDMAV0AXkKoAigAXwj2MfCoGughQBJIAHYwKe2HMBvQwhCMgEsGFPh/TYNAEkgFSqDsAOQYKAWAAbtjBkrANSBLAABPabmj0DKQJYACwBvsCegRQBlQBWDEwNpAggAVAVKIRjpeEkASSAD6F9n45Za/EzAmoBrHjmItZm5ISAXgAremYInBDIEYCH4xSicwJYAAr7S0FiDYwSyBLACu5+MEYACYBdgQK0zP1QhECuADwG5o78SCBbAB4980jiQAALQBeBTzjmljgkgPcAGVNQMw+FQgJIADku6HQEkACyoqBjnopgAkgAK5R5YNQQQALIdMHIS4SYwCNiX52KNAT2APyGvngXgY/d/tcE1aBzgZwAwDzP2S6QB+GORyBIwZbkBYUKXliEN8OITJ4KnREQJ6JgyjNdoMiEK7bsj1zA25djAuJi5LHnHegCeU2q5eXY29+ne25gXApdcHPyBcnB1+AUVe6CXr4kW/5RbAf8Iq1Jg3xRej/kPOgCaU1q5cvy2AmB3gWKjUlkntEhtYhAp9iaxZwMXSCqSU6xOY3twdUu6HO356/fQVmWJOQ2+4Bi+x2WZX5NGg2OaLYBKhc4i0MqD7QyYdekweKYbiWgqkk2B5UrA1iWmTVpO6jMPapdh8hd8LoxMCGAXPDDcoHdcf1CALqAVZP24/r8C4uFgbQsg8vL7CsbPwiUZUZChneX+ZdWHoAAXZPQvV3+tV0winYBvrk0uLhchgEC1Ml1cHdrcHXbBGU5XZPCPg6Dy+tlHCCQrkmHJgqD6/tG4IJjP5NFA0ODy3IqIUdaeSxaOIKVyXlNivbRWDSxPDPyjlP78aa64m087+hk8zhtdC7dylW+ma14O1/5hsbyLZ3lm1rLt/WWb2wu3tpdvrm9Kt7eX5V/4FD+iUf5Ry7ln/lUho3O6tdepZ96VcUfu1Xln/tVxR885lAwMr9QKPvo9YnCz34XlH34vHIo+vTbI/r4fcX1j99fLOye//8H3uvauGm46QsAAAAASUVORK5CYII=" width="30" height="30" style="border-radius:6px;object-fit:contain;margin-bottom:3px" alt="KLAR"><div style="font-size:9px;font-weight:700;letter-spacing:1.3px;color:rgba(255,255,255,.35);text-transform:uppercase">KLAR</div></div><div style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px;height:74px;background:transparent;border-radius:6px"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAY1BMVEUAvHAgPEAAwXIhNz4hMz0QkV8XbVIhLzwhMT0JoGUgOj8hLDwUh1seQEIcS0YAsmwZXEwYZE4dQ0MErWsjIjkiJzoMmmMcT0cUdlUcR0UKqGgNlWEcVEgAuG8iJDkAxnQSflhkuT0bAAABMklEQVR4nO3YW3aCMBRGYQjRQJCbVO2FFuc/yrYDOIcHE85yufcE8umDiX9REBERET17jdqQ/fz5rVa6HFxuwBBKJQ8AAAAAALID3NUbA24xO8DJrcNYaecnAbj3j17q3OrnpwEcfRTTj08F2PiUAAAAAAAAQFl5sXYHQAzTSe7z4fO3ANHPyoslxYNsA+C/sr/6dECd/d2tA+IZAAAALw+Iqy2gDPMOAO2/YVyS3DgqoOykYohl1V8Hue8UAmUfmJfq70IOYj/5F5I+/0KiA6w3omJ+9ZkOAAAA5gDXGP8SrovpWu6Ko/oFpNkH7qNczVoOAAAAAAAA/BcrsbAHwHeT2Ng8fP4mIBxW27X8ZLyWB+uVrLMGmO+EAAAAALADYLq0Sj47QN0H0ly4RERERLb9AnqXK6LbeTpqAAAAAElFTkSuQmCC" width="30" height="30" style="border-radius:6px;object-fit:contain;margin-bottom:3px" alt="STORI"><div style="font-size:9px;font-weight:700;letter-spacing:1.3px;color:rgba(255,255,255,.35);text-transform:uppercase">STORI</div></div><div style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px;height:74px;background:transparent;border-radius:6px"><img src="data:image/png;base64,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" width="30" height="30" style="border-radius:6px;object-fit:contain;margin-bottom:3px" alt="UALÁ"><div style="font-size:9px;font-weight:700;letter-spacing:1.3px;color:rgba(255,255,255,.35);text-transform:uppercase">UALÁ</div></div></div>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly"><div style="display:grid;grid-template-columns:170px 125px 135px repeat(4,1fr);align-items:center;border-bottom:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.022);border-radius:3px"><div style="font-size:14px;font-weight:600;color:rgba(255,255,255,.88);padding:0 6px">TikTok Ads</div><div style="text-align:center;background:rgba(255,215,0,.06);padding:2px 4px"><span style="color:#FFD700;font-size:17px">★★★★★</span></div><div style="text-align:center;background:rgba(255,255,255,.03);padding:2px 4px;display:flex;align-items:center;justify-content:center"><span style="color:#FFD700;font-size:17px">★★★★</span><span style="color:rgba(255,255,255,.13);font-size:17px">★</span><span style="color:#F87171;font-size:11px;font-weight:800;margin-left:3px">-1</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★★</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★</span></div></div><div style="display:grid;grid-template-columns:170px 125px 135px repeat(4,1fr);align-items:center;border-bottom:1px solid rgba(255,255,255,.05);background:transparent;border-radius:3px"><div style="font-size:14px;font-weight:600;color:rgba(255,255,255,.88);padding:0 6px">Meta Ads</div><div style="text-align:center;background:rgba(255,215,0,.06);padding:2px 4px"><span style="color:#FFD700;font-size:17px">★★★★</span><span style="color:rgba(255,255,255,.13);font-size:17px">★</span></div><div style="text-align:center;background:rgba(255,255,255,.03);padding:2px 4px;display:flex;align-items:center;justify-content:center"><span style="color:#FFD700;font-size:17px">★★★★★</span><span style="color:#34D399;font-size:11px;font-weight:800;margin-left:3px">+1</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★★★</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★</span></div></div><div style="display:grid;grid-template-columns:170px 125px 135px repeat(4,1fr);align-items:center;border-bottom:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.022);border-radius:3px"><div style="font-size:14px;font-weight:600;color:rgba(255,255,255,.88);padding:0 6px">TV / Radio (media deal)<sup style="font-size:9px;color:rgba(255,255,255,.4)"> *</sup></div><div style="text-align:center;background:rgba(255,215,0,.06);padding:2px 4px"><span style="color:#FFD700;font-size:17px">★★★★★</span></div><div style="text-align:center;background:rgba(255,255,255,.03);padding:2px 4px;display:flex;align-items:center;justify-content:center"><span style="color:#FFD700;font-size:17px">★★★★</span><span style="color:rgba(255,255,255,.13);font-size:17px">★</span><span style="color:#F87171;font-size:11px;font-weight:800;margin-left:3px">-1</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★★★</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★★★</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★</span></div></div><div style="display:grid;grid-template-columns:170px 125px 135px repeat(4,1fr);align-items:center;border-bottom:1px solid rgba(255,255,255,.05);background:transparent;border-radius:3px"><div style="font-size:14px;font-weight:600;color:rgba(255,255,255,.88);padding:0 6px">Influencer Marketing</div><div style="text-align:center;background:rgba(255,215,0,.06);padding:2px 4px"><span style="color:#FFD700;font-size:17px">★★★★★</span></div><div style="text-align:center;background:rgba(255,255,255,.03);padding:2px 4px;display:flex;align-items:center;justify-content:center"><span style="color:#FFD700;font-size:17px">★★★</span><span style="color:rgba(255,255,255,.13);font-size:17px">★★</span><span style="color:#F87171;font-size:11px;font-weight:800;margin-left:3px">-2</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★★</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★★</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★</span></div></div><div style="display:grid;grid-template-columns:170px 125px 135px repeat(4,1fr);align-items:center;border-bottom:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.022);border-radius:3px"><div style="font-size:14px;font-weight:600;color:rgba(255,255,255,.88);padding:0 6px">PR / Funding Rounds</div><div style="text-align:center;background:rgba(255,215,0,.06);padding:2px 4px"><span style="color:#FFD700;font-size:17px">★★★★★</span></div><div style="text-align:center;background:rgba(255,255,255,.03);padding:2px 4px;display:flex;align-items:center;justify-content:center"><span style="color:#FFD700;font-size:17px">★★★★★</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★★</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★</span></div></div><div style="display:grid;grid-template-columns:170px 125px 135px repeat(4,1fr);align-items:center;border-bottom:1px solid rgba(255,255,255,.05);background:transparent;border-radius:3px"><div style="font-size:14px;font-weight:600;color:rgba(255,255,255,.88);padding:0 6px">Programa Referidos</div><div style="text-align:center;background:rgba(255,215,0,.06);padding:2px 4px"><span style="color:#FFD700;font-size:17px">★★★★★</span></div><div style="text-align:center;background:rgba(255,255,255,.03);padding:2px 4px;display:flex;align-items:center;justify-content:center"><span style="color:#FFD700;font-size:17px">★★★★★</span> <span title="El programa de referidos de MP impulsa descargas de app, no adquisicion de TC" style="color:#FBBF24;font-size:13px;cursor:help">⚠</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★★★</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★★★</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★★★</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★</span></div></div><div style="display:grid;grid-template-columns:170px 125px 135px repeat(4,1fr);align-items:center;border-bottom:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.022);border-radius:3px"><div style="font-size:14px;font-weight:600;color:rgba(255,255,255,.88);padding:0 6px">SEO & Content Marketing</div><div style="text-align:center;background:rgba(255,215,0,.06);padding:2px 4px"><span style="color:#FFD700;font-size:17px">★★</span><span style="color:rgba(255,255,255,.13);font-size:17px">★★★</span></div><div style="text-align:center;background:rgba(255,255,255,.03);padding:2px 4px;display:flex;align-items:center;justify-content:center"><span style="color:#FFD700;font-size:17px">★★★★★</span><span style="color:#34D399;font-size:11px;font-weight:800;margin-left:3px">+3</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★★★</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★</span></div></div><div style="display:grid;grid-template-columns:170px 125px 135px repeat(4,1fr);align-items:center;border-bottom:1px solid rgba(255,255,255,.05);background:transparent;border-radius:3px"><div style="font-size:14px;font-weight:600;color:rgba(255,255,255,.88);padding:0 6px">OOH / Activaciones</div><div style="text-align:center;background:rgba(255,215,0,.06);padding:2px 4px"><span style="color:#FFD700;font-size:17px">★</span><span style="color:rgba(255,255,255,.13);font-size:17px">★★★★</span></div><div style="text-align:center;background:rgba(255,255,255,.03);padding:2px 4px;display:flex;align-items:center;justify-content:center"><span style="color:#FFD700;font-size:17px">★★★★</span><span style="color:rgba(255,255,255,.13);font-size:17px">★</span><span style="color:#34D399;font-size:11px;font-weight:800;margin-left:3px">+3</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★★</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★★★</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★★★</span></div><div style="text-align:center;padding:2px 4px"><span style="color:#FFD700;font-size:14px">★★★</span><span style="color:rgba(255,255,255,.13);font-size:14px">★★</span></div></div></div>
+    </div>
+    <div style="font-size:11px;color:rgba(255,255,255,.28);font-style:italic;padding-top:6px">* Klar y Ualá tienen media-for-equity con TelevisaUnivision. &nbsp;·&nbsp; Delta <span style="color:#F87171">rojo</span> / <span style="color:#34D399">verde</span>: brecha MP vs Plata. &nbsp;·&nbsp; <span style="color:#FBBF24">⚠</span> Referidos MP impulsa descarga de app (no adquisición de TC) — pendiente validar.</div>
+  </div>
+</section>
+
+
+
+
+<!-- ===== S6: PRÓXIMO PASO ===== -->
+<section class="slide dark" id="s6">
+  <div class="deco" style="width:500px;height:500px;bottom:-200px;right:-150px;border:1px solid rgba(255,255,255,.04)"></div>
+
+  <div style="font-size:38px;font-weight:900;color:#FFD700;letter-spacing:-.3px;margin-bottom:20px;line-height:1">El estado actual</div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;align-items:stretch">
+
+    <!-- Left: what we ARE building -->
+    <div style="background:#242424;border-radius:16px;padding:32px 28px;border-top:4px solid rgba(255,255,255,.15);display:flex;flex-direction:column;gap:16px">
+      <div style="font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:4px">Lo que estamos construyendo</div>
+      <div style="display:flex;flex-direction:column;gap:18px;flex:1;align-items:center;justify-content:center">
+        <div style="display:flex;align-items:center;gap:14px;justify-content:center;width:100%">
+          <span style="font-size:26px;flex-shrink:0;color:#6EE7B7">✓</span>
+          <div style="text-align:left">
+            <div style="font-size:23px;font-weight:800;color:#fff;line-height:1.2">Capabilities técnicas</div>
+            <div style="font-size:16px;color:rgba(255,255,255,.45);margin-top:3px">SRT, Modelos Z, evaluación CURP, Credolab</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;justify-content:center;width:100%">
+          <span style="font-size:26px;flex-shrink:0;color:#6EE7B7">✓</span>
+          <div style="text-align:left">
+            <div style="font-size:23px;font-weight:800;color:#fff;line-height:1.2">Políticas crediticias</div>
+            <div style="font-size:16px;color:rgba(255,255,255,.45);margin-top:3px">Específicas para usuarios Z y Mar Abierto</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;justify-content:center;width:100%">
+          <span style="font-size:26px;flex-shrink:0;color:#6EE7B7">✓</span>
+          <div style="text-align:left">
+            <div style="font-size:23px;font-weight:800;color:#fff;line-height:1.2">Modelos de riesgo</div>
+            <div style="font-size:16px;color:rgba(255,255,255,.45);margin-top:3px">Calibración para Mar Abierto en MLB y MLM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: what is MISSING -->
+    <div style="background:#1A1400;border-radius:16px;padding:32px 28px;border-top:4px solid #FFD700;display:flex;flex-direction:column;gap:16px">
+      <div style="font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,215,0,.5);margin-bottom:4px">Resta definir</div>
+      <div style="display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center">
+        <div style="font-size:28px;font-weight:900;color:#FFD700;line-height:1.2">Estrategia comunicacional<br>a Mar Abierto</div>
+        <div style="font-size:16px;color:rgba(255,255,255,.65);line-height:1.5">Plan claro de canales de adquisición, mensajes y timing para Q4 2026.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="padding-top:14px;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;margin-top:14px">
+    <div class="mp-row">
+      <img src="data:image/png;base64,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"
+           width="40" height="40" style="border-radius:8px;object-fit:contain" alt="mercado pago">
+      <span class="mp-lbl">mercado pago</span>
+    </div>
+    <div style="font-size:12px;color:rgba(255,255,255,.25);font-style:italic">Estrategia TC México</div>
+  </div>
+</section>
+
+</div>
+
+<div class="nav-dots" id="navDots"></div>
+<div class="nav-btns" id="navBtns">
+  <button class="nav-btn" id="prevBtn" onclick="prevSlide()">‹</button>
+  <button class="nav-btn" id="nextBtn" onclick="nextSlide()">›</button>
+</div>
+<div class="slide-num" id="slideNum">01 / 07</div>
+
+<script>
+  const slides=document.querySelectorAll('.slide'),dotsEl=document.getElementById('navDots'),numEl=document.getElementById('slideNum'),prevBtn=document.getElementById('prevBtn'),nextBtn=document.getElementById('nextBtn');
+  let cur=0;
+  slides.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>goTo(i);dotsEl.appendChild(d);});
+  function updateUI(){
+    const dots=dotsEl.querySelectorAll('.dot'),isGold=slides[cur].classList.contains('gold');
+    dots.forEach((d,i)=>{d.className='dot'+(i===cur?' active':'')+(isGold?' ld':'');});
+    numEl.textContent=String(cur+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+    if(isGold){[prevBtn,nextBtn].forEach(b=>{b.style.background='rgba(0,0,0,0.1)';b.style.color='#333';b.style.borderColor='rgba(0,0,0,0.12)';});numEl.style.color='rgba(0,0,0,0.25)';}
+    else{[prevBtn,nextBtn].forEach(b=>{b.style.background='rgba(0,0,0,0.25)';b.style.color='#fff';b.style.borderColor='rgba(255,255,255,0.14)';});numEl.style.color='rgba(255,255,255,0.22)';}
+  }
+  function goTo(n){slides[cur].classList.remove('active');cur=((n%slides.length)+slides.length)%slides.length;slides[cur].classList.add('active');updateUI();}
+  function nextSlide(){goTo(cur+1);}function prevSlide(){goTo(cur-1);}
+  document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' '){e.preventDefault();nextSlide();}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();prevSlide();}});
+  document.getElementById('deck').addEventListener('click',e=>{if(!e.target.closest('#navBtns')&&!e.target.closest('#navDots'))nextSlide();});
+  updateUI();
+</script>
+</body>
+</html>

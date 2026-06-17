@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plata | Inteligencia Competitiva · Jun 2026</title>
+<style>
+:root{
+  --fg:#fff;--fg2:rgba(255,255,255,.72);--fg3:rgba(255,255,255,.5);--fg4:rgba(255,255,255,.35);
+  --bg:#1F1F1F;--bgbody:#111;--bgcard:rgba(255,255,255,.05);--bgcard2:rgba(255,255,255,.03);
+  --gold:#FFD700;--goldm:rgba(255,215,0,.55);--goldx:rgba(255,215,0,.35);
+  --green:#10b981;--red:#ef4444;--blue:#60a5fa;--orange:#f59e0b;
+  --sep:rgba(255,215,0,.2);--sepw:rgba(255,255,255,.09);
+  --div:linear-gradient(to bottom,transparent,rgba(255,215,0,.4),transparent);
+}
+body.light{
+  --fg:#181818;--fg2:rgba(0,0,0,.7);--fg3:rgba(0,0,0,.52);--fg4:rgba(0,0,0,.36);
+  --bg:#F0F0F0;--bgbody:#E0E0E0;--bgcard:rgba(0,0,0,.05);--bgcard2:rgba(0,0,0,.03);
+  --gold:#9A5E00;--goldm:rgba(130,70,0,.65);--goldx:rgba(120,65,0,.4);
+  --sep:rgba(140,85,0,.22);--sepw:rgba(0,0,0,.08);
+  --div:linear-gradient(to bottom,transparent,rgba(0,0,0,.18),transparent);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter','Helvetica Neue',Arial,sans-serif;background:var(--bgbody);width:100vw;height:100vh;overflow:hidden;color:var(--fg);user-select:none;}
+#deck{position:relative;width:100vw;height:100vh;overflow:hidden;cursor:pointer;}
+.slide{position:absolute;inset:0;padding:36px 52px;display:none;flex-direction:column;background:var(--bg);overflow:hidden;}
+.slide.active{display:flex;}
+
+/* COVER */
+.wave{position:absolute;right:-100px;bottom:-100px;width:620px;height:520px;background:linear-gradient(135deg,#FFD700,#FFB800,#FF9500);border-radius:58% 42% 48% 52%/42% 58% 42% 58%;opacity:.9;z-index:0;pointer-events:none;}
+.wave2{position:absolute;right:-60px;bottom:-60px;width:440px;height:360px;background:rgba(255,215,0,.13);border-radius:42% 58% 58% 42%/58% 42% 58% 42%;z-index:0;pointer-events:none;}
+
+/* NAV */
+#toggleMode{position:fixed;top:18px;right:64px;z-index:400;background:rgba(255,215,0,.12);border:1px solid var(--goldx);color:var(--gold);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;}
+body.light #toggleMode{background:rgba(0,0,0,.08);border-color:rgba(0,0,0,.18);color:#555;}
+#navDots{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:300;}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,215,0,.3);cursor:pointer;transition:all .2s;}
+.dot.active{background:var(--gold);transform:scale(1.4);}
+body.light .dot{background:rgba(0,0,0,.18);}
+body.light .dot.active{background:var(--gold);}
+#navBtns{position:fixed;bottom:24px;right:56px;display:flex;gap:10px;z-index:300;}
+#navBtns button{background:rgba(255,215,0,.1);border:1px solid var(--goldx);color:var(--gold);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;}
+body.light #navBtns button{background:rgba(0,0,0,.07);color:var(--gold);border-color:rgba(0,0,0,.15);}
+#slideNum{position:fixed;bottom:30px;left:52px;font-size:12px;color:var(--fg4);letter-spacing:2px;z-index:300;}
+
+/* LAYOUT */
+.two-col{display:flex;flex-direction:row;gap:32px;flex:1;min-height:0;}
+.col-l{width:44%;flex-shrink:0;display:flex;flex-direction:column;}
+.col-r{flex:1;display:flex;flex-direction:column;}
+.divider{width:1px;flex-shrink:0;background:var(--div);align-self:stretch;}
+
+/* HEADERS */
+.sh-num{font-size:11px;letter-spacing:3px;color:var(--goldm);text-transform:uppercase;margin-bottom:3px;}
+.sh-title{font-size:30px;font-weight:900;color:var(--fg);line-height:1.2;margin-bottom:14px;}
+
+/* STAT GRID — big numbers */
+.stat-grid{display:flex;flex-direction:row;gap:14px;flex:1;min-height:0;}
+.stat-grid.cols-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.stat-grid.cols-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.stat-grid.cols-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;}
+.stat-block{background:var(--bgcard);border-radius:12px;padding:20px 22px;border-top:4px solid var(--gold);display:flex;flex-direction:column;justify-content:center;min-height:0;}
+.stat-block.green{border-top-color:var(--green);}
+.stat-block.red{border-top-color:var(--red);}
+.stat-block.blue{border-top-color:var(--blue);}
+.stat-block.orange{border-top-color:var(--orange);}
+.stat-num{font-size:72px;font-weight:900;color:var(--gold);line-height:1;letter-spacing:-3px;font-family:'Helvetica Neue',Arial,sans-serif;}
+.stat-num.sm{font-size:52px;letter-spacing:-2px;}
+.stat-num.green{color:var(--green);} .stat-num.grey{color:var(--fg4);}
+.stat-label{font-size:15px;font-weight:800;color:var(--fg);text-transform:uppercase;letter-spacing:.5px;margin-top:6px;}
+.stat-ctx{font-size:13px;color:var(--fg3);line-height:1.4;margin-top:4px;}
+.stat-ctx strong{color:var(--fg);}
+
+/* CHANNEL GRID */
+.ch-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;}
+.ch-block{background:var(--bgcard);border-radius:12px;padding:18px 20px;border-left:4px solid var(--gold);display:flex;flex-direction:column;gap:6px;}
+.ch-block.teal{border-left-color:#2DD4BF;}
+.ch-block.purple{border-left-color:#a78bfa;}
+.ch-block.orange{border-left-color:var(--orange);}
+.ch-icon{font-size:24px;}
+.ch-name{font-size:18px;font-weight:800;color:var(--fg);}
+.ch-stat{font-size:28px;font-weight:900;color:var(--gold);letter-spacing:-1px;line-height:1;font-family:'Helvetica Neue',Arial,sans-serif;}
+.ch-desc{font-size:13px;color:var(--fg3);line-height:1.4;}
+.ch-desc strong{color:var(--fg);}
+
+/* TIMELINE */
+.tl{display:flex;flex-direction:column;gap:0;flex:1;justify-content:space-between;}
+.tl-row{display:grid;grid-template-columns:110px 28px 1fr;gap:12px;align-items:flex-start;}
+.tl-yr{font-size:13px;font-weight:700;color:var(--gold);text-align:right;padding-top:4px;white-space:nowrap;}
+.tl-line{display:flex;flex-direction:column;align-items:center;}
+.tl-dot{width:12px;height:12px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:4px;box-shadow:0 0 8px rgba(255,215,0,.5);}
+.tl-dot.final{background:var(--green);box-shadow:0 0 8px rgba(16,185,129,.5);width:16px;height:16px;}
+.tl-conn{width:2px;flex:1;background:rgba(255,215,0,.18);min-height:16px;}
+.tl-body{padding-bottom:12px;}
+.tl-head{font-size:17px;font-weight:800;color:var(--fg);margin-bottom:3px;line-height:1.2;}
+.tl-sub{font-size:13px;color:var(--fg3);line-height:1.4;}
+.tl-sub strong{color:var(--fg);}
+
+/* ACTION BLOCKS */
+.action-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;flex:1;}
+.action-block{background:var(--bgcard);border-radius:12px;padding:22px 20px;border-top:4px solid var(--gold);display:flex;flex-direction:column;gap:10px;}
+.action-num{font-size:48px;font-weight:900;color:var(--gold);line-height:1;letter-spacing:-2px;}
+.action-title{font-size:20px;font-weight:800;color:var(--fg);line-height:1.2;}
+.action-body{font-size:14px;color:var(--fg3);line-height:1.5;}
+.action-body strong{color:var(--fg);}
+.action-cta{margin-top:auto;font-size:13px;font-weight:700;color:var(--gold);border-top:1px solid var(--sep);padding-top:10px;}
+
+/* CLOSING */
+#slide-closing{background:var(--gold);}
+#slide-closing .close-text{font-size:38px;font-weight:900;color:#1F1F1F;line-height:1.25;max-width:72%;}
+#slide-closing .close-sub{font-size:16px;color:rgba(0,0,0,.55);margin-top:16px;}
+
+/* CONFIDENTIAL BADGE */
+.conf-badge{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:4px;background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.3);}
+
+/* LIGHT MODE OVERRIDES */
+body.light .stat-block{background:rgba(0,0,0,.05);}
+body.light .ch-block{background:rgba(0,0,0,.05);}
+body.light .action-block{background:rgba(0,0,0,.05);}
+body.light .tl-conn{background:rgba(0,0,0,.1);}
+body.light #slide-closing .close-text{color:#1a1a1a;}
+body.light .wave{opacity:.75;} body.light .wave2{opacity:.4;}
+body.light .conf-badge{background:rgba(180,0,0,.1);color:#8B1A1A;border-color:rgba(180,0,0,.25);}
+</style>
+</head>
+<body>
+<button id="toggleMode" onclick="document.body.classList.toggle('light');this.textContent=document.body.classList.contains('light')?'☀️':'🌙'">🌙</button>
+<div id="deck">
+
+<!-- ══ S1: COVER ══ -->
+<div class="slide active" id="slide1">
+  <div class="wave"></div><div class="wave2"></div>
+  <div style="position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;flex:1">
+    <div style="font-size:11px;font-weight:700;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:12px">
+      Competitive Intelligence · Mercado Pago · Junio 2026
+      <span class="conf-badge">Confidencial</span>
+    </div>
+    <h1 style="font-weight:900;line-height:1.05;letter-spacing:-2px;color:var(--fg)">
+      <span style="display:block;white-space:nowrap;font-size:72px">Plata | Inteligencia</span>
+      <span style="display:block;white-space:nowrap;font-size:72px">Competitiva</span>
+    </h1>
+    <p style="font-size:20px;color:var(--fg3);margin-top:18px;font-weight:500">
+      Mapa de adquisición y amenaza estratégica · México 2026
+    </p>
+  </div>
+  <div style="position:relative;z-index:2">
+    <div style="display:flex;align-items:center;gap:10px">
+      <img src="data:image/png;base64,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" width="40" height="40" style="border-radius:8px;object-fit:contain" alt="mp">
+      <span style="font-size:15px;font-weight:700;color:var(--fg2)">mercado pago</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S2: ESCALA ══ -->
+<div class="slide" id="slide2">
+  <div class="sh-num">01 — ESCALA</div>
+  <div class="sh-title">Plata | De cero a banco en 36 meses — el unicornio fintech más rápido de LatAm</div>
+  <div class="stat-grid cols-4">
+    <div class="stat-block">
+      <div class="stat-num">$5B</div>
+      <div class="stat-label">Valuación</div>
+      <div class="stat-ctx">Abr 2026. <strong>Mayor fintech privada de LatAm.</strong> De $0 a unicornio en 36 meses.</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">+3M</div>
+      <div class="stat-label">Tarjetas activas</div>
+      <div class="stat-ctx">Jun 2026. <strong>+170% portafolio vs 2024.</strong> 1M usuarios en 18 meses (Tinkoff tardó 3 años).</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">~10%</div>
+      <div class="stat-label">Share nuevas TC · MX</div>
+      <div class="stat-ctx">Del total de tarjetas de crédito nuevas emitidas en México. <strong>Supera a Nu México en usuarios activos TC.</strong></div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num sm">$2B+</div>
+      <div class="stat-label">Capital + deuda</div>
+      <div class="stat-ctx">Nomura $500M — <strong>mayor deuda privada fintech MX.</strong> Rating Moody's A-.mx.</div>
+    </div>
+  </div>
+  <div style="margin-top:14px;padding:12px 18px;background:rgba(255,215,0,.06);border:1px solid var(--sep);border-radius:8px;font-size:14px;color:var(--fg2);">
+    <strong style="color:var(--gold)">Licencia bancaria CNBV</strong> — Primer neobanco en obtenerla en México, <strong>antes que Nu México, Mercado Pago y Revolut.</strong> Ya no es fintech: es banco.
+  </div>
+</div>
+
+<!-- ══ S3: CANALES ══ -->
+<div class="slide" id="slide3">
+  <div class="sh-num">02 — CANALES</div>
+  <div class="sh-title">Estrategia de adquisición | 3 ventajas que no se pueden replicar fácilmente</div>
+  <div class="ch-grid">
+    <div class="ch-block">
+      <div class="ch-icon">🎵</div>
+      <div class="ch-name">TikTok Ads</div>
+      <div class="ch-stat">3,433</div>
+      <div class="stat-label" style="font-size:13px;margin:0">conversiones trackadas · CPC $6.46</div>
+      <div class="ch-desc"><strong>Case study oficial TikTok for Business.</strong> 10 creatividades únicas por ad group. Spark Ads + paid creators. Conversion Lift positivo → aumentaron presupuesto.</div>
+    </div>
+    <div class="ch-block teal">
+      <div class="ch-icon">📺</div>
+      <div class="ch-name">Media-for-Equity · TelevisaUnivision</div>
+      <div class="ch-stat" style="color:#2DD4BF">~$0</div>
+      <div class="stat-label" style="font-size:13px;margin:0;color:#2DD4BF">cash out · alcance nacional MX</div>
+      <div class="ch-desc">TelevisaUnivision <strong>pagó su participación Serie B con inventario publicitario.</strong> TV abierta + cable + radio + ViX. Llega a +40 años, segmentos fuera del digital.</div>
+    </div>
+    <div class="ch-block orange">
+      <div class="ch-icon">🔁</div>
+      <div class="ch-name">Referidos "Trae a un Amigo"</div>
+      <div class="ch-stat" style="color:var(--orange)">MXN 1,000</div>
+      <div class="stat-label" style="font-size:13px;margin:0;color:var(--orange)">costo total por referido activado</div>
+      <div class="ch-desc">MXN 100–700 invitador + MXN 300 invitado. <strong>Ambassador Program</strong> para top-referrers. Viral orgánico en TikTok = CAC efectivo muy bajo.</div>
+    </div>
+    <div class="ch-block purple">
+      <div class="ch-icon">🤝</div>
+      <div class="ch-name">Embajadores físicos</div>
+      <div class="ch-stat" style="color:#a78bfa">22+</div>
+      <div class="stat-label" style="font-size:13px;margin:0;color:#a78bfa">ciudades · entrega 24-48hs</div>
+      <div class="ch-desc"><strong>Red humana en campo.</strong> Entrega presencial + activación in-situ. Único canal diferencial en el mercado. Sin fricción de onboarding digital.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S4: MODELO ══ -->
+<div class="slide" id="slide4">
+  <div class="sh-num">03 — MODELO</div>
+  <div class="sh-title">Producto | Sin anualidad + entrega física + referidos = activación récord y CAC bajo</div>
+  <div class="two-col">
+    <!-- LEFT: propuesta de valor -->
+    <div class="col-l" style="gap:12px">
+      <div style="font-size:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--goldm);margin-bottom:4px">Plata Card — Propuesta</div>
+      <div class="stat-grid" style="flex-direction:column;gap:10px;flex:1">
+        <div class="stat-block" style="padding:14px 18px">
+          <div class="stat-num" style="font-size:52px">4.8/5</div>
+          <div class="stat-label" style="font-size:13px">App Rating · 210K reseñas</div>
+          <div class="stat-ctx">La mejor calificación de cualquier TC digital en México.</div>
+        </div>
+        <div class="stat-block" style="padding:14px 18px">
+          <div class="stat-num" style="font-size:52px">60 días</div>
+          <div class="stat-label" style="font-size:13px">Gracia — 10 días más que banca trad.</div>
+          <div class="stat-ctx">Sin anualidad · Cashback 15% en 4 categorías · Aprobación sin historial previo.</div>
+        </div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <!-- RIGHT: expansión -->
+    <div class="col-r" style="gap:12px">
+      <div style="font-size:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--goldm);margin-bottom:4px">Post-licencia bancaria — Próximos pasos</div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:12px;justify-content:space-between">
+        <div style="background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.2);border-radius:10px;padding:14px 18px">
+          <div style="font-size:28px;font-weight:900;color:var(--red);letter-spacing:-1px">Nómina</div>
+          <div style="font-size:13px;color:var(--fg3);margin-top:4px">Producto anunciado. Competencia directa con BBVA, Banorte y <strong style="color:var(--fg)">Mercado Pago</strong> en dispersión de nómina.</div>
+        </div>
+        <div style="background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2);border-radius:10px;padding:14px 18px">
+          <div style="font-size:28px;font-weight:900;color:var(--orange);letter-spacing:-1px">Crédito PYME</div>
+          <div style="font-size:13px;color:var(--fg3);margin-top:4px">Señal en reclutamiento: Head of PYME Credit activo. Expansión a segmento donde <strong style="color:var(--fg)">Mercado Crédito</strong> es líder.</div>
+        </div>
+        <div style="background:rgba(96,165,250,.07);border:1px solid rgba(96,165,250,.2);border-radius:10px;padding:14px 18px">
+          <div style="font-size:28px;font-weight:900;color:var(--blue);letter-spacing:-1px">Depósitos + Inversiones</div>
+          <div style="font-size:13px;color:var(--fg3);margin-top:4px">Próximo paso lógico post-licencia. Competencia directa con <strong style="color:var(--fg)">Mercado Fondo</strong> y cuenta remunerada MP.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S5: TIMELINE ══ -->
+<div class="slide" id="slide5">
+  <div class="sh-num">04 — ESCALADA</div>
+  <div class="sh-title">Hitos | $0 → $5B en 36 meses — velocidad sin precedente en fintech LatAm</div>
+  <div class="tl">
+    <div class="tl-row">
+      <div class="tl-yr">Abr 2023</div>
+      <div class="tl-line"><div class="tl-dot" style="background:#6366f1"></div><div class="tl-conn"></div></div>
+      <div class="tl-body">
+        <div class="tl-head">🚀 Lanzamiento — Fundadores ex-Tinkoff Bank</div>
+        <div class="tl-sub">Neri Tollardo, Danil Anisimov, Alexander Bro (post-invasión Ucrania). Producto: TC digital sin anualidad.</div>
+      </div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-yr">Mar 2025</div>
+      <div class="tl-line"><div class="tl-dot"></div><div class="tl-conn"></div></div>
+      <div class="tl-body">
+        <div class="tl-head">💰 Serie A — <strong style="color:var(--gold)">$160M · Valuación $1,500M</strong></div>
+        <div class="tl-sub">Kora Management + Moore. <strong>1M usuarios en 18 meses</strong> — Tinkoff tardó 3 años en el mismo hito.</div>
+      </div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-yr">Oct 2025</div>
+      <div class="tl-line"><div class="tl-dot"></div><div class="tl-conn"></div></div>
+      <div class="tl-body">
+        <div class="tl-head">💰 Serie B — <strong style="color:var(--gold)">$250M · $3,100M + Media-for-Equity TelevisaUnivision</strong></div>
+        <div class="tl-sub">TelevisaUnivision paga con inventario publicitario. Acceso masivo a TV sin cash out.</div>
+      </div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-yr">Feb 2026</div>
+      <div class="tl-line"><div class="tl-dot" style="background:var(--green)"></div><div class="tl-conn"></div></div>
+      <div class="tl-body">
+        <div class="tl-head">🏦 <strong style="color:var(--green)">Licencia bancaria CNBV — Banco Plata S.A.</strong></div>
+        <div class="tl-sub">Primera de un neobanco en México. <strong>Antes que Nu México, Mercado Pago y Revolut.</strong> Rating Moody's A-.mx.</div>
+      </div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-yr">Dic 2025</div>
+      <div class="tl-line"><div class="tl-dot"></div><div class="tl-conn"></div></div>
+      <div class="tl-body">
+        <div class="tl-head">🏦 Nomura — <strong style="color:var(--gold)">$500M en deuda privada</strong></div>
+        <div class="tl-sub">Mayor financiamiento de deuda privada de una fintech mexicana. Primer banco japonés top-tier involucrado a esta escala.</div>
+      </div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-yr">Abr 2026</div>
+      <div class="tl-line"><div class="tl-dot final"></div></div>
+      <div class="tl-body">
+        <div class="tl-head">🦄 <strong style="color:var(--green)">$405M · Valuación $5,000M · +3M usuarios</strong></div>
+        <div class="tl-sub">Mayor valuación privada de servicios financieros en LatAm. Portafolio crediticio ~MXN 10,000M (<strong>+170% vs 2024</strong>).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S6: IMPLICANCIAS ══ -->
+<div class="slide" id="slide6">
+  <div class="sh-num">05 — IMPLICANCIAS</div>
+  <div class="sh-title">Para Mercado Pago | 3 acciones concretas frente a la amenaza Plata</div>
+  <div class="action-grid">
+    <div class="action-block" style="border-top-color:#2DD4BF">
+      <div class="action-num" style="color:#2DD4BF;font-size:40px">01</div>
+      <div class="action-title">Benchmark de canal TikTok</div>
+      <div class="action-body">Plata tiene el <strong>único case study oficial de TikTok for Business de una fintech mexicana.</strong> Su estructura creativa (paid creators + Spark Ads + 10 piezas por ad group) es más eficiente que el mix actual de MP.<br><br>→ Replicar su playbook creativo en campañas de TC MLM.</div>
+      <div class="action-cta" style="border-top-color:rgba(45,212,191,.3);color:#2DD4BF">Benchmark de creatividades · Q3 2026</div>
+    </div>
+    <div class="action-block" style="border-top-color:var(--orange)">
+      <div class="action-num" style="color:var(--orange);font-size:40px">02</div>
+      <div class="action-title">Explorar Media-for-Equity</div>
+      <div class="action-body">TelevisaUnivision ya tiene deals similares con <strong>Klar y Ualá</strong> — es parte de su estrategia de portafolio fintech regional. MP puede acceder al mismo modelo para sumar alcance en TV abierta sin cash out.<br><br>→ Evaluar estructura similar con TelevisaUnivision para TC/BNPL.</div>
+      <div class="action-cta" style="border-top-color:rgba(245,158,11,.3);color:var(--orange)">Conversación con TelevisaUnivision · H2 2026</div>
+    </div>
+    <div class="action-block" style="border-top-color:var(--red)">
+      <div class="action-num" style="color:var(--red);font-size:40px">03</div>
+      <div class="action-title">Ventana de 18 meses</div>
+      <div class="action-body">Plata tiene licencia bancaria desde feb 2026. En 12–18 meses lanzará <strong>nómina, crédito PYME y depósitos.</strong> Cada uno compite directamente con productos core de Mercado Pago.<br><br>→ Acelerar defensa en nómina y crédito PYME antes del lanzamiento Plata.</div>
+      <div class="action-cta" style="border-top-color:rgba(239,68,68,.3);color:var(--red)">Ventana crítica: H2 2026 — H1 2027</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S7: CLOSING ══ -->
+<div class="slide" id="slide-closing">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+    <div style="font-size:11px;font-weight:700;letter-spacing:3px;color:rgba(0,0,0,.4);text-transform:uppercase;margin-bottom:20px">Competitive Intelligence · Jun 2026</div>
+    <div class="close-text">Plata no es una fintech más.<br>Es el competidor que más rápido creció en México — y acaba de convertirse en banco.</div>
+    <div class="close-sub">La ventana para actuar es ahora.</div>
+  </div>
+  <div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <img src="data:image/png;base64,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" width="40" height="40" style="border-radius:8px;object-fit:contain" alt="mp">
+      <span style="font-size:15px;font-weight:700;color:rgba(0,0,0,.65)">mercado pago</span>
+    </div>
+  </div>
+</div>
+
+</div>
+<div id="navDots"></div>
+<div id="navBtns"><button onclick="prev()">&#8249;</button><button onclick="next()">&#8250;</button></div>
+<div id="slideNum"></div>
+<script>
+const slides=document.querySelectorAll('.slide'),dotsEl=document.getElementById('navDots'),numEl=document.getElementById('slideNum');
+let cur=0;
+slides.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>go(i);dotsEl.appendChild(d);});
+function ui(){dotsEl.querySelectorAll('.dot').forEach((d,i)=>d.className='dot'+(i===cur?' active':''));numEl.textContent=String(cur+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');}
+function go(n){slides[cur].classList.remove('active');cur=((n%slides.length)+slides.length)%slides.length;slides[cur].classList.add('active');ui();}
+function next(){go(cur+1);}function prev(){go(cur-1);}
+document.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' '].includes(e.key)){e.preventDefault();next();}if(['ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();prev();}});
+document.getElementById('deck').addEventListener('click',e=>{if(!e.target.closest('#navBtns,#navDots,#toggleMode'))next();});
+ui();
+</script>
+</body>
+</html>

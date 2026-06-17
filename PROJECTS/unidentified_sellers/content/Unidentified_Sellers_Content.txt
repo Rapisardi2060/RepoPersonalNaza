@@ -1,0 +1,790 @@
+═══════════════════════════════════════════════════════════════════
+UNIDENTIFIED SELLERS - MÉXICO Q3 2025
+Contenido para Google Slides
+═══════════════════════════════════════════════════════════════════
+
+INSTRUCCIONES:
+1. Abre Google Slides (slides.google.com)
+2. Crea una presentación nueva
+3. Para cada slide, copia el contenido y pégalo
+4. Aplica formato:
+   - Fondo negro para slides marcadas con [FONDO: NEGRO]
+   - Fondo blanco para slides marcadas con [FONDO: BLANCO]
+   - Fondo gris claro para slides marcadas con [FONDO: GRIS]
+   - Texto amarillo (#FFE600) para títulos principales
+   - Usa fuente sans-serif (Roboto o Arial)
+
+═══════════════════════════════════════════════════════════════════
+SLIDE 1 - PORTADA
+[FONDO: NEGRO]
+═══════════════════════════════════════════════════════════════════
+
+UNIDENTIFIED SELLERS
+(texto amarillo, grande, centrado)
+
+México · Q3 2025
+
+Crédito desde el Día 1
+Para vendedores que aún no conocemos
+
+Credits for Sellers · Open Data
+
+
+═══════════════════════════════════════════════════════════════════
+SLIDE 2 - ¿CÓMO FUNCIONAMOS HOY?
+[FONDO: BLANCO con barra lateral amarilla a la izquierda]
+═══════════════════════════════════════════════════════════════════
+
+¿CÓMO FUNCIONAMOS HOY?
+
+El modelo actual requiere actividad previa
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+FLUJO PROACTIVO
+→ Usuario se registra en MP/ML
+→ Esperamos +30 días de actividad
+→ Si cumple reglas → Scoreo
+→ Si nos gusta → Oferta encendida
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+FLUJO REACTIVO
+→ Usuario comparte info externa (SAT, Extractos, RdC)
+→ Scoreo con data externa
+→ Si nos gusta → Oferta encendida
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠ LIMITACIÓN CLAVE
+Necesitamos al menos 1 día de actividad para analizar
+
+
+═══════════════════════════════════════════════════════════════════
+SLIDE 3 - LA OPORTUNIDAD
+[FONDO: NEGRO]
+═══════════════════════════════════════════════════════════════════
+
+LA OPORTUNIDAD
+
+¿Por qué Unidentified Sellers?
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[Dos columnas]
+
+EL PROBLEMA
+• Perdemos usuarios en el funnel de registro
+• No hay incentivo inmediato para completar onboarding
+• La oferta llega tarde (30+ días después)
+
+LA OPORTUNIDAD
+• Scorear con actividad casi NULA
+• Encender oferta durante el registro/onboarding
+• El usuario termina día 1 con crédito disponible
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+RESULTADO ESPERADO
+
+✓ Mayor conversión en registro
+✓ Activación inmediata del crédito
+✓ Ventaja competitiva vs bancos tradicionales
+
+
+═══════════════════════════════════════════════════════════════════
+SLIDE 4 - DOS CAMINOS, UN OBJETIVO
+[FONDO: BLANCO]
+═══════════════════════════════════════════════════════════════════
+
+DOS CAMINOS, UN OBJETIVO
+
+Unidentified Sellers se bifurca en dos casos de uso
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[Dos cajas lado a lado]
+
+┌─────────────────────┐
+│         1           │
+│  POST-REGISTRO      │
+│  Flujo transparente │
+│                     │
+│ • Usuario sigue     │
+│   onboarding normal │
+│ • Scoreamos en      │
+│   background        │
+│ • Encendemos sin    │
+│   solicitud         │
+│                     │
+│ ➔ Día 1 con crédito │
+└─────────────────────┘
+
+┌─────────────────────┐
+│         2           │
+│  PRE-REGISTRO       │
+│  Landing proactiva  │
+│                     │
+│ • Usuario busca     │
+│   crédito           │
+│ • Scoreamos ANTES   │
+│   del registro      │
+│ • Si aprueba →      │
+│   Onboarding        │
+│                     │
+│ ➔ Pre-aprobación    │
+│   inmediata         │
+└─────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════
+SLIDE 5 - AGENDA POST-REGISTRO
+[FONDO: NEGRO]
+═══════════════════════════════════════════════════════════════════
+
+❯ AGENDA
+
+01. POST-REGISTRO
+    Overview del flujo
+
+[Insertar imagen de smartphone con pantalla Congrats]
+
+
+═══════════════════════════════════════════════════════════════════
+SLIDE 6 - POST-REGISTRO OVERVIEW
+[FONDO: BLANCO]
+═══════════════════════════════════════════════════════════════════
+
+POST-REGISTRO │ OVERVIEW
+
+Scoreamos al usuario sin que lo note
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+REGISTRO → OPT-IN BUREAU → ONBOARDING → SCOREO → ENCENDIDO → HOME
+           (obligatorio)    (KYC/Face)    (RdC)    (Día 1)    (Awareness)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+COMPONENTES CLAVE
+
+✓ Opt-in de Bureau
+  Ya existe en el flujo, lo aprovechamos
+
+✓ Bifurcación PF/PJ
+  Según ingrese RFC o CURP
+
+✓ Scoreo silencioso
+  Mientras hace KYC
+
+✓ Encendido automático
+  Al llegar a Home
+
+
+═══════════════════════════════════════════════════════════════════
+SLIDE 7 - POST-REGISTRO PASO 1
+[FONDO: GRIS - mitad izquierda con imagen, mitad derecha con texto]
+═══════════════════════════════════════════════════════════════════
+
+POST-REGISTRO │ PASO 1
+
+Declaración de Privacidad
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+¿QUÉ PASA AQUÍ?
+
+• Usuario acepta términos y condiciones
+• Obtenemos Opt-in de Bureau (obligatorio, ya existe)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ACCIONABLE CREDITS
+
+✓ Disparar consulta a Bureau de Crédito (BC Score + RdC)
+✓ Activar modelo de Mobile Device
+
+⏱ Timing: ~2-5 segundos en background
+
+[IMAGEN IZQUIERDA: DDP.jpg]
+
+
+═══════════════════════════════════════════════════════════════════
+SLIDE 8 - POST-REGISTRO PASO 2
+[FONDO: BLANCO]
+═══════════════════════════════════════════════════════════════════
+
+POST-REGISTRO │ PASO 2
+
+El Bifurcador: ¿RFC o CURP?
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[IMAGEN: Split Seller (Bifurcador)]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SI INGRESA RFC (13 caracteres) | SI INGRESA CURP
+──────────────────────────────────────────────────
+→ Es Persona Física vendedora  | → Es Individual (consumidor)
+→ Scoreamos como Seller        | → Va a flujo OD Individuals
+→ Usamos BC + RdC + Mobile     | → No aplica esta iniciativa
+  Device                        |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ACCIONABLE CREDITS
+
+✓ Match de Cust ID con RFC
+✓ Marcar usuario para "Oferta Inmediata"
+
+
+═══════════════════════════════════════════════════════════════════
+SLIDE 9 - POST-REGISTRO PASO 3
+[FONDO: NEGRO]
+═══════════════════════════════════════════════════════════════════
+
+POST-REGISTRO │ PASO 3
+
+Onboarding y KYC
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[Dos columnas]
+
+MIENTRAS EL USUARIO...        NOSOTROS SCOREAMOS...
+
+• Face-matching               ✓ Evaluamos RdC del Bureau
+• Validación de documentos    ✓ Calculamos oferta según
+  (INE/Pasaporte)               políticas
+• Challenges de seguridad     ✓ Preparamos encendido
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[IMAGEN: Spinner - llamando.png]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠ Si falla KYC
+→ Proceso de crédito se detiene (protección)
+
+
+═══════════════════════════════════════════════════════════════════
+SLIDE 10 - POST-REGISTRO PASO 4
+[FONDO: Mitad AMARILLO, mitad NEGRO en diagonal]
+═══════════════════════════════════════════════════════════════════
+
+POST-REGISTRO │ PASO 4
+
+El "Congrats"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+"¡Listo! Tu cuenta fue creada"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+LO QUE EL USUARIO NO VE:
+
+• Ya tiene una oferta encendida
+• No la solicitó, es proactiva
+• Está disponible en su Home
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ACCIONABLE CREDITS
+
+✓ Encendido silencioso de la oferta
+✓ Preparar awareness para el Hub
+
+[IMAGEN IZQUIERDA: Congrats contextuales-1.png]
+
+
+═══════════════════════════════════════════════════════════════════
+SLIDE 11 - POST-REGISTRO PASO 5
+[FONDO: BLANCO]
+═══════════════════════════════════════════════════════════════════
+
+POST-REGISTRO │ PASO 5
+
+Home y Estrategia de Upsell
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Primera experiencia del usuario:
+
+→ Llega a la Home
+→ Ve su oferta de crédito disponible
+→ Invitación a mejorarla: "Compartí tu SAT o Extractos
+  Bancarios para aumentar tu monto"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ACCIONABLE CREDITS
+
+✓ Mostrar oferta en Hub
+✓ Trigger de Upsell si conecta SAT/OCR
+✓ Recalcular línea en tiempo real
+
+[IMÁGENES: Hub de Credits, App/Upsell, Awareness de mejora]
+
+
+═══════════════════════════════════════════════════════════════════
+SLIDE 12 - POST-REGISTRO RESUMEN PF vs PJ
+[FONDO: GRIS]
+═══════════════════════════════════════════════════════════════════
+
+POST-REGISTRO │ RESUMEN PF vs PJ
+
+Diferencias clave en el flujo según tipo de persona
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+INSTANCIA        | PERSONA FÍSICA (PF)              | PERSONA JURÍDICA (PJ)
+─────────────────────────────────────────────────────────────────────────
+Identificación   | RFC (13 caracteres)              | RFC Empresa (12 caracteres)
+Scoreo           | BC Score + RdC + Mobile Device   | BC Score + RdC Corporativo
+KYC              | Face-match + INE                 | Validación Rep. Legal + Poderes
+Onboarding       | ~3-5 minutos                     | ~10-15 minutos (más docs)
+Encendido        | Al terminar KYC                  | Al validar docs legales
+Upsell           | SAT / Extractos Bancarios        | SAT / Estados Financieros
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+NOTA IMPORTANTE:
+En ambos casos el usuario NO solicita el crédito, nosotros lo encendemos
+proactivamente. La diferencia está en el tiempo que tarda el onboarding y
+la documentación requerida.
+
+
+═══════════════════════════════════════════════════════════════════
+SLIDE 13 - AGENDA PRE-REGISTRO
+[FONDO: NEGRO]
+═══════════════════════════════════════════════════════════════════
+
+❯ AGENDA
+
+02. PRE-REGISTRO
+    De Awareness a Transacción
+
+[Ícono grande: 💳 Landing Transaccional]
+
+
+═══════════════════════════════════════════════════════════════════
+SLIDE 14 - PRE-REGISTRO LA IDEA
+[FONDO: BLANCO]
+═══════════════════════════════════════════════════════════════════
+
+PRE-REGISTRO │ LA IDEA
+
+De Landing de Awareness a Landing Transaccional
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[Dos columnas]
+
+🔴 HOY                              🟢 MAÑANA
+─────────────────────────────────────────────────────────
+
+• Landing de "Créditos             • Landing con registro express
+  para Vendedores"                 • Scoreamos CON la información
+• Solo awareness, sin acción         que declaran
+• Deriva a "Iniciar sesión"        • Pre-aprobación inmediata
+  o "Crear cuenta"                 • Luego completamos onboarding
+• No hay transacción ni valor
+  inmediato
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+EL INCENTIVO CAMBIA
+
+❌ "Creá una cuenta para vender"
+
+✅ "Obtené tu crédito ahora y empezá a vender"
+
+
+═══════════════════════════════════════════════════════════════════
+SLIDE 15 - PRE-REGISTRO PASO 1
+[FONDO: NEGRO]
+═══════════════════════════════════════════════════════════════════
+
+PRE-REGISTRO │ PASO 1
+
+Formulario Express en la Landing
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[Mockup de formulario lado izquierdo]
+
+Obtené tu crédito
+
+Email:     [___________________]
+RFC:       [___________________]
+Teléfono:  [___________________]
+
+        [Ver mi oferta]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+INPUTS MÍNIMOS
+• Email
+• RFC (PF de 13 chars, PJ de 12 chars)
+• Teléfono
+
+BIFURCACIÓN AUTOMÁTICA
+
+RFC de 13 caracteres (PF)
+→ Mobile Device + Gran Data + BC/RdC
+→ No pedimos CURP (indica intención comercial)
+
+RFC de 12 caracteres (PJ)
+→ Bureau Corporativo
+→ Modelo de riesgo empresarial
+
+
+═══════════════════════════════════════════════════════════════════
+SLIDE 16 - PRE-REGISTRO PASO 2
+[FONDO: BLANCO]
+═══════════════════════════════════════════════════════════════════
+
+PRE-REGISTRO │ PASO 2
+
+El Spinner de Evaluación
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[IMAGEN: Spinner - llamando.png]
+
+"Estamos calculando tu línea de crédito..."
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+MIENTRAS TANTO...
+
+✓ Creamos Cust ID
+✓ Consultamos Bureau
+✓ Corremos modelo de Mobile Device (PF) o Bureau Corporativo (PJ)
+✓ Generamos Pre-Oferta
+
+⏱ Timing: ~5-10 segundos
+
+
+═══════════════════════════════════════════════════════════════════
+SLIDE 17 - PRE-REGISTRO PASO 3
+[FONDO: GRIS]
+═══════════════════════════════════════════════════════════════════
+
+PRE-REGISTRO │ PASO 3
+
+Resultado de la Evaluación
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[Dos columnas]
+
+┌──────────────────────┐        ┌──────────────────────┐
+│         ✅           │        │         ❌           │
+│      APROBADO        │        │      RECHAZADO       │
+│                      │        │                      │
+│ "¡Felicidades!       │        │ "Por ahora no        │
+│ Tenés hasta          │        │ podemos ofrecerte    │
+│ $XX,XXX pesos        │        │ un crédito, pero     │
+│ pre-aprobados."      │        │ podés crear tu       │
+│                      │        │ cuenta para empezar  │
+│ Para usarlos,        │        │ a vender."           │
+│ completá tu registro │        │                      │
+│ en 3 minutos.        │        │                      │
+│                      │        │                      │
+│ [Completar registro] │        │ [Crear cuenta]       │
+└──────────────────────┘        └──────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💡 CLAVE: El usuario rechazado no pierde la oportunidad de ser vendedor.
+Simplemente ingresa al flujo estándar de POST-REGISTRO, donde podrá ser
+evaluado nuevamente con información interna.
+
+
+═══════════════════════════════════════════════════════════════════
+SLIDE 18 - PRE-REGISTRO PASO 4
+[FONDO: NEGRO]
+═══════════════════════════════════════════════════════════════════
+
+PRE-REGISTRO │ PASO 4
+
+Onboarding Guiado con "Flag" Especial
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DIFERENCIAS CON POST-REGISTRO
+
+ASPECTO                          PRE-REGISTRO          POST-REGISTRO
+─────────────────────────────────────────────────────────────────────
+Usuario sabe que tiene          ✅ Sí                  ❌ No
+pre-aprobación
+
+Motivación                      Alta                   Estándar
+                                (quiere su crédito)
+
+Datos ya capturados             Email + RFC + Tel      Solo email
+
+Scoreo                          Ya hecho               Se hace durante
+
+KYC                             Valida identidad       Valida identidad
+                                para CONFIRMAR         para SCOREAR
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ACCIONABLE
+
+Si el usuario abandona el onboarding → Email Retargeting:
+"Te falta un paso para cobrar tus $XXX"
+
+
+═══════════════════════════════════════════════════════════════════
+SLIDE 19 - PRE-REGISTRO PASO 5
+[FONDO: BLANCO]
+═══════════════════════════════════════════════════════════════════
+
+PRE-REGISTRO │ PASO 5
+
+Confirmación y Upsell
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+"Tu crédito de $XX,XXX está listo para usar"
+
+💡 Mejorá tu monto conectando tu SAT
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+VENTAJA SOBRE POST-REGISTRO
+
+✓ Ya tenemos el RFC desde la landing
+✓ La integración con SAT es más fluida
+✓ El usuario tiene expectativa de crédito desde el inicio
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+El usuario está "caliente" y más propenso a compartir SAT
+para mejorar su oferta
+
+[IMAGEN: Hub de Credits con oferta confirmada]
+
+
+═══════════════════════════════════════════════════════════════════
+SLIDE 20 - PRE-REGISTRO RESUMEN FUNNEL
+[FONDO: GRIS]
+═══════════════════════════════════════════════════════════════════
+
+PRE-REGISTRO │ RESUMEN DEL FUNNEL
+
+El viaje completo del usuario desde la Landing
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+LANDING → FORM EXPRESS → SCOREO → PRE-APROBACIÓN → ONBOARDING → ENCENDIDO → UPSELL
+          RFC/Tel        BC+Mobile  $XX,XXX        KYC/Face      Confirmación  SAT/OCR
+                                    pre-aprobados
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TASA DE CONVERSIÓN ESPERADA
+
+• Landing → Form: 40-50%
+• Form → Pre-aprobación: 25-35% (según modelo)
+• Pre-aprobación → Onboarding completo: 60-70%
+
+RESULTADO NETO: 10-15%
+(vs ~5% actual)
+
+
+═══════════════════════════════════════════════════════════════════
+SLIDE 21 - COMPLEJIDADES TÉCNICAS
+[FONDO: NEGRO]
+═══════════════════════════════════════════════════════════════════
+
+COMPLEJIDADES TÉCNICAS
+
+Desafíos a resolver con Producto, Registro y Onboarding
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. LATENCIA DE BUREAUS
+   • Consulta a BC puede tardar 3-8 segundos
+   • Necesitamos UX de carga optimizada
+   Propuesta: Spinners con copy educativo
+
+2. MATCH DE IDENTIDAD
+   • Vincular RFC declarado con INE validado
+   • Riesgo: Fraude si no matchean
+   Propuesta: Bloqueo automático si hay discrepancia
+
+3. MOBILE DEVICE MODEL
+   • ¿Tenemos músculo para desarrollarlo en Q3?
+   Alternativa: Empezar solo con BC + RdC
+
+4. GRAN DATA (SOLO PF)
+   • Integración con proveedor externo
+   Timing: ¿Puede estar listo para Q3?
+
+5. SAT EN PRE-REGISTRO
+   • Alta complejidad de desarrollo
+   Propuesta: Dejarlo para H2 2025, empezar sin esto
+
+6. TESTING & ROLLOUT
+   • ¿Cómo hacemos A/B testing?
+   • ¿Rollout gradual o big bang?
+   Por definir: Estrategia de deployment
+
+
+═══════════════════════════════════════════════════════════════════
+SLIDE 22 - ROADMAP TÉCNICO
+[FONDO: BLANCO]
+═══════════════════════════════════════════════════════════════════
+
+ROADMAP TÉCNICO
+
+Timeline de desarrollo e implementación
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Q2 2025                    Q3 2025                         Q4 2025
+─────────────────────────────────────────────────────────────────────
+
+✅ Alineación con          🚀 LAUNCH POST-REGISTRO         🎯 Iteración con
+   Producto, Registro,        (Julio)                        Gran Data (PF)
+   Onboarding                 • PF con BC + RdC +
+                                Mobile Device              🎯 Integración de
+✅ Definición de specs        • PJ con BC Corporativo        SAT en Pre-Registro
+   técnicas
+                           🚀 LAUNCH PRE-REGISTRO          🎯 Testing de Upsell
+🔄 Desarrollo Offer           (Agosto)                       automático
+   Calculator                 • Landing express con
+                                scoreo
+🔄 Testing de integración     • Solo BC + RdC (sin SAT
+   con BC en tiempo real        ni Gran Data en v1)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+HITOS CRÍTICOS
+
+• Junio 2025: POC Offer Calculator con resultado de viabilidad técnica
+• Julio 2025: Lanzamiento Post-Registro (flujo transparente)
+• Agosto 2025: Lanzamiento Pre-Registro (landing transaccional)
+• Septiembre 2025: Primeras métricas de conversión y calidad de portfolio
+
+
+═══════════════════════════════════════════════════════════════════
+SLIDE 23 - MÉTRICAS DE ÉXITO
+[FONDO: GRIS]
+═══════════════════════════════════════════════════════════════════
+
+MÉTRICAS DE ÉXITO
+
+KPIs a trackear para medir el impacto de la iniciativa
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ADQUISICIÓN                    ACTIVACIÓN                    CALIDAD
+─────────────────────────────────────────────────────────────────────
+
+• % de conversión              • % de ofertas encendidas     • NPL 30/60/90 de
+  Registro → Cuenta Activa       que se usan                   cohorte "Unidentified"
+
+• % de usuarios con            • Días hasta primera          • % de Upsell exitoso
+  oferta Día 1                   transacción con crédito       (SAT/OCR)
+
+• CAC (Costo de                • Monto promedio de           • Evolución de línea
+  Adquisición de Cliente)        primera transacción           promedio
+
+• Tiempo promedio de           • % de usuarios que           • Comparación vs
+  registro a primera             completan Upsell              cohorte estándar
+  oferta                         (SAT/OCR)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+META PRINCIPAL
+
+Aumentar la tasa de conversión de registro del 5% actual al 12-15%
+para Q4 2025, manteniendo NPL < 3% a 90 días.
+
+OBJETIVO: 3x conversión
+
+
+═══════════════════════════════════════════════════════════════════
+SLIDE 24 - NEXT STEPS
+[FONDO: NEGRO]
+═══════════════════════════════════════════════════════════════════
+
+NEXT STEPS
+
+¿Qué necesitamos de cada equipo?
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PRODUCTO LANDINGS               PRODUCTO REGISTRO/ONBOARDING
+────────────────────────────────────────────────────────────
+
+✓ Diseño de Landing             ✓ Timing exacto de cada
+  Pre-Registro                    pantalla
+
+✓ Integración con motor         ✓ Inserción de consulta a BC
+  de scoreo                       en flujo
+
+✓ UX de pre-aprobación          ✓ Manejo de flags de
+  y rechazo                       "pre-aprobado"
+
+✓ A/B testing framework         ✓ Email retargeting para
+                                  abandonos
+
+IT/BACKEND                      CREDITS (NOSOTROS)
+────────────────────────────────────────────────────────────
+
+✓ API de scoreo real-time       ✓ Políticas de riesgo para
+                                  "actividad nula"
+✓ Integración con Bureaus
+                                ✓ Desarrollo de Mobile
+✓ Sistema de encendido            Device model
+  automático
+                                ✓ Monitoreo de portfolio
+✓ Tracking y logs de
+  auditoría                     ✓ Estrategia de Upsell
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PRÓXIMA REUNIÓN
+
+Definir timing exacto de cada pantalla del flujo de
+registro/onboarding para identificar ventanas de oportunidad
+para insertar scoreo y encendido
+
+
+═══════════════════════════════════════════════════════════════════
+SLIDE 25 - CIERRE
+[FONDO: AMARILLO]
+═══════════════════════════════════════════════════════════════════
+
+UNIDENTIFIED SELLERS
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+El objetivo:
+Convertir el registro en una experiencia de crédito instantáneo
+
+La promesa:
+Cualquier vendedor puede tener una oferta el día 1, sin esperar 30 días
+
+El diferencial:
+Somos el único player en LATAM que puede hacer esto a escala
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+¿Preguntas?
+
+Credits for Sellers · Open Data · México 2025
+
+
+═══════════════════════════════════════════════════════════════════
+FIN DEL CONTENIDO
+═══════════════════════════════════════════════════════════════════

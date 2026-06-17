@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Originaciones Diarias OD MLB — Mayo 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f1117; color: #e2e8f0; min-height: 100vh; padding: 28px; }
+  h1 { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #94a3b8; margin-bottom: 24px; }
+  .toggle-row { display: flex; gap: 8px; margin-bottom: 20px; }
+  .toggle-btn {
+    padding: 7px 18px; border-radius: 6px; border: none; cursor: pointer;
+    font-size: 13px; font-weight: 600; transition: all .15s;
+    background: #1e2530; color: #94a3b8;
+  }
+  .toggle-btn.active { background: #ffe600; color: #1a1a1a; }
+  .chart-wrap { background: #161b25; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .chart-wrap canvas { max-height: 420px; }
+  .legend-row { display: flex; gap: 24px; margin-top: 16px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 7px; font-size: 13px; color: #94a3b8; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+  .stats-row { display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+  .stat-card { background: #161b25; border-radius: 10px; padding: 16px 20px; flex: 1; min-width: 160px; }
+  .stat-label { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 4px; }
+  .stat-val { font-size: 22px; font-weight: 700; color: #fff; }
+  .stat-sub { font-size: 11px; color: #64748b; margin-top: 2px; }
+  .note { font-size: 11px; color: #475569; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<h1>Originaciones Diarias OD MLB — Mayo 2026</h1>
+<p class="subtitle">Brasil · CF / DE / LS · 1 al 11 de mayo · Fuente: BT_MP_CREDITS_CREDIT_DETAIL</p>
+
+<div class="toggle-row">
+  <button class="toggle-btn active" onclick="switchView('creditos', this)">Creditos (#)</button>
+  <button class="toggle-btn" onclick="switchView('sellers', this)">Sellers unicos</button>
+  <button class="toggle-btn" onclick="switchView('monto', this)">Monto (MM BRL)</button>
+</div>
+
+<div class="stats-row">
+  <div class="stat-card">
+    <div class="stat-label">CF — Total mayo</div>
+    <div class="stat-val" style="color:#3b82f6">79.4K</div>
+    <div class="stat-sub">BRL 71.7 MM</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">DE — Total mayo</div>
+    <div class="stat-val" style="color:#22c55e">248.0K</div>
+    <div class="stat-sub">BRL 110.3 MM</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">LS — Total mayo</div>
+    <div class="stat-val" style="color:#a855f7">8.8K</div>
+    <div class="stat-sub">BRL 2.4 MM</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Total OD (CF+DE+LS)</div>
+    <div class="stat-val" style="color:#f8fafc">336.2K</div>
+    <div class="stat-sub">BRL 184.4 MM</div>
+  </div>
+</div>
+
+<div class="chart-wrap">
+  <canvas id="mainChart"></canvas>
+  <div class="legend-row">
+    <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div>CF (Cuota Fija)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div>DE (Dinero Express)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#a855f7"></div>LS (Linea Seller)</div>
+  </div>
+  <p class="note">Filtros: CF = MER_%_MA | DE = EXPRESS_MA_% | LS = CHECKOUT_%_MA / FUNDING_%_MA · Excluye ANNULLED/CANCELLED · Mayo 12 excluido (dia parcial)</p>
+</div>
+
+<script>
+const labels = ['01-May','02-May','03-May','04-May','05-May','06-May','07-May','08-May','09-May','10-May','11-May'];
+
+const data = {
+  creditos: {
+    CF: [5601,6909,5886,8424,8856,7897,5796,7403,7825,6993,8777],
+    DE: [15902,15924,13662,27490,26783,25167,28054,28012,22193,17246,27570],
+    LS: [705,749,660,841,845,880,781,789,786,718,1033],
+  },
+  sellers: {
+    CF: [5601,6909,5886,8424,8856,7897,5796,7403,7825,6993,8777],
+    DE: [15675,15703,13486,27277,26498,24933,27797,27710,21939,17032,27336],
+    LS: [576,646,556,697,706,730,650,663,662,597,831],
+  },
+  monto: {
+    CF: [4.27,5.30,4.62,8.73,8.55,7.09,5.65,6.84,6.33,5.59,9.08],
+    DE: [6.74,6.63,6.04,14.79,13.35,12.24,13.38,13.23,9.30,7.44,14.16],
+    LS: [0.17,0.18,0.14,0.25,0.26,0.25,0.22,0.21,0.19,0.19,0.34],
+  }
+};
+
+const units = { creditos: 'orig', sellers: 'sellers', monto: 'MM BRL' };
+let currentView = 'creditos';
+
+const ctx = document.getElementById('mainChart').getContext('2d');
+const chart = new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: labels,
+    datasets: [
+      { label: 'CF', data: data.creditos.CF, backgroundColor: '#3b82f6', stack: 'stack' },
+      { label: 'DE', data: data.creditos.DE, backgroundColor: '#22c55e', stack: 'stack' },
+      { label: 'LS', data: data.creditos.LS, backgroundColor: '#a855f7', stack: 'stack' },
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => {
+            const v = ctx.raw;
+            const u = units[currentView];
+            if (currentView === 'monto') return ` ${ctx.dataset.label}: BRL ${v.toFixed(2)} MM`;
+            return ` ${ctx.dataset.label}: ${v.toLocaleString('es')} ${u}`;
+          }
+        }
+      }
+    },
+    scales: {
+      x: {
+        stacked: true,
+        grid: { color: '#1e2530' },
+        ticks: { color: '#64748b', font: { size: 11 } }
+      },
+      y: {
+        stacked: true,
+        grid: { color: '#1e2530' },
+        ticks: {
+          color: '#64748b',
+          font: { size: 11 },
+          callback: v => {
+            if (currentView === 'monto') return v.toFixed(0) + ' MM';
+            return v >= 1000 ? (v/1000).toFixed(0)+'K' : v;
+          }
+        }
+      }
+    }
+  }
+});
+
+function switchView(view, btn) {
+  currentView = view;
+  document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  chart.data.datasets[0].data = data[view].CF;
+  chart.data.datasets[1].data = data[view].DE;
+  chart.data.datasets[2].data = data[view].LS;
+  chart.update();
+}
+</script>
+</body>
+</html>

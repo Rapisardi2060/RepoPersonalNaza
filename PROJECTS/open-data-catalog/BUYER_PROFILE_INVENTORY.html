@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buyer Profile Inventory — Transacciones POS &amp; Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-yellow: #ffe600;
+      --brand-blue: #434ce4;
+      --text-primary: #282834;
+      --text-secondary: #646587;
+      --text-disabled: #9c9ebf;
+      --bg-primary: #ffffff;
+      --bg-secondary: #f4f5f9;
+      --surface-hover: #f4f5f9;
+      --surface-active: #e7e9f3;
+      --border-primary: #d0d4e6;
+      --positive-loud: #1f8923; --positive-quiet: #defade;
+      --caution-loud: #d74009; --caution-quiet: #ffedc7;
+      --negative-loud: #9e0015; --negative-quiet: #ffe5e9;
+      --neutral-loud: #646587; --neutral-quiet: #e7e9f3;
+      --info-loud: #434ce4; --info-quiet: #e9f1ff;
+      --gray-100: #f4f5f9; --gray-200: #e7e9f3; --gray-300: #d0d4e6;
+      --gray-500: #9c9ebf; --gray-700: #646587; --gray-900: #282834;
+      --shadow-low: 0 2px 4px 0 rgba(40,40,52,0.1);
+      --shadow-high: 0 8px 12px 0 rgba(40,40,52,0.1);
+      --r-4: 4px; --r-6: 6px; --r-8: 8px; --r-12: 12px;
+      --r-16: 16px; --r-20: 20px; --r-full: 9999px;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--bg-secondary); color: var(--text-primary); font-size: 14px; line-height: 1.5; }
+
+    /* Navbar */
+    nav {
+      background: var(--brand-yellow);
+      height: 56px;
+      display: flex;
+      align-items: center;
+      padding: 0 32px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-low);
+      gap: 16px;
+    }
+    nav img { height: 24px; }
+    nav .nav-title { font-size: 13px; font-weight: 600; color: var(--gray-900); opacity: 0.65; }
+    nav .nav-badge {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(0,0,0,0.1);
+      padding: 3px 10px;
+      border-radius: var(--r-full);
+      color: var(--gray-900);
+    }
+
+    /* Layout */
+    .page { max-width: 1280px; margin: 0 auto; padding: 28px 24px 48px; }
+
+    /* Header card */
+    .header-card {
+      background: linear-gradient(135deg, #282834 0%, #3a3b6b 100%);
+      border-radius: var(--r-20);
+      padding: 36px 32px 28px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .header-card::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(255,230,0,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .header-card h1 { font-size: 28px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    .header-card .subtitle { font-size: 13px; color: rgba(255,255,255,0.55); margin-bottom: 28px; }
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .kpi {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--r-12);
+      padding: 16px 20px;
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+    .kpi .num { font-size: 32px; font-weight: 700; color: var(--brand-yellow); }
+    .kpi .label { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+    .kpi.gap-kpi .num { color: #fb7185; }
+
+    /* Owner badge */
+    .owner-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: var(--r-full); text-transform: uppercase; letter-spacing: 0.05em; }
+    .owner-buyer { background: var(--info-quiet); color: var(--info-loud); }
+    .owner-seller { background: #f3e8ff; color: #7c3aed; }
+    .owner-tx { background: var(--neutral-quiet); color: var(--neutral-loud); }
+
+    /* Sites availability */
+    .sites-cell { white-space: nowrap; }
+    .sites-all { font-size: 11px; font-weight: 700; color: var(--positive-loud); background: var(--positive-quiet); padding: 2px 8px; border-radius: var(--r-full); }
+    .sites-flags { font-size: 13px; display: inline-flex; gap: 3px; align-items: center; flex-wrap: wrap; }
+    .site-flag-item { font-size: 12px; display: inline-flex; align-items: center; gap: 2px; }
+    .site-flag-item small { font-size: 10px; color: var(--caution-loud); font-weight: 600; }
+
+    /* Card */
+    .card { background: var(--bg-primary); border: 1px solid var(--border-primary); border-radius: var(--r-20); margin-bottom: 20px; overflow: hidden; }
+    .card-header { padding: 18px 24px 16px; border-bottom: 1px solid var(--border-primary); display: flex; align-items: center; gap: 12px; }
+    .card-header h2 { font-size: 17px; font-weight: 700; color: var(--text-primary); }
+    .card-count { margin-left: auto; font-size: 12px; color: var(--text-secondary); background: var(--bg-secondary); padding: 4px 10px; border-radius: var(--r-full); }
+
+    /* Dimension section */
+    .dim-section { border-bottom: 1px solid var(--border-primary); }
+    .dim-section:last-child { border-bottom: none; }
+    .dim-title {
+      padding: 13px 24px;
+      background: var(--gray-100);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.1s;
+    }
+    .dim-title:hover { background: var(--gray-200); }
+    .dim-icon { font-size: 15px; }
+    .dim-meta { margin-left: auto; font-size: 11px; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
+    .chevron { font-size: 10px; color: var(--text-disabled); transition: transform 0.2s; }
+    .dim-title.collapsed .chevron { transform: rotate(-90deg); }
+    .dim-body.collapsed { display: none; }
+    .dim-section.all-hidden { opacity: 0.35; }
+    .dim-section.all-hidden .dim-body { display: none; }
+
+    /* Fields table */
+    .fields-table { width: 100%; border-collapse: collapse; }
+    .fields-table thead tr { background: var(--bg-secondary); }
+    .fields-table thead th {
+      padding: 9px 14px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      text-align: left;
+      border-bottom: 1px solid var(--border-primary);
+      white-space: nowrap;
+    }
+    .fields-table thead th.center { text-align: center; }
+    .fields-table tbody tr { border-bottom: 1px solid var(--border-primary); transition: background 0.1s; }
+    .fields-table tbody tr:last-child { border-bottom: none; }
+    .fields-table tbody tr:hover { background: var(--surface-hover); }
+    .fields-table tbody td { padding: 11px 14px; vertical-align: middle; }
+    .fields-table tbody td.center { text-align: center; }
+    .field-row.hidden-by-filter { display: none; }
+
+    .field-desc {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--info-loud);
+      line-height: 1.35;
+    }
+    .field-name {
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      color: var(--text-disabled);
+      margin-top: 3px;
+      display: block;
+    }
+    .field-source { font-size: 11px; color: var(--text-disabled); font-family: 'Courier New', monospace; }
+    .field-example { font-size: 11px; color: var(--text-disabled); margin-top: 4px; }
+    .field-example code { background: var(--gray-100); border: 1px solid var(--gray-200); padding: 1px 6px; border-radius: var(--r-4); font-family: 'Courier New', monospace; color: var(--gray-700); font-size: 11px; }
+
+    /* Status badges */
+    .sbadge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--r-full);
+      white-space: nowrap;
+    }
+    .sbadge-full { background: var(--positive-quiet); color: var(--positive-loud); }
+    .sbadge-partial { background: var(--caution-quiet); color: var(--caution-loud); }
+    .sbadge-none { background: var(--negative-quiet); color: var(--negative-loud); }
+
+    /* Coverage matrix */
+    .coverage-table { width: 100%; border-collapse: collapse; }
+    .coverage-table thead tr { background: var(--bg-secondary); }
+    .coverage-table thead th {
+      padding: 11px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      border-bottom: 2px solid var(--border-primary);
+    }
+    .coverage-table thead th.site-col { text-align: center; color: var(--brand-blue); font-size: 12px; }
+    .coverage-table tbody tr { border-bottom: 1px solid var(--border-primary); transition: background 0.1s; }
+    .coverage-table tbody tr:hover { background: var(--surface-hover); }
+    .coverage-table tbody td { padding: 10px 16px; font-size: 13px; }
+    .coverage-table tbody td.center { text-align: center; }
+
+    /* Gaps */
+    .gap-list { padding: 20px 24px; display: flex; flex-direction: column; gap: 10px; }
+    .gap-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--negative-quiet);
+      border-radius: var(--r-12);
+      border-left: 3px solid var(--negative-loud);
+    }
+    .gap-item .gap-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+    .gap-title { font-size: 13px; font-weight: 700; color: var(--negative-loud); }
+    .gap-desc { font-size: 12px; color: var(--text-secondary); margin-top: 3px; line-height: 1.4; }
+
+    /* Join map */
+    .join-map-wrap { background: #1a1b2e; border-radius: 0 0 var(--r-20) var(--r-20); padding: 24px 28px; overflow-x: auto; }
+    .join-map {
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      color: #c9d1e0;
+      line-height: 2;
+      white-space: pre;
+    }
+    .jm-anchor { color: #7ab3ff; font-weight: 700; }
+    .jm-arrow { color: #ffd966; }
+    .jm-target { color: #7be89a; font-weight: 600; }
+    .jm-note { color: #6b7280; }
+
+    /* Footer */
+    footer { text-align: center; padding: 28px 24px; color: var(--text-disabled); font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+    footer img { height: 14px; opacity: 0.35; }
+
+    @media (max-width: 900px) {
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+      .fields-table thead th:nth-child(2), .fields-table tbody td:nth-child(2) { display: none; }
+    }
+    @media (max-width: 600px) {
+      .page { padding: 12px; }
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+      .toggle-bar { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <img src="data:image/png;base64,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" alt="MercadoPago">
+  <span class="nav-title">Data Catalog · Buyer Profile Inventory</span>
+  <span class="nav-badge">v1.0 · mayo 2026</span>
+</nav>
+
+<div class="page">
+
+  <!-- Header -->
+  <div class="header-card">
+    <h1>Buyer Profile Inventory</h1>
+    <p class="subtitle">Transacciones POS &amp; Online · MercadoPago · 4 países · 5 tablas principales + 6 lookups · Actualizado 5 mayo 2026</p>
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="num">11</div>
+        <div class="label">Dimensiones del perfil</div>
+      </div>
+      <div class="kpi">
+        <div class="num">52</div>
+        <div class="label">Campos disponibles</div>
+      </div>
+      <div class="kpi">
+        <div class="num">9</div>
+        <div class="label">Tablas involucradas</div>
+      </div>
+      <div class="kpi gap-kpi">
+        <div class="num">5</div>
+        <div class="label">Gaps críticos</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inventory -->
+  <div class="card">
+    <div class="card-header">
+      <h2>📋 Inventario de campos por dimensión</h2>
+    </div>
+    <div id="dimensions-container"></div>
+  </div>
+
+  <!-- Coverage matrix -->
+  <div class="card">
+    <div class="card-header">
+      <h2>🗺️ Matriz de cobertura por país</h2>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="coverage-table">
+        <thead>
+          <tr>
+            <th>Dimensión</th>
+            <th class="site-col">🇦🇷 MLA</th>
+            <th class="site-col">🇧🇷 MLB</th>
+            <th class="site-col">🇲🇽 MLM</th>
+            <th class="site-col">🇨🇱 MLC</th>
+          </tr>
+        </thead>
+        <tbody id="coverage-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Gaps -->
+  <div class="card">
+    <div class="card-header">
+      <h2>🚫 Gaps críticos — campos no disponibles</h2>
+    </div>
+    <div class="gap-list">
+      <div class="gap-item">
+        <div class="gap-icon">📍</div>
+        <div>
+          <div class="gap-title">Latitud / Longitud del POS</div>
+          <div class="gap-desc">No disponible en ninguna tabla del gateway ni del seller master. Solo existe ciudad + código postal en DM_MP_GVA_AUTHORIZATION y BT_MP_SELLERS_FAST_INFO_360.</div>
+        </div>
+      </div>
+      <div class="gap-item">
+        <div class="gap-icon">🏠</div>
+        <div>
+          <div class="gap-title">Dirección exacta del comercio</div>
+          <div class="gap-desc">Solo disponible ciudad, estado y código postal. La dirección de calle existe parcialmente en ADDRESS_MAIN de BT_MP_SELLERS_FAST_INFO_360 pero con cobertura muy baja (6–19% según país).</div>
+        </div>
+      </div>
+      <div class="gap-item">
+        <div class="gap-icon">🌐</div>
+        <div>
+          <div class="gap-title">Descripción MCC en español para MLA y MLC</div>
+          <div class="gap-desc">MLB tiene LK_MCCS_PRICING_MENSAL (portugués, 57%). MLM tiene BT_MCCXACTECON (español, ~507K sellers). Para MLA y MLC no existe catálogo local — se requiere lookup externo ISO 18245.</div>
+        </div>
+      </div>
+      <div class="gap-item">
+        <div class="gap-icon">👥</div>
+        <div>
+          <div class="gap-title">Cantidad de empleados del seller</div>
+          <div class="gap-desc">COMPANY_EMPLOYEES_RANGE en BT_MP_SELLERS_FAST_INFO_360 tiene datos sucios (valores que parecen documentos, no empleados). Solo ~55K registros en MLB. No es confiable para análisis.</div>
+        </div>
+      </div>
+      <div class="gap-item">
+        <div class="gap-icon">🏭</div>
+        <div>
+          <div class="gap-title">Industria / rubro más allá del MCC</div>
+          <div class="gap-desc">No existe un campo de industria independiente del MCC. El MCC (4 dígitos ISO 18245) es el único proxy de rubro disponible en el warehouse de MercadoPago.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Join map -->
+  <div class="card">
+    <div class="card-header">
+      <h2>🔗 Join map — cómo conectar las tablas</h2>
+    </div>
+    <div class="join-map-wrap">
+      <div class="join-map"><span class="jm-anchor">BT_GTW_TRANSACTIONS</span>
+  <span class="jm-arrow">├─ GTWT_PAYMENT_ID = PAY_PAYMENT_ID AND gtwt_creation_date = pay_move_date</span>
+  <span class="jm-arrow">│       →</span> <span class="jm-target">BT_MP_PAY_PAYMENTS</span>          <span class="jm-note">-- canal, buyer_id, tarjeta, POS_ID, MCC desnormalizado</span>
+  <span class="jm-arrow">│</span>
+  <span class="jm-arrow">├─ GTWT_PAYMENT_ID</span>
+  <span class="jm-arrow">│       →</span> <span class="jm-target">DM_MP_GVA_AUTHORIZATION</span>      <span class="jm-note">-- ciudad, estado, CP del comercio en la tx (125 cols)</span>
+  <span class="jm-arrow">│</span>
+  <span class="jm-arrow">├─ GTWT_TRANSACTION_CARD.number_id  [nested field]</span>
+  <span class="jm-arrow">│       →</span> <span class="jm-target">LK_GTW_CARD</span>                  <span class="jm-note">-- number_id → BIN (SAFE_CAST a INT64)</span>
+  <span class="jm-arrow">│       →</span> <span class="jm-target">LK_FRD_BINES</span>                 <span class="jm-note">-- BIN → BANK_MAP (nombre banco emisor)</span>
+  <span class="jm-arrow">│       →</span> <span class="jm-target">LK_VU_CARD_TYPE</span>              <span class="jm-note">-- BIN → CARD_BRAND (Visa/MC/Amex)</span>
+  <span class="jm-arrow">│</span>
+  <span class="jm-arrow">├─ GTWT_TRANSACTION_CARD.number_id  [nested field]</span>
+  <span class="jm-arrow">│       →</span> <span class="jm-target">LK_CARD_OWNER_PRINCIPAL</span>       <span class="jm-note">-- ¿tarjeta vinculada a cuenta MP? → Broad Data</span>
+  <span class="jm-arrow">│</span>
+  <span class="jm-arrow">└─ GTWT_COLLECTOR_ID = CUS_CUST_ID AND SIT_SITE_ID</span>
+          <span class="jm-arrow">→</span> <span class="jm-target">BT_MP_SELLERS_FAST_INFO_360</span>  <span class="jm-note">-- MCC+desc, dirección, segmento, canal del seller</span></div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <img src="data:image/png;base64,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" alt="MP">
+  <span>Generado con html-builder · 5 mayo 2026</span>
+</footer>
+
+<script>
+function siteFlags(mla, mlb, mlm, mlc) {
+  const all = [mla, mlb, mlm, mlc];
+  if (all.every(s => s[0] !== 'none')) return '<span class="sites-all">ALL</span>';
+  const flags = [{f:'🇦🇷', s:mla}, {f:'🇧🇷', s:mlb}, {f:'🇲🇽', s:mlm}, {f:'🇨🇱', s:mlc}];
+  const avail = flags.filter(x => x.s[0] !== 'none');
+  if (!avail.length) return '<span style="font-size:11px;color:var(--text-disabled)">—</span>';
+  return '<span class="sites-flags">' + avail.map(x =>
+    `<span class="site-flag-item">${x.f}${x.s[0]==='partial' && x.s[1] ? '<small>'+x.s[1]+'</small>' : ''}</span>`
+  ).join('') + '</span>';
+}
+
+function badge(status, note) {
+  if (status === 'full') return `<span class="sbadge sbadge-full">✅${note ? ' '+note : ''}</span>`;
+  if (status === 'partial') return `<span class="sbadge sbadge-partial">⚠️ ${note || 'Parcial'}</span>`;
+  return `<span class="sbadge sbadge-none">❌ ${note || 'N/A'}</span>`;
+}
+
+function matrixBadge(s) {
+  const [type, ...rest] = s.split(':');
+  const note = rest.join(':');
+  return badge(type, note);
+}
+
+const dimensions = [
+  { id:'temporal', icon:'🕐', title:'Temporal', fields:[
+    { name:'GTWT_CREATION_DATE / GTWT_CREATION_DATETIME', desc:'Fecha y hora exacta de la transacción (DATE = partición, DATETIME = timestamp completo)', table:'BT_GTW_TRANSACTIONS', owner:'tx', ex:['2026-03-15','2026-03-15T14:32:07.123'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+    { name:'PAY_CREATED_DATETIME / PAY_APPROVED_DATETIME', desc:'Timestamp de creación y de aprobación del pago — permiten medir tiempo de autorización', table:'BT_MP_PAY_PAYMENTS', owner:'tx', ex:['2026-03-15T14:31:55','2026-03-15T14:32:10'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+    { name:'Derivados calculados', desc:'Día de semana, franja horaria (mañana/tarde/noche) — se calculan desde DATETIME', table:'Derivado', owner:'tx', ex:['Miércoles · tarde (14hs)','Domingo · noche (21hs)'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+  ]},
+  { id:'monetario', icon:'💰', title:'Monetario', fields:[
+    { name:'Monto de la transacción', desc:'Disponible en múltiples variantes: bruto (GTWT_AMOUNT), neto (GTWT_NET_AMOUNT), impuestos (GTWT_TAX_AMOUNT), refund (GTWT_REFUNDED_AMOUNT). Versión USD disponible como _DOL_AMT en todos los campos de BT_MP_PAY_PAYMENTS', table:'BT_GTW_TRANSACTIONS / BT_MP_PAY_PAYMENTS', owner:'tx', ex:['bruto: ARS 1500.00 · neto: ARS 1378.50 · imp: ARS 121.50','bruto: BRL 250.00 · neto: BRL 229.50 · imp: BRL 20.50'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+    { name:'PAY_TAXES_AMT / PAY_MERCADOPAGO_FEES_AMT', desc:'Impuestos cobrados al comprador y fee de MercadoPago sobre la transacción', table:'BT_MP_PAY_PAYMENTS', owner:'tx', ex:['imp: ARS 121.50 · fee: ARS 75.00','imp: BRL 20.50 · fee: BRL 12.50'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+  ]},
+  { id:'canal', icon:'📡', title:'Canal', fields:[
+    { name:'PAY_OPERATION_TYPE_ID', desc:'Canal del pago: pos_payment (POS físico) · regular_payment (online directo) · recurring_payment (suscripción)', table:'BT_MP_PAY_PAYMENTS', owner:'buyer', ex:['pos_payment','regular_payment'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+    { name:'PAY_CLIENT_ID', desc:'Aplicación desde la que se originó el pago', table:'BT_MP_PAY_PAYMENTS', owner:'buyer', ex:['android','ios'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+    { name:'MP_PROD_ID / PAY_POINT_OF_INTERACTION', desc:'Producto MP utilizado (instore · COW) y flujo que generó el pago (WALLET · QR_DYNAMIC)', table:'BT_MP_PAY_PAYMENTS', owner:'tx', ex:['instore / WALLET','COW / QR_DYNAMIC'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+  ]},
+  { id:'comercio', icon:'🏪', title:'Comercio / Seller', fields:[
+    { name:'GTWT_MCC', desc:'Código MCC del comercio capturado en la transacción (4 dígitos ISO 18245)', table:'BT_GTW_TRANSACTIONS / BT_MP_PAY_PAYMENTS', owner:'seller', ex:['5411','5912'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+    { name:'GTWT_MERCHANT.MERCHANT_NAME / GTWT_STATEMENT_DESCRIPTOR', desc:'Nombre del comercio en el gateway y descriptor que aparece en el resumen de tarjeta del comprador', table:'BT_GTW_TRANSACTIONS', owner:'seller', ex:['CARREFOUR SA / CARREFOUR*PALERMO','FARMACITY / FARMACITY*CABALLITO'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+    { name:'MCC_CODE + MCC_DESCRIPTION', desc:'MCC del seller con descripción en inglés. Para MLB hay descripción en portugués (LK_MCCS_PRICING_MENSAL) y para MLM en español (BT_MCCXACTECON), cada una en su tabla de lookup', table:'BT_MP_SELLERS_FAST_INFO_360', owner:'seller', ex:['5411 · Grocery Stores, Supermarkets','5912 · Drug Stores, Pharmacies'], mla:['partial','51%'], mlb:['partial','57%'], mlm:['partial','35%'], mlc:['partial','38%'] },
+    { name:'CUST_SEGMENT_CROSS / CUST_SUB_SEGMENT_CROSS', desc:'Segmento del seller en el ecosistema MP: BIG SELLERS · SMB 1/2/3 · LONGTAIL (HILO/MILO/LOLO)', table:'BT_MP_SELLERS_FAST_INFO_360', owner:'seller', ex:['SMB / SMB2','LONGTAIL / HILO'], mla:['partial','79%'], mlb:['partial','72%'], mlm:['partial','66%'], mlc:['partial','72%'] },
+    { name:'SELLER_SOURCE_CHANNEL / NEW_MAS_POINT_FLAG', desc:'Canal por el que el seller se dio de alta y flag que indica si opera con dispositivo físico (Point)', table:'BT_MP_SELLERS_FAST_INFO_360', owner:'seller', ex:['FAST / 1','RESELLERS / 0'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+    { name:'GTWT_COLLECTOR_ID / CUS_CUST_ID_SEL', desc:'ID único del seller que recibió el pago en MercadoPago', table:'BT_GTW_TRANSACTIONS / BT_MP_PAY_PAYMENTS', owner:'seller', ex:['123456789','987654321'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+  ]},
+  { id:'ubicacion', icon:'📍', title:'Ubicación del comercio', fields:[
+    { name:'MER_CITY / MER_SUBDIVISION_CODE / MER_POSTAL_CODE', desc:'Ciudad, estado/provincia y código postal del comercio — capturados en el momento de la transacción vía GVA Authorization', table:'DM_MP_GVA_AUTHORIZATION (join: PAY_PAYMENT_ID)', owner:'seller', ex:['Buenos Aires / B / 1425','São Paulo / SP / 01310'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+    { name:'ADDRESS_MAIN.CITY / STATE / ZIP_CODE / NEIGHBORHOOD', desc:'Dirección del seller en su ficha maestra — cobertura baja (6–19% según país)', table:'BT_MP_SELLERS_FAST_INFO_360', owner:'seller', ex:['Av. Santa Fe / 3280 / 1425 / Palermo','Rua Augusta / 1200 / 01304 / Consolação'], mla:['partial','8%'], mlb:['partial','19%'], mlm:['partial','14%'], mlc:['partial','6%'] },
+  ]},
+  { id:'tarjeta', icon:'💳', title:'Tarjeta', fields:[
+    { name:'PAY_PAYMENT_METHOD_ID / PAY_PAYMENT_METHOD_TYPE_ID', desc:'Red de la tarjeta y tipo de instrumento utilizado por el comprador', table:'BT_MP_PAY_PAYMENTS', owner:'buyer', ex:['visa / credit_card','master / debit_card'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+    { name:'PAY_CCD_FIRST_SIX_DIGITS / PAY_CCD_LAST_FOUR_DIGITS', desc:'BIN de la tarjeta (almacena 8 dígitos reales a pesar del nombre del campo) y últimos 4 dígitos', table:'BT_MP_PAY_PAYMENTS', owner:'buyer', ex:['45123678 / 7890','52301234 / 4567'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+    { name:'BANK_MAP / CARD_BRAND (via LK_FRD_BINES + LK_VU_CARD_TYPE)', desc:'Nombre del banco emisor y marca de la tarjeta — obtenidos por join en el BIN', table:'LK_FRD_BINES + LK_VU_CARD_TYPE', owner:'buyer', ex:['Banco Galicia / Visa','Itaú / Mastercard'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+  ]},
+  { id:'identidad', icon:'👤', title:'Identidad del comprador', fields:[
+    { name:'CUS_CUST_ID_BUY', desc:'ID único del comprador en MercadoPago — disponible siempre que el pago esté asociado a una cuenta MP', table:'BT_MP_PAY_PAYMENTS', owner:'buyer', ex:['987654321','112233445'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+    { name:'PAY_CCD_CARDHOLDER_NAME', desc:'Nombre declarado del titular de la tarjeta al momento del pago — no siempre poblado', table:'BT_MP_PAY_PAYMENTS', owner:'buyer', ex:['JUAN A GARCIA','MARIA CLAUDIA PEREZ'], mla:['partial','Parcial'], mlb:['partial','Parcial'], mlm:['partial','Parcial'], mlc:['partial','Parcial'] },
+    { name:'PAY_CCD_IDENTIFICATION_NUMBER / TYPE', desc:'Número de documento del pagador y tipo — no siempre poblado', table:'BT_MP_PAY_PAYMENTS', owner:'buyer', ex:['DNI / 35123456','CPF / 12345678901'], mla:['partial','Parcial'], mlb:['partial','Parcial'], mlm:['partial','Parcial'], mlc:['partial','Parcial'] },
+  ]},
+  { id:'dispositivo', icon:'🖥️', title:'Dispositivo POS', fields:[
+    { name:'GTWT_PRESENT_METADATA.POI_TYPE / CARD_DATA_ENTRY_MODE', desc:'Tipo de terminal POS y modo de ingreso de la tarjeta', table:'BT_GTW_TRANSACTIONS', owner:'seller', ex:['ATTENDED / CHIP','UNATTENDED / CONTACTLESS'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+    { name:'POS_ID / STORE_ID', desc:'ID de la caja QR y de la sucursal QR donde se realizó el cobro (desde nov 2018)', table:'BT_MP_PAY_PAYMENTS', owner:'seller', ex:['CB_001 / SUC_PALERMO','CAJA_03 / SUCURSAL_CENTRO'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+  ]},
+  { id:'adquirente', icon:'🔌', title:'Red / Adquirente', fields:[
+    { name:'GTWT_PROCESSING_MODE / PAY_PROCESSING_MODE', desc:'Modo de procesamiento: aggregator (MP cobra la fee del seller) vs gateway (MP solo enruta hacia el adquirente)', table:'BT_GTW_TRANSACTIONS / BT_MP_PAY_PAYMENTS', owner:'tx', ex:['aggregator','gateway'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+  ]},
+  { id:'financiero', icon:'💸', title:'Contexto financiero', fields:[
+    { name:'PAY_CCD_INSTALLMENTS_QTY / PAY_INSTALLMENT_AMT', desc:'Cantidad de cuotas elegidas por el comprador y monto por cuota', table:'BT_MP_PAY_PAYMENTS', owner:'buyer', ex:['3 / ARS 500.00','12 / BRL 150.00'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+    { name:'PAY_DEDUCTION_SCHEMA', desc:'Esquema de deducción PSJ aplicado al pago — indica el plan de cuotas sin interés', table:'BT_MP_PAY_PAYMENTS', owner:'buyer', ex:['PSJ_3X','PSJ_6X'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+    { name:'PAY_CCD_FINANCE_CHARGE_AMT', desc:'Costo financiero total asumido por el comprador al pagar en cuotas con interés', table:'BT_MP_PAY_PAYMENTS', owner:'buyer', ex:['ARS 87.50','BRL 45.20'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+    { name:'FINANCIAL_COST_DISCOUNT_TAG / PAY_COUPON_AMOUNT_AMT', desc:'Tag del esquema financiero (1x · promo · PSJ · financiado) y monto de descuento por cupón aplicado', table:'BT_MP_PAY_PAYMENTS', owner:'buyer', ex:['PSJ / ARS 50.00','1X / ARS 0.00'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+  ]},
+  { id:'otros', icon:'📦', title:'Otros', fields:[
+    { name:'GTWT_STATUS / PAY_STATUS_ID', desc:'Estado final de la transacción y del pago en el sistema', table:'BT_GTW_TRANSACTIONS / BT_MP_PAY_PAYMENTS', owner:'tx', ex:['approved','partially_refunded'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+    { name:'PAY_MARKETPLACE_ID / PAY_OPE_MLIBRE_FLAG', desc:'Marketplace que originó el pago y flag que indica si fue a través del sitio de ML', table:'BT_MP_PAY_PAYMENTS', owner:'tx', ex:['MELI / Y','NONE / N'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+    { name:'ORD_ORDER_ID / PAY_MERCHANT_ORDER_ID', desc:'ID de la orden en el sistema MP y referencia externa del comercio — permiten cruzar con datos de orden', table:'BT_MP_PAY_PAYMENTS', owner:'tx', ex:['4567890123','order-abc-123'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+    { name:'GTWT_ACQUIRER', desc:'Adquirente que autorizó y procesó la transacción de tarjeta', table:'BT_GTW_TRANSACTIONS', owner:'tx', ex:['prisma','redecard'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+    { name:'GTWT_PROVIDER_ID', desc:'Red procesadora de la transacción', table:'BT_GTW_TRANSACTIONS', owner:'tx', ex:['visa','mastercard'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+    { name:'PAY_MPOS_DEVICE_ID', desc:'Número de serie del lector MP Point utilizado en el cobro', table:'BT_MP_PAY_PAYMENTS', owner:'seller', ex:['P0X1234567','P17C987654'], mla:['full',''], mlb:['full',''], mlm:['full',''], mlc:['full',''] },
+  ]},
+];
+
+const coverageMatrix = [
+  ['🕐 Temporal (fecha + hora exacta)', 'full', 'full', 'full', 'full'],
+  ['💰 Monetario (montos, fees)', 'full', 'full', 'full', 'full'],
+  ['📡 Canal (Online/Offline/App)', 'full', 'full', 'full', 'full'],
+  ['🏪 MCC (código en transacción)', 'full', 'full', 'full', 'full'],
+  ['🏪 MCC (descripción inglés, seller master)', 'partial:51%', 'partial:57%', 'partial:35%', 'partial:38%'],
+  ['🏪 Nombre del comercio', 'full', 'full', 'full', 'full'],
+  ['🏪 Segmento seller (BIG/SMB/LONGTAIL)', 'partial:79%', 'partial:72%', 'partial:66%', 'partial:72%'],
+  ['📍 Ciudad del comercio (en transacción)', 'full', 'full', 'full', 'full'],
+  ['📍 Ciudad del comercio (seller master)', 'partial:8%', 'partial:19%', 'partial:14%', 'partial:6%'],
+  ['💳 Red tarjeta (Visa/MC/Amex)', 'full', 'full', 'full', 'full'],
+  ['💳 Banco emisor', 'full', 'full', 'full', 'full'],
+  ['💳 Tipo tarjeta (crédito/débito)', 'full', 'full', 'full', 'full'],
+  ['👤 ID comprador (MP)', 'full', 'full', 'full', 'full'],
+  ['👤 DNI/CPF del comprador', 'partial:Parcial', 'partial:Parcial', 'partial:Parcial', 'partial:Parcial'],
+  ['🖥️ Tipo terminal (chip/tap/swipe)', 'full', 'full', 'full', 'full'],
+  ['🖥️ ID dispositivo POS', 'full', 'full', 'full', 'full'],
+  ['🔌 Adquirente / red procesadora', 'full', 'full', 'full', 'full'],
+  ['💸 Cuotas + esquema financiero', 'full', 'full', 'full', 'full'],
+];
+
+// Render coverage matrix
+const ctbody = document.getElementById('coverage-tbody');
+coverageMatrix.forEach(row => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${row[0]}</td>` +
+    [1,2,3,4].map(i => `<td class="center">${matrixBadge(row[i])}</td>`).join('');
+  ctbody.appendChild(tr);
+});
+
+// Render inventory dimensions
+const container = document.getElementById('dimensions-container');
+dimensions.forEach(dim => {
+  const section = document.createElement('div');
+  section.className = 'dim-section';
+  section.dataset.dimId = dim.id;
+
+  const hdr = document.createElement('div');
+  hdr.className = 'dim-title';
+  hdr.innerHTML = `<span class="dim-icon">${dim.icon}</span><span>${dim.title}</span><span class="dim-meta"><span>${dim.fields.length} campo${dim.fields.length>1?'s':''}</span><span class="chevron">▼</span></span>`;
+
+  const body = document.createElement('div');
+  body.className = 'dim-body';
+
+  const tbl = document.createElement('table');
+  tbl.className = 'fields-table';
+  tbl.innerHTML = `<thead><tr>
+    <th style="width:42%">Campo BQ</th>
+    <th style="width:28%">Tabla origen</th>
+    <th class="center" style="width:12%">Pertenece a</th>
+    <th class="center" style="width:18%">Sites</th>
+  </tr></thead><tbody></tbody>`;
+
+  const tb = tbl.querySelector('tbody');
+  dim.fields.forEach(f => {
+    const tr = document.createElement('tr');
+    tr.className = 'field-row';
+    const ownerClass = f.owner === 'buyer' ? 'owner-buyer' : f.owner === 'seller' ? 'owner-seller' : 'owner-tx';
+    const ownerLabel = f.owner === 'buyer' ? 'Buyer' : f.owner === 'seller' ? 'Seller' : 'Tx';
+    tr.innerHTML = `
+      <td><div class="field-desc">${f.desc}</div><span class="field-name">${f.name}</span>${f.ex && f.ex.length ? `<div class="field-example">ej: ${f.ex.map(v=>`<code>${v}</code>`).join('<span style="color:var(--text-disabled)"> &nbsp;·&nbsp; </span>')}</div>` : ''}</td>
+      <td><span class="field-source">${f.table}</span></td>
+      <td class="center"><span class="owner-badge ${ownerClass}">${ownerLabel}</span></td>
+      <td class="center sites-cell">${siteFlags(f.mla, f.mlb, f.mlm, f.mlc)}</td>`;
+    tb.appendChild(tr);
+  });
+
+  body.appendChild(tbl);
+  section.appendChild(hdr);
+  section.appendChild(body);
+  container.appendChild(section);
+
+  hdr.addEventListener('click', () => {
+    body.classList.toggle('collapsed');
+    hdr.classList.toggle('collapsed');
+  });
+});
+
+</script>
+</body>
+</html>

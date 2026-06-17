@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Unificado — Bloqueantes & Transición OD</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+      background: #111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .presentation {
+      width: 1200px;
+      height: 675px;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      padding: 44px 60px 36px;
+      display: none;
+      flex-direction: column;
+    }
+
+    .slide.active { display: flex; }
+    .slide-dark { background: #1F1F1F; color: #FFFFFF; }
+    .slide-cover { background: #1F1F1F; color: #FFFFFF; overflow: hidden; }
+
+    /* NAV */
+    .nav {
+      display: flex; gap: 10px; align-items: center;
+      margin-top: 16px; z-index: 100;
+    }
+    .nav button {
+      background: rgba(255,255,255,0.12); border: none;
+      color: white; padding: 7px 18px; border-radius: 6px;
+      cursor: pointer; font-size: 13px; font-family: inherit;
+      transition: background 0.2s;
+    }
+    .nav button:hover { background: rgba(255,215,0,0.4); }
+    .nav .counter { color: rgba(255,255,255,0.45); font-size: 12px; min-width: 36px; text-align: center; }
+
+    /* ─── COVER ─── */
+    .cover-wave {
+      position: absolute; top: 0; right: 0;
+      width: 52%; height: 100%;
+      background: linear-gradient(140deg, #FFD700 35%, #FFB800 100%);
+      clip-path: ellipse(112% 82% at 110% 62%);
+      z-index: 0;
+    }
+    .cover-content {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column;
+      justify-content: flex-end; height: 100%;
+      padding-bottom: 8px;
+    }
+    .cover-tag {
+      font-size: 11px; letter-spacing: 2.5px;
+      text-transform: uppercase; color: rgba(255,255,255,0.4);
+      margin-bottom: 14px;
+    }
+    .cover-title {
+      font-size: 60px; font-weight: 900;
+      line-height: 1.05; color: #FFFFFF;
+      max-width: 580px; margin-bottom: 18px;
+    }
+    .cover-title span { color: #FFD700; }
+    .cover-sub {
+      font-size: 20px; color: rgba(255,255,255,0.5);
+      max-width: 480px; line-height: 1.5;
+    }
+    .mp-badge {
+      position: absolute; top: 40px; right: 60px; z-index: 2;
+      background: rgba(31,31,31,0.85); border-radius: 8px;
+      padding: 7px 14px; font-size: 12px; font-weight: 800;
+      color: #FFD700; letter-spacing: 1px;
+    }
+
+    /* ─── SLIDE HEADER ─── */
+    .slide-header { margin-bottom: 20px; flex-shrink: 0; }
+    .slide-label {
+      font-size: 10px; letter-spacing: 2.5px;
+      text-transform: uppercase; color: rgba(255,215,0,0.55);
+      margin-bottom: 6px;
+    }
+    .slide-title {
+      font-size: 26px; font-weight: 900;
+      color: #FFFFFF; line-height: 1.2;
+    }
+    .slide-title .pipe { color: rgba(255,255,255,0.25); font-weight: 400; margin: 0 8px; }
+    .slide-title .insight { color: rgba(255,255,255,0.55); font-weight: 500; font-size: 21px; }
+
+    /* ─── BADGES ─── */
+    .badge {
+      display: inline-block; padding: 4px 14px;
+      border-radius: 20px; font-size: 12px;
+      font-weight: 800; letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .badge-y  { background: #FFD700; color: #1F1F1F; }
+    .badge-b  { background: rgba(79,195,247,0.15); color: #4FC3F7; border: 1px solid rgba(79,195,247,0.3); }
+
+    /* ─── SLIDE 2: HORIZONTAL BANDS ─── */
+    .band-grid {
+      display: flex; flex-direction: column;
+      gap: 14px; flex: 1;
+    }
+    .band {
+      display: flex; align-items: center;
+      background: #282828; border-radius: 12px;
+      border-left: 7px solid #FFD700;
+      padding: 20px 32px; gap: 36px;
+      flex: 1;
+    }
+    .band.blue { border-left-color: #4FC3F7; }
+
+    .band-eta {
+      font-size: 72px; font-weight: 900;
+      color: #FFD700; line-height: 1;
+      min-width: 200px; text-align: center; flex-shrink: 0;
+    }
+    .band-eta.blue { color: #4FC3F7; font-size: 56px; }
+
+    .band-sep {
+      width: 1px; background: rgba(255,255,255,0.1);
+      align-self: stretch; flex-shrink: 0;
+    }
+
+    .band-body { flex: 1; }
+    .band-title {
+      font-size: 22px; font-weight: 800;
+      color: #FFD700; text-transform: uppercase;
+      letter-spacing: 0.5px; margin-bottom: 8px;
+    }
+    .band-title.blue { color: #4FC3F7; }
+    .band-desc {
+      font-size: 20px; color: rgba(255,255,255,0.72);
+      line-height: 1.5;
+    }
+    .band-desc strong { color: #FFFFFF; }
+
+    .band-badge { flex-shrink: 0; }
+
+    /* ─── SLIDE 3: TWO PANEL ─── */
+    .two-panel {
+      display: grid; grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px; flex: 1;
+    }
+    .panel { display: flex; flex-direction: column; gap: 14px; }
+    .panel-hdr {
+      font-size: 11px; font-weight: 800;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      color: #FFD700; padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,215,0,0.2);
+    }
+
+    .story-block {
+      background: rgba(255,255,255,0.04);
+      border-radius: 10px; padding: 18px 22px;
+      border-left: 4px solid #FFD700;
+    }
+    .story-block .story-label {
+      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+      color: rgba(255,215,0,0.65); font-weight: 800; margin-bottom: 8px;
+    }
+    .story-block p {
+      font-size: 20px; color: rgba(255,255,255,0.78);
+      line-height: 1.55;
+    }
+    .story-block p strong { color: #FFD700; }
+
+    .prob-block {
+      background: rgba(139,26,26,0.2);
+      border-radius: 10px; padding: 18px 22px;
+      border-left: 4px solid #C62828; flex: 1;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .prob-label {
+      font-size: 10px; letter-spacing: 2px;
+      text-transform: uppercase; color: #EF9A9A;
+      font-weight: 800;
+    }
+    .prob-block p {
+      font-size: 20px; color: rgba(255,255,255,0.72);
+      line-height: 1.55;
+    }
+    .prob-block p strong { color: #FF8A80; }
+
+    .conseq-block {
+      background: rgba(255,215,0,0.07);
+      border-radius: 10px; padding: 16px 22px;
+      border-left: 4px solid rgba(255,215,0,0.4);
+    }
+    .conseq-block .story-label { color: rgba(255,215,0,0.65); }
+    .conseq-block p {
+      font-size: 20px; color: rgba(255,255,255,0.72);
+      line-height: 1.5;
+    }
+    .conseq-block p strong { color: #FFD700; }
+
+    /* Right panel: numbers */
+    .num-stack { display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .stat-block {
+      background: #282828; border-radius: 10px;
+      border-top: 4px solid #FFD700;
+      padding: 18px 20px; flex: 1;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .stat-num {
+      font-size: 64px; font-weight: 900;
+      color: #FFD700; line-height: 1; margin-bottom: 6px;
+    }
+    .stat-num.sm { font-size: 48px; }
+    .stat-lbl {
+      font-size: 14px; font-weight: 800;
+      color: #FFD700; text-transform: uppercase;
+      letter-spacing: 0.5px; margin-bottom: 4px;
+    }
+    .stat-ctx { font-size: 20px; color: rgba(255,255,255,0.55); }
+    .num-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    /* ─── SLIDE 4: FLUJO DE MEJORA ─── */
+    .hito-grid {
+      display: grid; grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 14px; flex: 1;
+    }
+    .hito-block {
+      background: #282828; border-radius: 10px;
+      border-top: 4px solid #FFD700;
+      padding: 20px 18px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .hito-num {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: #FFD700; color: #1F1F1F;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 16px; flex-shrink: 0;
+    }
+    .hito-title {
+      font-size: 20px; font-weight: 800;
+      color: #FFD700; text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .hito-desc {
+      font-size: 20px; color: rgba(255,255,255,0.65);
+      line-height: 1.5; flex: 1;
+    }
+    .hito-desc strong { color: rgba(255,255,255,0.9); }
+
+    /* Risk section */
+    .risk-box {
+      background: rgba(139,26,26,0.2);
+      border-radius: 10px; padding: 12px 20px 16px;
+      border-left: 5px solid #C62828;
+      margin-top: 10px; flex-shrink: 0;
+    }
+    .risk-hdr {
+      font-size: 11px; letter-spacing: 2px;
+      text-transform: uppercase; color: #EF9A9A;
+      font-weight: 800; margin-bottom: 10px;
+    }
+    .risk-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+    .risk-item .n { font-size: 44px; font-weight: 900; color: #FF8A80; line-height: 1; }
+    .risk-item .l { font-size: 18px; color: rgba(255,255,255,0.55); margin-top: 3px; }
+
+    /* Conclusion */
+    .conclusion {
+      background: rgba(255,215,0,0.07);
+      border-radius: 8px; padding: 10px 18px;
+      border: 1px solid rgba(255,215,0,0.2);
+      margin-top: 8px; flex-shrink: 0;
+    }
+    .conclusion p { font-size: 20px; color: rgba(255,255,255,0.75); line-height: 1.4; }
+    .conclusion strong { color: #FFD700; }
+
+    /* ─── SLIDE 5: DOS CAMINOS ─── */
+    .flow-wrap {
+      flex: 1; display: flex; flex-direction: column;
+      gap: 10px;
+    }
+    /* Section header labels */
+    .flow-header-row {
+      display: grid;
+      grid-template-columns: 260px 1fr 260px;
+      gap: 0; padding: 0 0 4px;
+    }
+    .flow-col-label {
+      font-size: 11px; letter-spacing: 2.5px;
+      text-transform: uppercase; font-weight: 800;
+      padding: 0 20px;
+    }
+    .flow-col-label.left  { color: rgba(255,255,255,0.35); }
+    .flow-col-label.right { color: rgba(255,255,255,0.35); text-align: right; }
+    .flow-col-label.mid   { text-align: center; }
+
+    /* Each row */
+    .flow-row {
+      display: grid;
+      grid-template-columns: 260px 1fr 260px;
+      align-items: center;
+      flex: 1;
+    }
+
+    /* State box */
+    .fbox {
+      border-radius: 10px; padding: 14px 20px;
+      display: flex; align-items: center; gap: 12px;
+      height: 100%;
+    }
+    .fbox-icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 900; flex-shrink: 0;
+    }
+    .fbox-text { font-size: 20px; font-weight: 700; line-height: 1.3; }
+    .fbox-sub  { font-size: 14px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+    /* Path variants */
+    .fbox.dim   { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
+    .fbox.key   { background: #282828; border: 1px solid rgba(255,215,0,0.3); }
+    .fbox.out-dim  { background: rgba(255,255,255,0.04); border: 1px dashed rgba(255,255,255,0.12); }
+    .fbox.out-key  { background: rgba(255,215,0,0.1);   border: 1px solid #FFD700; }
+
+    .fbox-icon.i-green  { background: rgba(76,175,80,0.15);  color: #81C784; }
+    .fbox-icon.i-gray   { background: rgba(120,130,140,0.2); color: #90A4AE; }
+    .fbox-icon.i-yellow { background: #FFD700; color: #1F1F1F; }
+
+    .fbox-text.dim   { color: rgba(255,255,255,0.5); }
+    .fbox-text.bright { color: #FFD700; }
+
+    /* Connector */
+    .flow-mid {
+      display: flex; align-items: center;
+      justify-content: center; gap: 0; padding: 0 10px;
+    }
+    .flow-line {
+      flex: 1; height: 2px;
+    }
+    .flow-line.dim    { background: rgba(255,255,255,0.1); }
+    .flow-line.bright { background: #FFD700; }
+    .flow-arrow-tip {
+      font-size: 20px; flex-shrink: 0;
+    }
+    .flow-arrow-tip.dim    { color: rgba(255,255,255,0.15); }
+    .flow-arrow-tip.bright { color: #FFD700; }
+    .flow-mid-label {
+      position: absolute; font-size: 12px; font-weight: 700;
+      color: #FFD700; background: #1F1F1F;
+      padding: 2px 10px; border-radius: 20px;
+      border: 1px solid rgba(255,215,0,0.3);
+      white-space: nowrap;
+    }
+    .flow-mid-wrap {
+      position: relative; flex: 1;
+      display: flex; align-items: center;
+    }
+
+    /* Divider between "unchanged" and "transition" paths */
+    .flow-divider {
+      display: grid;
+      grid-template-columns: 260px 1fr 260px;
+      gap: 0; padding: 2px 0;
+    }
+    .flow-divider-line {
+      height: 1px; background: rgba(255,255,255,0.06);
+      align-self: center;
+      grid-column: 1 / -1; margin: 0;
+    }
+
+    /* Bottom resultado */
+    .flow-resultado {
+      display: flex; align-items: center; gap: 16px;
+      background: rgba(255,215,0,0.07);
+      border: 1px solid rgba(255,215,0,0.2);
+      border-radius: 8px; padding: 10px 20px;
+      margin-top: 8px; flex-shrink: 0;
+    }
+    .flow-res-label {
+      font-size: 10px; letter-spacing: 2px;
+      text-transform: uppercase; color: rgba(255,215,0,0.55);
+      font-weight: 800; flex-shrink: 0;
+    }
+    .flow-res-body { font-size: 21px; color: rgba(255,255,255,0.75); }
+    .flow-res-body strong { color: #FFD700; font-size: 24px; }
+
+    /* ══════════════════════════════════════
+       LIGHT MODE
+    ══════════════════════════════════════ */
+    body.light-mode { background: #D5D5D5; }
+    body.light-mode .slide-dark,
+    body.light-mode .slide-cover { background: #F7F6F2; color: #1A1A1A; }
+
+    /* Cover */
+    body.light-mode .cover-tag  { color: rgba(0,0,0,0.35); }
+    body.light-mode .cover-title { color: #1A1A1A; }
+    body.light-mode .cover-title span { color: #9A6C00; }
+    body.light-mode .cover-sub  { color: rgba(0,0,0,0.5); }
+    body.light-mode .mp-badge   { background: rgba(0,0,0,0.07); color: #9A6C00; }
+
+    /* Header */
+    body.light-mode .slide-label { color: rgba(140,105,0,0.65); }
+    body.light-mode .slide-title { color: #1A1A1A; }
+    body.light-mode .slide-title .insight { color: #666; }
+
+    /* Slide 2: Bands */
+    body.light-mode .band { background: #FFFFFF; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    body.light-mode .band-eta   { color: #9A6C00; }
+    body.light-mode .band-eta.blue { color: #0277BD; }
+    body.light-mode .band-title { color: #9A6C00; }
+    body.light-mode .band-title.blue { color: #0277BD; }
+    body.light-mode .band-desc  { color: #444; }
+    body.light-mode .band-desc strong { color: #1A1A1A; }
+    body.light-mode .band-sep   { background: rgba(0,0,0,0.08); }
+    body.light-mode .badge-b    { background: rgba(2,119,189,0.1); color: #0277BD; }
+
+    /* Slide 3 */
+    body.light-mode .panel-hdr  { color: #9A6C00; border-bottom-color: rgba(140,105,0,0.2); }
+    body.light-mode .story-block { background: #F3EDD8; border-left-color: #9A6C00; }
+    body.light-mode .story-block .story-label { color: rgba(140,105,0,0.65); }
+    body.light-mode .story-block p { color: #333; }
+    body.light-mode .story-block p strong { color: #9A6C00; }
+    body.light-mode .prob-block  { background: rgba(139,26,26,0.07); }
+    body.light-mode .prob-label  { color: #B62828; }
+    body.light-mode .prob-block p { color: #444; }
+    body.light-mode .prob-block strong { color: #B62828; }
+    body.light-mode .conseq-block { background: rgba(140,105,0,0.07); }
+    body.light-mode .conseq-block .story-label { color: rgba(140,105,0,0.65); }
+    body.light-mode .conseq-block p { color: #333; }
+    body.light-mode .conseq-block p strong { color: #9A6C00; }
+    body.light-mode .stat-block  { background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.07); }
+    body.light-mode .stat-num    { color: #9A6C00; }
+    body.light-mode .stat-lbl    { color: #9A6C00; }
+    body.light-mode .stat-ctx    { color: #777; }
+
+    /* Slide 4 */
+    body.light-mode .hito-block  { background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.07); }
+    body.light-mode .hito-title  { color: #9A6C00; }
+    body.light-mode .hito-desc   { color: #555; }
+    body.light-mode .hito-desc strong { color: #1A1A1A; }
+    body.light-mode .risk-box    { background: rgba(139,26,26,0.07); border-left-color: #B62828; }
+    body.light-mode .risk-hdr    { color: #B62828; }
+    body.light-mode .risk-item .n { color: #B62828; }
+    body.light-mode .risk-item .l { color: #666; }
+    body.light-mode .conclusion  { background: rgba(140,105,0,0.07); border-color: rgba(140,105,0,0.22); }
+    body.light-mode .conclusion p { color: #333; }
+    body.light-mode .conclusion strong { color: #9A6C00; }
+
+    /* Slide 5 flowchart — !important para override inline styles */
+    body.light-mode .fc-person circle,
+    body.light-mode .fc-person line { stroke: #9A6C00 !important; }
+    body.light-mode .fc-usr-lbl  { color: #555 !important; }
+    body.light-mode .fc-arr-u line { stroke: rgba(0,0,0,0.22) !important; }
+    body.light-mode .fc-arr-u polygon { fill: rgba(0,0,0,0.22) !important; }
+    body.light-mode .fc-optin    { background: rgba(2,119,189,0.07) !important; border-color: #0277BD !important; }
+    body.light-mode .fc-optin-txt { color: #0277BD !important; }
+    body.light-mode .fc-fork-wrap svg line:first-child { stroke: rgba(0,0,0,0.25) !important; }
+    body.light-mode .fc-fork-wrap svg line:last-child  { stroke: rgba(140,105,0,0.65) !important; }
+    body.light-mode #ah path { fill: rgba(0,0,0,0.3) !important; }
+    body.light-mode #ay path { fill: rgba(140,105,0,0.7) !important; }
+    body.light-mode .fc-hoy      { border-color: rgba(0,0,0,0.3) !important; }
+    body.light-mode .fc-hoy-txt  { color: #333 !important; }
+    body.light-mode .fc-arr-h line { stroke: rgba(0,0,0,0.2) !important; }
+    body.light-mode .fc-arr-h polygon { fill: rgba(0,0,0,0.2) !important; }
+    body.light-mode .fc-items-h  { background: #FFFFFF !important; border: 1px solid #E0E0E0 !important; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    body.light-mode .fc-circ-h   { background: rgba(140,105,0,0.12) !important; border-color: rgba(140,105,0,0.4) !important; color: #9A6C00 !important; }
+    body.light-mode .fc-txt-h    { color: #333 !important; }
+    body.light-mode .fc-dbl-arr line { stroke: rgba(140,105,0,0.4) !important; }
+    body.light-mode .fc-dbl-arr polygon { fill: rgba(140,105,0,0.4) !important; }
+    body.light-mode .fc-eg       { background: rgba(140,105,0,0.08) !important; border-color: #9A6C00 !important; }
+    body.light-mode .fc-eg-txt   { color: #9A6C00 !important; }
+    body.light-mode .fc-arr-e line { stroke: rgba(140,105,0,0.5) !important; }
+    body.light-mode .fc-arr-e polygon { fill: rgba(140,105,0,0.5) !important; }
+    body.light-mode .fc-items-e  { background: #FFFFFF !important; border-color: rgba(140,105,0,0.25) !important; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    body.light-mode .fc-txt-e    { color: #9A6C00 !important; }
+
+    /* Nav */
+    body.light-mode .nav button  { background: rgba(0,0,0,0.08); color: #333; }
+    body.light-mode .nav button:hover { background: rgba(140,105,0,0.18); color: #1A1A1A; }
+    body.light-mode .nav .counter { color: rgba(0,0,0,0.4); }
+
+    /* ─── SLIDE NUM ─── */
+    .slide-num {
+      position: absolute; bottom: 14px; right: 60px;
+      font-size: 10px; color: rgba(255,255,255,0.15);
+    }
+  </style>
+</head>
+<body>
+
+<div class="presentation">
+
+  <!-- SLIDE 1: COVER -->
+  <div class="slide slide-cover active" id="slide-1">
+    <div class="cover-wave"></div>
+    <div class="mp-badge">MERCADO PAGO</div>
+    <div class="cover-content">
+      <div class="cover-tag">Credits · Producto · 2026–2027</div>
+      <div class="cover-title">Admin Unificado<br><span>Bloqueantes &amp;</span><br>Transición OD</div>
+      <div class="cover-sub">Hoja de ruta para el rollout completo y la migración de la audiencia Open Data a Individuals</div>
+    </div>
+    <div class="slide-num">1 / 4</div>
+  </div>
+
+  <!-- SLIDE 2: 3 BLOQUEANTES — HORIZONTAL BANDS -->
+  <div class="slide slide-dark" id="slide-2">
+    <div class="slide-header">
+      <div class="slide-label">Admin Unificado — Rollout 100%</div>
+      <div class="slide-title">
+        3 Bloqueantes para el Rollout Completo
+        <span class="pipe">|</span>
+        <span class="insight">ETA escalonado 2026 → H1 2027</span>
+      </div>
+    </div>
+
+    <div class="band-grid">
+      <div class="band">
+        <div class="band-eta">2026</div>
+        <div class="band-sep"></div>
+        <div class="band-body">
+          <div class="band-title">Migración CF / MxP</div>
+          <div class="band-desc">Migración de todas las líneas de <strong>Cuota Fija y MxP</strong> al segmento correspondiente según la nueva clasificación del Admin Unificado</div>
+        </div>
+        <div class="band-badge"><span class="badge badge-y">ETA 2026</span></div>
+      </div>
+
+      <div class="band">
+        <div class="band-eta">2026</div>
+        <div class="band-sep"></div>
+        <div class="band-body">
+          <div class="band-title">Unificación DE / Dinero Extra</div>
+          <div class="band-desc">Unificación y migración de líneas activas de <strong>Dinero Express y Dinero Extra</strong> a un único producto consolidado</div>
+        </div>
+        <div class="band-badge"><span class="badge badge-y">ETA 2026</span></div>
+      </div>
+
+      <div class="band blue">
+        <div class="band-eta blue">H1 2027</div>
+        <div class="band-sep"></div>
+        <div class="band-body">
+          <div class="band-title blue">Capability Open Data</div>
+          <div class="band-desc">Desarrollo del capability de migración + <strong>políticas de transición de la Audiencia OD</strong> al flujo de mejora de Individuals</div>
+        </div>
+        <div class="band-badge"><span class="badge badge-b">ETA H1 2027</span></div>
+      </div>
+    </div>
+
+    <div class="slide-num">2 / 4</div>
+  </div>
+
+  <!-- SLIDE 3: OPEN DATA CASUISTICA -->
+  <div class="slide slide-dark" id="slide-3">
+    <div class="slide-header">
+      <div class="slide-label">Open Data — Casuística</div>
+      <div class="slide-title">
+        OD origina <span style="color:#FFD700;">R$500M/mes</span> con marca seller laxa
+        <span class="pipe">|</span>
+        <span class="insight">La transición traslada la responsabilidad de los economics a Individuals</span>
+      </div>
+    </div>
+
+    <div class="two-panel">
+      <!-- LEFT: Story -->
+      <div class="panel">
+        <div class="story-block">
+          <div class="story-label">Contexto</div>
+          <p>Audiencia que habilita a <strong>presuntos sellers</strong> a compartir datos vía OPF para acceder a créditos de <strong>CF y DE</strong>.</p>
+        </div>
+
+        <div class="prob-block">
+          <div class="prob-label">⚠ Problema</div>
+          <p><strong>Marca seller laxa</strong> → convivencia masiva con Individuals.</p>
+          <p>Con la nueva marca disponible, esta convivencia <strong>debe eliminarse</strong>.</p>
+        </div>
+
+        <div class="conseq-block">
+          <div class="story-label">Consecuencia</div>
+          <p>Los economics de OD deben absorberse en el <strong>flujo de mejora de Individuals</strong> — que hoy no tiene esa capability.</p>
+        </div>
+      </div>
+
+      <!-- RIGHT: Numbers -->
+      <div class="panel">
+        <div class="panel-hdr">Volumen en juego hoy</div>
+        <div class="num-stack">
+          <div class="stat-block" style="flex:2;">
+            <div class="stat-num">R$500M</div>
+            <div class="stat-lbl">Originación Mensual CF + DE</div>
+            <div class="stat-ctx">Generados desde la audiencia Open Data</div>
+          </div>
+          <div class="num-row" style="flex:1;">
+            <div class="stat-block">
+              <div class="stat-num sm">R$60M</div>
+              <div class="stat-lbl" style="font-size:13px;">DVC Mensual</div>
+              <div class="stat-ctx">CF + DE vía OD</div>
+            </div>
+            <div class="stat-block">
+              <div class="stat-num sm">300K</div>
+              <div class="stat-lbl" style="font-size:13px;">Usuarios OD</div>
+              <div class="stat-ctx">Sellers presuntos activos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-num">3 / 4</div>
+  </div>
+
+  <!-- SLIDE 4: FLUJO DE MEJORA -->
+  <div class="slide slide-dark" id="slide-4">
+    <div class="slide-header">
+      <div class="slide-label">Flujo de Mejora — Transición OD</div>
+      <div class="slide-title">
+        4 Hitos para ejecutar la Transición
+        <span class="pipe">|</span>
+        <span class="insight">H1 2027 · ~1.4M usuarios involucrados</span>
+      </div>
+    </div>
+
+    <div class="hito-grid">
+      <div class="hito-block">
+        <div class="hito-num">1</div>
+        <div class="hito-title">Upsell Real Time</div>
+        <div class="hito-desc">Lógica de upsell en <strong>tiempo real</strong> en el flujo de mejora</div>
+      </div>
+      <div class="hito-block">
+        <div class="hito-num">2</div>
+        <div class="hito-title">Variables OPF</div>
+        <div class="hito-desc">Metodologías y <strong>data de OPF</strong> replicadas en Individuals</div>
+      </div>
+      <div class="hito-block">
+        <div class="hito-num">3</div>
+        <div class="hito-title">Política de Upsell</div>
+        <div class="hito-desc">Política que replique <strong>condiciones encendibles</strong> de OD Sellers</div>
+      </div>
+      <div class="hito-block">
+        <div class="hito-num">4</div>
+        <div class="hito-title">Testeos &amp; Rollout</div>
+        <div class="hito-desc">Testeos, iteraciones y rollout a <strong>~1.4M usuarios</strong></div>
+      </div>
+    </div>
+
+    <div class="risk-box">
+      <div class="risk-hdr">⚠ At risk durante la transición</div>
+      <div class="risk-grid">
+        <div class="risk-item">
+          <div class="n">R$100M</div>
+          <div class="l">Originación CF mensual</div>
+        </div>
+        <div class="risk-item">
+          <div class="n">R$150M</div>
+          <div class="l">Originación DE mensual</div>
+        </div>
+        <div class="risk-item">
+          <div class="n">USD 8M</div>
+          <div class="l">DVC mensual · 35% del total CF+DE</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="conclusion">
+      <p><strong>Convivencia CF/MxP excepcional</strong> para este universo = transición ejecutable <strong>sin impacto en el P&amp;L de Credits</strong> hasta H1 2027.</p>
+    </div>
+
+    <div class="slide-num">4 / 5</div>
+  </div>
+
+  <!-- SLIDE 5: FLOWCHART DOS CAMINOS -->
+  <div class="slide slide-dark" id="slide-5">
+    <div class="slide-header" style="margin-bottom:10px;">
+      <div class="slide-label">End State — Open Data Seller con MxP</div>
+      <div class="slide-title">Dos caminos <span class="pipe">|</span> <span class="insight">HOY vs End Game post-transición OD</span></div>
+    </div>
+
+    <!-- TOP: Persona → OPT IN OPF -->
+    <div style="display:flex; flex-direction:column; align-items:center; gap:5px; flex-shrink:0;">
+      <!-- Stick figure -->
+      <svg class="fc-person" width="48" height="60" viewBox="0 0 48 60" fill="none">
+        <circle cx="24" cy="10" r="8.5" stroke="#FFD700" stroke-width="2.5"/>
+        <line x1="24" y1="19" x2="24" y2="40" stroke="#FFD700" stroke-width="2.5"/>
+        <line x1="9"  y1="28" x2="39" y2="28" stroke="#FFD700" stroke-width="2.5"/>
+        <line x1="24" y1="40" x2="13" y2="58" stroke="#FFD700" stroke-width="2.5"/>
+        <line x1="24" y1="40" x2="35" y2="58" stroke="#FFD700" stroke-width="2.5"/>
+      </svg>
+      <div class="fc-usr-lbl" style="font-size:18px; font-weight:600; color:rgba(255,255,255,0.72); text-align:center; line-height:1.3;">
+        Usuario en Audiencia Open Data Seller con MxP
+      </div>
+      <!-- Down arrow -->
+      <svg class="fc-arr-u" width="20" height="22" viewBox="0 0 20 22"><line x1="10" y1="0" x2="10" y2="16" stroke="rgba(255,255,255,0.3)" stroke-width="2"/><polygon points="4,14 10,22 16,14" fill="rgba(255,255,255,0.3)"/></svg>
+      <!-- OPT IN OPF box -->
+      <div class="fc-optin" style="background:rgba(79,195,247,0.1); border:2px solid #4FC3F7; border-radius:8px; padding:8px 36px;">
+        <span class="fc-optin-txt" style="font-size:22px; font-weight:900; color:#4FC3F7; letter-spacing:1.5px;">OPT IN OPF</span>
+      </div>
+    </div>
+
+    <!-- FORK SVG: bifurca hacia HOY (izq) y END GAME (der) -->
+    <div class="fc-fork-wrap" style="flex-shrink:0; width:100%; height:48px;">
+      <svg width="100%" height="48" viewBox="0 0 1080 48" preserveAspectRatio="none">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(255,255,255,0.3)"/>
+          </marker>
+          <marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#FFD700"/>
+          </marker>
+        </defs>
+        <!-- Left branch → HOY -->
+        <line x1="540" y1="2" x2="235" y2="46" stroke="rgba(255,255,255,0.3)" stroke-width="2" marker-end="url(#ah)"/>
+        <!-- Right branch → END GAME -->
+        <line x1="540" y1="2" x2="845" y2="46" stroke="#FFD700" stroke-width="2" marker-end="url(#ay)"/>
+      </svg>
+    </div>
+
+    <!-- TWO COLUMNS: HOY | ⇔ | END GAME -->
+    <div style="display:grid; grid-template-columns:1fr 72px 1fr; flex:1; min-height:0; align-items:start; gap:0;">
+
+      <!-- HOY column -->
+      <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+        <!-- HOY box -->
+        <div class="fc-hoy" style="border:2px solid rgba(255,255,255,0.35); border-radius:8px; padding:8px 40px;">
+          <span class="fc-hoy-txt" style="font-size:24px; font-weight:900; color:rgba(255,255,255,0.75); letter-spacing:1px;">HOY</span>
+        </div>
+        <!-- Down arrow -->
+        <svg width="18" height="20" viewBox="0 0 18 20"><line x1="9" y1="0" x2="9" y2="14" stroke="rgba(255,255,255,0.25)" stroke-width="2"/><polygon points="3,12 9,20 15,12" fill="rgba(255,255,255,0.25)"/></svg>
+        <!-- Items -->
+        <div class="fc-items-h" style="background:#282828; border-radius:10px; padding:18px 22px; width:88%; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div class="fc-circ-h" style="width:32px; height:32px; border-radius:50%; background:rgba(255,215,0,0.15); border:2px solid rgba(255,215,0,0.4); display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:900; color:#FFD700; flex-shrink:0;">1</div>
+            <span class="fc-txt-h" style="font-size:21px; color:rgba(255,255,255,0.8);">Mantiene MxP</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div class="fc-circ-h" style="width:32px; height:32px; border-radius:50%; background:rgba(255,215,0,0.15); border:2px solid rgba(255,215,0,0.4); display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:900; color:#FFD700; flex-shrink:0;">2</div>
+            <span class="fc-txt-h" style="font-size:21px; color:rgba(255,255,255,0.8);">Enciende CF + DE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle: doble flecha ⇔ -->
+      <div style="display:flex; align-items:center; justify-content:center; padding-top:56px;">
+        <svg class="fc-dbl-arr" width="52" height="28" viewBox="0 0 52 28">
+          <!-- Right arrow → -->
+          <line x1="8" y1="10" x2="44" y2="10" stroke="rgba(255,215,0,0.5)" stroke-width="2"/>
+          <polygon points="40,6 50,10 40,14" fill="rgba(255,215,0,0.5)"/>
+          <!-- Left arrow ← -->
+          <line x1="44" y1="18" x2="8" y2="18" stroke="rgba(255,215,0,0.5)" stroke-width="2"/>
+          <polygon points="12,14 2,18 12,22" fill="rgba(255,215,0,0.5)"/>
+        </svg>
+      </div>
+
+      <!-- END GAME column -->
+      <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+        <!-- END GAME box -->
+        <div class="fc-eg" style="border:2px solid #FFD700; border-radius:8px; padding:8px 28px; background:rgba(255,215,0,0.08);">
+          <span class="fc-eg-txt" style="font-size:24px; font-weight:900; color:#FFD700; letter-spacing:1px;">END GAME</span>
+        </div>
+        <!-- Down arrow -->
+        <svg width="18" height="20" viewBox="0 0 18 20"><line x1="9" y1="0" x2="9" y2="14" stroke="rgba(255,215,0,0.5)" stroke-width="2"/><polygon points="3,12 9,20 15,12" fill="rgba(255,215,0,0.5)"/></svg>
+        <!-- Items -->
+        <div class="fc-items-e" style="background:#282828; border:1px solid rgba(255,215,0,0.2); border-radius:10px; padding:18px 22px; width:88%; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div class="fc-circ-e" style="width:32px; height:32px; border-radius:50%; background:#FFD700; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:900; color:#1F1F1F; flex-shrink:0;">1</div>
+            <span class="fc-txt-e" style="font-size:21px; color:#FFD700; font-weight:700;">Mejoro MxP</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div class="fc-circ-e" style="width:32px; height:32px; border-radius:50%; background:#FFD700; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:900; color:#1F1F1F; flex-shrink:0;">2</div>
+            <span class="fc-txt-e" style="font-size:21px; color:#FFD700; font-weight:700;">Enciende / Mejoro DE</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="slide-num">5 / 5</div>
+  </div>
+
+</div>
+
+<!-- Navigation -->
+<div class="nav">
+  <button onclick="prev()">← Anterior</button>
+  <span class="counter" id="cnt">1 / 5</span>
+  <button onclick="next()">Siguiente →</button>
+  <button onclick="toggleLight()" id="themeBtn" title="Cambiar tema" style="padding:6px 10px; font-size:15px; min-width:36px;">☀️</button>
+</div>
+
+<script>
+  var cur = 1, tot = 5;
+  function show(n) {
+    document.querySelectorAll('.slide').forEach(function(s){ s.classList.remove('active'); });
+    document.getElementById('slide-' + n).classList.add('active');
+    document.getElementById('cnt').textContent = n + ' / ' + tot;
+    cur = n;
+  }
+  function next() { if (cur < tot) show(cur + 1); }
+  function prev() { if (cur > 1)  show(cur - 1); }
+  function toggleLight() {
+    var isLight = document.body.classList.toggle('light-mode');
+    document.getElementById('themeBtn').textContent = isLight ? '🌙' : '☀️';
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') next();
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp') prev();
+  });
+</script>
+
+</body>
+</html>

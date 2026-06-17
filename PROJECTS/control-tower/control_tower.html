@@ -1,0 +1,2080 @@
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control Tower — Grid</title>
+<link rel="icon" href="/assets/grid-ico.ico" type="image/x-icon">
+<style nonce="">
+
+/* ── Reset & Base — Google Drive Design ──────────────── */
+*{margin:0;padding:0;box-sizing:border-box}
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap');
+:root{
+  --g-accent:#1a73e8;--g-accent-hover:#1765cc;--g-accent-glow:rgba(26,115,232,.2);
+  --g-accent-light:rgba(26,115,232,.08);
+  --g-bg:#f8f9fa;--g-bg-secondary:#ffffff;
+  --g-border:#dadce0;
+  --g-shadow:0 1px 2px 0 rgba(60,64,67,.3),0 1px 3px 1px rgba(60,64,67,.15);
+  --g-shadow-lg:0 1px 3px 0 rgba(60,64,67,.3),0 4px 8px 3px rgba(60,64,67,.15);
+  --g-text:#202124;--g-text-secondary:#5f6368;--g-text-tertiary:#80868b;
+  --g-surface:#f1f3f4;--g-divider:#e0e0e0;
+  --g-glass:#ffffff;--g-glass-strong:#ffffff;
+  --g-dropdown-bg:#ffffff;
+  --g-danger:#d93025;--g-success:#1e8e3e;--g-warning:#f9ab00;
+  --g-radius:8px;--g-radius-md:12px;--g-radius-lg:16px;--g-radius-pill:100px;
+  --g-font:'Google Sans','Roboto',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --g-ease:cubic-bezier(.2,0,0,1);
+  --g-bounce:cubic-bezier(.175,.885,.32,1.275);
+  --g-sidebar-w:460px;--g-sidebar-margin:0px;
+}
+body{overflow:hidden;font-family:var(--g-font);color:var(--g-text);background:var(--g-bg-secondary);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+/* ── Loading overlay ──────────────────────────────────── */
+.loading-overlay{
+  position:fixed;top:0;left:0;width:100%;height:100%;z-index:5;
+  display:flex;align-items:center;justify-content:center;
+  background:#fff;
+  transition:opacity .3s var(--g-ease);
+}
+.loading-overlay.loaded{opacity:0;pointer-events:none}
+.loading-spinner{
+  width:36px;height:36px;
+  border:3px solid var(--g-surface);
+  border-top-color:var(--g-accent);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── Iframe ───────────────────────────────────────────── */
+#docframe{position:fixed;top:0;left:0;width:100%;height:100%;border:none;z-index:1;
+  transition:width .35s var(--g-ease)}
+#docframe.shifted{width:calc(100% - var(--g-sidebar-w))}
+
+/* ── Edge handle (right side — opens sidebar) ────────── */
+#pill{
+  position:fixed;top:50%;right:0;z-index:10000;
+  transform:translateY(-50%);
+  width:30px;height:96px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(26,115,232,.92);
+  border-left:2px solid rgba(255,255,255,.9);
+  box-shadow:0 4px 14px rgba(26,115,232,.45);
+  border-radius:6px 0 0 6px;
+  cursor:pointer;user-select:none;
+  opacity:1;
+  transition:opacity .25s var(--g-ease),background .2s var(--g-ease),width .15s var(--g-ease),box-shadow .2s var(--g-ease);
+}
+#pill::before{
+  content:"GRID";
+  color:#fff;
+  font-size:10px;
+  font-weight:700;
+  line-height:1;
+  letter-spacing:2px;
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  transform:rotate(180deg);
+  text-shadow:0 1px 2px rgba(0,0,0,.25);
+}
+#pill:hover{
+  background:#1765cc;
+  width:34px;
+  box-shadow:0 6px 18px rgba(26,115,232,.55);
+}
+#pill:active{background:#1557b0}
+#pill.hidden{opacity:0;pointer-events:none;animation:none}
+.sb-views{
+  display:inline-flex;align-items:center;gap:3px;
+  font-size:11px;font-weight:500;color:var(--g-text-secondary);
+  margin-left:auto;
+}
+.sb-views svg{flex-shrink:0;stroke:var(--g-text-secondary)}
+.badge{
+  position:relative;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:20px;height:20px;padding:0 6px;
+  background:var(--g-accent);color:#fff;
+  font-size:11px;font-weight:500;border-radius:10px;
+}
+/* Hide badge text inside handle; keep notif-dot visible */
+#pill .badge{position:absolute;top:-4px;left:-4px;
+  font-size:0;min-width:0;height:0;padding:0;background:transparent}
+.badge.empty{display:none}
+.notif-dot{
+  position:absolute;top:0;left:0;
+  width:8px;height:8px;border-radius:50%;
+  background:var(--g-danger);border:1.5px solid #fff;
+  display:none;
+}
+.notif-dot.active{display:block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ── Sidebar ──────────────────────────────────────────── */
+#sidebar{
+  position:fixed;top:0;right:0;bottom:0;z-index:10000;
+  width:var(--g-sidebar-w);
+  background:#fff;
+  border-left:1px solid var(--g-border);
+  display:flex;flex-direction:column;
+  transform:translateX(100%);
+  transition:transform .35s var(--g-ease);
+  overflow:hidden;
+}
+#sidebar.open{transform:translateX(0)}
+
+/* ── Sidebar header (Google Drive style) ──────────────── */
+.sb-hdr{flex-shrink:0;border-bottom:1px solid var(--g-divider);background:#fff}
+.sb-hdr-top{display:flex;flex-direction:column;gap:6px;padding:14px 20px 12px}
+.sb-hdr-controls{display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.sb-hdr-title-row{width:100%}
+.sb-hdr-title-row .hdrtitle{display:block;font-size:18px;font-weight:600;color:var(--g-text);
+  word-break:break-word;line-height:1.3}
+.sb-file-icon{font-size:24px;flex-shrink:0;line-height:1}
+.sb-hdr-controls .ver-sel{flex-shrink:0;font-size:13px;padding:4px 10px;margin:0}
+.vis-selector{position:relative;flex-shrink:0}
+.sb-tag{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 10px;font-size:13px;font-weight:500;
+  border-radius:6px;background:var(--g-accent);color:#fff;
+  text-transform:capitalize;flex-shrink:0;
+  cursor:pointer;transition:opacity .15s ease;user-select:none;
+}
+.sb-tag:hover{opacity:.85}
+.sb-tag.public{background:var(--g-success)}
+.sb-tag.shared{background:#8430ce}
+.vis-arrow{font-size:9px;opacity:.7}
+.vis-dropdown{
+  display:none;position:absolute;top:100%;left:0;margin-top:4px;
+  background:#fff;border:1px solid var(--g-border);border-radius:8px;
+  box-shadow:0 4px 12px rgba(0,0,0,.12);z-index:30;min-width:130;overflow:hidden;
+}
+.vis-dropdown.open{display:block}
+.vis-option{
+  display:flex;align-items:center;gap:8px;width:100%;padding:8px 12px;
+  border:none;background:transparent;color:var(--g-text);font-size:13px;
+  font-family:var(--g-font);cursor:pointer;text-transform:capitalize;
+  transition:background .12s ease;
+}
+.vis-option:hover{background:var(--g-surface)}
+.vis-option.active{background:var(--g-surface);font-weight:500}
+.vis-dot{width:8px;height:8px;border-radius:50%;background:var(--g-text-tertiary)}
+.vis-dot.public{background:var(--g-success)}
+.close-btn{
+  width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+  border:none;background:transparent;border-radius:50%;
+  color:var(--g-text-secondary);cursor:pointer;
+  transition:background .15s var(--g-ease);flex-shrink:0;
+}
+.close-btn:hover{background:var(--g-surface)}
+.close-btn:active{background:#e8eaed}
+
+/* ── Compact toolbar ─────────────────────────────────── */
+.sb-toolbar{display:flex;align-items:center;gap:10px;padding:6px 20px 14px;justify-content:space-between}
+.sb-toolbar-actions{display:flex;align-items:center;gap:4px}
+.sb-my-profile{width:auto;border-radius:18px;padding:0 10px;gap:6px;text-decoration:none;color:inherit;font-size:12px;white-space:nowrap}
+.toolbar-icon-btn{
+  width:40px;height:40px;display:flex;align-items:center;justify-content:center;
+  border:none;background:transparent;border-radius:50%;
+  color:var(--g-text-secondary);cursor:pointer;
+  transition:all .15s var(--g-ease);
+}
+.toolbar-icon-btn:hover{background:var(--g-surface);color:var(--g-text)}
+.toolbar-icon-btn:active{background:#e8eaed}
+.toolbar-icon-btn.active-mode{background:rgba(26,115,232,.12);color:var(--g-accent)}
+
+/* ── Legacy actions bar ──────────────────────────────── */
+.sb-actions{display:flex;align-items:center;gap:8px;padding:0 16px 12px;flex-wrap:wrap}
+.ver-sel{
+  font-size:13px;font-weight:500;padding:6px 12px;
+  border:1px solid var(--g-border);border-radius:4px;
+  background:#fff;color:var(--g-text);
+  cursor:pointer;outline:none;transition:all .15s var(--g-ease);
+  -webkit-appearance:none;
+}
+.ver-sel:hover{background:var(--g-surface)}
+.ver-sel:focus{border-color:var(--g-accent);box-shadow:0 0 0 2px var(--g-accent-glow)}
+.action-btns{display:flex;gap:8px;margin-left:auto}
+.act-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 16px;font-size:14px;font-weight:500;
+  border:1px solid var(--g-border);border-radius:4px;
+  background:#fff;color:var(--g-text-secondary);
+  cursor:pointer;transition:all .15s var(--g-ease);white-space:nowrap;
+  font-family:var(--g-font);
+}
+.act-btn:hover{background:var(--g-surface);color:var(--g-text);border-color:#c6c9cc}
+.act-btn:active{background:#e8eaed}
+.act-btn.primary{background:var(--g-accent);color:#fff;border-color:transparent;
+  box-shadow:none}
+.act-btn.primary:hover{background:var(--g-accent-hover);box-shadow:0 1px 3px rgba(26,115,232,.3)}
+.act-btn.primary:active{background:#1557b0}
+.act-btn svg{width:16px;height:16px;flex-shrink:0}
+.act-btn:disabled{opacity:.38;cursor:not-allowed;pointer-events:auto}
+.act-btn:disabled:hover{background:#fff;color:var(--g-text-secondary);border-color:var(--g-border)}
+
+/* ── Share form ───────────────────────────────────────── */
+.share-form{
+  display:none;padding:0 16px 12px;
+  animation:fadeUp .2s var(--g-ease);
+  position:relative;
+}
+.share-form.visible{display:block}
+.share-form-header{
+  display:flex;align-items:center;gap:6px;margin-bottom:8px;
+}
+.share-form-label{
+  font-size:12px;font-weight:500;color:var(--g-text-secondary);
+  text-transform:uppercase;letter-spacing:.5px;
+}
+.share-help-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:20px;height:20px;border-radius:50%;border:none;
+  background:var(--g-surface);color:var(--g-text-tertiary);
+  cursor:pointer;transition:all .15s var(--g-ease);padding:0;
+}
+.share-help-btn:hover{background:var(--g-accent-light);color:var(--g-accent)}
+.share-help-tip{
+  display:none;position:absolute;top:100%;left:16px;right:16px;z-index:20;
+  background:#fff;border:1px solid var(--g-border);border-radius:var(--g-radius);
+  box-shadow:var(--g-shadow-lg);padding:14px 16px;margin-top:6px;
+  font-size:13px;line-height:1.5;color:var(--g-text-secondary);
+  animation:fadeUp .15s var(--g-ease);
+}
+.share-help-tip.visible{display:block}
+.share-help-tip p{margin:0 0 6px}
+.share-help-tip p:last-child{margin-bottom:0}
+.share-help-tip strong{color:var(--g-text);font-weight:500}
+.share-help-tip em{font-style:italic}
+.share-help-tip-arrow{
+  position:absolute;top:-6px;left:24px;
+  width:10px;height:10px;background:#fff;
+  border-left:1px solid var(--g-border);border-top:1px solid var(--g-border);
+  transform:rotate(45deg);
+}
+.share-input-wrap{position:relative;display:flex;align-items:center;
+  border:1px solid var(--g-border);border-radius:4px;
+  background:#fff;transition:all .15s var(--g-ease);
+}
+.share-input-wrap:focus-within{border-color:var(--g-accent);box-shadow:0 0 0 2px var(--g-accent-glow)}
+.share-input{
+  flex:1;font-size:14px;padding:10px 14px;
+  border:none;border-radius:4px 0 0 4px;
+  background:transparent;color:var(--g-text);outline:none;
+  font-family:var(--g-font);min-width:0;
+}
+.share-input:focus{box-shadow:none}
+.share-input::placeholder{color:var(--g-text-tertiary)}
+.share-submit-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 14px;font-size:13px;font-weight:500;
+  background:var(--g-accent);color:#fff;border:none;
+  border-radius:0 3px 3px 0;cursor:pointer;
+  transition:all .15s var(--g-ease);white-space:nowrap;
+  font-family:var(--g-font);flex-shrink:0;
+}
+.share-submit-btn:hover{background:var(--g-accent-hover)}
+.share-submit-btn:disabled{opacity:.38;cursor:default}
+.share-submit-btn svg{flex-shrink:0}
+.share-hint{
+  font-size:11px;color:var(--g-text-tertiary);padding:4px 4px 0;
+  line-height:1.3;
+}
+
+/* ── Tabs — Google Drive underline style ─────────────── */
+.tabs{
+  display:flex;padding:0 16px;gap:0;flex-shrink:0;
+  background:#fff;
+  border-bottom:1px solid var(--g-divider);
+}
+.tab{
+  position:relative;padding:14px 16px;
+  font-size:14px;font-weight:500;color:var(--g-text-secondary);
+  background:none;border:none;border-radius:0;
+  cursor:pointer;transition:color .15s var(--g-ease);
+  border-bottom:3px solid transparent;margin-bottom:-1px;
+  font-family:var(--g-font);
+}
+.tab:hover{color:var(--g-text);background:var(--g-surface)}
+.tab.active{color:var(--g-accent);font-weight:500;
+  border-bottom-color:var(--g-accent);background:transparent}
+.tab .tab-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  margin-left:6px;min-width:18px;height:18px;padding:0 5px;
+  background:var(--g-surface);color:var(--g-text-tertiary);
+  font-size:11px;font-weight:500;border-radius:9px;
+  transition:all .15s var(--g-ease);
+}
+.tab.active .tab-badge{background:rgba(26,115,232,.12);color:var(--g-accent)}
+.tab .tab-badge.pending-badge{background:#fce8e6;color:#d93025;font-weight:600}
+.tab.active .tab-badge.pending-badge{background:#fce8e6;color:#d93025}
+
+/* ── Pending requests section ────────────────────────── */
+.pending-requests{margin-bottom:16px;padding:12px;background:#fef7e0;
+  border:1px solid #fdd663;border-radius:10px}
+.pending-requests-header{display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:10px}
+.pending-requests-title{font-size:13px;font-weight:600;color:#b06000}
+.pending-auto-accept{font-size:11px;color:var(--g-accent);cursor:pointer;border:none;
+  background:none;font-weight:600;padding:2px 8px;border-radius:6px;
+  transition:background .15s}
+.pending-auto-accept:hover{background:rgba(26,115,232,.1)}
+.pending-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;
+  border-bottom:1px solid rgba(0,0,0,.06)}
+.pending-item:last-child{border-bottom:none}
+.pending-info{flex:1;min-width:0}
+.pending-msg{font-size:12px;color:var(--g-text);line-height:1.4}
+.pending-targets{font-size:11px;color:var(--g-text-secondary);margin-top:2px}
+.pending-time{font-size:10px;color:var(--g-text-tertiary);margin-top:2px}
+.pending-actions{display:flex;gap:6px;flex-shrink:0;align-items:center}
+.pending-btn{font-size:11px;font-weight:600;border:none;border-radius:6px;
+  padding:4px 12px;cursor:pointer;transition:all .15s}
+.pending-btn.approve{background:var(--g-accent);color:#fff}
+.pending-btn.approve:hover{background:#1557b0}
+.pending-btn.decline{background:var(--g-surface);color:var(--g-text-secondary)}
+.pending-btn.decline:hover{background:#e8eaed}
+
+/* ── Tab content ──────────────────────────────────────── */
+.tab-body{flex:1;overflow-y:auto;padding:16px;background:#fff;
+  scrollbar-width:thin;scrollbar-color:#dadce0 transparent}
+.tab-body::-webkit-scrollbar{width:8px}
+.tab-body::-webkit-scrollbar-thumb{background:#dadce0;border-radius:4px}
+.tab-body::-webkit-scrollbar-thumb:hover{background:#bdc1c6}
+.tab-pane{display:none}
+.tab-pane.active{display:block;animation:fadeUp .2s var(--g-ease)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── Google Drive sections ────────────────────────────── */
+.gdrive-section{padding:20px 0;border-bottom:1px solid #e8eaed}
+.gdrive-section:first-child{padding-top:4px}
+.gdrive-section:last-child{border-bottom:none}
+.gdrive-section-title{
+  font-size:14px;font-weight:500;color:var(--g-text);
+  margin-bottom:12px;
+}
+
+/* ── Compact avatars row ─────────────────────────────── */
+.access-row{display:flex;align-items:center;align-content:flex-start;gap:8px;margin-bottom:12px;flex-wrap:wrap;width:100%}
+.avatar-sm{
+  width:26px;height:26px;border-radius:50%;
+  background:var(--g-accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:500;flex-shrink:0;
+  border:2px solid #fff;margin-right:0;
+  box-shadow:0 0 0 1px #e8eaed;
+  cursor:default;position:relative;
+  overflow:hidden;
+}
+.avatar-sm:last-child{margin-right:0}
+.avatar-sm.avatar-more{background:var(--g-surface);color:var(--g-text-secondary);font-size:9px}
+/* Tooltip on hover */
+.avatar-sm[title]{position:relative}
+.avatar-sm:focus{outline:none;box-shadow:0 0 0 1px #e8eaed,0 0 0 3px rgba(26,115,232,.22)}
+.avatar-sm[title]::after{
+  content:attr(title);
+  position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);
+  padding:4px 8px;font-size:11px;font-weight:400;line-height:1.3;
+  white-space:nowrap;color:#fff;background:#323232;
+  border-radius:4px;pointer-events:none;
+  opacity:0;transition:opacity .15s var(--g-ease);
+  z-index:100001;
+}
+.avatar-sm[title]:hover::after,
+.avatar-sm[title]:focus::after,
+.avatar-sm[title]:active::after{opacity:1}
+
+/* ── Role badge (sidebar header) ─────────────────────── */
+.role-badge{
+  display:inline-flex;align-items:center;
+  font-size:13px;font-weight:500;line-height:1;
+  padding:4px 10px;border-radius:var(--g-radius-pill);
+  white-space:nowrap;
+}
+.role-badge.owner{background:#e8f0fe;color:#1a73e8}
+.role-badge.editor{background:#fef7e0;color:#b06000}
+.role-badge.viewer{background:#f1f3f4;color:var(--g-text-secondary)}
+
+/* ── People with access list ─────────────────────────── */
+.people-access-list{display:flex;flex-direction:column;gap:6px}
+.people-access-row{display:flex;align-items:center;justify-content:space-between;padding:4px 0}
+.people-name{font-size:13px;color:var(--g-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.people-role{font-size:11px;font-weight:500;padding:2px 8px;border-radius:var(--g-radius-pill);flex-shrink:0;margin-left:8px}
+.people-role.owner{background:#e8f0fe;color:#1a73e8}
+.people-role.editor{background:#fef7e0;color:#b06000}
+.people-role.viewer{background:#f1f3f4;color:var(--g-text-secondary)}
+
+/* ── Collapsible sections (native <details>) ────────── */
+.collapsible-section{border-top:1px solid #f1f3f4;margin-top:12px;padding-top:0}
+.collapsible-section:first-of-type{border-top:none;margin-top:8px}
+.collapsible-title{
+  display:flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:500;color:var(--g-text-secondary);
+  padding:10px 0;cursor:pointer;user-select:none;
+  list-style:none;
+}
+.collapsible-title::-webkit-details-marker{display:none}
+.collapsible-title::before{
+  content:"";display:inline-block;width:0;height:0;flex-shrink:0;
+  border-left:5px solid var(--g-text-tertiary);
+  border-top:4px solid transparent;border-bottom:4px solid transparent;
+  transition:transform .15s var(--g-ease);
+}
+details[open]>.collapsible-title::before{transform:rotate(90deg)}
+.collapsible-body{padding:0 0 8px}
+
+/* ── Legacy Who has access (keep for compat) ─────────── */
+.access-avatars{display:flex;align-items:center;margin-bottom:12px}
+.access-avatars .avatar{
+  width:32px;height:32px;font-size:12px;
+  border:2px solid #fff;margin-right:-6px;
+  box-shadow:0 0 0 1px #e8eaed;
+}
+.access-avatars .avatar:last-child{margin-right:0}
+.access-more{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--g-surface);border:2px solid #fff;
+  box-shadow:0 0 0 1px #e8eaed;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:500;color:var(--g-text-secondary);
+  margin-left:-6px;
+}
+.access-caption{font-size:13px;color:var(--g-text-secondary);margin-bottom:12px;line-height:1.4}
+.gdrive-manage-btn{
+  display:block;width:100%;padding:8px 16px;
+  font-size:14px;font-weight:500;text-align:center;
+  border:1px solid var(--g-border);border-radius:var(--g-radius-pill);
+  background:#fff;color:var(--g-text);cursor:pointer;
+  transition:background .15s var(--g-ease);
+  font-family:var(--g-font);
+}
+.gdrive-manage-btn:hover{background:var(--g-surface)}
+
+/* ── File details (vertical label/value) ─────────────── */
+.detail-row{padding:8px 0}
+.detail-row+.detail-row{border-top:none}
+.detail-label{font-size:12px;font-weight:500;color:var(--g-text-tertiary);margin-bottom:2px}
+.detail-value{font-size:14px;font-weight:400;color:var(--g-text);word-break:break-word}
+.detail-value a{color:var(--g-accent);text-decoration:none}
+.detail-value a:hover{text-decoration:underline}
+
+/* ── Visibility toggle switch ─────────────────────────── */
+.vis-toggle-wrap{display:flex;align-items:center;gap:8px}
+.vis-switch{position:relative;display:inline-block;width:36px;height:20px;flex-shrink:0}
+.vis-switch input{opacity:0;width:0;height:0}
+.vis-slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;
+  background:#ccc;border-radius:20px;transition:.2s}
+.vis-slider:before{content:"";position:absolute;height:14px;width:14px;left:3px;bottom:3px;
+  background:#fff;border-radius:50%;transition:.2s}
+.vis-switch input:checked+.vis-slider{background:var(--g-accent)}
+.vis-switch input:checked+.vis-slider:before{transform:translateX(16px)}
+
+/* ── Live data section ────────────────────────────────── */
+.live-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;
+  background:rgba(30,142,62,.08);color:#1e8e3e;border-radius:var(--g-radius-pill);
+  font-size:12px;font-weight:500;margin-bottom:8px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#1e8e3e;
+  animation:livePulse 2s ease-in-out infinite}
+@keyframes livePulse{0%,100%{opacity:1}50%{opacity:.4}}
+.live-help-icon{display:inline-flex;align-items:center;justify-content:center;
+  width:18px;height:18px;border-radius:50%;background:var(--g-surface);
+  color:var(--g-text-tertiary);font-size:11px;font-weight:700;cursor:pointer;
+  margin-left:4px;vertical-align:middle}
+.live-help-icon:hover{background:var(--g-accent-light);color:var(--g-accent)}
+.live-hint{margin-top:8px;padding:10px 12px;background:var(--g-surface);border-radius:var(--g-radius);
+  font-size:12px;color:var(--g-text-secondary);line-height:1.5}
+.live-hint p{margin-bottom:6px}
+.live-hint p:last-child{margin-bottom:0}
+.live-hint code{background:#e8eaed;padding:1px 4px;border-radius:3px;font-size:11px}
+.live-data-info{padding:4px 0}
+.sidebar-card{
+  margin-top:10px;padding:14px;
+  border:1px solid #edf0f2;border-radius:var(--g-radius-md);
+  background:linear-gradient(180deg,#fff 0%,#fbfcfe 100%);
+  box-shadow:0 1px 2px rgba(60,64,67,.08);
+}
+.sidebar-card-live{
+  border-color:rgba(30,142,62,.16);
+  background:linear-gradient(180deg,rgba(30,142,62,.04) 0%,#fff 56%);
+}
+.sidebar-card-collab{
+  border-color:rgba(26,115,232,.16);
+  background:linear-gradient(180deg,rgba(26,115,232,.05) 0%,#fff 56%);
+}
+.sidebar-card-head{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:12px;margin-bottom:12px;
+}
+.sidebar-card-title{font-size:15px;font-weight:600;color:var(--g-text)}
+.sidebar-card-copy{
+  margin-top:4px;font-size:12px;line-height:1.5;color:var(--g-text-secondary);
+}
+.sidebar-card-copy code{
+  background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:11px;
+}
+.sidebar-stat-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;margin-bottom:12px;
+}
+.sidebar-stat{
+  min-width:0;padding:10px 12px;border-radius:10px;
+  background:#fff;border:1px solid #eef1f3;
+}
+.sidebar-stat-label{
+  display:block;margin-bottom:4px;
+  font-size:10px;font-weight:600;color:var(--g-text-tertiary);
+  text-transform:uppercase;letter-spacing:.05em;
+}
+.sidebar-stat strong{
+  display:block;font-size:14px;font-weight:600;color:var(--g-text);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.sidebar-note{
+  margin-top:12px;padding:10px 12px;border-radius:10px;
+  background:var(--g-surface);font-size:12px;line-height:1.5;color:var(--g-text-secondary);
+}
+.sidebar-note strong{color:var(--g-text)}
+.sidebar-note-accent{
+  margin-bottom:12px;
+  background:rgba(26,115,232,.08);
+  border:1px solid rgba(26,115,232,.12);
+  color:var(--g-accent);
+}
+.sidebar-link-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sidebar-link-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:8px 12px;border-radius:var(--g-radius-pill);
+  border:1px solid var(--g-border);background:#fff;color:var(--g-text);
+  font-size:12px;font-weight:500;text-decoration:none;
+  font-family:var(--g-font);cursor:pointer;
+  transition:background .15s var(--g-ease),border-color .15s var(--g-ease),color .15s var(--g-ease);
+}
+.sidebar-link-btn:hover{background:var(--g-surface);border-color:#c6c9cc}
+.collab-badge{background:rgba(26,115,232,.09);color:var(--g-accent)}
+.collab-badge .live-dot{background:var(--g-accent)}
+.dataset-list{display:flex;flex-direction:column;gap:10px}
+.dataset-card{
+  padding:12px;border:1px solid #eef1f3;border-radius:12px;background:#fff;
+  box-shadow:0 1px 1px rgba(60,64,67,.05);
+}
+.dataset-card-top{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:12px;
+}
+.dataset-card-text{min-width:0;flex:1}
+.dataset-name{
+  font-size:13px;font-weight:600;color:var(--g-text);
+  word-break:break-word;
+}
+.dataset-desc{
+  margin-top:4px;font-size:12px;line-height:1.45;color:var(--g-text-secondary);
+}
+.dataset-meta-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dataset-meta-pill{
+  display:inline-flex;align-items:center;padding:4px 8px;
+  border-radius:999px;background:var(--g-accent-light);color:var(--g-accent);
+  font-size:11px;font-weight:500;
+}
+.dataset-link-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:8px 12px;border-radius:999px;
+  background:var(--g-accent);color:#fff;text-decoration:none;
+  font-size:12px;font-weight:600;white-space:nowrap;
+  border:none;font-family:var(--g-font);cursor:pointer;
+  transition:background .15s var(--g-ease),box-shadow .15s var(--g-ease);
+}
+.dataset-link-btn:hover{
+  background:var(--g-accent-hover);box-shadow:0 1px 3px rgba(26,115,232,.24);
+}
+.dataset-footer{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  flex-wrap:wrap;margin-top:10px;font-size:11px;color:var(--g-text-tertiary);
+}
+.dataset-columns{
+  max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.dataset-inline-link{
+  color:var(--g-accent);font-weight:500;text-decoration:none;
+  border:none;background:transparent;padding:0;font-family:var(--g-font);cursor:pointer;
+}
+.dataset-inline-link:hover{text-decoration:underline}
+.sidebar-mini-popover{
+  position:fixed;z-index:10030;width:min(360px,calc(100vw - 24px));
+  display:none;
+}
+.sidebar-mini-popover.visible{display:block}
+.sidebar-mini-popover-card{
+  position:relative;overflow:hidden;
+  border:1px solid rgba(218,220,224,.9);border-radius:18px;
+  background:linear-gradient(180deg,#fff 0%,#fbfdff 100%);
+  box-shadow:0 22px 52px rgba(32,33,36,.18),0 6px 18px rgba(60,64,67,.16);
+}
+.sidebar-mini-popover-card.tone-live{
+  border-color:rgba(30,142,62,.18);
+  background:linear-gradient(180deg,rgba(30,142,62,.06) 0%,#fff 52%);
+}
+.sidebar-mini-popover-card.tone-accent{
+  border-color:rgba(26,115,232,.18);
+  background:linear-gradient(180deg,rgba(26,115,232,.06) 0%,#fff 52%);
+}
+.sidebar-mini-popover-card.tone-danger{
+  border-color:rgba(217,48,37,.18);
+  background:linear-gradient(180deg,rgba(217,48,37,.05) 0%,#fff 52%);
+}
+.sidebar-mini-popover-header{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:12px;padding:16px 16px 12px;
+}
+.sidebar-mini-popover-heading{min-width:0;flex:1}
+.sidebar-mini-popover-title{
+  font-size:15px;font-weight:700;color:var(--g-text);line-height:1.25;
+  word-break:break-word;
+}
+.sidebar-mini-popover-subtitle{
+  margin-top:4px;font-size:12px;color:var(--g-text-secondary);line-height:1.4;
+}
+.sidebar-mini-popover-close{
+  width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;
+  border:none;border-radius:999px;background:rgba(241,243,244,.9);
+  color:var(--g-text-secondary);font-size:20px;line-height:1;cursor:pointer;
+  transition:background .15s var(--g-ease),color .15s var(--g-ease);
+}
+.sidebar-mini-popover-close:hover{background:#e8eaed;color:var(--g-text)}
+.sidebar-mini-popover-body{padding:0 16px 16px}
+.sidebar-mini-popover-loading .skeleton + .skeleton{margin-top:10px}
+.dataset-preview-summary,
+.dataset-index-summary,
+.dataset-pill-row{
+  display:flex;flex-wrap:wrap;gap:8px;
+}
+.dataset-preview-summary,
+.dataset-index-summary{margin-bottom:12px}
+.dataset-mini-pill{
+  display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;
+  background:#eef3fd;color:var(--g-accent);font-size:11px;font-weight:600;
+}
+.dataset-mini-pill.mono{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  background:#f1f3f4;color:var(--g-text-secondary);
+}
+.dataset-preview-copy{
+  margin-bottom:12px;font-size:12px;line-height:1.5;color:var(--g-text-secondary);
+}
+.dataset-preview-table-wrap{
+  overflow:auto;border:1px solid #edf0f2;border-radius:14px;background:#fff;
+}
+.dataset-preview-table{
+  width:100%;border-collapse:separate;border-spacing:0;min-width:320px;
+}
+.dataset-preview-table th,
+.dataset-preview-table td{
+  padding:10px 12px;border-bottom:1px solid #f1f3f4;
+  text-align:left;vertical-align:top;
+}
+.dataset-preview-table th{
+  position:sticky;top:0;background:#f8fafc;color:var(--g-text);
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+}
+.dataset-preview-table td{
+  max-width:180px;font-size:12px;color:var(--g-text-secondary);
+  line-height:1.45;word-break:break-word;
+}
+.dataset-preview-table tbody tr:last-child td{border-bottom:none}
+.dataset-api-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px;
+}
+.dataset-api-stat{
+  padding:10px 12px;border-radius:12px;border:1px solid #edf0f2;background:#fff;
+}
+.dataset-api-label{
+  display:block;margin-bottom:4px;font-size:10px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.05em;color:var(--g-text-tertiary);
+}
+.dataset-api-stat strong{
+  display:block;font-size:14px;font-weight:700;color:var(--g-text);
+}
+.dataset-code-stack{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.dataset-code-block{
+  display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;
+  background:#f8fafc;border:1px solid #edf0f2;
+}
+.dataset-code-label{
+  font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--g-text-tertiary);
+}
+.dataset-code-block code{
+  font-size:12px;line-height:1.45;word-break:break-word;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--g-text);
+}
+.dataset-section-label{
+  margin:12px 0 8px;font-size:11px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.06em;color:var(--g-text-tertiary);
+}
+.dataset-api-meta{
+  display:grid;gap:8px;margin-top:12px;
+}
+.dataset-api-meta div{
+  display:grid;grid-template-columns:92px 1fr;gap:10px;
+}
+.dataset-api-meta dt{
+  font-size:11px;font-weight:700;color:var(--g-text-tertiary);
+}
+.dataset-api-meta dd{
+  margin:0;font-size:12px;line-height:1.45;color:var(--g-text);
+  word-break:break-word;
+}
+.dataset-index-list{display:flex;flex-direction:column;gap:8px}
+.dataset-index-item{
+  padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #edf0f2;
+}
+.dataset-index-name{
+  font-size:12px;font-weight:700;color:var(--g-text);word-break:break-word;
+}
+.dataset-index-meta{
+  margin-top:4px;font-size:11px;color:var(--g-text-secondary);
+}
+.collab-list{display:flex;flex-direction:column;gap:10px}
+.collab-card{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  padding:12px;border:1px solid #eef1f3;border-radius:12px;background:#fff;
+  box-shadow:0 1px 1px rgba(60,64,67,.05);
+}
+.collab-card.is-mine{
+  border-color:rgba(26,115,232,.24);
+  background:linear-gradient(180deg,rgba(26,115,232,.05) 0%,#fff 68%);
+}
+.collab-card-main{min-width:0;flex:1}
+.collab-card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.collab-card-title{
+  font-size:13px;font-weight:600;color:var(--g-text);
+  min-width:0;word-break:break-word;
+}
+.collab-chip{
+  display:inline-flex;align-items:center;padding:3px 8px;
+  border-radius:999px;background:rgba(26,115,232,.1);color:var(--g-accent);
+  font-size:11px;font-weight:600;white-space:nowrap;
+}
+.collab-card-meta{
+  display:flex;flex-wrap:wrap;gap:6px 10px;
+  margin-top:6px;font-size:11px;color:var(--g-text-tertiary);
+}
+.collab-meta-item{display:inline-flex;align-items:center}
+.collab-members{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.collab-member{
+  display:inline-flex;align-items:center;max-width:100%;
+  padding:4px 8px;border-radius:999px;background:var(--g-surface);
+  font-size:11px;color:var(--g-text-secondary);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.collab-member.more{
+  background:rgba(26,115,232,.1);color:var(--g-accent);font-weight:600;
+}
+.collab-action-btn{
+  flex-shrink:0;padding:7px 12px;border-radius:999px;
+  border:1px solid var(--g-border);background:#fff;color:var(--g-text-secondary);
+  font-size:12px;font-weight:500;cursor:pointer;
+  transition:background .15s var(--g-ease),border-color .15s var(--g-ease),color .15s var(--g-ease);
+}
+.collab-action-btn:hover{background:var(--g-surface);border-color:#c6c9cc;color:var(--g-text)}
+.collab-footnote{
+  margin-top:12px;font-size:12px;line-height:1.5;color:var(--g-text-secondary);
+}
+.collab-primary-btn{
+  width:100%;margin-top:12px;justify-content:center;
+}
+
+/* ── Info description ─────────────────────────────────── */
+.info-description{
+  font-size:13px;line-height:1.5;color:var(--g-text-secondary);
+  padding:10px 12px;margin-bottom:8px;
+  background:var(--g-surface);border-radius:var(--g-radius);
+  word-break:break-word;
+}
+/* Chips outside of gdrive-section */
+.tab-pane>.chips{margin-bottom:8px}
+.collapsible-body>.chips{margin-bottom:10px}
+
+/* ── Legacy info rows (viewer section) ───────────────── */
+.info-row{display:flex;justify-content:space-between;align-items:center;
+  padding:10px 0;
+  border-bottom:1px solid #f1f3f4;
+  transition:background .1s var(--g-ease)}
+.info-row:last-child{border-bottom:none}
+.info-row:hover{background:#f8f9fa;margin:0 -8px;padding:10px 8px}
+.info-label{font-size:12px;font-weight:500;color:var(--g-text-tertiary);
+  text-transform:none;letter-spacing:normal}
+.info-value{font-size:14px;font-weight:400;color:var(--g-text);text-align:right;
+  max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ── Tags / chips ─────────────────────────────────────── */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;font-weight:500;padding:4px 12px;
+  border-radius:var(--g-radius-pill);
+  background:rgba(26,115,232,.08);color:var(--g-accent);
+  border:none}
+
+/* ── Context blocks ───────────────────────────────────── */
+.ctx-block{margin-bottom:16px}
+.ctx-label{font-size:11px;font-weight:500;color:var(--g-text-tertiary);
+  text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.ctx-value{font-size:13px;line-height:1.6;color:var(--g-text-secondary);
+  background:var(--g-surface);padding:12px 16px;border-radius:var(--g-radius);
+  word-break:break-word}
+.ctx-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+/* ── Comments ─────────────────────────────────────────── */
+.comment{padding:14px 0;border-bottom:1px solid #f1f3f4}
+.comment:last-child{border-bottom:none}
+.comment-header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.avatar{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--g-accent);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:500;color:#fff;flex-shrink:0;
+  overflow:hidden;
+}
+.comment-author{font-size:14px;font-weight:500;color:var(--g-text)}
+.comment-time{font-size:12px;color:var(--g-text-tertiary);margin-left:auto}
+.comment-text{font-size:14px;line-height:1.5;color:var(--g-text-secondary);padding-left:42px}
+.empty-state{text-align:center;padding:48px 20px;color:var(--g-text-tertiary)}
+.empty-icon{font-size:44px;margin-bottom:12px;opacity:.4}
+.empty-text{font-size:14px;font-weight:400}
+
+/* ── Comment actions (reply, thread toggle) ──────────── */
+.comment-actions{display:flex;align-items:center;gap:8px;padding-left:42px;margin-top:6px}
+.reply-btn,.thread-toggle{
+  font-size:12px;font-weight:500;color:var(--g-text-tertiary);
+  background:none;border:none;cursor:pointer;padding:4px 8px;
+  border-radius:4px;transition:all .1s var(--g-ease);
+  font-family:var(--g-font);
+}
+.reply-btn:hover{color:var(--g-accent);background:rgba(26,115,232,.08)}
+.thread-toggle{color:var(--g-accent)}
+.thread-toggle:hover{background:rgba(26,115,232,.08)}
+.thread-toggle.expanded{}
+
+/* ── Thread replies ──────────────────────────────────── */
+.thread-replies{
+  margin-left:42px;padding-left:12px;
+  border-left:2px solid #e8eaed;
+  animation:fadeUp .2s var(--g-ease);
+}
+.comment.reply{padding:10px 0}
+.comment.reply .comment-text{padding-left:34px}
+.reply-avatar{width:26px!important;height:26px!important;font-size:10px!important;border-radius:50%!important}
+
+/* ── Thread reply form ───────────────────────────────── */
+.thread-reply-form{
+  display:none;gap:8px;align-items:flex-end;
+  margin-left:42px;padding:8px 0;
+}
+.thread-reply-input{
+  flex:1;resize:none;font-size:13px;line-height:1.5;padding:8px 12px;
+  border:1px solid var(--g-border);border-radius:4px;
+  background:#fff;color:var(--g-text);outline:none;
+  font-family:var(--g-font);min-height:36px;max-height:80px;
+  transition:all .15s var(--g-ease);
+}
+.thread-reply-input:focus{border-color:var(--g-accent);box-shadow:0 0 0 2px var(--g-accent-glow)}
+.thread-reply-input::placeholder{color:var(--g-text-tertiary)}
+.thread-reply-submit{padding:8px 16px!important;font-size:12px!important}
+
+/* ── Comment input bar ────────────────────────────────── */
+#commentBar{
+  display:none;flex-shrink:0;
+  padding:12px 16px;border-top:1px solid var(--g-divider);
+  background:#fff;
+}
+#commentBar.visible{display:flex;gap:8px;align-items:flex-end}
+#commentBar textarea{
+  width:100%;box-sizing:border-box;
+  resize:none;font-size:14px;line-height:1.5;padding:10px 12px;
+  border:1px solid var(--g-border);border-radius:4px;
+  background:#fff;color:var(--g-text);outline:none;
+  font-family:var(--g-font);min-height:42px;max-height:100px;
+  transition:all .15s var(--g-ease);min-width:0;
+}
+#commentBar textarea:focus{border-color:var(--g-accent);box-shadow:0 0 0 2px var(--g-accent-glow)}
+#commentBar textarea::placeholder{color:var(--g-text-tertiary)}
+#commentBar button{
+  padding:10px 16px;font-size:14px;font-weight:500;flex-shrink:0;
+  background:var(--g-accent);color:#fff;border:none;
+  border-radius:4px;cursor:pointer;
+  transition:all .15s var(--g-ease);white-space:nowrap;
+  font-family:var(--g-font);
+}
+#commentBar button:hover{background:var(--g-accent-hover);box-shadow:0 1px 3px rgba(26,115,232,.3)}
+#commentBar button:active{background:#1557b0}
+#commentBar button:disabled{opacity:.38;cursor:default;box-shadow:none}
+
+/* ── Toast ────────────────────────────────────────────── */
+#toast{
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(60px);
+  z-index:100000;
+  padding:12px 24px;border-radius:8px;
+  background:#323232;color:#fff;
+  font-size:14px;font-weight:400;line-height:1.4;
+  max-width:480px;text-align:center;
+  box-shadow:0 4px 12px rgba(0,0,0,.25);
+  opacity:0;transition:all .3s var(--g-ease);pointer-events:none;
+  display:flex;align-items:center;gap:8px;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+#toast.toast-error{background:#d32f2f}
+#toast.toast-warn{background:#e65100}
+#toast.toast-success{background:#2e7d32}
+#toast .toast-icon{font-size:16px;flex-shrink:0}
+#toast .toast-msg{flex:1}
+
+/* ── Keyboard shortcuts overlay ───────────────────────── */
+#kbdOverlay{
+  position:fixed;inset:0;z-index:200000;
+  background:rgba(0,0,0,.5);
+  display:none;align-items:center;justify-content:center;
+}
+#kbdOverlay.visible{display:flex}
+.kbd-card{
+  background:#fff;border:1px solid var(--g-border);
+  border-radius:var(--g-radius);padding:24px 28px;
+  box-shadow:var(--g-shadow-lg);
+  max-width:380px;width:90%;
+}
+.kbd-card h3{font-size:16px;font-weight:500;margin-bottom:16px;color:var(--g-text)}
+.kbd-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;
+  border-bottom:1px solid #f1f3f4}
+.kbd-row:last-of-type{border-bottom:none}
+.kbd-key{
+  display:inline-block;padding:3px 8px;font-size:12px;font-weight:500;
+  background:var(--g-surface);border:1px solid var(--g-border);
+  border-radius:4px;font-family:var(--g-font);color:var(--g-text-secondary);
+  min-width:28px;text-align:center;
+}
+.kbd-desc{font-size:13px;color:var(--g-text-secondary)}
+.kbd-close{
+  margin-top:16px;width:100%;padding:10px;font-size:14px;font-weight:500;
+  background:var(--g-surface);border:none;
+  border-radius:4px;color:var(--g-text-secondary);
+  cursor:pointer;transition:background .15s var(--g-ease);
+  font-family:var(--g-font);
+}
+.kbd-close:hover{background:#e8eaed;color:var(--g-text)}
+
+/* ── Documentation overlay ───────────────────────────── */
+#docsOverlay{
+  position:fixed;inset:0;z-index:200000;
+  background:rgba(0,0,0,.5);
+  display:none;align-items:center;justify-content:center;
+}
+#docsOverlay.visible{display:flex}
+.docs-card{
+  background:#fff;border:1px solid var(--g-border);
+  border-radius:var(--g-radius-md);
+  box-shadow:var(--g-shadow-lg);
+  max-width:560px;width:92%;max-height:85vh;
+  display:flex;flex-direction:column;
+  animation:fadeUp .2s var(--g-ease);
+}
+.docs-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 24px 16px;border-bottom:1px solid #f1f3f4;flex-shrink:0;
+}
+.docs-header h3{font-size:18px;font-weight:500;color:var(--g-text);margin:0}
+.docs-close{
+  width:32px;height:32px;border-radius:50%;border:none;
+  background:transparent;color:var(--g-text-secondary);
+  font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .15s var(--g-ease);
+}
+.docs-close:hover{background:var(--g-surface)}
+.docs-body{
+  padding:20px 24px 24px;overflow-y:auto;
+  font-size:14px;line-height:1.6;color:var(--g-text-secondary);
+}
+.docs-section{margin-bottom:20px}
+.docs-section:last-child{margin-bottom:0}
+.docs-section h4{
+  font-size:14px;font-weight:600;color:var(--g-text);
+  margin:0 0 6px;
+}
+.docs-section p{margin:0 0 6px}
+.docs-section p:last-child{margin-bottom:0}
+.docs-dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+.docs-dl dt{
+  font-weight:500;color:var(--g-text);font-size:13px;
+  padding:3px 0;white-space:nowrap;
+}
+.docs-dl dd{
+  margin:0;font-size:13px;color:var(--g-text-secondary);
+  padding:3px 0;
+}
+.docs-dl kbd{
+  display:inline-block;padding:1px 5px;font-size:10px;font-weight:500;
+  background:var(--g-surface);border:1px solid var(--g-border);
+  border-radius:3px;font-family:var(--g-font);color:var(--g-text-tertiary);
+  vertical-align:1px;
+}
+.docs-section kbd{
+  display:inline-block;padding:1px 5px;font-size:10px;font-weight:500;
+  background:var(--g-surface);border:1px solid var(--g-border);
+  border-radius:3px;font-family:var(--g-font);color:var(--g-text-tertiary);
+  vertical-align:1px;
+}
+
+/* ── Loading skeleton ─────────────────────────────────── */
+.skeleton{height:12px;border-radius:4px;
+  background:linear-gradient(90deg,#f1f3f4 25%,#e8eaed 50%,#f1f3f4 75%);
+  background-size:200% 100%;animation:shimmer 1.5s ease infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.skeleton+.skeleton{margin-top:12px}
+.skeleton.w60{width:60%}.skeleton.w80{width:80%}.skeleton.w40{width:40%}
+
+/* ── Sidebar footer ───────────────────────────────────── */
+.sb-footer{
+  flex-shrink:0;padding:10px 16px;
+  border-top:1px solid #f1f3f4;
+  background:#fff;
+  font-size:12px;color:var(--g-text-tertiary);
+  display:flex;align-items:center;gap:10px;
+}
+.sb-footer kbd{
+  display:inline-block;padding:2px 6px;font-size:10px;font-weight:500;
+  background:var(--g-surface);border:1px solid var(--g-border);
+  border-radius:3px;font-family:var(--g-font);color:var(--g-text-tertiary);
+}
+.sb-footer-sep{
+  width:1px;height:14px;background:var(--g-border);flex-shrink:0;
+}
+.sb-profile-link{
+  color:var(--g-accent);text-decoration:none;font-size:12px;font-weight:500;
+  transition:opacity .15s ease;white-space:nowrap;
+}
+.sb-profile-link:hover{opacity:.7}
+.sb-version{
+  font-size:10px;font-style:italic;color:#bdc1c6;
+  margin-left:auto;flex-shrink:0;
+}
+
+/* ── People autocomplete ─────────────────────────────── */
+.ac-container{position:relative}
+.ac-dropdown{
+  position:absolute;top:100%;left:0;right:0;z-index:10;
+  background:#fff;
+  border:1px solid var(--g-border);
+  border-radius:var(--g-radius);
+  box-shadow:var(--g-shadow-lg);
+  max-height:320px;overflow-y:auto;
+  display:none;margin-top:4px;
+}
+.ac-dropdown.visible{display:block;animation:fadeUp .15s var(--g-ease)}
+.ac-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;cursor:pointer;transition:background .1s var(--g-ease);
+}
+.ac-item:hover,.ac-item.selected{background:#f1f3f4}
+.ac-name{font-size:14px;font-weight:500;color:var(--g-text)}
+.ac-detail{font-size:12px;color:var(--g-text-tertiary)}
+.ac-email{font-size:12px;color:var(--g-accent);font-weight:400}
+
+/* ── Mention autocomplete (in comment textarea) ──────── */
+.comment-input-wrap{position:relative;flex:1}
+.mention-dropdown{bottom:100%;top:auto;margin-bottom:4px;margin-top:0}
+.mention-dropdown.visible{display:block;animation:fadeUp .15s var(--g-ease)}
+.thread-reply-form .mention-dropdown{bottom:100%;top:auto;margin-bottom:4px;margin-top:0;left:0;right:0}
+
+/* ── Activity timeline (Google Drive style) ──────────── */
+.activity-group{margin-bottom:8px}
+.activity-group-label{
+  font-size:14px;font-weight:500;color:var(--g-text);
+  padding:16px 0 12px;
+}
+.activity-group:first-child .activity-group-label{padding-top:4px}
+.activity-item{display:flex;gap:12px;padding:12px 8px;
+  border-radius:var(--g-radius);transition:background .1s var(--g-ease)}
+.activity-item:hover{background:#f8f9fa}
+.activity-avatar{
+  width:36px;height:36px;border-radius:50%;flex-shrink:0;
+  background:var(--g-accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:500;
+}
+.activity-body{flex:1;min-width:0}
+.activity-msg{font-size:14px;color:var(--g-text);line-height:1.4}
+.activity-detail{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:6px;padding:6px 10px;
+  background:var(--g-surface);border-radius:var(--g-radius);
+  font-size:13px;color:var(--g-text-secondary);
+}
+.activity-detail-icon{font-size:14px;flex-shrink:0}
+.activity-recipient{
+  font-size:13px;color:var(--g-text-secondary);margin-top:4px;
+  display:flex;align-items:center;gap:6px;
+}
+.activity-recipient .avatar{width:24px;height:24px;font-size:9px}
+.activity-recipient-name{font-weight:500;color:var(--g-text)}
+.activity-recipient-role{color:var(--g-text-tertiary)}
+.activity-time{font-size:12px;color:var(--g-text-tertiary);margin-top:2px}
+.activity-unread{font-weight:500}
+/* Legacy icon classes (backward compat) */
+.activity-icon{
+  width:36px;height:36px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+}
+.activity-icon.share{background:rgba(26,115,232,.1);color:var(--g-accent)}
+.activity-icon.comment{background:rgba(123,31,162,.1);color:#7b1fa2}
+.activity-icon.access{background:rgba(30,142,62,.1);color:var(--g-success)}
+.activity-icon.message{background:rgba(249,171,0,.1);color:var(--g-warning)}
+.activity-icon.view{background:rgba(0,150,136,.1);color:#009688}
+.view-detail{font-size:12px;color:var(--g-text-secondary)}
+.activity-filters{display:flex;gap:6px;padding:8px 0 12px;border-bottom:1px solid #f1f3f4;margin-bottom:8px}
+.activity-filter-btn{
+  padding:5px 12px;border-radius:16px;font-size:12px;font-weight:500;
+  border:1px solid #dadce0;background:#fff;color:var(--g-text-secondary);cursor:pointer;
+  transition:all .15s ease;
+}
+.activity-filter-btn:hover{background:#f8f9fa}
+.activity-filter-btn.active{background:var(--g-accent);color:#fff;border-color:var(--g-accent)}
+.activity-views-search-wrap{padding:8px 0 4px}
+.activity-views-search{
+  width:100%;box-sizing:border-box;padding:7px 10px;
+  border:1px solid var(--g-divider);border-radius:8px;font-size:13px;
+  background:#f8f9fa;color:var(--g-text);outline:none;
+}
+.activity-views-search:focus{border-color:var(--g-accent);background:#fff}
+
+/* ── Views analytics chart ───────────────────────────── */
+.views-analytics{margin:0 0 14px}
+.views-kpi-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.views-kpi{
+  padding:10px 12px;border-radius:10px;
+  background:#fff;border:1px solid #eef1f3;
+  box-shadow:0 1px 2px rgba(60,64,67,.06);
+}
+.views-kpi-label{
+  display:block;margin-bottom:3px;
+  font-size:10px;font-weight:600;color:var(--g-text-tertiary);
+  text-transform:uppercase;letter-spacing:.05em;
+}
+.views-kpi-val{display:block;font-size:22px;font-weight:700;color:var(--g-text);line-height:1.2}
+.views-chart-wrap{
+  padding:12px 12px 8px;border-radius:10px;
+  background:#fff;border:1px solid #eef1f3;
+  box-shadow:0 1px 2px rgba(60,64,67,.06);
+}
+.views-chart-label{
+  font-size:10px;font-weight:600;color:var(--g-text-tertiary);
+  text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;
+}
+.views-chart-svg{width:100%;display:block;overflow:visible}
+
+/* ── Related docs ────────────────────────────────────── */
+.related-section{margin-top:20px;padding-top:16px;border-top:1px solid #f1f3f4}
+.related-section-first{margin-top:0;padding-top:0;border-top:none}
+.related-title{font-size:11px;font-weight:500;color:var(--g-text-tertiary);
+  text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px}
+.related-card{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 12px;margin-bottom:4px;
+  border-radius:var(--g-radius);
+  background:transparent;
+  cursor:pointer;transition:background .1s var(--g-ease);
+  text-decoration:none;color:inherit;
+}
+.related-card:hover{background:#f1f3f4}
+.related-icon{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--g-surface);display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.related-info{flex:1;min-width:0}
+.related-name{font-size:14px;font-weight:500;color:var(--g-text);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.related-owner{font-size:12px;color:var(--g-text-tertiary)}
+
+/* ── Clickable tags ──────────────────────────────────── */
+.clickable-tag{cursor:pointer;transition:all .15s var(--g-ease)}
+.clickable-tag:hover{background:rgba(26,115,232,.15);transform:scale(1.02)}
+.clickable-tag:active{transform:scale(.98)}
+.tag-results{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+  z-index:200000;
+  background:#fff;
+  border:1px solid var(--g-border);border-radius:var(--g-radius);
+  padding:24px;box-shadow:var(--g-shadow-lg);
+  max-width:420px;width:90%;max-height:400px;overflow-y:auto;
+}
+.tag-results-overlay{position:fixed;inset:0;z-index:199999;
+  background:rgba(0,0,0,.4)}
+.tag-results-title{font-size:15px;font-weight:600;margin-bottom:12px;color:var(--g-text)}
+.tag-results .kbd-close{margin-top:12px}
+/* Shared popup card body layout (share/edit-request/tag-results popups) */
+.popup-body{text-align:center;padding:8px 0}
+.popup-icon-lg{font-size:36px;margin-bottom:12px}
+.popup-title-lg{font-size:17px;font-weight:700;color:var(--g-text);margin-bottom:16px}
+.popup-detail-list{text-align:left;margin-bottom:16px}
+.popup-hint{font-size:12px;color:var(--g-text-secondary);margin-bottom:12px}
+.info-value--success{color:var(--g-success)}
+.info-value--warning{color:var(--g-warning)}
+/* Request Edit Permission popup */
+.req-edit-icon{font-size:32px;margin-bottom:10px}
+.req-edit-title{font-size:16px;font-weight:700;color:var(--g-text);margin-bottom:8px}
+.req-edit-desc{font-size:13px;color:var(--g-text-secondary);margin-bottom:20px}
+.req-edit-actions{display:flex;gap:10px;justify-content:center}
+/* Avatar size variants for comments/reviews/annotations */
+.avatar--review{width:28px;height:28px;font-size:10px}
+.avatar--annot{width:24px;height:24px;font-size:10px;border-radius:8px}
+
+
+/* ── Version timeline ────────────────────────────────── */
+.ver-timeline{max-height:200px;overflow-y:auto;padding:4px 0;margin-top:8px}
+.ver-node{
+  display:flex;gap:10px;position:relative;padding:10px 0 10px 24px;
+  cursor:pointer;transition:background .1s var(--g-ease);border-radius:var(--g-radius);
+}
+.ver-node:hover{background:#f8f9fa}
+.ver-node.active{background:rgba(26,115,232,.06)}
+.ver-node::before{
+  content:"";position:absolute;left:9px;top:0;bottom:0;width:2px;
+  background:#e8eaed;
+}
+.ver-node:first-child::before{top:50%}
+.ver-node:last-child::before{bottom:50%}
+.ver-node::after{
+  content:"";position:absolute;left:5px;top:50%;transform:translateY(-50%);
+  width:10px;height:10px;border-radius:50%;
+  background:#fff;border:2px solid #dadce0;z-index:1;
+  transition:all .15s var(--g-ease);
+}
+.ver-node.active::after{background:var(--g-accent);border-color:var(--g-accent)}
+.ver-num{font-size:14px;font-weight:500;color:var(--g-text)}
+.ver-detail{font-size:12px;color:var(--g-text-tertiary)}
+
+/* ── Command palette ─────────────────────────────────── */
+#cmdPalette{
+  position:fixed;inset:0;z-index:200000;
+  background:rgba(0,0,0,.4);
+  display:none;align-items:flex-start;justify-content:center;
+  padding-top:16vh;
+}
+#cmdPalette.visible{display:flex}
+.cmd-card{
+  background:#fff;border:1px solid var(--g-border);
+  border-radius:var(--g-radius-md);
+  box-shadow:var(--g-shadow-lg);
+  width:90%;max-width:520px;overflow:hidden;
+}
+.cmd-input{
+  width:100%;padding:16px 20px;font-size:16px;font-weight:400;
+  border:none;border-bottom:1px solid #f1f3f4;
+  background:transparent;color:var(--g-text);outline:none;
+  font-family:var(--g-font);
+}
+.cmd-input::placeholder{color:var(--g-text-tertiary)}
+.cmd-list{max-height:340px;overflow-y:auto;padding:4px 0}
+.cmd-item{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 20px;cursor:pointer;transition:background .1s var(--g-ease);
+}
+.cmd-item:hover,.cmd-item.selected{background:#f1f3f4}
+.cmd-icon{font-size:18px;width:24px;text-align:center;color:var(--g-text-secondary)}
+.cmd-label{font-size:14px;color:var(--g-text);font-weight:400}
+.cmd-shortcut{font-size:12px;color:var(--g-text-tertiary);margin-left:auto;
+  padding:2px 8px;background:var(--g-surface);border:1px solid var(--g-border);
+  border-radius:4px;font-weight:500}
+
+/* ── Annotation canvas overlay ────────────────────────── */
+.annot-canvas{
+  position:fixed;top:0;left:0;width:100%;height:100%;z-index:5;
+  pointer-events:none;cursor:default;
+  transition:width .35s var(--g-ease);
+}
+.annot-canvas.active{pointer-events:auto;cursor:crosshair}
+
+/* Persistent hint while place-note mode is on (toolbar icon / N) */
+.annot-mode-hint{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:8;
+  max-width:min(520px,92vw);padding:10px 16px 12px;
+  font-size:13px;line-height:1.45;color:var(--g-text);
+  background:rgba(255,255,255,.97);
+  border:1px solid rgba(26,115,232,.35);border-radius:10px;
+  box-shadow:0 4px 24px rgba(0,0,0,.12);
+  pointer-events:none;text-align:center;
+}
+.annot-mode-hint-title{
+  display:block;font-weight:600;color:var(--g-accent);margin-bottom:4px;
+}
+.annot-mode-hint-body{color:var(--g-text-secondary)}
+.annot-mode-hint-kbd{
+  display:inline-block;padding:1px 6px;margin:0 2px;
+  font-size:11px;font-family:ui-monospace,monospace;
+  background:var(--g-surface);border:1px solid var(--g-border);border-radius:4px;
+}
+.annot-canvas.shifted{width:calc(100% - var(--g-sidebar-w))}
+
+/* ── Annotation pin container (overlays iframe) ──────── */
+.annot-pin-container{
+  position:fixed;top:0;left:0;width:100%;height:100%;z-index:6;
+  pointer-events:none;
+  transition:width .35s var(--g-ease);
+}
+.annot-pin-container.shifted{width:calc(100% - var(--g-sidebar-w))}
+
+/* ── Annotation pin icon ────────────────────────────── */
+.annot-pin{
+  position:absolute;pointer-events:auto;
+  width:24px;height:24px;display:flex;align-items:center;justify-content:center;
+  background:var(--g-accent);color:#fff;border-radius:50%;
+  box-shadow:0 2px 6px rgba(26,115,232,.3);
+  cursor:pointer;z-index:7;
+  transition:transform .15s var(--g-ease);
+  animation:pinPop .25s var(--g-ease);
+}
+.annot-pin:hover{transform:scale(1.15)}
+.annot-pin:active{transform:scale(.92)}
+.annot-pin svg{width:13px;height:13px;flex-shrink:0}
+.annot-pin-resolved{
+  background:var(--g-success);opacity:.7;
+}
+.annot-pin-resolved:hover{opacity:1}
+@keyframes pinPop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* ── Annotation comment bubble (expandable) ─────────── */
+.annot-bubble{
+  position:fixed;z-index:50000;width:280px;
+  background:#fff;
+  border:1px solid var(--g-border);
+  border-radius:var(--g-radius);
+  box-shadow:var(--g-shadow-lg);
+  padding:14px 16px;
+  animation:fadeUp .15s var(--g-ease);
+  pointer-events:auto;
+}
+.annot-bubble-header{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.annot-bubble-author{font-size:13px;font-weight:500;color:var(--g-text)}
+.annot-bubble-time{font-size:11px;color:var(--g-text-tertiary);margin-left:auto}
+.annot-bubble-text{font-size:13px;line-height:1.5;color:var(--g-text-secondary);
+  max-height:120px;overflow-y:auto;word-break:break-word}
+.annot-bubble-anchor{
+  font-size:12px;color:var(--g-text-tertiary);
+  margin-bottom:6px;padding:4px 8px;
+  border-left:2px solid var(--g-accent);
+  background:rgba(26,115,232,.04);border-radius:0 4px 4px 0;
+  font-style:italic;max-height:36px;overflow:hidden;text-overflow:ellipsis;
+}
+
+/* ── Persistent annotation chat bubbles ───────────────── */
+.annot-chat-bubble{
+  position:absolute;z-index:40;
+  max-width:220px;min-width:80px;
+  background:#fff;
+  border:1px solid var(--g-border);
+  border-radius:var(--g-radius);
+  box-shadow:var(--g-shadow);
+  padding:8px 10px;
+  font-size:12px;line-height:1.4;color:var(--g-text-secondary);
+  pointer-events:auto;cursor:pointer;
+  animation:fadeUp .2s var(--g-ease);
+  word-break:break-word;
+  transition:box-shadow .1s var(--g-ease);
+}
+.annot-chat-bubble:hover{box-shadow:var(--g-shadow-lg)}
+.annot-chat-bubble-author{font-size:11px;font-weight:500;color:var(--g-text);margin-bottom:2px}
+.annot-chat-bubble-text{max-height:48px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.annot-chat-bubble-resolved{opacity:.5}
+.annot-chat-bubble::before{
+  content:"";position:absolute;left:-6px;top:10px;
+  border:6px solid transparent;border-right-color:var(--g-border);
+  border-left:none;
+}
+
+/* ── Floating comment icon (text selection) ──────────── */
+.sel-comment-icon{
+  position:fixed;z-index:50;
+  width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+  background:var(--g-accent);color:#fff;border-radius:50%;
+  box-shadow:0 2px 8px rgba(26,115,232,.3);
+  cursor:pointer;
+  transition:transform .15s var(--g-ease);
+  animation:fadeUp .15s var(--g-ease);
+}
+.sel-comment-icon:hover{transform:scale(1.1)}
+.sel-comment-icon:active{transform:scale(.92)}
+
+/* ── Inline comment popover ──────────────────────────── */
+.inline-popover{
+  position:fixed;z-index:5000;width:320px;
+  background:#fff;
+  border:1px solid var(--g-border);
+  border-radius:var(--g-radius);
+  box-shadow:var(--g-shadow-lg);
+  padding:16px;
+  animation:fadeUp .15s var(--g-ease);
+}
+.inline-popover-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.inline-popover-label{font-size:14px;font-weight:500;color:var(--g-text)}
+.inline-popover-close{
+  width:28px;height:28px;display:flex;align-items:center;justify-content:center;
+  border:none;background:transparent;border-radius:50%;
+  color:var(--g-text-secondary);cursor:pointer;font-size:16px;line-height:1;
+  transition:background .1s var(--g-ease);
+}
+.inline-popover-close:hover{background:var(--g-surface)}
+.inline-popover-quote{
+  font-size:12px;color:var(--g-text-secondary);
+  border-left:3px solid var(--g-accent);
+  padding:6px 10px;margin-bottom:10px;
+  max-height:60px;overflow:hidden;text-overflow:ellipsis;
+  font-style:italic;line-height:1.4;
+  background:rgba(26,115,232,.04);border-radius:0 4px 4px 0;
+}
+.inline-popover-input{
+  width:100%;resize:none;font-size:14px;line-height:1.5;padding:10px 14px;
+  border:1px solid var(--g-border);border-radius:4px;
+  background:#fff;color:var(--g-text);outline:none;
+  font-family:var(--g-font);min-height:42px;max-height:80px;
+  transition:all .15s var(--g-ease);
+}
+.inline-popover-input:focus{border-color:var(--g-accent);box-shadow:0 0 0 2px var(--g-accent-glow)}
+.inline-popover-input::placeholder{color:var(--g-text-tertiary)}
+.inline-popover-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.inline-popover .mention-dropdown{position:relative;bottom:auto;top:auto;margin-bottom:0;margin-top:0}
+
+/* ── Anchor badges in comment list ───────────────────── */
+.anchor-badge{
+  display:flex;align-items:center;gap:6px;
+  padding:6px 10px;margin-bottom:8px;
+  border-radius:4px;font-size:12px;cursor:pointer;
+  transition:background .1s var(--g-ease);
+}
+.anchor-badge.text-anchor{
+  background:rgba(26,115,232,.06);border-left:3px solid var(--g-accent);
+}
+.anchor-badge.draw-anchor{
+  background:rgba(123,31,162,.06);border-left:3px solid #7b1fa2;
+}
+.anchor-badge:hover{background:rgba(26,115,232,.12)}
+.anchor-icon{font-size:14px;flex-shrink:0}
+.anchor-quote{
+  font-size:12px;color:var(--g-text-secondary);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-style:italic;
+}
+.comment.anchored{border-left:2px solid var(--g-accent);padding-left:12px}
+
+/* ── Comment resolution (mark as done) ───────────────── */
+.resolve-btn{
+  width:28px;height:28px;display:flex;align-items:center;justify-content:center;
+  border:none;background:transparent;border-radius:50%;
+  color:var(--g-text-tertiary);cursor:pointer;flex-shrink:0;
+  transition:all .15s var(--g-ease);font-size:14px;
+}
+.resolve-btn:hover{background:rgba(30,142,62,.1);color:var(--g-success)}
+.resolve-btn.resolved{background:rgba(30,142,62,.1);color:var(--g-success)}
+.comment.resolved .comment-text{opacity:.45;text-decoration:line-through;text-decoration-color:var(--g-text-tertiary)}
+.comment.resolved .comment-author{opacity:.55}
+.comment.resolved .anchor-badge{opacity:.45}
+
+/* ── Annotation toggle button ────────────────────────── */
+.annot-toggle{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:6px 12px;font-size:12px;font-weight:500;
+  border:1px solid var(--g-border);border-radius:var(--g-radius-pill);
+  background:#fff;color:var(--g-text-secondary);
+  cursor:pointer;transition:all .15s var(--g-ease);
+  margin-bottom:12px;font-family:var(--g-font);
+}
+.annot-toggle:hover{background:var(--g-surface)}
+.annot-toggle.active{background:rgba(26,115,232,.08);color:var(--g-accent);
+  border-color:rgba(26,115,232,.3)}
+.annot-toggle svg{width:14px;height:14px}
+
+/* ── Annotate mode active state ──────────────────────── */
+.act-btn.active-mode{background:rgba(26,115,232,.12);color:var(--g-accent);border-color:rgba(26,115,232,.3)}
+
+/* ── Share search loading spinner ─────────────────────── */
+.ac-loading{display:flex;align-items:center;justify-content:center;padding:16px;
+  color:var(--g-text-tertiary);font-size:13px;gap:8px}
+.ac-spinner{
+  width:16px;height:16px;border:2px solid #e8eaed;
+  border-top-color:var(--g-accent);border-radius:50%;
+  animation:spin .6s linear infinite;flex-shrink:0;
+}
+
+/* ── Sidebar expand button ────────────────────────────── */
+.sb-expand-btn{
+  width:40px;height:40px;display:flex;align-items:center;justify-content:center;
+  border:none;background:transparent;border-radius:50%;
+  color:var(--g-text-secondary);cursor:pointer;
+  transition:background .15s var(--g-ease);flex-shrink:0;
+}
+.sb-expand-btn:hover{background:var(--g-surface)}
+.sb-expand-btn:active{background:#e8eaed}
+.sb-expand-btn svg{width:16px;height:16px}
+
+/* ── Related documents grid (tab) ─────────────────────── */
+.related-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:hidden}
+.related-grid-card{
+  display:flex;flex-direction:column;gap:8px;
+  padding:14px;border-radius:var(--g-radius);
+  border:1px solid #f1f3f4;background:#fff;
+  cursor:pointer;transition:all .15s var(--g-ease);
+  text-decoration:none;color:inherit;
+  min-width:0;
+}
+.related-grid-card:hover{background:#f8f9fa;border-color:var(--g-border)}
+.related-grid-card:active{background:#f1f3f4}
+.related-grid-icon{font-size:28px;line-height:1}
+.related-grid-title{font-size:13px;font-weight:500;color:var(--g-text);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.related-grid-meta{font-size:12px;color:var(--g-text-tertiary);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ── Version comparison overlay ───────────────────────── */
+.compare-overlay{
+  position:fixed;inset:0;z-index:150000;
+  background:#fff;
+  display:none;flex-direction:column;
+}
+.compare-overlay.visible{display:flex}
+.compare-header{
+  display:flex;align-items:center;gap:16px;
+  padding:12px 16px;
+  background:#fff;
+  border-bottom:1px solid var(--g-divider);
+  flex-shrink:0;
+}
+.compare-title{font-size:16px;font-weight:500;color:var(--g-text)}
+.compare-controls{display:flex;align-items:center;gap:12px;margin-left:auto;margin-right:16px}
+.compare-sel-group{display:flex;align-items:center;gap:6px}
+.compare-label{font-size:11px;font-weight:500;color:var(--g-text-tertiary);text-transform:uppercase;letter-spacing:.05em}
+.compare-ver-sel{
+  font-size:13px;font-weight:500;padding:6px 12px;
+  border:1px solid var(--g-border);border-radius:4px;
+  background:#fff;color:var(--g-text);
+  cursor:pointer;outline:none;transition:all .15s var(--g-ease);
+  -webkit-appearance:none;
+}
+.compare-ver-sel:hover{background:var(--g-surface)}
+.compare-ver-sel:focus{border-color:var(--g-accent);box-shadow:0 0 0 2px var(--g-accent-glow)}
+.compare-vs{font-size:13px;font-weight:500;color:var(--g-text-tertiary)}
+.compare-body{display:flex;flex:1;overflow:hidden}
+.compare-pane{flex:1;display:flex;flex-direction:column;position:relative;min-width:0}
+.compare-pane-label{
+  position:absolute;top:12px;left:12px;z-index:1;
+  padding:4px 12px;font-size:12px;font-weight:500;
+  background:#fff;border:1px solid var(--g-border);
+  border-radius:4px;color:var(--g-text-secondary);
+}
+.compare-frame{flex:1;border:none;width:100%;height:100%}
+.compare-divider{width:1px;background:var(--g-divider);flex-shrink:0}
+
+/* ── Custom tooltips (pill & toolbar buttons) ────────── */
+.pill-btn[title],.toolbar-icon-btn[title]{position:relative}
+.pill-btn[title]::after,.toolbar-icon-btn[title]::after{
+  content:attr(title);
+  position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);
+  padding:6px 10px;font-size:12px;font-weight:400;line-height:1.3;
+  white-space:nowrap;color:#fff;background:#323232;
+  border-radius:4px;pointer-events:none;
+  opacity:0;transition:opacity .15s var(--g-ease);
+  z-index:100001;
+}
+.pill-btn[title]:hover::after,.toolbar-icon-btn[title]:hover::after{opacity:1}
+
+/* ── Edit mode ────────────────────────────────────────── */
+#editSaveBar{
+  position:fixed;bottom:0;left:0;right:0;z-index:10001;
+  display:none;align-items:center;justify-content:space-between;
+  padding:10px 20px;
+  background:#fff;
+  border-top:2px solid var(--g-accent);
+  box-shadow:0 -2px 8px rgba(0,0,0,.12);
+  animation:fadeUp .2s var(--g-ease);
+}
+#editSaveBar.visible{display:flex}
+#editSaveBar.shifted{right:var(--g-sidebar-w)}
+.edit-bar-info{font-size:14px;font-weight:500;color:var(--g-text);display:flex;align-items:center;gap:8px}
+.edit-bar-info svg{width:16px;height:16px;color:var(--g-accent)}
+.edit-bar-actions{display:flex;gap:8px}
+.edit-bar-dirty{font-size:12px;color:var(--g-text-tertiary);font-style:italic}
+
+/* ── Responsive ───────────────────────────────────────── */
+@media(max-width:640px){
+  :root{--g-sidebar-w:100%;--g-sidebar-margin:0px}
+  #docframe.shifted{width:0}
+  #pill{right:8px;top:8px}
+  #sidebar{border-radius:0}
+  .sb-hdr-top{padding:16px 16px 10px}
+  .sb-actions,.tabs,.tab-body{padding-left:16px;padding-right:16px}
+  .dataset-card-top,
+  .collab-card{
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .dataset-columns{max-width:none}
+  .sidebar-mini-popover{
+    left:12px !important;right:12px !important;top:auto !important;bottom:12px;
+    width:auto;
+  }
+  .dataset-api-grid{grid-template-columns:1fr}
+  .dataset-api-meta div{grid-template-columns:1fr}
+}
+
+/* ── Workflow Status ──────────────────────────────────── */
+.workflow-section{padding:16px 20px;border-bottom:1px solid var(--g-divider)}
+.workflow-header{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.workflow-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 12px;border-radius:var(--g-radius-pill);
+  font-size:12px;font-weight:500;letter-spacing:.3px;text-transform:uppercase;
+}
+.workflow-badge.draft{background:#f1f3f4;color:var(--g-text-secondary)}
+.workflow-badge.in_review{background:#e8f0fe;color:#1a73e8}
+.workflow-badge.changes_requested{background:#fef7e0;color:#e37400}
+.workflow-badge.approved{background:#e6f4ea;color:#1e8e3e}
+.workflow-badge.final{background:#e8eaed;color:#202124;border:1px solid var(--g-border)}
+.workflow-badge .wf-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.workflow-badge.draft .wf-dot{background:#9aa0a6}
+.workflow-badge.in_review .wf-dot{background:#1a73e8;animation:pulse 2s infinite}
+.workflow-badge.changes_requested .wf-dot{background:#e37400}
+.workflow-badge.approved .wf-dot{background:#1e8e3e}
+.workflow-badge.final .wf-dot{background:#202124}
+.workflow-detail{font-size:12px;color:var(--g-text-secondary);margin-top:8px}
+.workflow-detail .wf-label{color:var(--g-text-tertiary);margin-right:4px}
+.workflow-reviewers{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.workflow-reviewer{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:2px 8px;border-radius:var(--g-radius-pill);
+  font-size:11px;background:var(--g-surface);color:var(--g-text-secondary);
+}
+.workflow-reviewer.approved{background:#e6f4ea;color:#1e8e3e}
+.workflow-reviewer.changes_requested{background:#fef7e0;color:#e37400}
+.workflow-reviewer.pending{background:#f1f3f4;color:var(--g-text-tertiary)}
+
+/* ── Reviews tab (read-only) ──────────────────────────── */
+.review-status-bar{
+  display:flex;align-items:center;gap:8px;padding:12px 16px;
+  background:var(--g-surface);border-radius:var(--g-radius);margin-bottom:12px;
+}
+.review-status-bar .status-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.review-status-bar .status-dot.approved{background:#1e8e3e}
+.review-status-bar .status-dot.changes_requested{background:#e37400}
+.review-status-bar .status-dot.pending{background:#1a73e8}
+.review-status-bar .status-dot.no_reviews{background:var(--g-text-tertiary)}
+.review-status-bar .status-text{font-size:13px;font-weight:500;color:var(--g-text)}
+.review-item{
+  padding:12px 16px;border-bottom:1px solid var(--g-divider);
+}
+.review-item:last-child{border-bottom:none}
+.review-header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.review-verdict{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11px;font-weight:600;padding:2px 8px;border-radius:var(--g-radius-pill);
+}
+.review-verdict.approve{background:#e6f4ea;color:#1e8e3e}
+.review-verdict.request_changes{background:#fef7e0;color:#e37400}
+.review-verdict.comment{background:#e8f0fe;color:#1a73e8}
+.review-body{font-size:13px;color:var(--g-text-secondary);line-height:1.5;margin-top:4px;white-space:pre-wrap}
+.review-time{font-size:11px;color:var(--g-text-tertiary);margin-left:auto}
+
+.workflow-deadline{font-size:12px;margin-top:6px;color:var(--g-text-secondary)}
+.workflow-deadline.overdue{color:var(--g-danger);font-weight:500}
+.workflow-actions{display:flex;gap:8px;margin-top:12px}
+.workflow-actions button{
+  flex:1;padding:8px 12px;border-radius:var(--g-radius);
+  font-size:12px;font-weight:500;cursor:pointer;
+  border:1px solid var(--g-border);background:#fff;color:var(--g-text);
+  transition:all .15s var(--g-ease);
+}
+.workflow-actions button:hover{background:var(--g-surface)}
+.workflow-actions button.primary{background:var(--g-accent);color:#fff;border-color:var(--g-accent)}
+.workflow-actions button.primary:hover{background:var(--g-accent-hover)}
+
+/* ── Audience (view tracking) ────────────────────────── */
+.audience-section .gdrive-section-title{color:var(--g-text)}
+.audience-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.audience-row{display:flex;align-items:center;gap:8px;font-size:12px;padding:4px 0}
+.audience-check{width:16px;text-align:center;font-size:14px}
+.audience-row.viewed .audience-check{color:var(--g-success)}
+.audience-row.pending .audience-check{color:var(--g-muted)}
+.audience-name{font-weight:500;color:var(--g-text)}
+.audience-meta{margin-left:auto;color:var(--g-muted);font-size:11px}
+.audience-row.pending .audience-meta{font-style:italic}
+.audience-pagination{display:flex;gap:4px;margin-top:10px;flex-wrap:wrap}
+.audience-page-btn{
+  min-width:28px;height:28px;padding:0 6px;border:1px solid var(--g-divider);
+  background:#fff;border-radius:6px;font-size:12px;cursor:pointer;color:var(--g-text-secondary)
+}
+.audience-page-btn:hover{background:var(--g-hover)}
+.audience-page-btn.active{background:var(--g-accent);color:#fff;border-color:var(--g-accent);font-weight:600}
+
+</style>
+<style id="monica-reading-highlight-style">
+        .monica-reading-highlight {
+          animation: fadeInOut 1.5s ease-in-out;
+        }
+
+        @keyframes fadeInOut {
+          0%, 100% { background-color: transparent; }
+          30%, 70% { background-color: rgba(2, 118, 255, 0.20); }
+        }
+      </style></head>
+<body monica-id="ofpnmcalabcbjgholdjcjblkibolbppb" monica-version="9.0.9">
+
+
+<!-- Loading spinner (hides when iframe loads) -->
+<div id="loadingOverlay" class="loading-overlay loaded">
+  <div class="loading-spinner"></div>
+</div>
+
+<!-- annotModeHint: visible while place-note-on-page mode is on -->
+<div id="annotModeHint" class="annot-mode-hint" hidden="" role="status" aria-live="polite" aria-atomic="true">
+  <span class="annot-mode-hint-title">Place a comment on the page</span>
+  <span class="annot-mode-hint-body">Drag to draw a box where the note should appear, then type your message. Press <kbd class="annot-mode-hint-kbd">N</kbd> to turn off.</span>
+</div>
+
+<iframe id="docframe" sandbox="allow-scripts allow-same-origin allow-popups" src="/d/01KNPNT6HABDKZ4GA0Z84CA4VP/raw" class=""></iframe>
+
+<!-- Annotation canvas overlay (transparent, above iframe) -->
+<canvas id="annotCanvas" class="annot-canvas" width="802" height="945"></canvas>
+
+<!-- Container for annotation pin icons (overlays iframe, above canvas) -->
+<div id="annotPinContainer" class="annot-pin-container"></div>
+
+<!-- Annotation comment bubble (reusable, shown on pin click) -->
+<div id="annotBubble" class="annot-bubble" style="display:none"></div>
+
+<!-- Floating comment icon (appears on text selection in iframe) -->
+<div id="selCommentIcon" class="sel-comment-icon" style="display:none" title="Comment on selection">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+  </svg>
+</div>
+
+<!-- Inline comment popover (anchored comments) -->
+<div id="inlinePopover" class="inline-popover" style="display:none">
+  <div class="inline-popover-header">
+    <span class="inline-popover-label">Add comment</span>
+    <button class="inline-popover-close" id="inlinePopClose">×</button>
+  </div>
+  <div class="inline-popover-quote" id="inlinePopQuote"></div>
+  <textarea id="inlinePopText" class="inline-popover-input" placeholder="Add your comment… (@ to mention)" rows="2"></textarea>
+  <div class="ac-dropdown mention-dropdown" id="inlinePopMentionDrop"></div>
+  <div class="inline-popover-actions">
+    <button class="act-btn" id="inlinePopCancel">Cancel</button>
+    <button class="act-btn primary" id="inlinePopSubmit" disabled="">Comment</button>
+  </div>
+</div>
+
+<!-- Edge handle (right side — opens sidebar) -->
+<div id="pill" role="button" aria-label="Open document info" title="Open sidebar" class="">
+  <span class="badge empty" id="pillBadge">0<span class="notif-dot" id="notifDot"></span></span>
+</div>
+
+<!-- Hidden buttons to keep JS references working -->
+<button id="pillOpen" style="display:none"></button>
+<button id="pillAnnotate" style="display:none"></button>
+<button id="pillEdit" style="display:none"></button>
+<button id="pillExpand" style="display:none"></button>
+<svg id="expandIcon" style="display:none"></svg>
+<svg id="collapseIcon" style="display:none"></svg>
+
+<!-- Hidden elements to keep JS references working -->
+<span id="pillTitle" style="display:none">Control Tower</span>
+<span id="pillViews" style="display:none"><span id="pillViewNum">2</span></span>
+
+<!-- Edit mode save bar (bottom, shown only during editing) -->
+<div id="editSaveBar">
+  <div class="edit-bar-info">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+    </svg>
+    <span>Editing</span>
+    <span class="edit-bar-dirty" id="editDirtyHint"></span>
+  </div>
+  <div class="edit-bar-actions">
+    <button class="act-btn" id="editCancelBtn">Cancel</button>
+    <button class="act-btn primary" id="editSaveBtn">Save as new version</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast-success"><span class="toast-icon">✅</span><span class="toast-msg">Shared with 1 recipient(s)</span></div>
+
+<!-- Keyboard shortcuts overlay -->
+<div id="kbdOverlay">
+  <div class="kbd-card">
+    <h3>Keyboard Shortcuts</h3>
+    <div class="kbd-row"><span class="kbd-key">Esc</span><span class="kbd-desc">Close sidebar</span></div>
+    <div class="kbd-row"><span class="kbd-key">I</span><span class="kbd-desc">Open Info tab</span></div>
+    <div class="kbd-row"><span class="kbd-key">K</span><span class="kbd-desc">Open Context tab</span></div>
+    <div class="kbd-row"><span class="kbd-key">S</span><span class="kbd-desc">Focus share input</span></div>
+    <div class="kbd-row"><span class="kbd-key">L</span><span class="kbd-desc">Copy link</span></div>
+    <div class="kbd-row"><span class="kbd-key">D</span><span class="kbd-desc">Download file</span></div>
+    <div class="kbd-row"><span class="kbd-key">A</span><span class="kbd-desc">Open Activity tab</span></div>
+    <div class="kbd-row"><span class="kbd-key">R</span><span class="kbd-desc">Open Reviews tab</span></div>
+    <div class="kbd-row"><span class="kbd-key">E</span><span class="kbd-desc">Toggle edit mode (HTML, Markdown, Text)</span></div>
+    <div class="kbd-row"><span class="kbd-key">N</span><span class="kbd-desc">Place a comment box on the page (drag on document)</span></div>
+    <div class="kbd-row"><span class="kbd-key">Z</span><span class="kbd-desc">Toggle fullscreen</span></div>
+    <div class="kbd-row"><span class="kbd-key">/</span><span class="kbd-desc">Command palette</span></div>
+    <div class="kbd-row"><span class="kbd-key">?</span><span class="kbd-desc">Show shortcuts</span></div>
+    <div class="kbd-row"><span class="kbd-key">H</span><span class="kbd-desc">Open documentation</span></div>
+    <button class="kbd-close" id="kbdClose">Close</button>
+  </div>
+</div>
+
+<!-- Command palette -->
+<div id="cmdPalette">
+  <div class="cmd-card">
+    <input class="cmd-input" id="cmdInput" placeholder="Type a command…" autocomplete="off">
+    <div class="cmd-list" id="cmdList"></div>
+  </div>
+</div>
+
+<!-- Full-height sidebar -->
+<div id="sidebar" class="">
+  <!-- Header (Google Drive style) -->
+  <div class="sb-hdr">
+    <div class="sb-hdr-top">
+      <!-- Top controls row: version, visibility, close -->
+      <div class="sb-hdr-controls">
+        <select class="ver-sel" id="verSel" title="Version"><option value="1">v1 (latest)</option></select>
+        <span class="role-badge owner" style="" id="roleBadge">Owner</span>
+        <div class="vis-selector" id="visSelector">
+          <span class="sb-tag" id="visibilityTag" role="button" tabindex="0" title="Change visibility">Private <span class="vis-arrow">▾</span></span>
+          <div class="vis-dropdown" id="visDropdown">
+            <button class="vis-option active" data-vis="private"><span class="vis-dot"></span>Private</button>
+            <button class="vis-option public" data-vis="public"><span class="vis-dot public"></span>Public</button>
+          </div>
+        </div>
+        <button class="close-btn" id="sidebarCloseBtn" aria-label="Close sidebar" title="Close sidebar (Esc)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <!-- Title row: full width below the controls -->
+      <div class="sb-hdr-title-row">
+        <span class="hdrtitle" id="panelTitle">Control Tower</span>
+      </div>
+    </div>
+    <!-- Compact action toolbar -->
+    <div class="sb-toolbar">
+      <div class="sb-toolbar-actions">
+        <button class="toolbar-icon-btn" style="" id="btnEdit" title="Edit inline (E)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+          </svg>
+        </button>
+        <button class="toolbar-icon-btn" id="btnCopy" title="Copy link (L)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+        </button>
+        <button class="toolbar-icon-btn" id="btnDl" title="Download (D)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </button>
+        <button id="btnPdf" style="display:none"></button>
+        <button class="toolbar-icon-btn" id="btnAnnotate" type="button" title="Place note on page (N)" aria-label="Place a comment box on the document: drag on the page to mark where the note goes. Shortcut N.">
+          <!-- Region + plus: draw a box on the page (distinct from thread-style chat icon) -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3.5" y="5" width="17" height="14" rx="2"></rect>
+            <line x1="12" y1="8.5" x2="12" y2="15.5"></line>
+            <line x1="8.5" y1="12" x2="15.5" y2="12"></line>
+          </svg>
+        </button>
+        <button class="toolbar-icon-btn" id="btnCompare" title="Compare versions">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="8" height="18" rx="1"></rect><rect x="14" y="3" width="8" height="18" rx="1"></rect>
+            <line x1="6" y1="8" x2="6" y2="8.01"></line><line x1="18" y1="8" x2="18" y2="8.01"></line>
+          </svg>
+        </button>
+        <button class="toolbar-icon-btn" id="sidebarExpandBtn" aria-label="Toggle fullscreen" title="Fullscreen (Z)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- Share form -->
+    <div class="share-form visible" id="shareForm">
+      <div class="share-form-header">
+        <span class="share-form-label">Share</span>
+        <button class="share-help-btn" id="shareHelpBtn" title="What does sharing do?">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="ac-container share-input-wrap">
+        <input class="share-input" id="shareInput" type="text" placeholder="Search by name or email (comma-separated)…" aria-label="Share with" autocomplete="off" data-listener-added_99fdba2a="true">
+        <button class="share-submit-btn" id="btnShareSubmit" title="Share">Share</button>
+        <div class="ac-dropdown" id="shareAcDrop"><div class="ac-item" data-idx="0"><div class="avatar"><img src="/d/_libs/avatars/avatar-699.svg" style="width:100%;height:100%;object-fit:cover;display:block;" alt=""></div><div><div class="ac-name">FRANCISCO SCALONE</div><div class="ac-detail">Business Planning Fintech Services Expert (65013661) · Fintech - Strategy</div><div class="ac-email">francisco.scalone@mercadolibre.com</div></div></div><div class="ac-item" data-idx="1"><div class="avatar"><img src="/d/_libs/avatars/avatar-137.svg" style="width:100%;height:100%;object-fit:cover;display:block;" alt=""></div><div><div class="ac-name">FERNANDO SCALON DA SILVA</div><div class="ac-detail">Fleet Management Brazil SSr Analyst (65019118) · Shipping - CE - On The Road</div><div class="ac-email">fernando.scalon@mercadolivre.com</div></div></div></div>
+      </div>
+      <div class="share-hint" style="display:none" id="shareHint"></div>
+      <!-- Share help tooltip -->
+      <div class="share-help-tip" id="shareHelpTip">
+        <div class="share-help-tip-arrow"></div>
+        <p><strong>Sharing &amp; Permissions</strong></p>
+        <p><strong>Owners</strong> and <strong>Editors</strong> can grant access directly — search for a person and click <em>Share</em>. They receive a Slack DM with a direct link.</p>
+        <p><strong>Viewers</strong> can also share, but if the document is <em>Private</em> they must first request view permission from the owner — the owner will be notified and can approve with one click.</p>
+        <p>You can also change visibility to <strong>Public</strong> so anyone with the link can view it.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-tab="info">Details</button>
+    <button class="tab" data-tab="activity">Activity<span class="tab-badge pending-badge" style="display:none" id="pendingReqCount">0</span><span class="tab-badge" id="activityCount">3</span></button>
+    <button class="tab" data-tab="reviews" style="display:none" id="tabReviews">Reviews<span class="tab-badge" id="reviewCount">0</span></button>
+    <button class="tab" data-tab="comments">Comments<span class="tab-badge" id="commentCount">0</span></button>
+    <button class="tab" data-tab="context" style="display:none" id="tabCtx">Context</button>
+  </div>
+
+  <!-- Tab content -->
+  <div class="tab-body" id="tabBody">
+    <div class="tab-pane active" id="pane-info"><div class="access-row"><div class="avatar-sm" tabindex="0" title="nrapisardi (owner)"><img src="/d/_libs/avatars/avatar-731.svg" style="width:100%;height:100%;object-fit:cover;display:block;" alt=""></div><div class="avatar-sm" tabindex="0" title="fscalone"><img src="/d/_libs/avatars/avatar-955.svg" style="width:100%;height:100%;object-fit:cover;display:block;" alt=""></div></div><details class="collapsible-section"><summary class="collapsible-title">File details</summary><div class="collapsible-body"><div class="detail-row"><div class="detail-label">Type</div><div class="detail-value">HTML</div></div><div class="detail-row"><div class="detail-label">Size</div><div class="detail-value">51.6 KB</div></div><div class="detail-row"><div class="detail-label">Version</div><div class="detail-value">v1</div></div><div class="detail-row"><div class="detail-label">Views</div><div class="detail-value">2</div></div><div class="detail-row"><div class="detail-label">Owner</div><div class="detail-value">nrapisardi</div></div><div class="detail-row"><div class="detail-label">Created</div><div class="detail-value">8 abr 2026</div></div></div></details><details class="collapsible-section"><summary class="collapsible-title">People with access</summary><div class="collapsible-body"><div class="people-access-list"><div class="people-access-row"><span class="people-name">nrapisardi</span><span class="people-role owner">Owner</span></div><div class="people-access-row"><span class="people-name">fscalone</span><span class="people-role viewer">Viewer</span></div></div></div></details><details class="collapsible-section" id="audienceSection"><summary class="collapsible-title">View tracking (0 of 1 viewed)</summary><div class="collapsible-body" id="audienceBody"><div class="audience-list"><div class="audience-row pending"><span class="audience-check">○</span><span class="audience-name">fscalone</span><span class="audience-meta">Has not opened</span></div></div></div></details><details class="collapsible-section"><summary class="collapsible-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg> Viewer info</summary><div class="collapsible-body" id="viewer-info-inline"><div class="info-row"><span class="info-label">LDAP</span><span class="info-value" title="nrapisardi">nrapisardi</span></div><div class="info-row"><span class="info-label">Email</span><span class="info-value" title="nazareno.rapisardi@mercadolibre.com">nazareno.rapisardi@mercadolibre.com</span></div></div></details></div>
+    <!-- Hidden viewer pane (populated by JS, toggled via icon) -->
+    <div class="tab-pane" id="pane-viewer" style="display:none">
+      <div id="viewer-info"><div class="info-row"><span class="info-label">LDAP</span><span class="info-value" title="nrapisardi">nrapisardi</span></div><div class="info-row"><span class="info-label">Email</span><span class="info-value" title="nazareno.rapisardi@mercadolibre.com">nazareno.rapisardi@mercadolibre.com</span></div></div>
+    </div>
+    <div class="tab-pane" id="pane-activity"><div class="activity-filters"><button class="activity-filter-btn active" data-filter="activity">All activity</button><button class="activity-filter-btn" data-filter="views">👁 Views</button></div><div class="activity-group"><div class="activity-group-label">Today</div><div class="activity-item"><div class="activity-icon view">👁</div><div class="activity-body"><div class="activity-msg">nrapisardi viewed the document</div><div class="activity-detail view-detail">1 view</div><div class="activity-time">10:57 8 abr 2026</div></div></div><div class="activity-item"><div class="activity-icon share">📤</div><div class="activity-body"><div class="activity-msg">nrapisardi uploaded v1 (control_tower.html)</div><div class="activity-detail"><span class="activity-detail-icon">🌐</span>control_tower.html</div><div class="activity-time">10:51 8 abr 2026</div></div></div><div class="activity-item"><div class="activity-icon share">🔗</div><div class="activity-body"><div class="activity-msg">nrapisardi shared with francisco.scalone@mercadolibre.com, fscalone</div><div class="activity-recipient"><div class="avatar"><img src="/d/_libs/avatars/avatar-955.svg" style="width:100%;height:100%;object-fit:cover;display:block;" alt=""></div><span class="activity-recipient-name">fscalone</span></div><div class="activity-time">10:51 8 abr 2026</div></div></div></div></div>
+    <div class="tab-pane" id="pane-reviews"><div class="empty-state"><div class="empty-icon">🔍</div><div class="empty-text">No reviews yet</div></div></div>
+    <div class="tab-pane" id="pane-comments"><div class="empty-state"><div class="empty-icon">💬</div><div class="empty-text">No comments yet</div></div></div>
+    <div class="tab-pane" id="pane-context"></div>
+    <!-- Hidden related pane (kept for JS compat) -->
+    <div class="tab-pane" id="pane-related" style="display:none"><div class="related-section related-section-first"><div class="related-title">Your Documents</div><div class="related-grid"><a class="related-grid-card" href="/d/01KNPNS2EAZRZZT71JC7PC6T36/view" target="_blank"><div class="related-grid-icon">🌐</div><div class="related-grid-title">Control Tower</div><div class="related-grid-meta">nrapisardi · html</div></a><a class="related-grid-card" href="/d/01KNMAVRTMS5VP2DBARCVB8SAM/view" target="_blank"><div class="related-grid-icon">🌐</div><div class="related-grid-title">Adopción TC Open Data Dashboard — v9</div><div class="related-grid-meta">nrapisardi · html</div></a><a class="related-grid-card" href="/d/01KNM14EW3S52QAJ4CPPDDYS6P/view" target="_blank"><div class="related-grid-icon">🌐</div><div class="related-grid-title">Estrategia de Productos por Segmento de Usuario</div><div class="related-grid-meta">nrapisardi · html</div></a><a class="related-grid-card" href="/d/01KNJWN5EBA5CZRRH6CSAE0YP7/view" target="_blank"><div class="related-grid-icon">🌐</div><div class="related-grid-title">Estrategia de Productos por Segmento de Usuario</div><div class="related-grid-meta">nrapisardi · html</div></a><a class="related-grid-card" href="/d/01KNJ8RS5W4BPZ29DZQ1TZ1PX5/view" target="_blank"><div class="related-grid-icon">🌐</div><div class="related-grid-title">OD Sellers — March 2026</div><div class="related-grid-meta">nrapisardi · html</div></a><a class="related-grid-card" href="/d/01KN2VCMFVCWYKNF9KWSDQ953T/view" target="_blank"><div class="related-grid-icon">🌐</div><div class="related-grid-title">Porotos Tracker — Credits</div><div class="related-grid-meta">nrapisardi · html</div></a><a class="related-grid-card" href="/d/01KN0BS4ZN2C5W54XNG23SWCP7/view" target="_blank"><div class="related-grid-icon">🌐</div><div class="related-grid-title">Estrategia TC Usuarios Z</div><div class="related-grid-meta">nrapisardi · html</div></a><a class="related-grid-card" href="/d/01KN00W0HVKT1KG060CFK585XH/view" target="_blank"><div class="related-grid-icon">🌐</div><div class="related-grid-title">Control Tower</div><div class="related-grid-meta">nrapisardi · html</div></a><a class="related-grid-card" href="/d/01KN00VYXEZA5TJB36N6RX7SCG/view" target="_blank"><div class="related-grid-icon">🌐</div><div class="related-grid-title">Porotos Tracker</div><div class="related-grid-meta">nrapisardi · html</div></a><a class="related-grid-card" href="/d/01KN00VWYR1MH0A4DHPY30JH7N/view" target="_blank"><div class="related-grid-icon">🌐</div><div class="related-grid-title">OD Daily Report</div><div class="related-grid-meta">nrapisardi · html</div></a><a class="related-grid-card" href="/d/01KN00MFPBVWQ8NYWHWRX35KJJ/view" target="_blank"><div class="related-grid-icon">🌐</div><div class="related-grid-title">Unidentified Sellers Print</div><div class="related-grid-meta">nrapisardi · html</div></a><a class="related-grid-card" href="/d/01KN00ME6FHNR5948NR49XF58P/view" target="_blank"><div class="related-grid-icon">🌐</div><div class="related-grid-title">Unidentified Sellers Presentation</div><div class="related-grid-meta">nrapisardi · html</div></a></div></div><div class="related-section"><div class="related-title">Shared with You</div><div class="related-grid"><a class="related-grid-card" href="/d/01KNPNS2EAZRZZT71JC7PC6T36/view" target="_blank"><div class="related-grid-icon">🌐</div><div class="related-grid-title">Control Tower</div><div class="related-grid-meta">nrapisardi · html</div></a><a class="related-grid-card" href="/d/01KNMAVRTMS5VP2DBARCVB8SAM/view" target="_blank"><div class="related-grid-icon">🌐</div><div class="related-grid-title">Adopción TC Open Data Dashboard — v9</div><div class="related-grid-meta">nrapisardi · html</div></a><a class="related-grid-card" href="/d/01KNM14EW3S52QAJ4CPPDDYS6P/view" target="_blank"><div class="related-grid-icon">🌐</div><div class="related-grid-title">Estrategia de Productos por Segmento de Usuario</div><div class="related-grid-meta">nrapisardi · html</div></a><a class="related-grid-card" href="/d/01KNJWN5EBA5CZRRH6CSAE0YP7/view" target="_blank"><div class="related-grid-icon">🌐</div><div class="related-grid-title">Estrategia de Productos por Segmento de Usuario</div><div class="related-grid-meta">nrapisardi · html</div></a><a class="related-grid-card" href="/d/01KNJ8RS5W4BPZ29DZQ1TZ1PX5/view" target="_blank"><div class="related-grid-icon">🌐</div><div class="related-grid-title">OD Sellers — March 2026</div><div class="related-grid-meta">nrapisardi · html</div></a><a class="related-grid-card" href="/d/01KN2VCMFVCWYKNF9KWSDQ953T/view" target="_blank"><div class="related-grid-icon">🌐</div><div class="related-grid-title">Porotos Tracker — Credits</div><div class="related-grid-meta">nrapisardi · html</div></a><a class="related-grid-card" href="/d/01KN0BS4ZN2C5W54XNG23SWCP7/view" target="_blank"><div class="related-grid-icon">🌐</div><div class="related-grid-title">Estrategia TC Usuarios Z</div><div class="related-grid-meta">nrapisardi · html</div></a><a class="related-grid-card" href="/d/01KN00W0HVKT1KG060CFK585XH/view" target="_blank"><div class="related-grid-icon">🌐</div><div class="related-grid-title">Control Tower</div><div class="related-grid-meta">nrapisardi · html</div></a><a class="related-grid-card" href="/d/01KN00VYXEZA5TJB36N6RX7SCG/view" target="_blank"><div class="related-grid-icon">🌐</div><div class="related-grid-title">Porotos Tracker</div><div class="related-grid-meta">nrapisardi · html</div></a><a class="related-grid-card" href="/d/01KN00VWYR1MH0A4DHPY30JH7N/view" target="_blank"><div class="related-grid-icon">🌐</div><div class="related-grid-title">OD Daily Report</div><div class="related-grid-meta">nrapisardi · html</div></a><a class="related-grid-card" href="/d/01KN00MFPBVWQ8NYWHWRX35KJJ/view" target="_blank"><div class="related-grid-icon">🌐</div><div class="related-grid-title">Unidentified Sellers Print</div><div class="related-grid-meta">nrapisardi · html</div></a><a class="related-grid-card" href="/d/01KN00ME6FHNR5948NR49XF58P/view" target="_blank"><div class="related-grid-icon">🌐</div><div class="related-grid-title">Unidentified Sellers Presentation</div><div class="related-grid-meta">nrapisardi · html</div></a></div></div></div>
+  </div>
+
+  <!-- Comment input (visible only when Comments tab is active) -->
+  <div id="commentBar">
+    <div class="comment-input-wrap">
+      <textarea id="commentText" placeholder="Add a comment… (@ to mention)" rows="1" aria-label="Add a comment"></textarea>
+      <div class="ac-dropdown mention-dropdown" id="mentionDrop"></div>
+    </div>
+    <button id="btnComment" disabled="">Send</button>
+  </div>
+
+  <!-- Footer -->
+  <div class="sb-footer">
+    <a href="/my" class="sb-profile-link" target="_blank" rel="noopener noreferrer">My Profile</a>
+    <span class="sb-footer-sep"></span>
+    <span><kbd>/</kbd> commands · <kbd>?</kbd> shortcuts · <kbd>H</kbd> docs</span>
+    <span class="sb-version">v3.5.0</span>
+  </div>
+</div>
+
+<!-- Documentation overlay -->
+<div id="docsOverlay">
+  <div class="docs-card">
+    <div class="docs-header">
+      <h3>Documentation</h3>
+      <button class="docs-close" id="docsClose">×</button>
+    </div>
+    <div class="docs-body">
+
+      <div class="docs-section">
+        <h4>Sidebar</h4>
+        <p>The sidebar is your control center for every document. Click the edge handle on the right (or press any shortcut key) to open it. It contains everything you need to manage, share, and collaborate on files.</p>
+      </div>
+
+      <div class="docs-section">
+        <h4>Header &amp; Visibility</h4>
+        <p>The top of the sidebar shows the <strong>document title</strong>, a <strong>version selector</strong> to switch between uploaded versions, and a <strong>visibility tag</strong> (Private / Public). Click the tag to toggle visibility — Public documents can be viewed by anyone with the link.</p>
+      </div>
+
+      <div class="docs-section">
+        <h4>Toolbar</h4>
+        <dl class="docs-dl">
+          <dt>Edit <kbd>E</kbd></dt><dd>Toggle inline editing for HTML, Markdown, and plain-text files. Save creates a new version.</dd>
+          <dt>Copy Link <kbd>L</kbd></dt><dd>Copies the short share URL to your clipboard.</dd>
+          <dt>Download <kbd>D</kbd></dt><dd>Download the file. Site bundles download as a ZIP of the whole folder.</dd>
+          <dt>Place note <kbd>N</kbd></dt><dd>Draw a box on the document to anchor a comment (drag on the page). You can also select text to comment on a passage.</dd>
+          <dt>Compare</dt><dd>Side-by-side comparison of any two versions of the document.</dd>
+          <dt>Fullscreen <kbd>Z</kbd></dt><dd>Expand the document viewer to fill the entire screen.</dd>
+        </dl>
+      </div>
+
+      <div class="docs-section">
+        <h4>Sharing &amp; Permissions</h4>
+        <p><strong>Owners</strong> and <strong>Editors</strong> can grant access directly. Type a name or email, then click <strong>Share</strong> — the recipient gets a Slack DM. <strong>Viewers</strong> can share too, but if the file is Private they must request view permission and the owner approves. To request edit access, click the pencil icon — the owner is notified via Slack and can approve with one click.</p>
+      </div>
+
+      <div class="docs-section">
+        <h4>Tabs</h4>
+        <dl class="docs-dl">
+          <dt>Details <kbd>I</kbd></dt><dd>File metadata — type, size, version, owner, creation date, tags, audience tracking, and viewer identity info.</dd>
+          <dt>Activity <kbd>A</kbd></dt><dd>Chronological feed of all actions: uploads, shares, visibility changes, comments, and reviews.</dd>
+          <dt>Reviews <kbd>R</kbd></dt><dd>View submitted reviews. Visible only when reviews exist.</dd>
+          <dt>Comments</dt><dd>Threaded conversation about the document. Use <strong>@mentions</strong> to notify people. Supports inline replies and emoji reactions.</dd>
+          <dt>Context <kbd>K</kbd></dt><dd>AI-generated context chunks retrieved from the document for RAG-powered search (visible when indexed).</dd>
+        </dl>
+      </div>
+
+      <div class="docs-section">
+        <h4>Command Palette <kbd>/</kbd></h4>
+        <p>Press <kbd>/</kbd> to open the command palette. Search across all commands, switch tabs, copy links, toggle modes, or search your documents — all from the keyboard.</p>
+      </div>
+
+      <div class="docs-section">
+        <h4>Annotations</h4>
+        <p>With <strong>place note</strong> on (<kbd>N</kbd>), <strong>drag on the page</strong> to draw a rectangle where the comment should sit, then write your message. You can also select text in the document to attach a comment to a passage. Notes show as pins others can open to read and reply.</p>
+      </div>
+
+      <div class="docs-section">
+        <h4>Keyboard Shortcuts</h4>
+        <p>Press <kbd>?</kbd> for the full shortcut list. Most actions have single-key shortcuts that work whenever you are not typing in an input field.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Version comparison overlay -->
+<div id="compareOverlay" class="compare-overlay">
+  <div class="compare-header">
+    <div class="compare-title">Version Comparison</div>
+    <div class="compare-controls">
+      <div class="compare-sel-group">
+        <label class="compare-label">Left</label>
+        <select class="compare-ver-sel" id="compareLeftSel"></select>
+      </div>
+      <span class="compare-vs">vs</span>
+      <div class="compare-sel-group">
+        <label class="compare-label">Right</label>
+        <select class="compare-ver-sel" id="compareRightSel"></select>
+      </div>
+    </div>
+    <button class="close-btn" id="compareCloseBtn" title="Close comparison">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+  <div class="compare-body">
+    <div class="compare-pane">
+      <div class="compare-pane-label" id="compareLabelLeft">v1</div>
+      <iframe class="compare-frame" id="compareFrameLeft"></iframe>
+    </div>
+    <div class="compare-divider"></div>
+    <div class="compare-pane">
+      <div class="compare-pane-label" id="compareLabelRight">v2</div>
+      <iframe class="compare-frame" id="compareFrameRight"></iframe>
+    </div>
+  </div>
+</div>
+
+
+<script nonce="" id="grid-config" type="application/json">{"docId": "01KNPNT6HABDKZ4GA0Z84CA4VP", "initialViews": 0}</script>
+<script nonce="" src="/d/_assets/viewer.js"></script>
+
+
+<div id="monica-content-root" class="monica-widget" style="pointer-events: auto;"></div></body></html>

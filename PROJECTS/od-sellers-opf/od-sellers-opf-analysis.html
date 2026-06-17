@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OD Sellers × Open Finance MLB — v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brand-yellow:#ffe600;--brand-blue:#434ce4;
+  --text-primary:#282834;--text-secondary:#646587;--text-disabled:#9c9ebf;
+  --bg-primary:#ffffff;--bg-secondary:#f4f5f9;
+  --surface-hover:#f4f5f9;--border-primary:#d0d4e6;
+  --positive-loud:#1f8923;--positive-quiet:#defade;
+  --caution-loud:#d74009;--caution-quiet:#ffedc7;
+  --negative-loud:#9e0015;--negative-quiet:#ffe5e9;
+  --neutral-loud:#646587;--neutral-quiet:#e7e9f3;
+  --info-loud:#434ce4;--info-quiet:#e9f1ff;
+  --gray-100:#f4f5f9;--gray-200:#e7e9f3;--gray-300:#d0d4e6;
+  --shadow-low:0 2px 4px 0 rgba(40,40,52,.1);
+  --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --r-8:8px;--r-12:12px;--r-20:20px;--r-full:9999px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg-secondary);color:var(--text-primary);font-size:14px;line-height:1.4}
+
+nav{background:var(--brand-yellow);height:56px;display:flex;align-items:center;padding:0 32px;position:sticky;top:0;z-index:100;box-shadow:var(--shadow-low)}
+nav img{height:28px}
+nav .nav-title{margin-left:20px;padding-left:20px;border-left:2px solid rgba(40,40,52,.2);font-size:14px;font-weight:600;color:var(--text-primary)}
+nav .nav-badge{margin-left:auto;background:rgba(40,40,52,.1);border-radius:var(--r-full);padding:4px 12px;font-size:12px;font-weight:600;color:var(--text-primary)}
+
+.hero{background:linear-gradient(135deg,#282834 0%,#434ce4 100%);padding:40px 32px 32px;color:white}
+.hero h1{font-size:28px;font-weight:700;margin-bottom:6px}
+.hero p{font-size:14px;color:rgba(255,255,255,.7)}
+.hero-tags{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:var(--r-full);padding:4px 14px;font-size:12px;font-weight:600}
+.hero-tag.warn{background:rgba(215,64,9,.3);border:1px solid rgba(215,64,9,.5)}
+
+.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;padding:24px 32px;max-width:1300px;margin:0 auto}
+.kpi-card{background:var(--bg-primary);border-radius:var(--r-20);border:1px solid var(--border-primary);padding:18px 20px;box-shadow:var(--shadow-low)}
+.kpi-label{font-size:11px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.kpi-value{font-size:28px;font-weight:700;color:var(--text-primary);line-height:1}
+.kpi-sub{font-size:11px;color:var(--text-secondary);margin-top:5px}
+.kpi-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
+
+.pipeline-alert{background:#fff8f0;border:1px solid #d74009;border-left:4px solid #d74009;border-radius:0 var(--r-12) var(--r-12) 0;padding:14px 20px;margin:16px 32px;max-width:1236px;margin-left:auto;margin-right:auto}
+.pipeline-alert strong{color:#d74009}
+
+.tabs-wrapper{max-width:1300px;margin:0 auto;padding:0 32px}
+.tabs{display:flex;gap:2px;border-bottom:2px solid var(--border-primary);overflow-x:auto}
+.tab-btn{padding:11px 16px;font-size:13px;font-weight:600;border:none;background:none;cursor:pointer;color:var(--text-secondary);border-bottom:3px solid transparent;margin-bottom:-2px;transition:color .15s,border-color .15s;border-radius:var(--r-8) var(--r-8) 0 0;white-space:nowrap}
+.tab-btn:hover{color:var(--text-primary);background:var(--surface-hover)}
+.tab-btn.active{color:var(--brand-blue);border-bottom-color:var(--brand-blue)}
+
+.content{max-width:1300px;margin:0 auto;padding:24px 32px 48px}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+.section-title{font-size:18px;font-weight:700;margin-bottom:4px}
+.section-sub{font-size:13px;color:var(--text-secondary);margin-bottom:20px}
+
+.card{background:var(--bg-primary);border-radius:var(--r-20);border:1px solid var(--border-primary);padding:24px;box-shadow:var(--shadow-low);margin-bottom:20px}
+.card-title{font-size:14px;font-weight:700;margin-bottom:16px}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead tr{background:var(--bg-secondary)}
+thead th{padding:10px 14px;text-align:left;font-size:11px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.4px}
+tbody tr{border-bottom:1px solid var(--border-primary);transition:background .1s}
+tbody tr:hover{background:var(--surface-hover)}
+tbody td{padding:11px 14px}
+tbody tr:last-child{border-bottom:none}
+.td-num{font-weight:600;font-feature-settings:"tnum"}
+.row-hl{background:rgba(67,76,228,.05)!important}
+.row-hl td{font-weight:700}
+.row-warn{background:rgba(215,64,9,.04)!important}
+
+.badge{display:inline-block;padding:2px 10px;border-radius:var(--r-full);font-size:11px;font-weight:700}
+.badge-blue{background:var(--info-quiet);color:var(--info-loud)}
+.badge-green{background:var(--positive-quiet);color:var(--positive-loud)}
+.badge-orange{background:var(--caution-quiet);color:var(--caution-loud)}
+.badge-red{background:var(--negative-quiet);color:var(--negative-loud)}
+.badge-gray{background:var(--neutral-quiet);color:var(--neutral-loud)}
+
+.insight{background:var(--info-quiet);border-left:4px solid var(--brand-blue);border-radius:0 var(--r-12) var(--r-12) 0;padding:14px 18px;font-size:13px;margin-top:16px}
+.insight strong{color:var(--brand-blue)}
+.warn-box{background:var(--caution-quiet);border-left:4px solid var(--caution-loud);border-radius:0 var(--r-12) var(--r-12) 0;padding:12px 16px;font-size:12px;margin-top:12px}
+.warn-box strong{color:var(--caution-loud)}
+
+.mini-stats{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.mini-stat{background:var(--bg-secondary);border-radius:var(--r-12);padding:12px 16px;flex:1;min-width:120px}
+.mini-stat .ms-val{font-size:20px;font-weight:700}
+.mini-stat .ms-lbl{font-size:11px;color:var(--text-secondary);margin-top:2px}
+
+.chart-wrap{position:relative;width:100%}
+canvas{width:100%!important}
+
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.bar-label{width:130px;font-size:12px;color:var(--text-secondary);text-align:right;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{flex:1;height:20px;background:var(--bg-secondary);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px}
+.bar-fill span{font-size:11px;font-weight:700;color:white}
+.bar-value{width:55px;font-size:12px;font-weight:600}
+
+.donut-wrap{display:flex;align-items:center;gap:24px}
+.donut-legend{flex:1}
+.donut-legend-item{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:12px}
+.donut-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+
+.delta-pos{color:var(--positive-loud);font-weight:700}
+.delta-neg{color:var(--negative-loud);font-weight:700}
+
+/* OM flag split */
+.om-split{display:flex;gap:12px;margin-bottom:20px}
+.om-card{flex:1;border-radius:var(--r-12);padding:14px 18px;border:2px solid}
+.om-card.od{background:#e9f1ff;border-color:#434ce4}
+.om-card.ps{background:#f4f5f9;border-color:#d0d4e6}
+.om-card h4{font-size:13px;font-weight:700;margin-bottom:6px}
+.om-card p{font-size:12px;color:var(--text-secondary)}
+.om-card .om-val{font-size:22px;font-weight:700;margin:4px 0}
+
+/* methodology box */
+.method-box{background:#f8f9ff;border:1px solid #d0d4e6;border-radius:var(--r-12);padding:16px 20px;font-size:12px;margin-top:16px}
+.method-box h5{font-size:12px;font-weight:700;margin-bottom:8px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.5px}
+
+footer{background:var(--text-primary);color:rgba(255,255,255,.6);padding:20px 32px;display:flex;align-items:center;gap:16px;font-size:12px}
+footer img{height:20px;filter:invert(1) brightness(.7)}
+
+@media(max-width:900px){.kpi-row{grid-template-columns:repeat(2,1fr)}.grid-2,.grid-3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <img src="data:image/png;base64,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" alt="MercadoPago">
+  <span class="nav-title">OD Sellers × Open Finance MLB — v2 corregido</span>
+  <span class="nav-badge">MLB · Abril 2026</span>
+</nav>
+
+<div class="hero">
+  <h1>Open Data Sellers × Open Finance MLB</h1>
+  <p>Análisis corregido: filtrado por OM_FLAG=True (OD genuino), primera consulta vs recurrente, metodología de aprobación explícita</p>
+  <div class="hero-tags">
+    <div class="hero-tag">AVA Analytics × BigQuery</div>
+    <div class="hero-tag">Datos confiables: Oct 2025 – Ene 2026</div>
+    <div class="hero-tag warn">⚠️ Pipeline tagging roto desde Feb 3 — ver nota</div>
+  </div>
+</div>
+
+<!-- ALERTA PIPELINE -->
+<div class="pipeline-alert">
+  <strong>⚠️ Limitación de datos:</strong> Las tablas de Open Finance con clasificación POS (<code>BT_CRD_FIN_DATA_TX_IT_TAGGED_OPF</code> y <code>BT_CRD_FIN_DATA_TX_TAGGED_UNIFICATED</code>) tienen datos confiables solo hasta el <strong>31 de enero 2026</strong>. El pipeline de tagging (que agrega TPV_TYPE, FLAG_TPV, etc.) se detuvo el 3 de febrero 2026. Las tablas raw y enriched sí tienen datos hasta abril 2026, pero no incluyen clasificación POS. Las ofertas de feb-mar se estarían generando desde las tablas upstream. Este es un bug de ETL pendiente de resolución.
+</div>
+
+<!-- KPIs -->
+<div class="kpi-row">
+  <div class="kpi-card">
+    <div class="kpi-label"><span class="kpi-dot" style="background:#434ce4"></span>Universo OD Sellers</div>
+    <div class="kpi-value">4.69M</div>
+    <div class="kpi-sub">sellers con primera propuesta OM (OD genuino)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label"><span class="kpi-dot" style="background:#1f8923"></span>Cobertura OpF</div>
+    <div class="kpi-value">33.7%</div>
+    <div class="kpi-sub">1.58M sellers primera OM con datos OpF</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label"><span class="kpi-dot" style="background:#434ce4"></span>Approve Rate — Sin OpF</div>
+    <div class="kpi-value">96.4%</div>
+    <div class="kpi-sub">primera consulta OM sin datos OpF</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label"><span class="kpi-dot" style="background:#d74009"></span>Approve Rate — Con OpF</div>
+    <div class="kpi-value">72.2%</div>
+    <div class="kpi-sub">primera consulta OM con datos OpF (efecto selección)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label"><span class="kpi-dot" style="background:#9e0015"></span>Delta SMB OpF</div>
+    <div class="kpi-value">−30pp</div>
+    <div class="kpi-sub">SMB con OpF (61%) vs sin OpF (92%) en primera OM</div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrapper">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('od')">OD vs Prescored</button>
+    <button class="tab-btn" onclick="showTab('primera')">1ª Consulta OM</button>
+    <button class="tab-btn" onclick="showTab('bank')">Bancos</button>
+    <button class="tab-btn" onclick="showTab('evol')">Evolución</button>
+    <button class="tab-btn" onclick="showTab('aprov')">Aprobación</button>
+    <button class="tab-btn" onclick="showTab('smb')">SMB</button>
+    <button class="tab-btn" onclick="showTab('txn')">Tipo Transacción</button>
+    <button class="tab-btn" onclick="showTab('extras')">Extras</button>
+    <button class="tab-btn" onclick="showTab('metodo')">Metodología</button>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- TAB: OD vs PRESCORED -->
+  <div id="tab-od" class="tab-panel active">
+    <div class="section-title">Open Data vs Prescored — CF y DE no son sinónimos de OD</div>
+    <div class="section-sub">CF (Crédito Fijo) y DE (Dinero Express) son productos, no canales. Lo que define si es Open Data es <strong>OM_FLAG = True</strong> en BT_VU_PROPOSAL.</div>
+
+    <div class="om-split">
+      <div class="om-card od">
+        <h4>Open Data (OM_FLAG = True)</h4>
+        <p>El seller fue evaluado por el flujo Open Market — aportó datos externos (bancarios, fiscales). Es el universo relevante para este análisis.</p>
+        <div class="om-val">OD genuino</div>
+      </div>
+      <div class="om-card ps">
+        <h4>Prescored (OM_FLAG = False)</h4>
+        <p>Evaluación por historial interno de MercadoPago. No requiere Open Finance. El análisis anterior mezcló ambos — aquí filtramos solo OM_FLAG=True.</p>
+        <div class="om-val" style="color:var(--text-secondary)">Excluido</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Approve rate por producto y canal de evaluación</div>
+      <table>
+        <thead><tr><th>Producto</th><th>OM_FLAG</th><th>Canal</th><th>Aprobados</th><th>Cancelados</th><th>Approve Rate</th></tr></thead>
+        <tbody>
+          <tr class="row-hl"><td>CF (Crédito Fijo)</td><td><span class="badge badge-blue">True — OD</span></td><td>Open Market</td><td class="td-num">2.58M</td><td class="td-num">307K</td><td class="td-num">89.4%</td></tr>
+          <tr><td>CF (Crédito Fijo)</td><td><span class="badge badge-gray">False</span></td><td>Prescored</td><td class="td-num">3.67M</td><td class="td-num">1.08M</td><td class="td-num">77.2%</td></tr>
+          <tr class="row-hl"><td>DE (Dinero Express)</td><td><span class="badge badge-blue">True — OD</span></td><td>Open Market</td><td class="td-num">675K</td><td class="td-num">499K</td><td class="td-num">57.5%</td></tr>
+          <tr><td>DE (Dinero Express)</td><td><span class="badge badge-gray">False</span></td><td>Prescored</td><td class="td-num">1.14M</td><td class="td-num">1.29M</td><td class="td-num">47.0%</td></tr>
+          <tr class="row-warn"><td>Seller Line</td><td><span class="badge badge-blue">True — OD</span></td><td>Open Market</td><td class="td-num">24</td><td class="td-num">282K</td><td class="td-num">~0%</td></tr>
+          <tr class="row-warn"><td>Seller Line</td><td><span class="badge badge-gray">False</span></td><td>Prescored</td><td class="td-num">11</td><td class="td-num">1.93M</td><td class="td-num">~0%</td></tr>
+        </tbody>
+      </table>
+      <div class="insight">
+        <strong>Insight:</strong> OD tiene mayor approve rate que Prescored en ambos productos (+12pp CF, +10pp DE). Seller Line tiene aprobación casi nula en ambos canales — probablemente requiere criterios distintos o está en pausa. <strong>El análisis de este dashboard filtra exclusivamente OM_FLAG=True.</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Primera consulta vs Recurrente — Dashboard OD (Oct 2025 – Mar 2026)</div>
+      <table>
+        <thead><tr><th>Tipo</th><th>Aprobados</th><th>Rechazados</th><th>Approve Rate</th><th>Fuente</th></tr></thead>
+        <tbody>
+          <tr class="row-hl"><td><strong>Primera consulta</strong></td><td class="td-num">1.77M</td><td class="td-num">7.22M</td><td class="td-num">19.7%</td><td><span class="badge badge-gray">DM Dashboard</span></td></tr>
+          <tr><td>Recurrente</td><td class="td-num">988K</td><td class="td-num">139K</td><td class="td-num">87.7%</td><td><span class="badge badge-gray">DM Dashboard</span></td></tr>
+          <tr class="row-hl" style="border-top:2px solid #d0d4e6"><td><strong>Primera OM (propuesta)</strong></td><td class="td-num">3.44M</td><td class="td-num">360K</td><td class="td-num">90.6%</td><td><span class="badge badge-blue">BT_VU_PROPOSAL</span></td></tr>
+          <tr><td>Recurrente OM (propuesta)</td><td class="td-num">2.88M</td><td class="td-num">750K</td><td class="td-num">79.3%</td><td><span class="badge badge-blue">BT_VU_PROPOSAL</span></td></tr>
+        </tbody>
+      </table>
+      <div class="warn-box"><strong>Nota:</strong> Las dos fuentes miden cosas distintas. DM Dashboard mide tráfico de evaluación (incluye rechazos pre-propuesta, retry, etc.) → approve rate más bajo. BT_VU_PROPOSAL mide propuestas formales generadas → approve rate más alto. Para análisis de embudo completo, usar Dashboard. Para análisis de propuesta crediticia, usar BT_VU_PROPOSAL.</div>
+    </div>
+  </div>
+
+  <!-- TAB: PRIMERA CONSULTA OM -->
+  <div id="tab-primera" class="tab-panel">
+    <div class="section-title">Primera Consulta Open Data (OM_FLAG = True)</div>
+    <div class="section-sub">Sellers en su primera propuesta OM, cruzados con datos Open Finance. Universo: 4.69M sellers, 1.58M (33.7%) con OpF.</div>
+
+    <div class="mini-stats">
+      <div class="mini-stat"><div class="ms-val">4.69M</div><div class="ms-lbl">sellers primera OM</div></div>
+      <div class="mini-stat"><div class="ms-val">1.58M</div><div class="ms-lbl">con datos OpF (33.7%)</div></div>
+      <div class="mini-stat"><div class="ms-val">313K</div><div class="ms-lbl">con POS externo (6.7%)</div></div>
+      <div class="mini-stat"><div class="ms-val">96.4%</div><div class="ms-lbl">approve sin OpF</div></div>
+      <div class="mini-stat"><div class="ms-val">72.2%</div><div class="ms-lbl">approve con OpF</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Approve rate — primera consulta OM × grupo OpF</div>
+        <div class="chart-wrap" style="height:210px"><canvas id="chartPrimera"></canvas></div>
+        <div class="insight">
+          <strong>−24pp de approve</strong> al pasar de sin OpF (96.4%) a con OpF. No significa que OpF empeore: significa que OpF incorpora sellers que el modelo prescored no evaluaría. <strong>Amplía el funnel, no lo daña.</strong>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Sellers con POS externo — tipos de transacción adicionales</div>
+        <table>
+          <thead><tr><th>Grupo</th><th>Sellers</th><th>Approve</th><th>Con Transfer</th><th>Con Salary</th><th>Con Loan</th></tr></thead>
+          <tbody>
+            <tr><td>Sin OpF</td><td class="td-num">3.11M</td><td class="td-num">96.4%</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>Con OpF (sin POS)</td><td class="td-num">1.27M</td><td class="td-num">72.2%</td><td class="td-num">99%</td><td class="td-num">23%</td><td class="td-num">20%</td></tr>
+            <tr class="row-hl"><td><strong>Con POS externo</strong></td><td class="td-num">313K</td><td class="td-num">71.4%</td><td class="td-num">99%</td><td class="td-num">26%</td><td class="td-num"><strong>32%</strong></td></tr>
+          </tbody>
+        </table>
+        <div class="insight">Sellers con POS externo tienen <strong>32% con préstamos en otros bancos</strong> (vs 20% sin POS) — mayor bancarización y diversificación financiera.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Approve rate por banco — primera consulta OM solamente</div>
+      <div id="aprovBankBars"></div>
+    </div>
+  </div>
+
+  <!-- TAB: BANCOS -->
+  <div id="tab-bank" class="tab-panel">
+    <div class="section-title">Distribución por Banco</div>
+    <div class="section-sub">Sellers con datos OpF (universo total) y % con transacciones POS (cartao). Datos: Oct 2025 – Ene 2026.</div>
+
+    <div class="card">
+      <div class="card-title">Top 13 bancos — sellers OpF y penetración POS</div>
+      <div id="bankBars"></div>
+      <div class="insight">
+        <strong>InfinitePay (65.3%) y PagBank (59.8%)</strong> lideran penetración POS — adquirentes/fintechs de cobro. <strong>Banco Inter, BB e Itaú</strong> superan 26% de POS. Nubank domina en volumen (1.58M) pero con POS medio (16.2%).
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Tabla completa banco × sellers × POS</div>
+      <table>
+        <thead><tr><th>Banco</th><th>Sellers OpF</th><th>% sobre total OpF</th><th>% POS sobre banco</th><th>Perfil</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Nubank</strong></td><td class="td-num">1.58M</td><td class="td-num">58.6%</td><td class="td-num">16.2%</td><td><span class="badge badge-gray">Dominante</span></td></tr>
+          <tr><td>PicPay</td><td class="td-num">437.6K</td><td class="td-num">16.2%</td><td class="td-num">15.4%</td><td><span class="badge badge-gray">Medio</span></td></tr>
+          <tr><td>Caixa</td><td class="td-num">386.4K</td><td class="td-num">14.3%</td><td class="td-num">18.2%</td><td><span class="badge badge-gray">Medio</span></td></tr>
+          <tr><td>Santander PF</td><td class="td-num">324.1K</td><td class="td-num">12.0%</td><td class="td-num">13.4%</td><td><span class="badge badge-gray">Bajo POS</span></td></tr>
+          <tr><td>Itaú</td><td class="td-num">296.0K</td><td class="td-num">11.0%</td><td class="td-num">26.6%</td><td><span class="badge badge-blue">Alto POS</span></td></tr>
+          <tr><td>Bradesco PF</td><td class="td-num">235.0K</td><td class="td-num">8.7%</td><td class="td-num">15.7%</td><td><span class="badge badge-gray">Medio</span></td></tr>
+          <tr><td>Banco do Brasil</td><td class="td-num">209.5K</td><td class="td-num">7.8%</td><td class="td-num">27.4%</td><td><span class="badge badge-blue">Alto POS</span></td></tr>
+          <tr><td>Banco Pan</td><td class="td-num">79.3K</td><td class="td-num">2.9%</td><td class="td-num">16.6%</td><td><span class="badge badge-gray">Medio</span></td></tr>
+          <tr><td>Banco Inter PF</td><td class="td-num">60.5K</td><td class="td-num">2.2%</td><td class="td-num">31.7%</td><td><span class="badge badge-blue">Alto POS</span></td></tr>
+          <tr><td>Neon</td><td class="td-num">53.9K</td><td class="td-num">2.0%</td><td class="td-num">—</td><td><span class="badge badge-gray">—</span></td></tr>
+          <tr><td>CAIXA Tem</td><td class="td-num">53.3K</td><td class="td-num">2.0%</td><td class="td-num">—</td><td><span class="badge badge-gray">—</span></td></tr>
+          <tr class="row-hl"><td><strong>InfinitePay</strong></td><td class="td-num">42.2K</td><td class="td-num">1.6%</td><td class="td-num">65.3%</td><td><span class="badge badge-green">Adquirente</span></td></tr>
+          <tr class="row-hl"><td><strong>PagBank</strong></td><td class="td-num">34.3K</td><td class="td-num">1.3%</td><td class="td-num">59.8%</td><td><span class="badge badge-green">Adquirente</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB: EVOLUCIÓN -->
+  <div id="tab-evol" class="tab-panel">
+    <div class="section-title">Evolución Mensual (Oct 2025 – Ene 2026)</div>
+    <div class="section-sub">Datos confiables hasta enero 2026. Febrero en adelante: pipeline de tagging roto — sin clasificación POS disponible.</div>
+
+    <div class="card">
+      <div class="card-title">Sellers con OpF y con POS externo — evolución mensual</div>
+      <div class="chart-wrap" style="height:280px"><canvas id="chartEvol"></canvas></div>
+      <div class="warn-box">
+        <strong>⚠️ Pipeline de tagging roto desde el 3 de febrero 2026.</strong> Las tablas raw (BT_MP_OPF_CAN_DATA_IN_ACC_TRAN) y enriched (BT_FDE_MAUS_OPF_ENRICHED_TRANSACTIONS) tienen datos hasta abril 2026, pero <strong>sin clasificación POS/TPV_TYPE</strong>. La tabla UNIFICATED también está afectada por el mismo pipeline. Feb-Apr 2026 no puede mostrarse con POS clasificado hasta que el ETL se repare.
+      </div>
+      <div class="insight">
+        Diciembre muestra repunte POS (+5.7% vs nov) — estacionalidad fin de año. Tendencia Oct→Ene: leve caída del 6.5% en sellers OpF activos (2.00M → 1.87M).
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Tabla de evolución — con estado de datos</div>
+      <table>
+        <thead><tr><th>Mes</th><th>Sellers c/OpF</th><th>Sellers POS</th><th>Volumen Total (R$)</th><th>Estado datos</th></tr></thead>
+        <tbody>
+          <tr><td>Oct 2025</td><td class="td-num">2.00M</td><td class="td-num">200K</td><td class="td-num">R$113.5B</td><td><span class="badge badge-green">Completo</span></td></tr>
+          <tr><td>Nov 2025</td><td class="td-num">1.95M</td><td class="td-num">176K</td><td class="td-num">R$93.5B</td><td><span class="badge badge-green">Completo</span></td></tr>
+          <tr class="row-hl"><td>Dic 2025</td><td class="td-num">1.94M</td><td class="td-num">186K ↑</td><td class="td-num">R$86.1B</td><td><span class="badge badge-green">Completo</span></td></tr>
+          <tr><td>Ene 2026</td><td class="td-num">1.87M</td><td class="td-num">150K</td><td class="td-num">R$54.9B</td><td><span class="badge badge-green">Completo</span></td></tr>
+          <tr class="row-warn"><td>Feb 2026</td><td class="td-num">—</td><td class="td-num">—</td><td class="td-num">—</td><td><span class="badge badge-orange">Pipeline roto</span></td></tr>
+          <tr class="row-warn"><td>Mar 2026</td><td class="td-num">—</td><td class="td-num">—</td><td class="td-num">—</td><td><span class="badge badge-orange">Pipeline roto</span></td></tr>
+          <tr class="row-warn"><td>Abr 2026</td><td class="td-num">—</td><td class="td-num">—</td><td class="td-num">—</td><td><span class="badge badge-orange">Pipeline roto</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Tablas disponibles por mes — diagnóstico pipeline</div>
+      <table>
+        <thead><tr><th>Tabla</th><th>Feb 2026</th><th>Mar 2026</th><th>Abr 2026</th><th>Tiene TPV_TYPE/POS</th></tr></thead>
+        <tbody>
+          <tr class="row-hl"><td><strong>BT_MP_OPF_CAN_DATA_IN_ACC_TRAN</strong> (raw)</td><td class="td-num">1.19B ✅</td><td class="td-num">1.28B ✅</td><td class="td-num">789M ✅</td><td><span class="badge badge-red">No</span></td></tr>
+          <tr class="row-hl"><td><strong>BT_FDE_MAUS_OPF_ENRICHED_TRANSACTIONS</strong></td><td class="td-num">801M ✅</td><td class="td-num">1.29B ✅</td><td class="td-num">940M ✅</td><td><span class="badge badge-orange">Parcial*</span></td></tr>
+          <tr><td>BT_CRD_FIN_DATA_TX_IT_TAGGED_OPF</td><td class="td-num">38M ❌</td><td class="td-num">0 ❌</td><td class="td-num">0 ❌</td><td><span class="badge badge-green">Sí</span></td></tr>
+          <tr><td>BT_CRD_FIN_DATA_TX_TAGGED_UNIFICATED</td><td class="td-num">38.5M ❌</td><td class="td-num">0 ❌</td><td class="td-num">0 ❌</td><td><span class="badge badge-green">Sí (renombrado)</span></td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:11px;color:var(--text-secondary);margin-top:8px">*Enriched tiene SPENDING_DASHBOARD_TAG como proxy de categorización, pendiente validar cobertura.</div>
+    </div>
+  </div>
+
+  <!-- TAB: APROBACIÓN -->
+  <div id="tab-aprov" class="tab-panel">
+    <div class="section-title">Tasa de Aprobación — OM_FLAG = True</div>
+    <div class="section-sub">Metodología: BT_VU_PROPOSAL · CRD_PROP_STATUS (APPROVED vs CANCELLED) · CURRENT_FLAG=True · Oct 2025 – Mar 2026</div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Approve rate × tipo de consulta × grupo OpF</div>
+        <div class="chart-wrap" style="height:240px"><canvas id="chartAprov"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Recurrente OM también mejora con OpF</div>
+        <table>
+          <thead><tr><th>Tipo</th><th>Grupo</th><th>Sellers</th><th>Approve</th></tr></thead>
+          <tbody>
+            <tr class="row-hl"><td>Primera OM</td><td>Sin OpF</td><td class="td-num">3.11M</td><td class="td-num">96.8%</td></tr>
+            <tr><td>Primera OM</td><td>Con OpF (sin POS)</td><td class="td-num">1.27M</td><td class="td-num">73.6%</td></tr>
+            <tr><td>Primera OM</td><td>Con POS ext</td><td class="td-num">313K</td><td class="td-num">72.9%</td></tr>
+            <tr style="border-top:2px solid #d0d4e6"><td>Recurrente</td><td>Sin OpF</td><td class="td-num">1.70M</td><td class="td-num">96.8%</td></tr>
+            <tr><td>Recurrente</td><td>Con OpF (sin POS)</td><td class="td-num">882K</td><td class="td-num">86.7%</td></tr>
+            <tr class="row-hl"><td>Recurrente</td><td>Con POS ext</td><td class="td-num">228K</td><td class="td-num">86.8%</td></tr>
+          </tbody>
+        </table>
+        <div class="insight">Los recurrentes con OpF mejoran a <strong>~87%</strong> — el dato bancario gana validez en la segunda evaluación. El delta se reduce de 24pp (primera) a 10pp (recurrente).</div>
+      </div>
+    </div>
+
+    <div class="method-box">
+      <h5>Metodología de aprobación</h5>
+      <strong>Tabla:</strong> BT_VU_PROPOSAL &nbsp;|&nbsp;
+      <strong>Campo:</strong> CRD_PROP_STATUS &nbsp;|&nbsp;
+      <strong>Aprobado:</strong> 'APPROVED' &nbsp;|&nbsp;
+      <strong>Rechazado:</strong> 'CANCELLED' &nbsp;|&nbsp;
+      <strong>Excluidos:</strong> PENDING, PAUSED, EXPIRED, CLOSED &nbsp;|&nbsp;
+      <strong>Filtro:</strong> CURRENT_FLAG=True, OM_FLAG=True, SIT_SITE_ID='MLB' &nbsp;|&nbsp;
+      <strong>Productos:</strong> CF (1), DE (4), Seller Line (5) &nbsp;|&nbsp;
+      <strong>Período:</strong> CRD_PROP_CREATION_DT >= '2025-10-01'
+    </div>
+  </div>
+
+  <!-- TAB: SMB -->
+  <div id="tab-smb" class="tab-panel">
+    <div class="section-title">Segmentación SMB — Primera Consulta OM</div>
+    <div class="section-sub">SMB = TPV POS externo &gt;10K BRL/mes (solo transacciones TPV_TYPE='pos'). Datos: Oct 2025 – Ene 2026.</div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Approve rate SMB — impacto de OpF (primera OM)</div>
+        <table>
+          <thead><tr><th>Segmento</th><th>Grupo OpF</th><th>Sellers</th><th>Approve</th><th>Delta</th></tr></thead>
+          <tbody>
+            <tr class="row-hl"><td><strong>SMB</strong></td><td>Sin OpF</td><td class="td-num">13.2K</td><td class="td-num">92.0%</td><td>—</td></tr>
+            <tr class="row-hl"><td><strong>SMB</strong></td><td>Con OpF</td><td class="td-num">64.4K</td><td class="td-num">61.0%</td><td class="td-num delta-neg">−31pp</td></tr>
+            <tr style="border-top:2px solid #d0d4e6"><td>Longtail</td><td>Sin OpF</td><td class="td-num">133K</td><td class="td-num">95.4%</td><td>—</td></tr>
+            <tr><td>Longtail</td><td>Con OpF</td><td class="td-num">478.4K</td><td class="td-num">70.2%</td><td class="td-num delta-neg">−25pp</td></tr>
+            <tr style="border-top:2px solid #d0d4e6"><td>Big Sellers</td><td>Sin OpF</td><td class="td-num">~50</td><td class="td-num">—</td><td>—</td></tr>
+            <tr><td>Big Sellers</td><td>Con POS ext</td><td class="td-num">142</td><td class="td-num">59.9%</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <div class="insight">
+          El <strong>delta en SMB es el mayor de todos los segmentos (−31pp)</strong>. Esto implica que OpF está incorporando sellers SMB de mayor riesgo que sin este dato nunca serían evaluados. El volumen SMB con OpF (64.4K) vs sin OpF (13.2K) muestra que OpF <strong>multiplica 5x el funnel SMB evaluable</strong>.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Distribución por nivel POS externo</div>
+        <div class="donut-wrap">
+          <div style="width:190px;height:190px;flex-shrink:0"><canvas id="chartSMBDonut"></canvas></div>
+          <div class="donut-legend">
+            <div class="donut-legend-item"><span class="donut-dot" style="background:#434ce4"></span><strong>SMB &gt;10K</strong> — 33.9K · R$89,220/mes avg</div>
+            <div class="donut-legend-item"><span class="donut-dot" style="background:#7a95ff"></span>Mid 1K–10K — 41.0K · R$3,987/mes avg</div>
+            <div class="donut-legend-item"><span class="donut-dot" style="background:#b5b9d4"></span>Low &lt;1K — 219.1K · R$123/mes avg</div>
+            <div class="donut-legend-item"><span class="donut-dot" style="background:#e7e9f3"></span>Sin POS ext — 4.16M · R$0/mes</div>
+          </div>
+        </div>
+        <table style="margin-top:16px">
+          <thead><tr><th>Segmento FS</th><th>% OpF</th><th>% POS</th></tr></thead>
+          <tbody>
+            <tr><td>Sin segmento</td><td class="td-num">59.7%</td><td class="td-num">8.4%</td></tr>
+            <tr><td>Longtail</td><td class="td-num"><strong>64.2%</strong></td><td class="td-num">12.3%</td></tr>
+            <tr><td>SMB</td><td class="td-num">57.3%</td><td class="td-num">14.7%</td></tr>
+            <tr class="row-hl"><td>Big Sellers</td><td class="td-num">50.6%</td><td class="td-num"><strong>24.3%</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: TIPO TRANSACCIÓN -->
+  <div id="tab-txn" class="tab-panel">
+    <div class="section-title">Tipo de Transacción OpF</div>
+    <div class="section-sub">Datos: Oct 2025 – Ene 2026 (tabla tagged). POS = TPV_TYPE='pos' o FIN_DATA_TRANS_TYPE='cartao'.</div>
+
+    <div class="mini-stats">
+      <div class="mini-stat"><div class="ms-val">90.3M</div><div class="ms-lbl">Txns POS totales</div></div>
+      <div class="mini-stat"><div class="ms-val">R$17.5B</div><div class="ms-lbl">Volumen POS</div></div>
+      <div class="mini-stat"><div class="ms-val">R$194</div><div class="ms-lbl">Ticket medio POS</div></div>
+      <div class="mini-stat"><div class="ms-val">414K</div><div class="ms-lbl">sellers únicos con POS</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Volumen por tipo (R$)</div>
+        <div class="chart-wrap" style="height:250px"><canvas id="chartTxnVol"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Sellers únicos por tipo</div>
+        <div class="chart-wrap" style="height:250px"><canvas id="chartTxnSellers"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Tabla completa por tipo de transacción</div>
+      <table>
+        <thead><tr><th>TPV Type</th><th>Transacciones</th><th>Sellers</th><th>Volumen (R$)</th><th>Ticket medio</th></tr></thead>
+        <tbody>
+          <tr><td>transfer (PIX/TED/DOC)</td><td class="td-num">2,995M</td><td class="td-num">2.46M</td><td class="td-num">R$743.1B</td><td class="td-num">R$248</td></tr>
+          <tr><td>summary</td><td class="td-num">129.0M</td><td class="td-num">1.38M</td><td class="td-num">R$47.0B</td><td class="td-num">R$364</td></tr>
+          <tr><td>investment</td><td class="td-num">118.6M</td><td class="td-num">1.35M</td><td class="td-num">R$31.6B</td><td class="td-num">R$267</td></tr>
+          <tr class="row-hl"><td><strong>⭐ POS (cartao)</strong></td><td class="td-num">90.3M</td><td class="td-num">414K</td><td class="td-num">R$17.5B</td><td class="td-num">R$194</td></tr>
+          <tr><td>deposit</td><td class="td-num">35.9M</td><td class="td-num">960K</td><td class="td-num">R$28.5B</td><td class="td-num">R$793</td></tr>
+          <tr><td>salary</td><td class="td-num">18.5M</td><td class="td-num">526K</td><td class="td-num">R$34.0B</td><td class="td-num">R$1,839</td></tr>
+          <tr><td>loan</td><td class="td-num">18.4M</td><td class="td-num">652K</td><td class="td-num">R$19.1B</td><td class="td-num">R$1,039</td></tr>
+          <tr><td>insurance</td><td class="td-num">5.0M</td><td class="td-num">343K</td><td class="td-num">R$3.6B</td><td class="td-num">R$710</td></tr>
+          <tr><td>collection (boleto)</td><td class="td-num">2.1M</td><td class="td-num">107K</td><td class="td-num">R$4.1B</td><td class="td-num">R$1,918</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB: EXTRAS -->
+  <div id="tab-extras" class="tab-panel">
+    <div class="section-title">Extras</div>
+    <div class="section-sub">Análisis complementarios detectados por AVA</div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title">Multi-bancarización</div>
+        <div class="chart-wrap" style="height:190px"><canvas id="chartMultibank"></canvas></div>
+        <table style="margin-top:12px">
+          <thead><tr><th>Bancos</th><th>Sellers</th><th>%</th></tr></thead>
+          <tbody>
+            <tr><td>1 banco</td><td class="td-num">1.72M</td><td class="td-num">63.7%</td></tr>
+            <tr><td>2 bancos</td><td class="td-num">649K</td><td class="td-num">24.1%</td></tr>
+            <tr><td>3 bancos</td><td class="td-num">215K</td><td class="td-num">8.0%</td></tr>
+            <tr><td>4–5 bancos</td><td class="td-num">97K</td><td class="td-num">3.6%</td></tr>
+            <tr><td>6+ bancos</td><td class="td-num">17K</td><td class="td-num">0.6%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Concentración bancos por producto</div>
+        <table>
+          <thead><tr><th>Producto</th><th>Top 3</th><th>Conc.</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge badge-blue">CF</span></td><td style="font-size:11px">Nubank 1.23M · PicPay 337K · Caixa 300K</td><td class="td-num">90.6%</td></tr>
+            <tr><td><span class="badge badge-blue">DE</span></td><td style="font-size:11px">Nubank 1.04M · PicPay 302K · Caixa 269K</td><td class="td-num">90.5%</td></tr>
+            <tr><td><span class="badge badge-green">Seller Line</span></td><td style="font-size:11px">Nubank 14.5K · PicPay 4.3K · Caixa 3.1K</td><td class="td-num">81.1%</td></tr>
+            <tr><td><span class="badge badge-gray">PPV</span></td><td style="font-size:11px">Nubank 24.6K · Caixa 5.5K · PicPay 4.8K</td><td class="td-num">78.3%</td></tr>
+          </tbody>
+        </table>
+        <div class="insight" style="margin-top:12px">Nubank domina en todos los productos. Seller Line y PPV tienen distribución algo menos concentrada.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Approve × segmento × OpF (recurrente OM)</div>
+        <table>
+          <thead><tr><th>Segmento</th><th>Con OpF</th><th>Sin OpF</th><th>Delta</th></tr></thead>
+          <tbody>
+            <tr class="row-hl"><td>Big Sellers</td><td class="td-num">40.2%</td><td class="td-num">37.3%</td><td class="delta-pos">+2.9pp</td></tr>
+            <tr class="row-hl"><td>SMB</td><td class="td-num">36.0%</td><td class="td-num">32.7%</td><td class="delta-pos">+3.3pp</td></tr>
+            <tr><td>Longtail</td><td class="td-num">49.2%</td><td class="td-num">53.2%</td><td class="delta-neg">−4.0pp</td></tr>
+            <tr><td>Undefined</td><td class="td-num">50.6%</td><td class="td-num">37.2%</td><td class="delta-pos">+13.4pp</td></tr>
+          </tbody>
+        </table>
+        <div class="insight" style="margin-top:12px">En SMB y Big Sellers, tener OpF correlaciona con <strong>+3pp de aprobación</strong> en recurrentes.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: METODOLOGÍA -->
+  <div id="tab-metodo" class="tab-panel">
+    <div class="section-title">Metodología y Fuentes</div>
+    <div class="section-sub">Detalle de tablas, campos y criterios utilizados en cada sección del análisis</div>
+
+    <div class="card">
+      <div class="card-title">Tablas de Open Finance utilizadas</div>
+      <table>
+        <thead><tr><th>Tabla</th><th>Tipo</th><th>Max fecha txn</th><th>Tiene TPV_TYPE</th><th>Uso en análisis</th></tr></thead>
+        <tbody>
+          <tr class="row-hl"><td>BT_CRD_FIN_DATA_TX_IT_TAGGED_OPF</td><td>Tagged</td><td>2026-02-03 ⚠️</td><td><span class="badge badge-green">Sí</span></td><td>Análisis POS, bancos, tipo txn (hasta ene 2026)</td></tr>
+          <tr><td>BT_CRD_FIN_DATA_TX_TAGGED_UNIFICATED</td><td>Tagged unif.</td><td>2026-02-03 ⚠️</td><td><span class="badge badge-green">Sí (renombrado)</span></td><td>Misma limitación que IT_TAGGED</td></tr>
+          <tr class="row-hl"><td>BT_MP_OPF_CAN_DATA_IN_ACC_TRAN</td><td>Raw canónica</td><td>2026-04-30 ✅</td><td><span class="badge badge-red">No</span></td><td>Datos feb-abr sin clasificación POS</td></tr>
+          <tr><td>BT_FDE_MAUS_OPF_ENRICHED_TRANSACTIONS</td><td>Enriched</td><td>2026-04-30 ✅</td><td><span class="badge badge-orange">Parcial</span></td><td>Proxy posible con SPENDING_DASHBOARD_TAG</td></tr>
+          <tr><td>BT_MP_OPF_CAN_DATA_IN_ACC_BALANCE_HIST</td><td>Balances</td><td>2026-04-21 ✅</td><td><span class="badge badge-red">No</span></td><td>No utilizada en este análisis</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Definición de Open Data y aprobación</div>
+      <table>
+        <thead><tr><th>Concepto</th><th>Tabla</th><th>Campo</th><th>Valor / Criterio</th></tr></thead>
+        <tbody>
+          <tr><td>Open Data genuino</td><td>BT_VU_PROPOSAL</td><td>OM_FLAG</td><td>= True</td></tr>
+          <tr><td>Primera consulta OM</td><td>BT_VU_PROPOSAL</td><td>ROW_NUMBER() sobre CUS_CUST_ID</td><td>= 1 (orden por fecha, OM_FLAG=True)</td></tr>
+          <tr><td>Recurrente OM</td><td>BT_VU_PROPOSAL</td><td>ROW_NUMBER()</td><td>> 1</td></tr>
+          <tr><td>Aprobado</td><td>BT_VU_PROPOSAL</td><td>CRD_PROP_STATUS</td><td>= 'APPROVED'</td></tr>
+          <tr><td>Cancelado/Rechazado</td><td>BT_VU_PROPOSAL</td><td>CRD_PROP_STATUS</td><td>= 'CANCELLED'</td></tr>
+          <tr><td>Propuesta vigente</td><td>BT_VU_PROPOSAL</td><td>CURRENT_FLAG</td><td>= True</td></tr>
+          <tr><td>POS externo</td><td>BT_CRD_FIN_DATA_TX_IT_TAGGED_OPF</td><td>TPV_TYPE</td><td>= 'pos' (o FIN_DATA_TRANS_TYPE = 'cartao')</td></tr>
+          <tr><td>SMB</td><td>Calculado</td><td>Avg POS externo mensual</td><td>> R$10,000 BRL/mes</td></tr>
+          <tr><td>Recurrente (Dashboard)</td><td>DM_MP_CRD_OPEN_DATA_DASHBOARD</td><td>CC_TRAFICO_PREV_EVALUATION_ID</td><td>IS NOT NULL</td></tr>
+          <tr><td>Primera consulta (Dashboard)</td><td>DM_MP_CRD_OPEN_DATA_DASHBOARD</td><td>CC_TRAFICO_PREV_EVALUATION_ID</td><td>IS NULL</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="method-box">
+      <h5>Fuente y alcance</h5>
+      Análisis generado por <strong>AVA Analytics × BigQuery</strong>. Período confiable: <strong>Oct 2025 – Ene 2026</strong> para análisis con clasificación POS. Para aprobación (BT_VU_PROPOSAL): <strong>Oct 2025 – Mar 2026</strong>. Para volúmenes generales de OpF sin clasificación POS: datos disponibles hasta <strong>Abr 2026</strong> en tablas raw/enriched.
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <img src="data:image/png;base64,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" alt="MP">
+  <span>Generado con html-builder · Abril 2026 · Fuente: AVA Analytics × BigQuery · v2 corregido</span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+Chart.defaults.font.family = "'Inter', sans-serif";
+Chart.defaults.color = '#646587';
+
+function showTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+  if (id === 'bank') renderBankBars();
+  if (id === 'primera') renderAprovBankBars();
+  if (id === 'extras') setTimeout(renderExtras, 50);
+  if (id === 'smb') setTimeout(renderSMBDonut, 50);
+}
+
+// CHART: Primera OM
+new Chart(document.getElementById('chartPrimera'), {
+  type: 'bar', indexAxis: 'y',
+  data: {
+    labels: ['Sin OpF','Con OpF (sin POS)','Con POS externo'],
+    datasets: [{
+      label: 'Approve Rate %',
+      data: [96.4, 72.2, 71.4],
+      backgroundColor: ['#1f8923','#434ce4','#7a95ff'],
+      borderRadius: 6
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { min:0, max:100, grid:{ color:'#e7e9f3' }, ticks:{ callback: v => v+'%' } },
+      y: { grid:{ display:false } }
+    }
+  }
+});
+
+// CHART: Aprobación cruzada
+new Chart(document.getElementById('chartAprov'), {
+  type: 'bar',
+  data: {
+    labels: ['Primera OM\nSin OpF','Primera OM\nCon OpF','Primera OM\nCon POS','Recurrente\nSin OpF','Recurrente\nCon OpF','Recurrente\nCon POS'],
+    datasets: [{
+      label: 'Approve Rate',
+      data: [96.8, 73.6, 72.9, 96.8, 86.7, 86.8],
+      backgroundColor: ['#1f8923','#434ce4','#7a95ff','#50b856','#7a95ff','#9faeff'],
+      borderRadius: 6
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { min:0, max:100, grid:{ color:'#e7e9f3' }, ticks:{ callback: v => v+'%' } },
+      x: { grid:{ display:false }, ticks:{ font:{ size:10 } } }
+    }
+  }
+});
+
+// CHART: Evolución
+new Chart(document.getElementById('chartEvol'), {
+  type: 'line',
+  data: {
+    labels: ['Oct 2025','Nov 2025','Dic 2025','Ene 2026','Feb 2026*','Mar 2026*'],
+    datasets: [
+      { label: 'Sellers c/OpF (M)', data: [2.00,1.95,1.94,1.87,null,null], borderColor:'#434ce4', backgroundColor:'rgba(67,76,228,.08)', fill:true, tension:.3, pointRadius:5, pointBackgroundColor:'#434ce4', yAxisID:'y1' },
+      { label: 'Sellers POS (K)', data: [200,176,186,150,null,null], borderColor:'#1f8923', backgroundColor:'rgba(31,137,35,.08)', fill:false, tension:.3, pointRadius:5, pointBackgroundColor:'#1f8923', yAxisID:'y2', borderDash:[5,3] }
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    interaction:{ mode:'index', intersect:false },
+    plugins:{ legend:{ position:'top' } },
+    scales:{
+      y1:{ type:'linear', position:'left', grid:{ color:'#e7e9f3' }, ticks:{ callback: v => v+'M' } },
+      y2:{ type:'linear', position:'right', grid:{ display:false }, ticks:{ callback: v => v+'K' } },
+      x:{ grid:{ display:false } }
+    }
+  }
+});
+
+// CHART: Txn Volume
+new Chart(document.getElementById('chartTxnVol'), {
+  type: 'bar',
+  data: {
+    labels: ['Transfer','Summary','Investment','POS','Deposit','Salary','Loan','Insurance','Boleto'],
+    datasets: [{ label: 'Vol R$B', data:[743.1,47.0,31.6,17.5,28.5,34.0,19.1,3.6,4.1], backgroundColor:['#434ce4','#7a95ff','#7a95ff','#1f8923','#7a95ff','#7a95ff','#7a95ff','#b5b9d4','#b5b9d4'], borderRadius:6 }]
+  },
+  options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } }, scales:{ y:{ grid:{ color:'#e7e9f3' }, ticks:{ callback: v => 'R$'+v+'B' } }, x:{ grid:{ display:false } } } }
+});
+
+// CHART: Txn Sellers
+new Chart(document.getElementById('chartTxnSellers'), {
+  type: 'bar',
+  data: {
+    labels: ['Transfer','Summary','Investment','POS','Deposit','Salary','Loan','Insurance','Boleto'],
+    datasets: [{ label: 'Sellers M', data:[2.46,1.38,1.35,0.414,0.96,0.526,0.652,0.343,0.107], backgroundColor:['#434ce4','#7a95ff','#7a95ff','#1f8923','#7a95ff','#7a95ff','#7a95ff','#b5b9d4','#b5b9d4'], borderRadius:6 }]
+  },
+  options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } }, scales:{ y:{ grid:{ color:'#e7e9f3' }, ticks:{ callback: v => v+'M' } }, x:{ grid:{ display:false } } } }
+});
+
+// BARS: Bancos
+function renderBankBars() {
+  const el = document.getElementById('bankBars');
+  if (el && el.children.length > 0) return;
+  const banks = [
+    {name:'Nubank',sellers:1580,pos:16.2},{name:'PicPay',sellers:437.6,pos:15.4},
+    {name:'Caixa',sellers:386.4,pos:18.2},{name:'Santander PF',sellers:324.1,pos:13.4},
+    {name:'Itaú',sellers:296.0,pos:26.6},{name:'Bradesco PF',sellers:235.0,pos:15.7},
+    {name:'Banco do Brasil',sellers:209.5,pos:27.4},{name:'Banco Pan',sellers:79.3,pos:16.6},
+    {name:'Banco Inter PF',sellers:60.5,pos:31.7},{name:'Neon',sellers:53.9,pos:0},
+    {name:'CAIXA Tem',sellers:53.3,pos:0},{name:'InfinitePay',sellers:42.2,pos:65.3},
+    {name:'PagBank',sellers:34.3,pos:59.8}
+  ];
+  const max = 1580;
+  banks.forEach(b => {
+    const pct = (b.sellers/max*100).toFixed(1);
+    const pc = b.pos>50?'#1f8923':b.pos>25?'#434ce4':'#b5b9d4';
+    el.innerHTML += `<div class="bar-row"><div class="bar-label" title="${b.name}">${b.name}</div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:linear-gradient(90deg,#434ce4,#7a95ff)"><span>${b.sellers>=100?(b.sellers/1000).toFixed(2)+'M':b.sellers+'K'}</span></div></div><div class="bar-value" style="color:${pc}">${b.pos>0?b.pos+'% POS':'—'}</div></div>`;
+  });
+}
+
+// BARS: Aprobación por banco primera OM
+function renderAprovBankBars() {
+  const el = document.getElementById('aprovBankBars');
+  if (el && el.children.length > 0) return;
+  const banks = [
+    {name:'Shopee',rate:79.9},{name:'Will Bank',rate:78.3},{name:'Bradesco PF',rate:77.4},
+    {name:'Banco do Brasil',rate:77.4},{name:'Neon',rate:77.1},{name:'Itaú',rate:77.0},
+    {name:'Sicredi',rate:76.7},{name:'Caixa',rate:76.5},{name:'Banco Inter PF',rate:76.6},
+    {name:'Santander PF',rate:76.1},{name:'Nubank',rate:76.0},{name:'Sicoob',rate:76.0},
+    {name:'PicPay',rate:75.0},{name:'Banco Pan',rate:74.2},{name:'C6 Bank',rate:74.0},
+    {name:'CAIXA Tem',rate:71.4},{name:'PagBank',rate:71.3},{name:'RecargaPay',rate:70.2},
+    {name:'InfinitePay',rate:70.0},{name:'Stone',rate:66.8},{name:'Santander PJ',rate:63.7}
+  ];
+  banks.forEach(b => {
+    const color = b.rate>=77?'#1f8923':b.rate>=74?'#434ce4':b.rate>=70?'#d74009':'#9e0015';
+    el.innerHTML += `<div class="bar-row"><div class="bar-label" title="${b.name}">${b.name}</div><div class="bar-track"><div class="bar-fill" style="width:${b.rate}%;background:${color}"><span>${b.rate}%</span></div></div></div>`;
+  });
+}
+
+// DONUT: SMB
+function renderSMBDonut() {
+  const c = document.getElementById('chartSMBDonut');
+  if (!c || c._r) return; c._r=true;
+  new Chart(c,{ type:'doughnut', data:{ labels:['SMB >10K','Mid 1K-10K','Low <1K','Sin POS'], datasets:[{ data:[33.9,41.0,219.1,4160], backgroundColor:['#434ce4','#7a95ff','#b5b9d4','#e7e9f3'], borderWidth:2, borderColor:'#fff' }] }, options:{ responsive:true, maintainAspectRatio:false, cutout:'65%', plugins:{ legend:{ display:false } } } });
+}
+
+// EXTRAS charts
+function renderExtras() {
+  const mb = document.getElementById('chartMultibank');
+  if (!mb || mb._r) return; mb._r=true;
+  new Chart(mb,{ type:'doughnut', data:{ labels:['1 banco','2 bancos','3 bancos','4-5','6+'], datasets:[{ data:[63.7,24.1,8.0,3.6,0.6], backgroundColor:['#434ce4','#7a95ff','#9c9ebf','#b5b9d4','#e7e9f3'], borderWidth:2, borderColor:'#fff' }] }, options:{ responsive:true, maintainAspectRatio:false, cutout:'60%', plugins:{ legend:{ position:'right', labels:{ font:{ size:11 }, boxWidth:10 } } } } });
+}
+
+renderBankBars();
+renderAprovBankBars();
+renderSMBDonut();
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(*)",
+      "Bash(pip show:*)",
+      "Bash(gcloud --version:*)",
+      "Bash(export PATH:*)",
+      "Bash(bq show:*)",
+      "Bash(bq query:*)",
+      "Bash(./google-cloud-sdk/bin/bq query:*)",
+      "Bash(./bq query:*)",
+      "Bash(powershell -Command \":*)",
+      "Bash(find C:/Users/REDACTED_USERNAME/.claude -name *.json -maxdepth 2)",
+      "Bash(find C:/Users/REDACTED_USERNAME/AppData/Roaming/Claude/claude-code -name *.json -maxdepth 3)",
+      "Bash(find C:/Users/REDACTED_USERNAME/.claude/projects -name *.json)",
+      "Bash(npx --version)",
+      "Bash(pip3 show:*)",
+      "Bash(C:/Users/REDACTED_USERNAME/AppData/Local/Programs/Python/Python313/python.exe -m pip show slack_sdk)",
+      "Bash(C:/Users/REDACTED_USERNAME/AppData/Local/Programs/Python/Python313/python.exe -m pip install slack_sdk -q)",
+      "Bash(cmd /c \"run_digest.cmd daily\")"
+    ]
+  }
+}

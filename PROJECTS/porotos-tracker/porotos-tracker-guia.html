@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Uso — Porotos Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --brand-yellow:#ffe600;
+  --brand-blue:#5c70fa;
+  --bg-page:#181a1f;
+  --bg-card:#1f2228;
+  --bg-hover:#282c35;
+  --bg-inset:#13151a;
+  --border:#30333b;
+  --text-primary:#f4f5f5;
+  --text-secondary:#83868d;
+  --text-disabled:#555860;
+  --positive:#50d853;--positive-bg:rgba(80,216,83,0.12);
+  --caution:#ff9d47;--caution-bg:rgba(255,157,71,0.12);
+  --negative:#fb5067;--negative-bg:rgba(251,80,103,0.12);
+  --info:#5c70fa;--info-bg:rgba(92,112,250,0.12);
+  --r-8:8px;--r-12:12px;--r-16:16px;--r-20:20px;--r-full:9999px;
+}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg-page);color:var(--text-primary);font-size:14px;min-height:100vh;line-height:1.5}
+
+/* NAV */
+nav{background:var(--brand-yellow);height:56px;display:flex;align-items:center;padding:0 24px;gap:14px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+nav img{height:28px}
+.nav-title{font-size:15px;font-weight:700;color:#282834;flex:1}
+.nav-badge{background:rgba(0,0,0,.12);border-radius:var(--r-full);padding:4px 12px;font-size:11px;font-weight:700;color:#282834}
+
+/* LAYOUT */
+.page{max-width:900px;margin:0 auto;padding:40px 24px 80px}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#1f2228 0%,#23293a 100%);border:1px solid var(--border);border-radius:var(--r-20);padding:40px 40px 36px;margin-bottom:32px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:240px;height:240px;border-radius:50%;background:rgba(92,112,250,.08);pointer-events:none}
+.hero::after{content:'🫘';position:absolute;right:40px;top:50%;transform:translateY(-50%);font-size:72px;opacity:.12;pointer-events:none}
+.hero-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--info);margin-bottom:10px}
+.hero h1{font-size:28px;font-weight:700;color:var(--text-primary);line-height:1.2;margin-bottom:12px}
+.hero p{font-size:15px;color:var(--text-secondary);line-height:1.6;max-width:520px;margin-bottom:24px}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--brand-blue);color:#fff;border:none;border-radius:var(--r-12);padding:10px 20px;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;transition:opacity .2s}
+.btn-primary:hover{opacity:.85}
+.hero-meta{display:flex;gap:20px;margin-top:20px;flex-wrap:wrap}
+.hero-stat{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary)}
+.hero-stat span{font-weight:700;color:var(--text-primary)}
+
+/* TOC */
+.toc{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-16);padding:20px 24px;margin-bottom:32px}
+.toc h3{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-secondary);margin-bottom:14px}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.toc-item{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--bg-inset);border:1px solid var(--border);border-radius:var(--r-8);text-decoration:none;color:var(--text-secondary);font-size:12px;font-weight:600;transition:all .15s}
+.toc-item:hover{border-color:var(--brand-blue);color:var(--text-primary);background:var(--info-bg)}
+.toc-num{width:20px;height:20px;border-radius:50%;background:var(--info-bg);color:var(--info);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* SECTIONS */
+.section{margin-bottom:28px}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.section-num-big{width:32px;height:32px;border-radius:50%;background:var(--info-bg);color:var(--info);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid rgba(92,112,250,.3)}
+.section-header h2{font-size:18px;font-weight:700;color:var(--text-primary)}
+.section-header .section-icon{font-size:18px}
+
+/* CARD */
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-16);padding:24px;margin-bottom:12px}
+.card-title{font-size:13px;font-weight:700;color:var(--text-primary);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;margin:0 -2px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead tr{background:#1a1d23}
+thead th{padding:10px 16px;text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary);white-space:nowrap;border-bottom:1px solid var(--border)}
+tbody tr{border-bottom:1px solid var(--border)}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--bg-hover)}
+td{padding:12px 16px;vertical-align:top;color:var(--text-primary);line-height:1.5}
+td:first-child{font-weight:600;color:var(--text-primary);white-space:nowrap}
+.td-note{font-size:11px;color:var(--text-secondary);margin-top:3px}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:0}
+.step{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--border)}
+.step:last-child{border-bottom:none}
+.step-num{width:28px;height:28px;border-radius:50%;background:var(--brand-blue);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-body h4{font-size:14px;font-weight:700;color:var(--text-primary);margin-bottom:4px}
+.step-body p{font-size:13px;color:var(--text-secondary);line-height:1.55}
+
+/* DRAWER SECTIONS GRID */
+.drawer-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.drawer-grid{grid-template-columns:1fr}}
+.drawer-sec{background:var(--bg-inset);border:1px solid var(--border);border-radius:var(--r-12);padding:16px;transition:border-color .15s}
+.drawer-sec:hover{border-color:rgba(92,112,250,.4)}
+.drawer-sec-header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.drawer-sec-num{width:24px;height:24px;border-radius:50%;background:var(--info-bg);color:var(--info);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.drawer-sec h4{font-size:13px;font-weight:700;color:var(--text-primary)}
+.drawer-sec p{font-size:12px;color:var(--text-secondary);line-height:1.5}
+.drawer-sec.required .drawer-sec-num{background:rgba(251,80,103,.2);color:var(--negative)}
+.drawer-sec.required{border-color:rgba(251,80,103,.25)}
+.required-tag{font-size:9px;font-weight:700;padding:2px 6px;border-radius:var(--r-full);background:rgba(251,80,103,.15);color:var(--negative);border:1px solid rgba(251,80,103,.3);margin-left:auto}
+.fields-hint{font-size:11px;color:var(--text-disabled);margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}
+.field-chip{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:var(--r-4);padding:1px 7px;font-size:10px;color:var(--text-secondary)}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:var(--r-full);font-size:11px;font-weight:700}
+.badge-in{background:var(--positive-bg);color:var(--positive);border:1px solid rgba(80,216,83,.3)}
+.badge-out{background:var(--negative-bg);color:var(--negative);border:1px solid rgba(251,80,103,.3)}
+.badge-tradeoff{background:var(--caution-bg);color:var(--caution);border:1px solid rgba(255,157,71,.3)}
+.badge-ok{background:var(--positive-bg);color:var(--positive);border:1px solid rgba(80,216,83,.3)}
+.badge-falta{background:var(--caution-bg);color:var(--caution);border:1px solid rgba(255,157,71,.3)}
+.badge-npa{background:var(--negative-bg);color:var(--negative);border:1px solid rgba(251,80,103,.3)}
+.badge-profundo{background:var(--positive-bg);color:var(--positive);border:1px solid rgba(80,216,83,.3)}
+.badge-superficial{background:var(--caution-bg);color:var(--caution);border:1px solid rgba(255,157,71,.3)}
+.badge-insuficiente{background:rgba(85,88,96,.2);color:var(--text-disabled);border:1px solid var(--border)}
+
+/* STATUS TABLE */
+.status-row{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.status-row:last-child{border-bottom:none}
+.status-row-badge{flex-shrink:0;width:80px}
+.status-row-desc h4{font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:2px}
+.status-row-desc p{font-size:12px;color:var(--text-secondary);line-height:1.5}
+
+/* INDICATORS */
+.indicator-row{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.indicator{display:flex;align-items:center;gap:8px;background:var(--bg-inset);border:1px solid var(--border);border-radius:var(--r-8);padding:10px 14px;flex:1;min-width:160px}
+.indicator-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.indicator h4{font-size:12px;font-weight:700;color:var(--text-primary);margin-bottom:1px}
+.indicator p{font-size:11px;color:var(--text-secondary)}
+
+/* TIPS */
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.tip{background:var(--bg-inset);border:1px solid var(--border);border-radius:var(--r-12);padding:16px}
+.tip-icon{font-size:20px;margin-bottom:8px}
+.tip h4{font-size:13px;font-weight:700;color:var(--text-primary);margin-bottom:4px}
+.tip p{font-size:12px;color:var(--text-secondary);line-height:1.5}
+
+/* CALLOUT */
+.callout{display:flex;gap:12px;background:var(--info-bg);border:1px solid rgba(92,112,250,.3);border-radius:var(--r-12);padding:14px 16px;margin-bottom:16px}
+.callout-icon{font-size:18px;flex-shrink:0;line-height:1.4}
+.callout p{font-size:13px;color:var(--text-secondary);line-height:1.55}
+.callout p strong{color:var(--text-primary)}
+
+/* PROGRESS BAR DEMO */
+.progress-demo{background:var(--bg-inset);border:1px solid var(--border);border-radius:var(--r-12);padding:16px;margin-top:12px}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary);margin-bottom:6px}
+.progress-track{height:5px;background:var(--border);border-radius:var(--r-full);overflow:hidden}
+.progress-fill{height:100%;background:var(--brand-blue);border-radius:var(--r-full);transition:width .3s}
+
+/* EXPORT CARDS */
+.export-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.export-card{background:var(--bg-inset);border:1px solid var(--border);border-radius:var(--r-12);padding:20px}
+.export-card h4{font-size:14px;font-weight:700;color:var(--text-primary);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.export-card p{font-size:12px;color:var(--text-secondary);line-height:1.5;margin-bottom:12px}
+.export-cols{display:flex;flex-wrap:wrap;gap:4px}
+.col-tag{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:var(--r-4);padding:2px 7px;font-size:10px;color:var(--text-disabled)}
+
+/* DIVIDER */
+.divider{border:none;border-top:1px solid var(--border);margin:32px 0}
+
+/* FOOTER */
+footer{text-align:center;padding:24px;color:var(--text-disabled);font-size:11px}
+footer img{height:16px;opacity:.35;filter:invert(1);vertical-align:middle;margin-right:6px}
+</style>
+</head>
+<body>
+
+<nav>
+  <img src="data:image/png;base64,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" alt="MercadoPago">
+  <span class="nav-title">Porotos Tracker — Guía de Uso</span>
+  <span class="nav-badge">Credits Team</span>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-label">Documentación del equipo</div>
+    <h1>Porotos Tracker</h1>
+    <p>Herramienta colaborativa para gestionar y documentar las iniciativas de crédito del equipo por quarter. Esta guía explica cómo usarla por primera vez.</p>
+    <a class="btn-primary" href="https://grid.adminml.com/d/01KN2VCMFVCWYKNF9KWSDQ953T/view" target="_blank">
+      🫘 Abrir Porotos Tracker →
+    </a>
+    <div class="hero-meta">
+      <div class="hero-stat">🗂 <span>4</span> quarters disponibles</div>
+      <div class="hero-stat">📋 <span>7</span> secciones por poroto</div>
+      <div class="hero-stat">☁ <span>Colaborativo</span> vía GRID.state</div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <div class="toc">
+    <h3>Contenido</h3>
+    <div class="toc-grid">
+      <a href="#config" class="toc-item"><span class="toc-num">1</span>Configuración inicial</a>
+      <a href="#crear" class="toc-item"><span class="toc-num">2</span>Crear un poroto</a>
+      <a href="#secciones" class="toc-item"><span class="toc-num">3</span>Secciones del drawer</a>
+      <a href="#tabla" class="toc-item"><span class="toc-num">4</span>Gestión desde la tabla</a>
+      <a href="#dashboard" class="toc-item"><span class="toc-num">5</span>Dashboard & IA</a>
+      <a href="#npa" class="toc-item"><span class="toc-num">6</span>Need Assessment</a>
+      <a href="#export" class="toc-item"><span class="toc-num">7</span>Exportación</a>
+      <a href="#tips" class="toc-item"><span class="toc-num">★</span>Tips rápidos</a>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 1. CONFIGURACIÓN -->
+  <div class="section" id="config">
+    <div class="section-header">
+      <div class="section-num-big">1</div>
+      <span class="section-icon">⚙</span>
+      <h2>Configuración inicial</h2>
+    </div>
+    <div class="callout">
+      <span class="callout-icon">💡</span>
+      <p>Antes de cargar tu primer poroto, configurá tu perfil haciendo clic en el botón <strong>⚙</strong> en la esquina superior derecha del tracker.</p>
+    </div>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Campo</th>
+              <th>Qué poner</th>
+              <th>Requerido</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Tu nombre
+                <div class="td-note">Aparece como autor en tareas y logs</div>
+              </td>
+              <td>Tu nombre corto tal como te conoce el equipo<br><span style="font-size:11px;color:var(--text-disabled)">Ej: Nazareno, Juani, Sol</span></td>
+              <td><span class="badge badge-out">Sí</span></td>
+            </tr>
+            <tr>
+              <td>Equipo
+                <div class="td-note">Lista para el autocomplete de @menciones</div>
+              </td>
+              <td>Nombres separados por coma<br><span style="font-size:11px;color:var(--text-disabled)">Ej: Naza, Juani, Sol, Tomi, Igna, Nico</span></td>
+              <td><span class="badge badge-tradeoff">Recomendado</span></td>
+            </tr>
+            <tr>
+              <td>Slack Webhook
+                <div class="td-note">Para notificaciones de tareas con @mención</div>
+              </td>
+              <td>URL del Incoming Webhook del canal del equipo<br><span style="font-size:11px;color:var(--text-disabled)">https://hooks.slack.com/services/...</span></td>
+              <td><span class="badge badge-insuficiente">Opcional</span></td>
+            </tr>
+            <tr>
+              <td>Google AI API Key
+                <div class="td-note">Para el análisis IA del quarter</div>
+              </td>
+              <td>Key gratuita de Google AI Studio<br><span style="font-size:11px;color:var(--text-disabled)">aistudio.google.com/apikey</span></td>
+              <td><span class="badge badge-insuficiente">Opcional</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- Cómo obtener credenciales -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+
+      <!-- Slack -->
+      <div class="card" style="margin-bottom:0">
+        <div class="card-title">
+          <span style="font-size:16px">💬</span> Cómo obtener el Slack Webhook
+          <span class="badge badge-insuficiente" style="margin-left:auto;font-size:10px">Opcional</span>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num" style="background:rgba(74,21,75,.6);flex-shrink:0">1</div>
+            <div class="step-body">
+              <h4>Ir a api.slack.com/apps</h4>
+              <p>Iniciar sesión con tu cuenta de Slack corporativa.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:rgba(74,21,75,.6);flex-shrink:0">2</div>
+            <div class="step-body">
+              <h4>Crear o seleccionar una app</h4>
+              <p>Clic en <strong>"Create New App"</strong> → <strong>"From scratch"</strong>. Dale un nombre (ej: <em>Porotos Notifier</em>) y seleccioná el workspace de MELI.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:rgba(74,21,75,.6);flex-shrink:0">3</div>
+            <div class="step-body">
+              <h4>Activar Incoming Webhooks</h4>
+              <p>En el menú lateral: <strong>Features → Incoming Webhooks</strong>. Activar el toggle <em>"Activate Incoming Webhooks"</em>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:rgba(74,21,75,.6);flex-shrink:0">4</div>
+            <div class="step-body">
+              <h4>Agregar al workspace</h4>
+              <p>Clic en <strong>"Add New Webhook to Workspace"</strong> → seleccioná el canal donde querés recibir las notificaciones → <strong>"Allow"</strong>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:rgba(74,21,75,.6);flex-shrink:0">5</div>
+            <div class="step-body">
+              <h4>Copiar la URL</h4>
+              <p>Aparece una URL del tipo <code style="font-size:10px;background:var(--bg-page);padding:1px 5px;border-radius:3px">https://hooks.slack.com/services/T.../B.../...</code>. Copiala y pegala en la config del tracker.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google AI -->
+      <div class="card" style="margin-bottom:0">
+        <div class="card-title">
+          <span style="font-size:16px">✦</span> Cómo obtener la Google AI API Key
+          <span class="badge badge-insuficiente" style="margin-left:auto;font-size:10px">Opcional</span>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num" style="background:rgba(26,115,232,.3);flex-shrink:0">1</div>
+            <div class="step-body">
+              <h4>Ir a Google AI Studio</h4>
+              <p>Abrir <strong>aistudio.google.com</strong> en el navegador. Iniciar sesión con cualquier cuenta de Google (no requiere cuenta corporativa).</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:rgba(26,115,232,.3);flex-shrink:0">2</div>
+            <div class="step-body">
+              <h4>Acceder a "Get API key"</h4>
+              <p>En el menú lateral izquierdo, clic en <strong>"Get API key"</strong> o ir directo a <strong>aistudio.google.com/apikey</strong>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:rgba(26,115,232,.3);flex-shrink:0">3</div>
+            <div class="step-body">
+              <h4>Crear una nueva key</h4>
+              <p>Clic en <strong>"Create API key"</strong> → seleccioná un proyecto de Google Cloud (o crear uno nuevo con el botón que aparece).</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:rgba(26,115,232,.3);flex-shrink:0">4</div>
+            <div class="step-body">
+              <h4>Copiar la key</h4>
+              <p>Aparece una key del tipo <code style="font-size:10px;background:var(--bg-page);padding:1px 5px;border-radius:3px">AIza...</code>. Copiala y pegala en la config del tracker. <strong>Es gratuita</strong> con cuota generosa para uso del equipo.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:rgba(26,115,232,.3);flex-shrink:0">5</div>
+            <div class="step-body">
+              <h4>Pegar en la configuración ⚙</h4>
+              <p>En el tracker, abrir <strong>⚙ → Google AI Studio API Key</strong> → pegar la key → Guardar. La key queda guardada solo en tu navegador (no se comparte con nadie).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="callout" style="background:rgba(255,157,71,.08);border-color:rgba(255,157,71,.3)">
+      <span class="callout-icon">📌</span>
+      <p><strong>Recordá:</strong> estas credenciales son opcionales. El único campo que todos deberían completar es <strong>Tu nombre</strong> para que aparezca correctamente como autor en las tareas y el activity log.</p>
+    </div>
+
+    <div class="indicator-row">
+      <div class="indicator">
+        <div class="indicator-dot" style="background:var(--positive)"></div>
+        <div>
+          <h4>● GR — GRID conectado</h4>
+          <p>Datos guardados en servidor, compartidos entre todos</p>
+        </div>
+      </div>
+      <div class="indicator">
+        <div class="indicator-dot" style="background:var(--text-disabled)"></div>
+        <div>
+          <h4>— GR — Sin GRID</h4>
+          <p>Datos locales en el navegador (solo vos los ves)</p>
+        </div>
+      </div>
+      <div class="indicator">
+        <div class="indicator-dot" style="background:var(--positive)"></div>
+        <div>
+          <h4>● SL — Slack activo</h4>
+          <p>Notificaciones de tareas funcionando</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 2. CREAR -->
+  <div class="section" id="crear">
+    <div class="section-header">
+      <div class="section-num-big">2</div>
+      <span class="section-icon">✏</span>
+      <h2>Cómo crear un poroto</h2>
+    </div>
+    <div class="card">
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Seleccioná el quarter correcto</h4>
+            <p>Usá las tabs <strong>Q1 / Q2 / Q3 / Q4</strong> en la parte superior para posicionarte en el quarter donde corresponde la iniciativa.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Clic en "+ Nuevo Poroto"</h4>
+            <p>Botón azul en la esquina superior derecha de la tabla. Se crea el poroto y se abre el drawer de detalle automáticamente.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Completá los campos base</h4>
+            <p>En la parte superior del drawer: <strong>Prioridad</strong>, <strong>Site</strong> (MLB, MLA, MLM…), <strong>Producto</strong> (BNPL, TC, PL, CF…), <strong>Nombre</strong> y <strong>Descripción corta</strong>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h4>Completá al menos las secciones 1 y 2</h4>
+            <p>El <strong>Título</strong> y el <strong>Contexto &amp; Objetivo</strong> son obligatorios para guardar. El resto de secciones se puede completar progresivamente.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h4>Guardá los cambios</h4>
+            <p>Clic en el botón azul <strong>"Guardar"</strong>. El indicador <strong>● GR</strong> en la barra superior confirma que los cambios se persistieron en el servidor y están disponibles para todo el equipo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="progress-demo">
+      <div class="progress-label">
+        <span>Progreso del poroto</span>
+        <span style="color:var(--brand-blue);font-weight:700">3 / 7 secciones completadas</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:43%"></div></div>
+      <p style="font-size:11px;color:var(--text-disabled);margin-top:8px">La barra de progreso en el drawer indica cuántas de las 7 secciones tienen contenido suficiente.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 3. SECCIONES DEL DRAWER -->
+  <div class="section" id="secciones">
+    <div class="section-header">
+      <div class="section-num-big">3</div>
+      <span class="section-icon">📋</span>
+      <h2>Secciones del drawer</h2>
+    </div>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">Cada poroto tiene 7 secciones en acordeón. Las secciones marcadas con <span class="badge badge-out" style="font-size:10px">Obligatorio</span> bloquean el guardado si están vacías.</p>
+    <div class="drawer-grid">
+
+      <div class="drawer-sec required">
+        <div class="drawer-sec-header">
+          <div class="drawer-sec-num">1</div>
+          <h4>Título</h4>
+          <span class="required-tag">Obligatorio</span>
+        </div>
+        <p>Nombre preciso y específico del pedido. Debe dejar claro qué se pide sin ambigüedad.</p>
+        <div class="fields-hint">
+          <span class="field-chip">Título del pedido</span>
+        </div>
+      </div>
+
+      <div class="drawer-sec required">
+        <div class="drawer-sec-header">
+          <div class="drawer-sec-num">2</div>
+          <h4>Contexto &amp; Objetivo</h4>
+          <span class="required-tag">Obligatorio</span>
+        </div>
+        <p>Qué sucede hoy, por qué es relevante resolverlo, cuál es el objetivo y el KPI principal. Opcionalmente: segmento y canal de aplicación.</p>
+        <div class="fields-hint">
+          <span class="field-chip">Contexto</span>
+          <span class="field-chip">Objetivo</span>
+          <span class="field-chip">KPI</span>
+          <span class="field-chip">Segmento / Canal</span>
+        </div>
+      </div>
+
+      <div class="drawer-sec">
+        <div class="drawer-sec-header">
+          <div class="drawer-sec-num">3</div>
+          <h4>Business Case &amp; Alcance</h4>
+        </div>
+        <p>Impacto cuantificado esperado, business case narrativo, cadencia de medición y países de rollout.</p>
+        <div class="fields-hint">
+          <span class="field-chip">Impacto (+orig, +$TPV)</span>
+          <span class="field-chip">Business case</span>
+          <span class="field-chip">Países</span>
+          <span class="field-chip">Cadencia</span>
+        </div>
+      </div>
+
+      <div class="drawer-sec">
+        <div class="drawer-sec-header">
+          <div class="drawer-sec-num">4</div>
+          <h4>Flujo End 2 End</h4>
+        </div>
+        <p>Pasos principales del flujo esperado. Opcionalmente: criterios de inclusión y exclusión de usuarios.</p>
+        <div class="fields-hint">
+          <span class="field-chip">Flujo paso a paso</span>
+          <span class="field-chip">Criterios inclusión</span>
+          <span class="field-chip">Criterios exclusión</span>
+        </div>
+      </div>
+
+      <div class="drawer-sec">
+        <div class="drawer-sec-header">
+          <div class="drawer-sec-num">5</div>
+          <h4>Compliance</h4>
+        </div>
+        <p>Consideraciones legales, aprobaciones requeridas y <em>killers</em>: condiciones que cancelarían el desarrollo.</p>
+        <div class="fields-hint">
+          <span class="field-chip">Consideraciones legales</span>
+          <span class="field-chip">Killers</span>
+        </div>
+      </div>
+
+      <div class="drawer-sec">
+        <div class="drawer-sec-header">
+          <div class="drawer-sec-num">6</div>
+          <h4>Datos</h4>
+        </div>
+        <p>Fuentes de datos necesarias, si requiere contrato externo, ETA de disponibilidad y comentarios.</p>
+        <div class="fields-hint">
+          <span class="field-chip">Fuentes de datos</span>
+          <span class="field-chip">Contrato externo</span>
+          <span class="field-chip">ETA</span>
+        </div>
+      </div>
+
+      <div class="drawer-sec" style="grid-column:1/-1">
+        <div class="drawer-sec-header">
+          <div class="drawer-sec-num">7</div>
+          <h4>Comentarios &amp; Warnings</h4>
+        </div>
+        <p>Riesgos identificados, guardrails recomendados y cualquier observación relevante para el equipo de Producto. Usar para documentar supuestos o dependencias externas.</p>
+        <div class="fields-hint">
+          <span class="field-chip">Riesgos</span>
+          <span class="field-chip">Guardrails</span>
+          <span class="field-chip">Observaciones</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 4. GESTIÓN TABLA -->
+  <div class="section" id="tabla">
+    <div class="section-header">
+      <div class="section-num-big">4</div>
+      <span class="section-icon">⚡</span>
+      <h2>Gestión desde la tabla</h2>
+    </div>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">Los campos más operativos se pueden cambiar directamente en la tabla sin abrir el drawer.</p>
+
+    <div class="card">
+      <div class="card-title">📊 Status del poroto</div>
+      <div class="status-row">
+        <div class="status-row-badge"><span class="badge badge-in">IN</span></div>
+        <div class="status-row-desc">
+          <h4>IN</h4>
+          <p>Iniciativa confirmada para el quarter. En scope, avanzando.</p>
+        </div>
+      </div>
+      <div class="status-row">
+        <div class="status-row-badge"><span class="badge badge-out">OUT</span></div>
+        <div class="status-row-desc">
+          <h4>OUT</h4>
+          <p>Descartada del quarter por prioridad, recursos o dependencias.</p>
+        </div>
+      </div>
+      <div class="status-row">
+        <div class="status-row-badge"><span class="badge badge-tradeoff">Trade OFF</span></div>
+        <div class="status-row-desc">
+          <h4>Trade OFF</h4>
+          <p>En evaluación. Hay un conflicto de recursos, prioridades o alcance que todavía no se resolvió.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="card-title">✅ Check Producto</div>
+      <div class="status-row">
+        <div class="status-row-badge"><span class="badge badge-ok">OK</span></div>
+        <div class="status-row-desc">
+          <h4>OK</h4>
+          <p>El equipo de Producto revisó el poroto y confirma que la información es suficiente para avanzar.</p>
+        </div>
+      </div>
+      <div class="status-row">
+        <div class="status-row-badge"><span class="badge badge-falta">Falta Data</span></div>
+        <div class="status-row-desc">
+          <h4>Falta Data</h4>
+          <p>Se necesita completar información adicional antes de que Producto pueda validar el pedido.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="card-title">⠿ Reordenar por drag &amp; drop</div>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.55">Arrastrá cualquier fila tomándola desde el ícono <strong>⠿</strong> en la primera columna para cambiar el orden de prioridad. Los cambios se guardan automáticamente.</p>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="card-title">🗂 Filtros</div>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.55;margin-bottom:10px">Combiná los dos grupos de tabs para reducir la vista:</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span class="badge" style="background:var(--info-bg);color:var(--info);border:1px solid rgba(92,112,250,.3)">Q1 / Q2 / Q3 / Q4</span>
+        <span style="color:var(--text-disabled);line-height:26px">+</span>
+        <span class="badge" style="background:var(--bg-inset);color:var(--text-secondary);border:1px solid var(--border)">Todos</span>
+        <span class="badge" style="background:var(--bg-inset);color:var(--text-secondary);border:1px solid var(--border)">Individuals</span>
+        <span class="badge" style="background:var(--bg-inset);color:var(--text-secondary);border:1px solid var(--border)">Sellers</span>
+        <span class="badge" style="background:var(--bg-inset);color:var(--text-secondary);border:1px solid var(--border)">Cross</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 5. DASHBOARD & IA -->
+  <div class="section" id="dashboard">
+    <div class="section-header">
+      <div class="section-num-big">5</div>
+      <span class="section-icon">📊</span>
+      <h2>Dashboard por Responsable e IA</h2>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Dashboard por Responsable</div>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;line-height:1.55">Hacé clic en el botón <strong>"📊 Dashboard"</strong> para ver una tabla con todos los miembros del equipo, cuántos porotos tienen asignados y su distribución por status. Clicar un nombre en el dashboard filtra la tabla principal automáticamente.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <div style="background:var(--bg-inset);border:1px solid var(--border);border-radius:var(--r-8);padding:10px 14px;font-size:12px;color:var(--text-secondary)">
+          <span style="font-weight:700;color:var(--brand-blue)">Resp. Negocio</span><br>Naza, Juani, Sol, Tomi, Igna, Nico
+        </div>
+        <div style="background:var(--bg-inset);border:1px solid var(--border);border-radius:var(--r-8);padding:10px 14px;font-size:12px;color:var(--text-secondary)">
+          <span style="font-weight:700;color:var(--positive)">Resp. Producto</span><br>Sabri, Gonza, Cami, Jose, Flor
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="card-title">✦ Análisis IA del Quarter</div>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;line-height:1.55">El botón <strong>"▶ Analizar Quarter"</strong> envía todos los porotos del quarter activo a Gemini y devuelve un rating de calidad por cada uno. Requiere API Key de Google AI Studio configurada en ⚙.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:8px;background:var(--bg-inset);border:1px solid var(--border);border-radius:var(--r-8);padding:10px 14px">
+          <span class="badge badge-profundo">✦ Profundo</span>
+          <span style="font-size:12px;color:var(--text-secondary)">Template completo y detallado</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;background:var(--bg-inset);border:1px solid var(--border);border-radius:var(--r-8);padding:10px 14px">
+          <span class="badge badge-superficial">✦ Superficial</span>
+          <span style="font-size:12px;color:var(--text-secondary)">Información básica presente</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;background:var(--bg-inset);border:1px solid var(--border);border-radius:var(--r-8);padding:10px 14px">
+          <span class="badge badge-insuficiente">✦ Insuficiente</span>
+          <span style="font-size:12px;color:var(--text-secondary)">Faltan secciones críticas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 6. NPA -->
+  <div class="section" id="npa">
+    <div class="section-header">
+      <div class="section-num-big">6</div>
+      <span class="section-icon">⚠</span>
+      <h2>Need Assessment (NPA)</h2>
+    </div>
+    <div class="callout">
+      <span class="callout-icon">⚠</span>
+      <p><strong>NPA</strong> es una señal de alerta que se activa por sección cuando falta información crítica. No bloquea el guardado — es una marca colaborativa para que el equipo sepa dónde hay trabajo pendiente.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Cómo marcar un NPA</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Abrí el drawer del poroto</h4>
+            <p>Clic en cualquier fila de la tabla.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Expandí la sección correspondiente</h4>
+            <p>Business Case, Flujo, Compliance, Datos o Comentarios.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Activá el toggle "Need Assessment"</h4>
+            <p>Al final de cada sección hay un checkbox rojo para marcarla como pendiente.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h4>Guardá</h4>
+            <p>El poroto mostrará un badge <span class="badge badge-npa">⚠ NPA (N)</span> en la tabla con la cantidad de secciones marcadas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="card-title">⚠ Ver el resumen de NPA</div>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.55">La tarjeta <strong>"⚠ Need Assessment"</strong> en el Summary Bar muestra cuántos porotos del quarter tienen secciones pendientes. Es clickeable: abre un modal con la lista de todos los porotos con NPA y qué secciones están marcadas. Clicar un ítem del modal lo abre directamente.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 7. EXPORTACIÓN -->
+  <div class="section" id="export">
+    <div class="section-header">
+      <div class="section-num-big">7</div>
+      <span class="section-icon">⬇</span>
+      <h2>Exportación de datos</h2>
+    </div>
+    <div class="export-grid">
+      <div class="export-card">
+        <h4>⬇ CSV</h4>
+        <p>Exporta todos los porotos de todos los quarters en formato planilla. Útil para análisis en Excel o Sheets.</p>
+        <div class="export-cols">
+          <span class="col-tag">Quarter</span><span class="col-tag">Prioridad</span><span class="col-tag">Site</span>
+          <span class="col-tag">Producto</span><span class="col-tag">Status</span><span class="col-tag">Check Prod.</span>
+          <span class="col-tag">Resp. Neg.</span><span class="col-tag">Resp. Prod.</span><span class="col-tag">Rating IA</span>
+          <span class="col-tag">NPA Count</span><span class="col-tag">+ más...</span>
+        </div>
+      </div>
+      <div class="export-card">
+        <h4>⬇ JSON</h4>
+        <p>Exporta el JSON completo con toda la estructura de datos. Ideal para backup o migración. También disponible por poroto individual desde el drawer (botón "↓ JSON").</p>
+        <div class="export-cols">
+          <span class="col-tag">Todos los campos</span><span class="col-tag">Templates</span>
+          <span class="col-tag">Tareas</span><span class="col-tag">Activity log</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- TIPS -->
+  <div class="section" id="tips">
+    <div class="section-header">
+      <div class="section-num-big" style="background:rgba(255,230,0,.15);color:var(--brand-yellow);border-color:rgba(255,230,0,.3)">★</div>
+      <span class="section-icon">💡</span>
+      <h2>Tips rápidos</h2>
+    </div>
+    <div class="tips-grid">
+      <div class="tip">
+        <div class="tip-icon">⠿</div>
+        <h4>Reordenamiento de prioridades</h4>
+        <p>Arrastrá filas por el ícono ⠿ para reflejar cambios de prioridad al vuelo — sin entrar al drawer.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">✕</div>
+        <h4>Eliminar con doble clic</h4>
+        <p>El botón ✕ al final de la fila requiere doble clic para confirmar. El primer clic muestra "¿Seguro?" para evitar borrados accidentales.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">@</div>
+        <h4>@menciones en tareas</h4>
+        <p>Dentro del drawer, en el panel de tareas escribí @ para el autocomplete. Si Slack está configurado, la persona recibe una notificación automática.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">🕐</div>
+        <h4>Activity log por poroto</h4>
+        <p>Cada poroto registra quién cambió qué y cuándo (últimas 50 acciones). Visible al final del drawer.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">📊</div>
+        <h4>Filtrar por responsable</h4>
+        <p>Hacé clic sobre un nombre en el Dashboard para filtrar la tabla y ver solo sus porotos.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">☁</div>
+        <h4>Colaboración en tiempo real</h4>
+        <p>Los datos se sincronizan vía GRID.state. Todos los que abren el link ven el mismo estado. El indicador ● GR confirma la conexión.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAI4AAAAlCAMAAACj+CEXAAAAolBMVEVMaXEIAIAFAIgKAIAJAYAOAIMGAIAJAIAJAIAJAIAJAYEKAYAJAH8KAYAJAIAJAX8KAIAJAIEJAIAJAH8JAH8FTbUHMKEJAYAJAIAFYMELD4oHKZwKAID///8AvP8NE4319PoWIpUNCYYyP6MAtvxsecAmMJwBqvTW1OuutNyCjMmRmtDJyeUDgdgDeNIEbMrl5PICmulTY7ZBUa0Did0CkeJpwjfHAAAAHHRSTlMAOwn40RAi7+AvdJNQr2jCRhmCn1r8/rml/fDtxpUefAAAAAlwSFlzAAALEwAACxMBAJqcGAAABg9JREFUeJzVWGl3qkgQbfZ9F1xyCQJKXBKTaPL//9qc6mb16XuZzOScmftBsKG7rrWXjP3XEVnhzLdt2/ZnrqTLPydIdv0/nC7FgbJ6SJenl4+Pl9Nr+rCC6bg/RMkDtN881mNjlb48PU6w+Vw+KJ70E3TM39GxPCX9fLyJp+XKnN3aI81CmTEtnFntQhS63S2TJZek6cOS5M4koWk5DKOOjj7z3ejq4GihLDeP9/GyUn/RkGUCMFxfARDodIgHAIK5liiAxSSVlgyfMRbS6zBsxphNW2xOR5/TKpKJnlwjnRrp/TVNl6fx2klxpj4UGRjBlJnG5QHwGdM4DctS+iW9u3WZ3+/S5G7PfHSyg2xip1NRXrbbc11lp0FlT4U60akDBL4DQIl9lQQ6wNzSbcDQ6B5BoquAGloeYLIYcDSZPmUD8MIZEdFiwJQ01yCWHeb187Yo0hcuevPxmpX7nGN9bArh3E8vadGcV2SSDioMmbEFYDOmAwkzoJDKF8CMifN1ADpjmmmakRvHEWM2kITEjjGJ6JgAOYE/Uo9Xr/M8f942VZmmWVXiQt9b7LZNhQpFfdjl+XE10o+BgNxAnKfA0wHD8zxPBeJISJyJS+vafhKQfRMbcMQBoD10213pwKaTvn4+HvZvzZlut2VVP3frPb2teoMOBY4BzxocydHBH/riMjg+VCCJuUJJvbBavhqgtK9Vu04YF11fSFVls99tq21+jTq+S0cHVElAb+l02tF1nQVAIsmhoMO1YwJRS0Pv1RgcJvLOZLljxRd35dhswnaVdo9O5zuypsktHVKYLlxIU7g5fCBxAVKyRQZShQ/HgMcP1aupxOay39dla6Z13bxd8TnHd+kkgOpalIaslg5JU90wIGE8DVHu8SmyEsk1gQXRM3wpVoBQhOuVQdbbut4ODM/FxJR5/ry6SyfqckjMOjpSm2wMnSoU6Jsp93nHiBjZULhbG66Ha3tMcajaoO9QRffoMM3h8nxuHuHDIit7FO08/RoO2XPWrzLZMbpcTVCKqt52IXQL++o4eM7xUrRavQ3ZksapiQeNZbXupllWnyc0y+pyvKyP9mDzdEqL4nyf0XMh7LnblsiWn9nNYvpvAbwuvS+L8pjnu2vH5XgrL+v1oalSXjEefpbOe1ezy7Isq3PdjBw5z9/qNwqwcqheq6G4/ACM175GZtv8rTg8X+rzyL33FOrretkXUl4TBCJ74S1EgxnZief43EkkZz5PWs6zRTBPfuds15hnA519nu/yfN0c6mbQz56S0CHtXnodOriZiGIzYiwUzYYh8YxGCDTGtDaKF1+nE/fWenwt952hSpFtjhTk++JwLF66XrXoqxZVZIMiNmCU2NS5SdmWVk1aXfDarsyJUhfGf4aFQT2vWdX6clPz6F43dDkXWcfm8RV9Vl4Ac5lZBiBZvD+QFSi06vBiBY2qgMWYC96JfBEBBu95TC/rHSloeyjP62cKqmO+boYX3hWqQQJtq+IAMWUU2bIB8LooqkPYNRJBVwG+ghDof/vjJq0gsvC6eiMN7aqmyPqO8KlA0m80APrRM+q8IqctEKwtzQ7gJrxN5fdftxYVk49RY/pRbC9konK3bg75W3XqfYvYGNotOlStlIDS/T+nQw3iyF6P78u0XOd77PMdymL05L0Yd7REh6pVDMQxkMh8hZlQiOQccLu+Jphs+yPIG7PJIJEWZbEsq2r5PnTumyWv1RM6HuNlPFxw7+ANzIKrhOLLlUTNliD6oC9DMoBqMmY9EY/NeOWjvA5YSjWmZ5B1aKgIfZO8iDquYE4ZySUVGQtPmf6KL4AGEBTLq3l4wOYlo25lWq0o1/DcZ7FunKKMKJoZ3uVF/DnPB38PMs1FwHisGvCZFlxCP+72dDQnUBOKfMszTdUT9UJKgoW04P4i+3NV9b5Tc6U2oWfL08hhnj6WGecyNEhjOjfOCWc0sGs0tHyDxfggMS0TijLLsqwURLgV7F/1fZsODaE2dXv9RPNt6HZr7ClM52ZSFc3pNeT2COXKtN+D5sZzsxvuASNw/HtKD+nPlBsn0F8X+PX/jv8j/gK9SgGqRn5lnwAAAABJRU5ErkJggg==" alt="">
+  Generado con html-builder · 2026-05-30
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1 @@
+python generar_lista_precios.py
